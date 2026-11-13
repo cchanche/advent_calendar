@@ -29,6 +29,12 @@ vp preview    # Preview the build locally
 
 shadcn/ui was recommended but has not been selected or initialized; no component primitive family has been chosen. Add components only when needed.
 
+## CI and deployment artifact
+
+GitHub Actions runs the clean install, checks, tests, and build on pull requests and pushes to `main`. Only a successful `main` push uploads `advent-calendar-dist`, containing the contents of `dist/` at the archive root. The artifact is retained for 30 days; a rerun can replace it with a new artifact ID. Select a successful workflow run ID for deployment, not an arbitrary latest artifact. Update the Vite+ version in `.github/workflows/ci.yml` when updating the project pin.
+
+The [homelab repository](https://github.com/cchanche/debugged-cloud) has a separate [deployment plan](../debugged-cloud/docs/advent-calendar-deployment-plan.md) in the adjacent local checkout. Deployment is not yet implemented or verified, and the plan link requires that checkout.
+
 ## Mobile preview
 
 The primary design target is the **iPhone SE viewport: 375 × 667 CSS pixels**, 2× pixel density, with touch. In Chrome, open DevTools with **⌘ Option I**, toggle device emulation with **⌘ Shift M**, and choose **iPhone SE**. Keep the layout usable on other screen sizes as well.
@@ -37,11 +43,11 @@ The starter has been inspected in Chrome at that size, without horizontal overfl
 
 ## Hosting and installation
 
-Build the app and serve the contents of `dist/` as static files over HTTPS on the home server. No application server or Node runtime is required for serving the build. Configure the server to serve HTML, JavaScript, CSS, PNG, and the web app manifest with appropriate content types. For a subpath, serve the app at a directory URL ending in `/` (redirect the path without the trailing slash). Assets and manifest URLs are relative to that directory. The actual domain, server, proxy, and deployment process have not been chosen or tested; `vp preview` is for local preview, not production hosting.
+Build the app and serve the contents of `dist/` as static files over HTTPS on the home server. No application server or Node runtime is required for serving the build. Configure the server to serve HTML, JavaScript, CSS, PNG, and the web app manifest with appropriate content types. For a subpath, serve the app at a directory URL ending in `/` (redirect the path without the trailing slash). Assets and manifest URLs are relative to that directory. The plan is to serve `https://advent.home/` on the home network via Caddy, using a manually selected GitHub Actions artifact; this has not been implemented or tested. `vp preview` is for local preview, not production hosting.
 
 On an iPhone, open the HTTPS site in Safari, tap Share, and choose Add to Home Screen. The page has a manifest and an Apple touch icon, but the installation flow has not been verified on a real device. Home Screen installation does not make the app available offline, and there is no offline Spotify playback.
 
-Deployment is the intended next area of work. Confirm the domain, server/reverse proxy, root versus subpath, access, and deployment process with the owner before changing infrastructure. Local static URL checks do not prove the actual deployment works.
+Deployment is the intended next area of work. The separate homelab plan covers infrastructure and verification; local static URL checks do not prove the actual deployment works.
 
 ## Product context
 
