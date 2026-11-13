@@ -1,8 +1,10 @@
 # Scaffold continuation handoff — 2026-11-13
 
+> **Historical checkpoint:** the starter foundation was implemented after this handoff. See the [README](../readme.md) for the current status and commands.
+
 ## Current scope and decisions
 
-This is the current development handoff. The [earlier session notes](session-2026-11-13.md) remain historical context; their installation pause was superseded when the owner explicitly asked to continue the partial scaffold.
+This was the development handoff at the checkpoint. The [earlier session notes](session-2026-11-13.md) preserve additional historical context; their installation pause was superseded when the owner explicitly asked to continue the partial scaffold.
 
 The owner subsequently asked to save the work and push a checkpoint so implementation can continue later. This checkpoint is **not a runnable application**.
 
@@ -17,13 +19,13 @@ The owner subsequently asked to save the work and push a checkpoint so implement
 
 The following partial work was present locally before this continuation. It is preserved in the checkpoint, not newly implemented during it:
 
-| File | Existing purpose |
-| --- | --- |
-| `package.json` | React, TypeScript, Tailwind, and project-local Vite+ dependencies; development, formatting, checking, testing, build, and preview scripts. |
-| `package-lock.json` | npm lockfile for those dependencies. |
-| `.npmrc` | Repository-local override to the public npm registry, without credentials. |
-| `vite.config.ts` | React and Tailwind plugins, relative asset URLs, an `@` alias pointing to `src`, integrated type-aware lint/type checking, and jsdom for tests. |
-| `.gitignore` | Ignores `node_modules/` and machine-local tool permissions. Build output is not yet ignored. |
+| File                | Existing purpose                                                                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json`      | React, TypeScript, Tailwind, and project-local Vite+ dependencies; development, formatting, checking, testing, build, and preview scripts.      |
+| `package-lock.json` | npm lockfile for those dependencies.                                                                                                            |
+| `.npmrc`            | Repository-local override to the public npm registry, without credentials.                                                                      |
+| `vite.config.ts`    | React and Tailwind plugins, relative asset URLs, an `@` alias pointing to `src`, integrated type-aware lint/type checking, and jsdom for tests. |
+| `.gitignore`        | Ignores `node_modules/` and machine-local tool permissions. Build output is not yet ignored.                                                    |
 
 Installed `node_modules/` was also present locally. It is ignored and is not transferred through Git. Local tool permissions are likewise not shared.
 
@@ -70,16 +72,16 @@ These are ordinary foundation requirements, not a record of attempted or complet
 
 ## Commands and verification status
 
-| Command | Purpose | Status in this continuation |
-| --- | --- | --- |
-| `npm ls --depth=0` | Inspect installed direct dependencies | Passed locally. |
-| `npm ci` | Install the locked dependencies on another machine | Not run. |
-| `npm run dev` | Start Vite+ development server | Not run; app entry point is missing. |
-| `npm run fmt` | Format through Vite+ | Not run. |
-| `npm run check` | Format, lint, and type checks | Not run; TypeScript/app setup is incomplete. |
-| `npm test` | Run tests once through Vite+ | Not run; no tests exist yet. |
-| `npm run build` | Generate static production output | Not run; app entry point is missing. |
-| `npm run preview` | Preview a production build locally | Not run; no build exists. |
+| Command            | Purpose                                            | Status in this continuation                  |
+| ------------------ | -------------------------------------------------- | -------------------------------------------- |
+| `npm ls --depth=0` | Inspect installed direct dependencies              | Passed locally.                              |
+| `npm ci`           | Install the locked dependencies on another machine | Not run.                                     |
+| `npm run dev`      | Start Vite+ development server                     | Not run; app entry point is missing.         |
+| `npm run fmt`      | Format through Vite+                               | Not run.                                     |
+| `npm run check`    | Format, lint, and type checks                      | Not run; TypeScript/app setup is incomplete. |
+| `npm test`         | Run tests once through Vite+                       | Not run; no tests exist yet.                 |
+| `npm run build`    | Generate static production output                  | Not run; app entry point is missing.         |
+| `npm run preview`  | Preview a production build locally                 | Not run; no build exists.                    |
 
 No application test, browser verification, iPhone installation check, dependency audit, or deployment was performed. The successful dependency inventory and package metadata checks do not establish that the eventual app builds or runs.
 

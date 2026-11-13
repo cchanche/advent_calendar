@@ -1,53 +1,52 @@
 # Advent calendar
 
-A planned frontend-only website that can be added to an iPhone Home Screen from Safari, hosted on a home server under the owner's domain.
+A frontend-only advent calendar intended to be hosted on the owner's home server and added to an iPhone Home Screen from Safari.
 
-**Status: partial scaffold, not yet runnable.** Package files and a Vite+ configuration are present, but app source, HTML entry point, TypeScript configuration, tests, manifest, and icons are still missing. The owner authorized continuation, chose **no service worker and no offline setup**, then requested a saved checkpoint to resume later. Start with the [current development handoff](docs/scaffold-handoff-2026-11-13.md).
+**Status: starter foundation.** The responsive page and Home Screen metadata are in place, but the calendar, Spotify links, date unlocking, and saved progress are not implemented. There is no service worker or offline support.
 
-## Confirmed direction
+## Development
 
-- **Vite+**, specifically the unified toolchain, not just Vite with extra packages. Use its recommended ecosystem for development, builds, formatting, linting, testing, and related checks rather than assembling duplicate tools.
-- **React** for the frontend.
-- **Static hosting on the owner's home server and domain.** No application backend, database, accounts, or managed backend service is planned.
-- **iPhone Home Screen installation** through Safari's Add to Home Screen flow.
-- **A minimal foundation first.** Business features belong to a later session.
-- **Smooth design iteration with AI agents.** Prefer a consistent, community-supported component system over agents repeatedly inventing styles and interactions.
+The project pins Node.js 24.22.3 in `.nvmrc`. With [nvm](https://github.com/nvm-sh/nvm) and the [global Vite+ CLI](https://viteplus.dev/guide/global-cli) installed, run:
 
-## Design stack: recommendation, not a final decision
+```sh
+nvm install  # Install the pinned Node version if needed
+nvm use      # Select it in this terminal
+vp pm ci    # Install the locked dependencies with npm
+vp dev
+```
 
-The researched recommendation was **shadcn/ui + Tailwind CSS**, with TypeScript for the app. TypeScript and Tailwind are already included in the partial scaffold; shadcn/ui is not installed or initialized.
+Run `nvm use` in each new terminal before using the project: the pin alone does not switch nvm automatically. `node --version` and `vp env current node` show the active version. npm's engine check rejects installs with the wrong version; it does not prevent `vp dev` from running with another Node version. The pin is an exact version, so update `.nvmrc`, `package.json`, and the lockfile together when upgrading Node.
 
-- shadcn/ui supplies customizable component source that lives in the project, with reusable interaction patterns and accessibility primitives.
-- Tailwind supports consistent styling through shared design tokens; it does not replace the need for coherent typography, spacing, colors, and layout.
-- shadcn/ui publishes agent guidance and optional MCP tooling. Neither has been installed or configured here.
-- Future agents should reuse components and tokens, add components only when needed, and check mobile layout, keyboard access, and focus behavior. A component library does not guarantee accessible UX on its own.
+The project uses React, TypeScript, Tailwind CSS, and a project-local Vite+ toolchain. The standalone global `vp` is independent of the active Node version and delegates development commands to the pinned local toolchain. This machine retains nvm for Node management rather than using Vite+'s Node shims. The npm configuration uses the public npm registry.
 
-**Alternatives considered:** Mantine for a more packaged component-and-theme solution; Material UI for a more opinionated Material Design baseline. Plain CSS is the simplest dependency-wise, but the owner wants a smoother design workflow. shadcn/ui and a component primitive family remain undecided; do not add unused components by default.
+```sh
+vp fmt        # Format files
+vp check      # Check formatting, lint, and types
+vp test run   # Run tests once
+vp build      # Build static files in dist/
+vp preview    # Preview the build locally
+```
+
+shadcn/ui was recommended but has not been selected or initialized; no component primitive family has been chosen. Add components only when needed.
+
+## Mobile preview
+
+The primary design target is the **iPhone SE viewport: 375 × 667 CSS pixels**, 2× pixel density, with touch. In Chrome, open DevTools with **⌘ Option I**, toggle device emulation with **⌘ Shift M**, and choose **iPhone SE**. Keep the layout usable on other screen sizes as well.
+
+The starter has been inspected in Chrome at that size, without horizontal overflow or console warnings. Chrome emulation uses Chromium, not iPhone Safari; it cannot verify Safari-specific behavior or the actual Add to Home Screen flow. Those still require a real iPhone.
 
 ## Hosting and installation
 
-The intended production artifact is a directory of static HTML, CSS, JavaScript, and icons. Build it on a development machine or build runner, then serve the output from the home server. Node.js is not required to serve those static files.
+Build the app and serve the contents of `dist/` as static files over HTTPS on the home server. No application server or Node runtime is required for serving the build. Configure the server to serve HTML, JavaScript, CSS, PNG, and the web app manifest with appropriate content types. For a subpath, serve the app at a directory URL ending in `/` (redirect the path without the trailing slash). Assets and manifest URLs are relative to that directory. The actual domain, server, proxy, and deployment process have not been chosen or tested; `vp preview` is for local preview, not production hosting.
 
-Plan for HTTPS, a web app manifest, app icons, and standalone display mode. The domain, web server/reverse proxy, root path versus subpath, and deployment process have not been specified. No server or DNS changes have been made.
+On an iPhone, open the HTTPS site in Safari, tap Share, and choose Add to Home Screen. The page has a manifest and an Apple touch icon, but the installation flow has not been verified on a real device. Home Screen installation does not make the app available offline, and there is no offline Spotify playback.
 
-**Home Screen installation, offline caching, and saved progress are separate concerns.** A service worker is not required just to add the website to the iPhone Home Screen. The owner has decided against a service worker and offline setup; retain installation metadata without adding offline caching.
+Deployment is the intended next area of work. Confirm the domain, server/reverse proxy, root versus subpath, access, and deployment process with the owner before changing infrastructure. Local static URL checks do not prove the actual deployment works.
 
-## Product context — deferred
+## Product context
 
-The eventual app is a daily advent calendar revealing a Spotify song and a corresponding phrase. The entries will be hardcoded in the frontend, and each device should remember which entries have been opened.
+The eventual app is a daily advent calendar revealing a Spotify song and a corresponding phrase, with hardcoded content and per-device opened-entry progress. Product features are intended for a session after deployment; calendar year, timezone, unlocking and missed-day behavior, and playback UX remain undecided.
 
-The proposed simplest approach is browser `localStorage` for progress and ordinary Spotify links. Neither is implemented or finalized. Local progress is not a backup or cross-device sync mechanism, and frontend-only future entries cannot be kept secret from someone inspecting the app.
+The proposed simplest approach is browser `localStorage` and ordinary Spotify links; neither is implemented or finalized. Browser storage is not a backup or cross-device sync mechanism, and Safari and the Home Screen app may not share progress. Frontend-only future entries are inspectable, and a device-clock-based unlock can be bypassed.
 
-## Continue on another machine
-
-Read [the current development handoff](docs/scaffold-handoff-2026-11-13.md) for the saved files, verified checks, remaining work, and setup commands. The checkpoint branch is `scaffold/handoff-no-offline`.
-
-Use a supported Node version from `package.json`, then `npm ci` to install the locked dependencies when resuming. The development, check, test, and build scripts exist but were not run; the app must still be implemented before it can start. The [original session handoff](docs/session-2026-11-13.md) preserves historical research and rollback details, not current installation instructions.
-
-## Primary references
-
-- [Vite+](https://viteplus.dev/guide/)
-- [shadcn/ui](https://ui.shadcn.com/docs), [Vite setup](https://ui.shadcn.com/docs/installation/vite), and [agent guidance](https://ui.shadcn.com/docs/skills)
-- [Mantine](https://mantine.dev/getting-started/)
-- [Material UI](https://mui.com/material-ui/getting-started/)
-- [PWA installation](https://web.dev/learn/pwa/installation)
+The [scaffold handoff](docs/scaffold-handoff-2026-11-13.md) and [original session notes](docs/session-2026-11-13.md) preserve prior decisions and research; their implementation status is historical.
