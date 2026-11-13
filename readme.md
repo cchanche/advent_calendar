@@ -2,7 +2,7 @@
 
 A planned frontend-only website that can be added to an iPhone Home Screen from Safari, hosted on a home server under the owner's domain.
 
-**Status: planning only.** There is no runnable app, package manifest, lockfile, or installed project dependencies. An early dependency installation was rolled back at the owner's request. Do not install or scaffold anything until explicitly asked.
+**Status: partial scaffold, not yet runnable.** Package files and a Vite+ configuration are present, but app source, HTML entry point, TypeScript configuration, tests, manifest, and icons are still missing. The owner authorized continuation, chose **no service worker and no offline setup**, then requested a saved checkpoint to resume later. Start with the [current development handoff](docs/scaffold-handoff-2026-11-13.md).
 
 ## Confirmed direction
 
@@ -15,14 +15,14 @@ A planned frontend-only website that can be added to an iPhone Home Screen from 
 
 ## Design stack: recommendation, not a final decision
 
-The researched recommendation is **shadcn/ui + Tailwind CSS**, with TypeScript for the app.
+The researched recommendation was **shadcn/ui + Tailwind CSS**, with TypeScript for the app. TypeScript and Tailwind are already included in the partial scaffold; shadcn/ui is not installed or initialized.
 
 - shadcn/ui supplies customizable component source that lives in the project, with reusable interaction patterns and accessibility primitives.
 - Tailwind supports consistent styling through shared design tokens; it does not replace the need for coherent typography, spacing, colors, and layout.
 - shadcn/ui publishes agent guidance and optional MCP tooling. Neither has been installed or configured here.
 - Future agents should reuse components and tokens, add components only when needed, and check mobile layout, keyboard access, and focus behavior. A component library does not guarantee accessible UX on its own.
 
-**Alternatives considered:** Mantine for a more packaged component-and-theme solution; Material UI for a more opinionated Material Design baseline. Plain CSS is the simplest dependency-wise, but the owner wants a smoother design workflow. The owner has not yet confirmed shadcn/ui, Tailwind, TypeScript, or a component primitive family.
+**Alternatives considered:** Mantine for a more packaged component-and-theme solution; Material UI for a more opinionated Material Design baseline. Plain CSS is the simplest dependency-wise, but the owner wants a smoother design workflow. shadcn/ui and a component primitive family remain undecided; do not add unused components by default.
 
 ## Hosting and installation
 
@@ -30,7 +30,7 @@ The intended production artifact is a directory of static HTML, CSS, JavaScript,
 
 Plan for HTTPS, a web app manifest, app icons, and standalone display mode. The domain, web server/reverse proxy, root path versus subpath, and deployment process have not been specified. No server or DNS changes have been made.
 
-**Home Screen installation, offline caching, and saved progress are separate concerns.** A service worker is not required just to add the website to the iPhone Home Screen. Whether the initial foundation includes offline support is still open.
+**Home Screen installation, offline caching, and saved progress are separate concerns.** A service worker is not required just to add the website to the iPhone Home Screen. The owner has decided against a service worker and offline setup; retain installation metadata without adding offline caching.
 
 ## Product context — deferred
 
@@ -40,9 +40,9 @@ The proposed simplest approach is browser `localStorage` for progress and ordina
 
 ## Continue on another machine
 
-Read [the session handoff](docs/session-2026-11-13.md) for the discussion, recommendations, open decisions, research references, and rollback details.
+Read [the current development handoff](docs/scaffold-handoff-2026-11-13.md) for the saved files, verified checks, remaining work, and setup commands. The checkpoint branch is `scaffold/handoff-no-offline`.
 
-There are deliberately no setup commands yet. Resume with the remaining stack decisions; install dependencies only after explicit authorization.
+Use a supported Node version from `package.json`, then `npm ci` to install the locked dependencies when resuming. The development, check, test, and build scripts exist but were not run; the app must still be implemented before it can start. The [original session handoff](docs/session-2026-11-13.md) preserves historical research and rollback details, not current installation instructions.
 
 ## Primary references
 

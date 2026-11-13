@@ -1,1 +1,4 @@
 node_modules/
+
+# Keep this machine's tool permissions out of shared project history.
+.claude/settings.local.json
