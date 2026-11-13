@@ -1,6 +1,6 @@
 export default function App() {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#f7f4eb] px-5 py-12 text-[#183c32]">
+    <main className="flex min-h-dvh items-center justify-center px-5 py-12 text-[#183c32]">
       <div className="w-full max-w-xl">
         <p className="text-xs font-bold tracking-[0.2em] uppercase">A little December ritual</p>
         <div className="mt-6 rounded-3xl bg-[#183c32] px-7 py-12 text-[#f7f4eb] sm:px-12 sm:py-16">
