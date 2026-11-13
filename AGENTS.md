@@ -1,6 +1,8 @@
 # Working on this project
 
-Read `readme.md` for current setup, product scope, and hosting context. The handoffs in `docs/` are historical.
+Read `readme.md` for setup and product scope; its deployment status is outdated. The handoffs in `docs/` are historical.
+
+Work directly on `main` as the single trunk; do not create feature branches.
 
 ## Toolchain and server
 
@@ -14,7 +16,11 @@ Read `readme.md` for current setup, product scope, and hosting context. The hand
 - When useful, inspect the live URL in a separate Chrome session. An agent does not automatically have access to the owner's Chrome tab or its console; don't claim it does. Ask for a screenshot or console output if an issue cannot be reproduced independently.
 - VS Code's integrated browser can help with visual debugging, but this session did not have an OpenCode integration for it. Do not install an extension or configure an MCP server without asking. Neither Chromium emulation nor a desktop preview proves real iPhone Safari behavior; verify Home Screen installation on a real device when possible.
 
+## Deployment
+
+The app is accessible on home Wi-Fi at `https://advent.home/`. GitHub Actions produces the build artifact, and releases are deployed manually with Ansible. See the [local homelab README](/Users/cchanche/Desktop/dev/debugged-cloud/README.md) for deployment instructions.
+
 ## Scope
 
-- The next intended work is deployment, then calendar features in a later session. Confirm unspecified hosting and product decisions with the owner rather than inventing them.
+- Calendar features are intended for a later session. Confirm unspecified hosting and product decisions with the owner rather than inventing them.
 - Keep the site frontend-only and statically hosted. Do not add a service worker, offline caching, backend, or deployment infrastructure unless the owner changes the scope.
