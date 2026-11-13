@@ -1,11 +1,8 @@
 {
   "name": "advent-calendar",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
-  "engines": {
-    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
-  },
   "scripts": {
     "dev": "vp dev",
     "fmt": "vp fmt",
@@ -14,10 +11,14 @@
     "build": "vp build",
     "preview": "vp preview"
   },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^26.6.6",
+    "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
@@ -31,8 +32,7 @@
     "vite": "$vite",
     "vitest": "5.1.0"
   },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+  "engines": {
+    "node": "24.22.3"
   }
 }

@@ -1,11 +1,11 @@
-import { fileURLToPath, URL } from 'node:url';
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite-plus';
+import { fileURLToPath, URL } from "node:url";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   // Relative asset URLs support static hosting under any directory.
-  base: './',
+  base: "./",
 
   // Compile React components and Tailwind styles through Vite.
   plugins: [react(), tailwindcss()],
@@ -13,13 +13,13 @@ export default defineConfig({
   // Share the @ source-import alias between the app and its tests.
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
 
   // Integrate type-aware lint rules and TypeScript checking with Vite Plus.
   lint: {
-    plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'react'],
+    plugins: ["eslint", "typescript", "unicorn", "oxc", "react"],
     options: {
       typeAware: true,
       typeCheck: true,
@@ -28,6 +28,6 @@ export default defineConfig({
 
   // Provide a browser-like DOM for React component tests.
   test: {
-    environment: 'jsdom',
+    environment: "jsdom",
   },
 });
