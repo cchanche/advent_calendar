@@ -1,21 +1,23 @@
 <!--
 Sync Impact Report — temporary amendment review material; remove before committing.
-Version change: unversioned scaffold → 1.0.0 (initial ratification).
-Modified principles: none; no previously ratified principles were present.
-Added principles:
-- I. Maintainable Code Quality
-- II. Behavior-Focused Testing
-- III. Consistent, Accessible User Experience
-- IV. Measurable Performance
-Added sections: Project Constraints; Development Workflow and Quality Gates;
-Governance (populated from the resolved scaffold).
-Removed sections: unused fifth example principle slot; no adopted rule removed.
-Template resolution: constitution-template resolved successfully through the shared resolver.
-Context reviewed: readme.md and both historical handoffs in docs/.
-Historical handoffs supplied context only, not feature requirements or unfinished work.
-Follow-up TODOs: none; initial ratification and amendment dates are 2026-11-18.
-Deferred non-governance intent: delete docs/* handoffs in a separate cleanup task.
-Scope: only .specify/memory/constitution.md updated; dependent templates read it at runtime.
+Version change: 1.0.0 → 2.0.0 (incompatible removal of accessibility and browser gates).
+Maintainer approval: clarification answer A on 2026-11-18 explicitly approved updating
+both the constitution and feature specification for the single intended iPhone SE user.
+Modified principles:
+- II. Behavior-Focused Testing: presentation-only evidence uses visual/touch checks.
+- III. Consistent, Accessible User Experience → Consistent, Touch-First iPhone SE Experience.
+Removed mandates: WCAG conformance, keyboard operation, focus management,
+assistive-technology checks, 200% text-zoom checks, and other-device/browser checks.
+Replacement requirements: readable small-screen layouts, clearly labelled touch controls,
+44 × 44 CSS-pixel targets, defined feedback, and checks on the intended iPhone SE in Safari.
+Rationale: the only intended visitor uses an iPhone SE; responsive touch use is the priority.
+Impact and migration: align feature acceptance scenarios and release evidence with this
+device-specific scope before planning or implementation; formal accessibility conformance
+is no longer a release claim. Existing runtime behavior is not changed by this amendment.
+Affected sections: Project Constraints; Development Workflow and Quality Gates.
+Dependent feature: specs/001-music-advent-calendar/spec.md updated in the same clarification.
+Dependent Spec Kit templates and commands consume this document at runtime; no source
+template changes are required. Original ratification date is preserved.
 -->
 
 # Advent Calendar Constitution
@@ -55,32 +57,35 @@ its dependencies are justified, and automated checks enforce consistent code qua
   build. Relevant checks MUST run without skipped failing tests. Coverage MUST be reviewed
   against acceptance criteria and risk; a percentage alone is not evidence of correctness.
 - Documentation-only changes and reversible, presentation-only changes without behavioral
-  impact MAY use document validation or recorded visual/accessibility checks instead of new
+  impact MAY use document validation or recorded visual/touch-interaction checks instead of new
   automated tests. The review MUST state why those checks are sufficient.
 
 Rationale: tests protect user-visible behavior and difficult boundaries without turning
 implementation details or low-value coverage targets into maintenance obligations.
 
-### III. Consistent, Accessible User Experience
+### III. Consistent, Touch-First iPhone SE Experience
 
 - Shared visual tokens and reusable UI components MUST define typography, spacing, color,
-  focus, and interaction states. Equivalent actions MUST use consistent labels, placement,
+  and touch-interaction states. Equivalent actions MUST use consistent labels, placement,
   and feedback; deviations MUST have a documented user need.
-- Implemented flows MUST meet WCAG 2.2 AA. Interactive elements MUST have semantic markup,
-  accessible names, visible focus, and keyboard operation. Dialogs MUST manage and restore
-  focus, status MUST NOT rely on color alone, and motion MUST respect reduced-motion settings.
-- Layouts MUST remain usable at 320 CSS pixels wide and at 200% text zoom without clipped
-  controls or horizontal scrolling of ordinary content. Pointer targets MUST meet WCAG 2.2
-  AA target-size requirements, including its defined exceptions.
+- Implemented flows MUST be operable by touch on the intended user's iPhone SE. Controls
+  MUST have clear visible labels and states, with touch targets at least 44 × 44 CSS pixels.
+  Essential actions MUST NOT depend on hover, a physical keyboard, or precision gestures.
+  Status MUST NOT rely on color alone, and animation MUST NOT delay access to content.
+- Layouts MUST keep ordinary content and controls within the iPhone SE viewport without
+  horizontal scrolling, clipped controls, or hidden text. Vertical scrolling is permitted.
+  Feature specifications MUST record the target screen dimensions. Safari browser controls
+  and orientation changes MUST NOT prevent reading content or reaching essential actions.
 - Each asynchronous or fallible interaction MUST define its applicable loading, empty,
   success, disabled, and error states. Feedback MUST explain what happened and provide an
   actionable recovery path when recovery is possible.
-- UI changes MUST be checked on narrow and wide viewports, with keyboard-only navigation,
-  and in the supported browser matrix. Automated accessibility checks MUST be supplemented
-  by manual focus and assistive-technology checks for changed critical flows.
+- UI changes MUST be checked for touch operation and responsive readability at the specified
+  iPhone SE dimensions, including long content and orientation changes. Release evidence
+  MUST include the critical journey on the intended user's iPhone SE in Safari.
 
-Rationale: accessibility and shared interaction patterns make the calendar predictable and
-usable across devices rather than merely visually consistent.
+Rationale: the single intended visitor needs a predictable, readable, touch-first calendar
+on a small iPhone SE screen. Keyboard, assistive-technology, formal WCAG conformance, and
+other-device checks are outside the required acceptance scope.
 
 ### IV. Measurable Performance
 
@@ -115,15 +120,16 @@ dependencies from gradually making a small application expensive to load and use
   with a supported Node.js version. Parallel formatting, linting, testing, or build toolchains
   MUST NOT be introduced without documenting why the existing tooling cannot meet the need.
 - UI additions MUST follow the README's source-owned, reusable component approach. A library
-  choice MUST NOT be treated as evidence that accessibility or visual consistency is complete.
+  choice MUST NOT be treated as evidence that touch usability or responsive layout is complete.
 - Browser-persisted values MUST be treated as untrusted and potentially unavailable. Any
   client-bundled content MUST be treated as inspectable; local state MUST NOT be presented as
   an access-control boundary.
 - Home Screen installation and offline availability MUST be specified and verified separately.
   Offline caching MUST NOT become an implicit requirement or an unsupported product claim.
-- The initial browser matrix MUST include current stable iOS Safari, Android Chrome, and
-  desktop Chrome, Firefox, and Safari. Release evidence MUST identify the versions checked;
-  installation-specific checks apply only to browsers supporting the implemented capability.
+- The supported browser is Safari on the intended user's iPhone SE. Release evidence MUST
+  identify the phone generation, CSS viewport dimensions, iOS/Safari version, and outcomes.
+  Other devices and browsers are outside required acceptance coverage. Installation-specific
+  checks apply only when that capability is explicitly included in the feature scope.
 - `readme.md` supplies durable project context and setup facts. Historical AI handoffs in
   `docs/` are ephemeral context only: their suggestions and next-step lists MUST NOT be
   interpreted as feature requirements, acceptance criteria, or outstanding implementation work.
@@ -145,7 +151,7 @@ dependencies from gradually making a small application expensive to load and use
    blocker for the applicable gate, never reported as a pass. Documentation-only changes MUST
    validate content, links where changed, and constitution consistency without requiring an
    application build unrelated to the change.
-5. Review MUST confirm scope, maintainability, behavior coverage, accessibility, performance,
+5. Review MUST confirm scope, maintainability, behavior coverage, touch usability, performance,
    and any approved exceptions. Required failing checks MUST be resolved before merge or
    release unless Governance permits and records a time-limited exception.
 
@@ -175,4 +181,4 @@ maintainer approval, expiry date, and remediation task. An expired exception MUS
 affected gate. Permanent departures require a constitution amendment rather than repeated
 exceptions.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-18
+**Version**: 2.0.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-18
