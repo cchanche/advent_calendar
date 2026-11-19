@@ -47,10 +47,11 @@ The shared validator takes an unknown value and yields either the complete norma
 
 Malformed dates use their index/path when a canonical date cannot be identified. Missing doors get a diagnostic naming the expected date. Report multiple affected dates together. No live listening-service request is part of automated validation.
 
-## Existing automation integration
+## Planned content validation in existing automation
 
-- `npm run test` exercises the same validator with complete, empty, malformed, duplicate, and missing-date fixtures.
-- `npm run build` invokes a small local Vite plugin before output publication. The plugin reads the active JSON, runs the shared validator, and checks artwork file references. Any error fails the build with actionable date/field diagnostics. Native JSON parse failures identify the edition file and parse location if available.
+- The existing `vp test run` (`npm run test`) will exercise the new shared validator with complete, empty, malformed, duplicate, and missing-date fixtures. Current `src/App.test.tsx` covers the starter disclosure; it is not content-validation coverage.
+- The existing `vp build` (`npm run build`) will invoke a new small local Vite plugin before output publication. The plugin reads the active JSON, runs the shared validator, and checks artwork file references. Any error fails the build with actionable date/field diagnostics. Native JSON parse failures identify the edition file and parse location if available. Existing CI already calls this build; extend its coverage rather than creating another pipeline.
+- Select the exact `.nvmrc` Node version in every shell before these commands, as specified in [quickstart](../quickstart.md#1-install-and-run).
 - The owner follows each new/changed listening URL and records that it identifies the intended selection. Automated success alone is not confirmation of musical identity.
 - No extra content CLI, database, schema service, or runtime server is exposed.
 

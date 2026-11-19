@@ -2,6 +2,8 @@
 
 **Status**: Phase 1 design | **Related**: [edition contract](contracts/edition-content.md), [progress contract](contracts/reveal-progress.md), [UI contract](contracts/calendar-ui.md)
 
+**Repository alignment**: These calendar entities and boundary modules remain to implement within the existing React starter; see the [plan inventory](plan.md#existing-repository-baseline-inspected-2026-11-19). The [SC-005 synthetic fixture](quickstart.md#sc-005-calendar-and-reveal-protocol) is a test instance of this unchanged model, not a new product entity. Measurement paint endpoints do not change the successful-commit persistence rule below.
+
 ## 1. CalendarEdition — owner-maintained root
 
 One JSON file, `src/content/edition.json`, describes the single active edition. The file is loaded as an immutable snapshot for a running deployment.
