@@ -1,9 +1,9 @@
 {
-	"folders": [
-		{
-			"path": "..",
-			"name": "project"
-		}
-	],
-	"settings": {}
+  "folders": [
+    {
+      "path": "..",
+      "name": "project",
+    },
+  ],
+  "settings": {},
 }
