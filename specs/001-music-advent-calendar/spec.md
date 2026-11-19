@@ -10,7 +10,7 @@
 
 The experience schedules one personally curated musical surprise each day from December 1–24. Locked unopened future doors, an intentional reveal, and a clear next-opening date create anticipation and a reason to return. Visitors can catch up on any released discoveries in any order without a daily limit, and the entire app and all currently supplied edition content remain available after December 24 without a season-based expiry. The owner is the sole developer and maintains content through code deployments; published editions may have empty days, whose released doors show an unavailable message until content is supplied.
 
-The sole intended visitor uses an iPhone SE in Safari. The experience prioritizes touch interaction and responsive readability on that small screen. Until its generation is confirmed, layout acceptance covers both SE portrait viewport sizes: 320 × 568 and 375 × 667 CSS pixels, plus their landscape orientations.
+The sole intended visitor uses an iPhone SE in Safari. Support includes the older Safari/WebKit available on the first-generation iPhone SE's iOS 15.8 line, as clarified during planning. The experience prioritizes touch interaction and responsive readability on that small screen. Until its generation is confirmed, layout acceptance covers both SE portrait viewport sizes: 320 × 568 and 375 × 667 CSS pixels, plus their landscape orientations.
 
 ## Clarifications
 
@@ -25,7 +25,11 @@ The sole intended visitor uses an iPhone SE in Safari. The experience prioritize
 - Q: May the owner deploy a calendar with missing daily discoveries after deleting content? → A: Yes. Keep all 24 dated doors, allow empty days in deployed editions, and show an unavailable message for released doors without content until content is added.
 - Q: If the owner changes or deletes content behind an already opened door, should that door keep its opened status? → A: Yes. Opened status stays tied to the edition and date through edits, deletion, and later restoration. With retained progress, show the latest supplied content without another reveal, or an unavailable message when empty, including if the local date has moved backward.
 
-## User Scenarios & Testing *(mandatory)*
+### Planning clarification — 2026-11-19
+
+- Q: What is the oldest Safari version the calendar should support? → A: Safari 15.8+, including the latest available iOS on a first-generation iPhone SE. This supersedes the earlier planning answer accepting a Safari 16.4+ minimum. Record actual iOS and Safari/WebKit versions in release evidence rather than assuming their version numbers are identical.
+
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Unbox Today's Musical Discovery (Priority: P1)
 
@@ -118,7 +122,7 @@ The calendar owner is also the sole developer and must be able to add, delete, a
 - **Long text and optional artwork**: Long titles and notes wrap and remain fully readable through vertical scrolling on the iPhone SE. Missing artwork does not block the reveal or listening action; decorative imagery does not conceal controls or text.
 - **Small-screen touch use**: Safari browser controls and orientation changes do not hide essential actions or clip text. Reveal, listening, retry, and return actions work by tapping without hover or precision gestures. Door states remain understandable from visible labels without relying on color or animation.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -143,17 +147,17 @@ The calendar owner is also the sole developer and must be able to add, delete, a
 - **QR-001 — Touch interaction**: The calendar, reveal, content reading, listening, retry, and return journey MUST work through touch on the intended user's iPhone SE. Interactive targets MUST be at least 44 × 44 CSS pixels and have clear visible labels and states. Essential actions MUST NOT require hover, a physical keyboard, or precision gestures. Returning from a discovery MUST restore the calendar to that door's position. Animation MUST NOT delay access to content.
 - **QR-002 — Responsive readability**: All primary journeys MUST fit both 320 × 568 and 375 × 667 CSS-pixel portrait viewports and their corresponding 568 × 320 and 667 × 375 landscape orientations while the intended iPhone SE generation is unknown, with no clipped controls, hidden notes, or horizontal scrolling of ordinary content. Long titles and notes MUST wrap and remain readable in full through vertical scrolling. Safari browser controls and orientation changes MUST NOT prevent reaching essential actions. Equivalent actions and states MUST use consistent wording and presentation.
 - **QR-003 — Timely feedback**: Calendar entry and reveal interactions MUST meet SC-005 below. Decorative presentation MUST NOT delay access to the music or notes. Planning and release verification MUST also satisfy the constitution's performance budgets.
-- **QR-004 — Device and browser coverage**: Primary journeys MUST work in Safari on the sole intended visitor's iPhone SE. Until its generation is confirmed, layout checks MUST cover both SE sizes and orientations in QR-002. Before release, verification MUST also use the intended phone with Safari browser controls visible and record its generation, actual CSS viewport dimensions, iOS/Safari version, and outcomes checked. Other devices and browsers are outside required acceptance coverage.
+- **QR-004 — Device and browser coverage**: Primary journeys MUST work in Safari on the sole intended visitor's iPhone SE, including support for the older Safari/WebKit available on the first-generation SE's iOS 15.8 line (the owner's selected Safari 15.8+ support floor). Until its generation is confirmed, layout checks MUST cover both SE sizes and orientations in QR-002. Before release, verification MUST include an oldest-supported Safari compatibility check and the intended phone with Safari browser controls visible, recording its generation, actual CSS viewport dimensions, iOS and Safari/WebKit versions, and outcomes checked. Other device families and browsers are outside required acceptance coverage.
 - **QR-005 — Governance and verification**: All four principles of constitution version 2.0.0 apply: maintainable quality, behavior-focused verification, consistent touch-first iPhone SE experience, and measurable performance. Planning MUST map the acceptance scenarios and edge cases to deterministic behavior checks, cover date boundaries including backward date changes, persistence across reload and tab/browser closure, unlimited catch-up in any order, post-season access with and without saved progress, saved-progress failures, and content additions, edits, deletion, and restoration with preserved opened progress, and include critical-journey touch, responsive-layout, and performance evidence. Content maintenance MUST be possible without changing calendar-release or reveal rules, with explicit boundaries between owner-maintained content, domain behavior, and presentation. Mandatory keyboard, assistive-technology, and formal accessibility-conformance checks are outside scope. This feature's performance impact includes the calendar view, reveal presentation, optional artwork, and accompanying text.
 
-### Key Entities *(include if feature involves data)*
+### Key Entities _(include if feature involves data)_
 
 - **Calendar Edition**: The owner's named seasonal collection, with a stable identity, year, December 1–24 release schedule, and 24 dated doors containing up to 24 discoveries. The schedule ending does not expire the edition or its supplied content. Different editions have independent progress.
 - **Daily Entry**: One door identified stably by edition and date, containing zero or one musical discovery; content edits, deletion, and restoration do not change this identity. Opened progress records a successful reveal regardless of later local-date or content changes; otherwise a door is future/locked before its release date and available on or after that date when content is supplied. A released or previously opened empty door is unavailable until content is added, while its identity, scheduled date, and any opened progress remain present.
 - **Musical Discovery**: A song, album, live performance, or similar musical selection with a title, credited artist or creator, type, listening destination, optional artwork, and trivia and/or a personal note supplied by the owner. The owner can add, modify, or delete it through a code deployment independently of the dated door's existence.
 - **Reveal Progress**: The set of successfully opened edition/date identities for one calendar edition, held for the current visit with best-effort saving and restoration in persistent storage belonging to the same site and browser profile on one device. It contains no account or personal identifier, survives tab and browser closure when saving and restoration succeed and the browser retains the data, and has no app-defined expiry. It records the visitor's history and preserves opened state across local-date changes and content edits, deletion, and restoration when retained; it is not a snapshot of the originally revealed content. A known door remains valid even while empty. Progress does not change release dates or restrict intentional access to released discoveries without saved progress. Its absence or loss is handled silently.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

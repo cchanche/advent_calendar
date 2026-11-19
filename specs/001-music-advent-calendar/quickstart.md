@@ -1,0 +1,144 @@
+# Quickstart and Validation Guide
+
+## Status and prerequisites
+
+This is the Phase 1 validation guide for the planned application. The repository currently has package scripts and Vite configuration but no application entry point, TypeScript project, source, or tests. The commands below become application validation gates after implementation; no runtime/build/browser/performance result is claimed by the plan.
+
+- Use the repository root as the working directory.
+- Use Node.js 24.21.0 as the reference environment; the locked test stack requires at least Node 24.15.0 on the supported 24.x line. Install through `package-lock.json`.
+- The user selected Safari on iOS 15.8.x+ during planning. Implement Tailwind 3.4/PostCSS/Autoprefixer and the `safari15.6`/`ios15.6` production capability targets in [research.md](research.md) first. This is an implementation prerequisite, not an assertion that the current Tailwind 4 scaffold supports that browser.
+- Have the intended physical iPhone SE for final release checks and an oldest-supported Safari environment for the compatibility smoke check. Record actual OS/browser versions; screen-size simulation alone is insufficient.
+- Use complete synthetic fixture content for repeatable boundary and deployment-change tests. The fixtures listed below are implementation deliverables, not existing files.
+- Use a static host for the complete production `dist/`; no application server is needed. For performance lab results, use Chrome DevTools Lighthouse with the same browser/tool version and mobile settings for all three runs.
+
+See [data-model.md](data-model.md), [content contract](contracts/edition-content.md), [progress contract](contracts/reveal-progress.md), and [UI contract](contracts/calendar-ui.md) for the expected states and data rules.
+
+## 1. Install and run
+
+```bash
+npm ci
+npm run dev
+```
+
+Expected: a calendar-loading state followed by the configured edition's 24 dated doors. The real local date determines unopened-door eligibility. A first load reveals no musical details. If content is missing or invalid, experience-focused unavailable feedback and retry are shown.
+
+Before merge, run the existing checks:
+
+```bash
+npm run fmt -- --check
+npm run check -- --continue-on-error
+npm run test
+npm run build
+```
+
+Expected: each exits zero; formatting validates rather than modifies files; static checking covers strict app/test/config/tooling types; deterministic acceptance tests pass; the production build validates the active edition and assets. The build must fail on malformed supplied content. A passing formatter invocation without `--check` is not formatting evidence.
+
+Run the production artifact locally for rehearsal:
+
+```bash
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open `http://127.0.0.1:4173/` locally. For the intended phone, serve the same production artifact at an existing reachable static test deployment. Do not treat the preview server as required production infrastructure. Also validate a subdirectory deployment to exercise `base: './'`, JSON/artwork URLs, fragments, and refreshes.
+
+## 2. Deterministic automated acceptance scenarios
+
+Use injected clocks, fake timers, stub storage, and controllable fetch responses/deferred promises in the existing `vite-plus/test` runner. No test waits for an actual December day or contacts a listening service. Browser lifecycle and UI interactions use the existing Testing Library/jsdom setup; physical layout checks are in section 5.
+
+| Group / planned file                      | Runnable scenario after implementation                                                                                                                                   | Expected result / coverage                                                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/unit/edition.test.ts`              | Full, partly empty, and all-empty 24-door fixtures; missing/duplicate/out-of-schedule dates; malformed field/type/link/note; missing artwork reference at build boundary | Valid empty days pass; each invalid case fails with affected date/field; FR-001, 013–014; maintenance 1–4; SC-004                                      |
+| `tests/unit/calendar.test.ts`             | November 30, December 1, December 10, December 23–25, January and December of a later year                                                                               | Correct schedule phase, today/catch-up labels, next date/midnight text, no quota or annual reset; FR-002, 004–007, 011; US2.1–6                        |
+| `tests/unit/calendar.test.ts`             | UTC-positive/negative local boundaries, time-zone change, clock forward without reveal, then backward; previously opened and empty dates                                 | Full local-date comparisons; only actual opened progress overrides rollback; US1.5, US2.4, US3.6                                                       |
+| `tests/unit/progress.test.ts`             | Normal restore, mixed valid/invalid entries, wrong edition/version, malformed JSON, unknown dates, duplicates, empty/future known dates; throwing getter/read/write      | Partial salvage, edition separation, no expiry, silent fallback, memory retained; FR-010, 012; US3.1, 3, 4–6                                           |
+| `tests/integration/calendar.test.tsx`     | Load calendar; inspect all labels/DOM; select today; reveal; repeat activation; listen; return; catch up in nonchronological order                                       | No unrevealed detail leakage or autoplay; complete readable text and type; deterministic assignment; scroll return; US1.1–4, 6–7; US3.2                |
+| `tests/integration/lifecycle.test.tsx`    | Fake time crosses midnight while visible; simulate focus, visible, pageshow, hidden completion, and clock rollback before commit                                         | Refresh ≤60 s; all navigation/reveal guards use fresh date; hidden/stale/cancelled work cannot open a door; FR-005–006; US2.3–4                        |
+| `tests/integration/reveal.test.tsx`       | Loading and duplicate suppression; missing/invalid request; render error; navigate away before completion; retry; image error; Strict Mode replay                        | No failed/stale opening recorded; recoverable nontechnical feedback; successful committed text creates one opened date; FR-003, 008–010, 015           |
+| `tests/integration/maintenance.test.tsx`  | Load content A, edit to B, delete, restore while preserving edition/date and stored progress; repeat with backward clock and after December 24                           | Latest supplied content, permanent doors, preserved opened markings, unavailable retry, no repeat reveal for retained openings; maintenance 5–6; US3.7 |
+| `tests/integration/build-content.test.ts` | Exercise the local build plugin with valid/invalid fixture files and missing artwork                                                                                     | Active valid edition passes; invalid data fails publication with diagnostics using the same domain validator; FR-014                                   |
+
+Run the suite through `npm run test`. Tests should assert observable outcomes, not exact component internals. Listening navigation can be asserted as a normal link; third-party availability is exercised manually, never as a live automated dependency.
+
+## 3. Owner publication validation
+
+Prepare fixture variants during implementation: a complete edition, one with null days, an all-empty edition, invalid schedule/content cases, and successive add/edit/delete/restore snapshots sharing the same ID/year/dates. Keep fixture text and links synthetic.
+
+In a disposable validation checkout, use the same `npm run build` pipeline with each fixture selected as the active edition:
+
+1. Complete edition: build succeeds; owner confirms each real listening destination before actual publication.
+2. Some/all discoveries null: build succeeds with all 24 doors present.
+3. Missing December date, duplicate date, another-year date, or December 25: build fails and identifies the affected date/path.
+4. Missing title/creator/type/listening URL, unsupported type, incomplete/non-web URL, blank trivia/note, or missing required `other` label: build fails with the field/date and reason.
+5. Correct all issues: build succeeds. Never deploy stale `dist/` from an earlier successful run after a failed build.
+6. Add/modify/delete/restore discovery content in successive complete deployments: reload or tap the unavailable retry action and confirm the current snapshot is used. Keep the same edition ID and dated door. Preserve the actual edition source in its normal working copy.
+
+The expected structural contract is [edition-content.md](contracts/edition-content.md). Automated URL syntax acceptance does not replace the owner's check that the link identifies the intended music.
+
+## 4. Production-browser critical journey
+
+Use a complete synthetic edition with a chosen year and a controllable browser/device local date for boundary runs. Keep clock overrides in test adapters/fixtures only; no visitor-facing production date override is needed. On physical-device runs, set the test device's date as needed and record it. Record release identifier, scenario, environment, and outcome for each check.
+
+1. **First use, December 10**: Start with no progress. All 24 dates are present. Populated December 1–10 doors are intentionally revealable in any order; December 11–24 are locked. Open day 10, read the complete note/trivia, tap Listen, return to the app and then the calendar. Confirm no autoplay, correct scroll return, and next scheduled date at midnight. First-time user identifies/reveals a selection and finds the text/listening action within 30 seconds (SC-001).
+2. **Catch-up and duplicate actions**: Open days 3, 8, and 1 in that order. Revisit and rapidly activate the same entry. Confirm no daily limit, no replacement discovery, and unchanged future dates.
+3. **Midnight/resume**: Leave December 10's calendar visible just before midnight. Day 11 updates within 60 seconds. Repeat after backgrounding and returning, plus back/forward restoration; reveal eligibility is current before details are shown.
+4. **Saved continuity**: Open several doors; reload; close/reopen the tab; close/reopen Safari. Retained progress stays opened and readable. Move the local date before those releases and repeat: opened entries remain readable, unopened future dates stay locked.
+5. **Content maintenance**: On the same edition/date, deploy revised content, then null, then restored content; load each deployment. Opened status persists, revised/restored text needs no repeat reveal, null content is unavailable with retry, and future unopened doors remain locked. Repeat after clock rollback and after the season.
+6. **End of season**: On December 24, show no further scheduled release; on December 25 and in a later year, with and without progress, all populated dates remain intentionally revealable/revisitable and empty doors remain unavailable. Do not equate an ended schedule with all doors opened.
+7. **Unavailable content**: Exercise missing edition asset, missing/invalid date fragment, empty date, and unavailable image. Confirm loading/disabled/retry states, complete text despite artwork failure, no substituted discovery, and no progress from a failed reveal. Retry follows current date rules and can load a corrected deployment.
+8. **Storage failures**: Use automated adapter scenarios for getter/read/write errors and synthetic malformed stored values. Verify the corresponding real-browser clear-progress scenario: a fresh visit still permits all otherwise eligible reveals, with zero storage explanations or recovery prompts. Current-visit successes remain usable on write failure in integration tests.
+9. **Listening service**: Confirm the owner's chosen destination opens only on tap. If the external destination is unavailable or requires an account, the calendar's original readable page remains available with a link to try again.
+10. **Understanding**: After a December 1–23 reveal, the intended visitor explains the next date, unrestricted earlier catch-up, and post-December-24 availability, and rates the personal-gift experience 4 or 5 out of 5 (SC-007).
+
+## 5. Small-screen and Safari compatibility
+
+Validate all of these CSS viewports, with long titles, a long unbroken word, multiple trivia paragraphs, a long personal note, and artwork both present and absent:
+
+- 320 × 568 and 375 × 667 portrait.
+- 568 × 320 and 667 × 375 landscape.
+
+Expected: no horizontal scroll for ordinary content, no concealed text, no clipped/unreachable controls, every target ≥44 × 44 CSS pixels, meaningful text state labels, successful touch reveal/listen/retry/return, and correct scroll restoration after an orientation change. Check with Safari browser controls visible and after returning from the external listening destination. Essential access never waits for animation.
+
+Record the oldest-supported Safari smoke journey and the intended physical iPhone SE journey against the production output. Check computed layouts and real interactions, not just successful JavaScript parsing. Browser emulation and jsdom cannot verify older WebKit CSS support or physical touch behavior.
+
+For the oldest-supported run, prefer a first-generation SE on iOS 15.8.x; record OS version and actual Safari/WebKit version separately. Check generated utility CSS/prefixes, viewport fallbacks, and all used browser APIs. The explicit Vite production target does not establish legacy support for the development server. Confirm the same production artifact also works on the intended phone when that is a newer SE.
+
+## 6. Performance evidence
+
+Use the production artifact and representative long content/artwork. The first implementation establishes the baseline; later loading/rendering/dependency changes record before/after comparisons. Record release, device/CPU, OS, browser/Lighthouse version, viewport, connection/throttling profile, cache state, and results.
+
+### JavaScript budget
+
+Measure the unique gzip-compressed application JavaScript resources requested for the entry view, including vendor chunks, module preloads, and startup dynamic imports. Exclude source maps; report edition JSON and artwork separately so deferring them does not hide their effect on page load. Required entry total: **≤250 KiB (256,000 bytes)**.
+
+A quick conservative upper-bound measurement over all production JS can be run from the repository root:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import gzip
+files = list(Path('dist').rglob('*.js'))
+if not files:
+    raise SystemExit('No production JavaScript found')
+total = sum(len(gzip.compress(path.read_bytes(), mtime=0)) for path in files)
+print(f'All production JavaScript gzip: {total} bytes ({total / 1024:.1f} KiB)')
+PY
+```
+
+If this total is within budget, the entry subset is also within budget. If it exceeds budget, identify the actual eager request closure from a cold production-browser network recording and sum each unique resource once; do not exclude eagerly requested “lazy” chunks by name alone. The complete first-load performance gates still apply.
+
+### Mobile laboratory and interaction measurements
+
+1. In Chrome DevTools Lighthouse, use mobile navigation/performance mode and its standard mobile throttling preset; keep settings and tool version fixed. Clear browser cache/site data for each of three cold runs. Export reports.
+2. Record the median metric across the three runs: **LCP ≤2.5 s, CLS ≤0.1, TBT ≤200 ms**. Compare raw values, not just the aggregate score.
+3. From three recorded mobile first visits under the same documented conditions, verify the main 24-door calendar is visible within **2.5 s median** (SC-005). LCP is useful evidence but not automatically identical to calendar visibility; inspect the filmstrip/timing of the actual view.
+4. Record **20 intentional reveals** of supplied content with reset test progress as needed. At least **19/20** show full title, creator, and accompanying text within **1 s** of activation. Record the actual phone and connection for representative device measurements; measure external music-service navigation separately.
+5. Inspect a production performance trace of load, reveal, return, and date refresh for introduced main-thread tasks over **50 ms**; document and mitigate relevant tasks. Check that artwork space is reserved and bytes are deferred until reveal.
+6. If representative field measurements later exist, compare p75 **LCP ≤2.5 s, CLS ≤0.1, INP ≤200 ms**. Laboratory TBT is not measured INP. No field-telemetry integration is required for this single-user feature.
+
+Lighthouse's Chromium mobile lab is performance evidence; the Safari device journey remains the compatibility/touch evidence. Missing tooling, an unavailable physical device, or a failing budget is a blocked applicable gate, not a pass.
+
+## 7. Completion evidence
+
+Record command outcomes, content-readiness/owner link confirmation, actual-browser scenarios, layout/touch outcomes, legacy-Safari outcome, and performance reports with safe environment metadata. Include acceptance IDs and any remaining blockers. Never include browser storage contents, personal notes, private deployment addresses, or credentials in shared diagnostics.
+
+For the current documentation-only planning change, validate Markdown/content consistency, relative links, data examples, and constitution alignment. Application build/tests are deferred until application implementation exists; their absence is explicitly recorded.
