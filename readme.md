@@ -94,11 +94,11 @@ The support floor is **Safari 15.8+ on iPhone SE**. Tailwind 3.4/PostCSS/Autopre
 Remaining work is tracked in [Phase 6 tasks](specs/001-music-advent-calendar/tasks.md#phase-6-polish--cross-cutting-concerns):
 
 - **T039:** owner door-model refinement, curated content, intentional empty-date approval, and listening-destination confirmation before publication.
-- **T042:** production-browser critical journey at root/subdirectory URLs, including actual reload/tab/browser closure, maintenance/retry, and console review.
+- **T042:** partial owner-operated Chrome evidence at root/subdirectory covers reveal/catch-up, reload/tab closure and visible schedule copy. Full browser closure, boundary/lifecycle, maintenance/retry/failure, and network/deployment checks remain.
 - **T043:** touch/readability at 320 × 568, 375 × 667 (including 2× density), 568 × 320, and 667 × 375 CSS pixels; long text, ≥44 × 44 targets, scroll return, rotation, and visible Safari controls. Verify the intended physical phone and oldest-supported Safari, recording generation, actual viewport, iOS and Safari/WebKit versions; collect applicable first-use timing and inspect schedule wording.
-- **T044:** production JavaScript budget, three cold mobile Lighthouse runs, long-task traces, and the canonical physical-SE SC-005 timing protocol.
-- **T045:** complete the acceptance-to-evidence review using those actual results.
+- **T044:** production JavaScript budget passes; one Lighthouse report is preserved. Valid three-cold-run mobile medians, long-task traces/review, and the canonical physical-SE SC-005 timing protocol remain.
+- **T045:** the acceptance-to-evidence matrix is complete with explicit blocked gates; update it as additional results arrive.
 
-The current T039–T041 checkpoint stops before production-browser/device/performance execution. Chromium emulation and jsdom do not establish iPhone Safari acceptance. The app is frontend-only, with no service worker, offline caching, or backend; existing Home Screen metadata does not add installation acceptance to this feature. Future bundled content remains inspectable, and device-clock/progress rules are experience behavior rather than access control.
+See [release verification evidence](specs/001-music-advent-calendar/implementation-evidence.md#phase-6--release-verification-t042t045) and the [remaining check run sheet](specs/001-music-advent-calendar/release-checks.md). T039 and T042–T044 remain incomplete. The available iPhone 13 is supplementary; Chromium emulation and jsdom do not establish intended-iPhone-SE or oldest-Safari acceptance. The app is frontend-only, with no service worker, offline caching, or backend; existing Home Screen metadata does not add installation acceptance to this feature. Future bundled content remains inspectable, and device-clock/progress rules are experience behavior rather than access control.
 
 The approved [specification](specs/001-music-advent-calendar/spec.md) and constitution govern the feature. Handoffs in `docs/` preserve historical context; their starter/deployment status is outdated.

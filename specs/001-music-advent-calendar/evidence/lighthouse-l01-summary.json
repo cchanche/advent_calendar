@@ -1,0 +1,52 @@
+{
+  "evidenceType": "allowlisted extract from owner-supplied Lighthouse report",
+  "status": "partial; one run only; mobile viewport and independent cold-reset procedure unconfirmed",
+  "sourceRevision": "a6d1ef248c6c5314cf605f17546e814654852ae2",
+  "syntheticArtifactSha256": "840017d4cac0eb828592bdb6d721c3aa0dc1a09084f2dc6dcb976ee62e720e39",
+  "artifactCorrelation": {
+    "knownNetworkAssetMatches": 6,
+    "scriptResources": 1,
+    "soleScriptMatchesSyntheticArtifact": true
+  },
+  "environment": {
+    "os": "Windows 11 (owner reported)",
+    "chrome": "157.0.8103.79 (owner reported)",
+    "hostClass": "local HTTP production preview",
+    "lighthouseVersion": "13.5.0",
+    "fetchTime": "2026-11-23T13:56:37.449Z",
+    "gatherMode": "navigation",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": true
+    },
+    "disableStorageReset": false,
+    "runWarningCount": 0,
+    "runtimeErrorPresent": false
+  },
+  "metrics": { "lcpMs": 1662.264, "cls": 0, "tbtMs": 0 },
+  "loadLongTaskAudit": [
+    { "startMs": 604.088, "durationMs": 134, "attribution": "unattributable" },
+    { "startMs": 738.088, "durationMs": 126, "attribution": "document" }
+  ],
+  "limits": [
+    "No three-run median",
+    "Screen emulation disabled; configured dimensions are not verified actual viewport",
+    "Storage reset enabled in report; full independent cache reset not confirmed",
+    "Long-task audit is not a trace or introduced-regression attribution",
+    "No reveal, return or date-refresh performance traces",
+    "No physical Safari or SC-005 timing evidence"
+  ]
+}

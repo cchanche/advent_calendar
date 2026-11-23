@@ -597,3 +597,329 @@ procedures and required evidence. **This build is not release-ready.**
 
 Pre/post execution checks found no `.specify/extensions.yml`; no extension hooks
 were registered. Checklist files and their markers were retained read-only.
+
+## Phase 6 — Release verification (T042–T045)
+
+Execution date: 2026-11-23. Working trunk: `main`. Production code revision:
+`a6d1ef248c6c5314cf605f17546e814654852ae2`. The owner's new request authorizes
+independent T042–T045 verification beyond the previous T039–T041 stopping point.
+The current approved model is the validation subject; T039's model/content and
+publication-approval blockers remain. **Release readiness: BLOCKED.**
+
+### E60 — Prerequisites and fresh automated results
+
+- Prerequisite script succeeded; absolute feature directory resolved and required
+  design/contract documents reviewed. Read-only checklist gate: `calendar.md`
+  35/35 and `requirements.md` 16/16 checked. No checklist markers changed.
+- Existing Git ignores cover Node output, logs, environment and generated files.
+  Shared VS Code files are intentional; private package, no Docker/separate
+  ESLint/Prettier/Terraform/Helm setup. No new ignore files are necessary.
+- Agent environment: Linux; no connected browser tools, standard browser binary,
+  installed browser automation package, Lighthouse or Safari driver discovered.
+  The owner operates Chrome; the agent does not have access to that browser tab.
+- Owner reports an available **iPhone 13 running iOS 27.2**. This is availability
+  metadata, not an executed device check. Intended SE generation, SE availability,
+  oldest-supported Safari and physical A9 capture equipment remain unconfirmed.
+- Selected and verified Node **v24.22.3** through nvm in command shells. Existing
+  pinned dependencies used; no new packages or browser infrastructure installed.
+
+| Command          | Actual agent-executed outcome                            |
+| ---------------- | -------------------------------------------------------- |
+| `vp fmt --check` | PASS, exit 0; 88 files, 0.76 s before evidence edits     |
+| `vp check`       | PASS, exit 0; 88 files, format/lint/strict types, 1.90 s |
+| `vp test run`    | PASS, exit 0; **326/326 tests, 13/13 files**, 6.95 s     |
+| `vp build`       | PASS, exit 0; current source publication build, 1.13 s   |
+
+The suite includes the real Vite publication boundary and invalid/empty fixture
+builds. jsdom lifecycle/remount tests and emitted asset checks executed with a Node
+fetch double remain deterministic evidence, not browser closure, touch or paint
+measurements. No application behavior or dependency changed in this checkpoint.
+
+### E61 — Isolated production artifacts
+
+Prepared seven successful full-app builds through the same `vp build` pipeline
+and checked code revision. The isolated source copies application/config/tooling
+and public assets, uses the existing pinned dependencies, and substitutes only
+synthetic edition/artwork. The owner's active content remains in its normal source.
+
+Local handoff directory: `/tmp/opencode/phase6-validation-b3j8t_6_/`.
+`manifest.json` records per-file raw/gzip sizes, SHA-256 values, fixture identities
+and artifact digests. `artifacts/` retains canonical copies; `site/` is the mutable
+rehearsal copy, initially complete at `/` and `/calendar-test/`. These are local
+temporary assets, not committed release artifacts or an actual deployment claim.
+
+Artifact digest algorithm: SHA-256 over UTF-8 lines sorted by relative POSIX file
+path, each `file_sha256`, two spaces, relative path, LF. All files in each artifact
+are included. Digests below refer only to synthetic artifacts.
+
+| Variant     | Purpose                                                                 | Artifact SHA-256                                                   |
+| ----------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `complete`  | 24 populated doors; long/unbroken/literal text on 5/10, artwork on 2/10 | `840017d4cac0eb828592bdb6d721c3aa0dc1a09084f2dc6dcb976ee62e720e39` |
+| `beforeAdd` | Day 7 empty                                                             | `d7ad6efd340ead57ff888708371be98ed8fb4e06c11520059fe39211017eb6ff` |
+| `added`     | Day 7 supplied                                                          | `1218a836a04fff8a26c5455f4b43761f6e56187e7aa2f84cb3df55f09e197f04` |
+| `edited`    | Day 7 edited, same identity                                             | `f43ca1fcaa96f6842f7603648d1a55310573c6af9be68e4433eab6df7e3db3d2` |
+| `deleted`   | Day 7 removed, door retained                                            | `d7ad6efd340ead57ff888708371be98ed8fb4e06c11520059fe39211017eb6ff` |
+| `restored`  | Day 7 restored, same identity                                           | `17a1e33f085b72bac9327d3c5fcefe03e9d5b32f6cc99f965917fad443268f22` |
+| `sc005-v1`  | Frozen physical performance fixture                                     | `431018c3bcbb925e7c02dd00af217e453435b67192a5382605341096743a69ea` |
+
+Before building, verified both frozen fixture digests against the
+[fixture record](../../tests/fixtures/performance/README.md). The SC-005 emitted
+JSON remains 55,110 bytes / SHA-256
+`8d375c618a99616fa507445c6a03a106ca152d65d2acb3d2014b7c7c24682885`;
+PNG remains 442,610 bytes / SHA-256
+`a0b64af0d34e54b6e24f5480fd185082b7608f6f13d3f2d082af090eea2f7325`.
+This prepares an immutable candidate, not a measured SC-005 batch.
+
+Also prepared isolated `missing-json` and `failed-image` response-failure variants
+by removing the corresponding emitted asset from a copy of the successful complete
+artifact. They are intentional broken-serving scenarios, not publication passes.
+
+### E62 — Production-browser observations (owner operated)
+
+Environment supplied by owner: **Windows 11, Chrome 157.0.8103.79**. The owner
+started local production preview using the prepared `site/` at port 4173 and
+confirmed both root and `/calendar-test/` load. OS time zone and build number were
+requested but not supplied. This is a local production-artifact rehearsal, not
+verification of the existing HTTPS deployment, transport or cache headers.
+
+The owner selected the browser-only advancing local-date shim in
+[the run sheet](release-checks.md#optional-desktop-browser-only-date-control),
+starting at December 10, 2026 noon. The shim is test-console-only, disappears on
+document reload/closure and does not alter the production code or OS clock. Its
+clock/focus observations are controlled browser simulation. Real tab/reload actions
+below are distinguished from jsdom remounts and from unexecuted Safari closure.
+
+The evidence source is the owner's responses in this execution session; no browser
+automation, screenshot, network export or trace was available to the agent. The
+owner selected “All listed checks passed” for the expressly enumerated steps at
+both URLs. This supports those observations only, without inferred timings or
+unrequested scenarios.
+
+| Check                           | Root       | Subdirectory | Observed evidence and limit                                                                                                        |
+| ------------------------------- | ---------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Initial load / Console          | Owner PASS | Owner PASS   | Both load; owner explicitly reports no console warnings/errors                                                                     |
+| B01 reveal/listen/return        | Owner PASS | Owner PASS   | Day 10 date-only preview, intentional reveal, complete text, explicit new-tab Listen retaining original page, return               |
+| B02 catch-up and repeated visit | Owner PASS | Owner PASS   | Days 3, 8, 1; revisit 10 without repeat reveal; day 11 locked                                                                      |
+| B10 / SC-007 rendered copy      | Owner PASS | Owner PASS   | After reveal/return: December 11 at midnight, unlimited any-order catch-up, continued availability after December 24               |
+| B04 reload                      | Owner PASS | Owner PASS   | Actual reload; opened entries remain readable after the shim is removed and real date is pre-season                                |
+| B04 tab close/reopen            | Owner PASS | Owner PASS   | Actual tab closure/reopen reported; retained entries readable; Chrome only                                                         |
+| B04 browser quit/reopen         | NOT RUN    | NOT RUN      | Tab closure does not establish browser closure                                                                                     |
+| Remaining B03/B05–B09/B11       | NOT RUN    | NOT RUN      | Midnight/resume, full rollback/closure, deployment maintenance, post-season, failure/retry and network observations still required |
+
+Root and subdirectory share origin-scoped progress. No independent fresh-progress
+reset for each path was reported, so these passes do not establish two separate
+cold first-use runs. SC-001 intended-visitor timing was not collected. Day-11
+locking does not establish every invalid/deep-link failure branch.
+
+### E63 — Touch and device evidence
+
+**T043 remains incomplete.** No measured viewport/target, rotation, visible Safari
+controls, physical touch, intended-visitor timing or oldest-Safari result has been
+provided. The owner's available iPhone 13/iOS 27.2 does not satisfy the specified
+intended-SE or physical first-generation-SE performance profiles. Its exact
+Safari/WebKit and actual viewport have not been observed. Required V01–V04 and
+D01–D03 cases are enumerated in [the run sheet](release-checks.md#touch-and-physical-safari--t043).
+
+SC-007 has deterministic UI assertions and the separate owner-operated developer
+inspection in E62. No visitor survey, interview, rating or coaching was used.
+
+### E64 — Performance evidence and limits
+
+Measured after the fresh production build, using Python `gzip.compress` level 9,
+`mtime=0`, summing each production JS file once. There is one JS file in each
+artifact; all-JS total is a conservative upper bound on unique eager entry JS, as
+per quickstart section 6. These are compressed file sizes, not measured HTTP
+transfer sizes or browser request traces. Comparison is to T001's pre-migration
+baseline **68,228 bytes gzip**.
+
+| Artifact / category                                           | Files | Raw bytes | Gzip bytes |
+| ------------------------------------------------------------- | ----: | --------: | ---------: |
+| Current owner build / JavaScript                              |     1 |   241,440 |     74,991 |
+| Current owner build / CSS                                     |     1 |     7,423 |      2,384 |
+| Current owner build / edition JSON                            |     1 |     2,445 |        524 |
+| Current owner build / discovery artwork                       |     0 |         0 |          0 |
+| Complete synthetic / JavaScript                               |     1 |   241,521 |     75,026 |
+| Complete synthetic / CSS                                      |     1 |     7,423 |      2,384 |
+| Complete synthetic / edition JSON                             |     1 |    34,533 |      1,250 |
+| Complete synthetic / discovery SVG                            |     1 |       253 |        164 |
+| SC-005 synthetic / JavaScript                                 |     1 |   241,521 |     75,029 |
+| SC-005 synthetic / CSS                                        |     1 |     7,423 |      2,384 |
+| SC-005 synthetic / edition JSON                               |     1 |    55,110 |      1,303 |
+| SC-005 synthetic / discovery PNG                              |     1 |   442,610 |    438,159 |
+| Public icons (each artifact, separate from discovery artwork) |     3 |    27,199 |     23,812 |
+
+**JavaScript sub-gate PASS:** current build **73.23 KiB**, +6,763 bytes gzip
+(+9.91%) from T001; representative synthetic candidates also below **256,000 bytes**.
+Current-build budget headroom: 181,009 bytes. No runtime dependency was added.
+Artwork request deferral in a real browser still requires B11 network evidence.
+
+#### E65 — Received Lighthouse report: one run, partial evidence
+
+The owner supplied one Lighthouse JSON report and subsequently confirmed **“one
+run only.”** Parsed it locally and retained an
+[allowlisted numeric/settings extract](evidence/lighthouse-l01-summary.json).
+Screenshots, full URLs and page contents are not copied into shared evidence.
+Network metadata matches six assets from the complete synthetic artifact, including
+its sole script. The raw report was supplied in this session; a durable owner-local
+export filename was not provided. The extract preserves the useful measured fields.
+
+| Run    | Timestamp (UTC)          | Lighthouse |    LCP ms | CLS | TBT ms |
+| ------ | ------------------------ | ---------- | --------: | --: | -----: |
+| L01    | 2026-11-23T13:56:37.449Z | 13.5.0     | 1,662.264 |   0 |      0 |
+| L02    | NOT RUN                  | —          |         — |   — |      — |
+| L03    | NOT RUN                  | —          |         — |   — |      — |
+| Median | **NOT AVAILABLE**        | —          |         — |   — |      — |
+
+Navigation/mobile/simulated throttling; CPU slowdown 4×, simulated RTT 150 ms,
+throughput 1,638.4 Kbit/s; detailed settings retained in the extract. Storage reset
+is enabled (`disableStorageReset: false`); no run warnings/runtime error. Screen
+emulation is **disabled** in the report, despite configured 412 × 823 / 1.75×
+dimensions and a mobile user agent. Those configured values do not establish the
+actual viewport. Independent cold-cache/site-data resets and actual mobile viewport
+remain unconfirmed. Do not count L01 into an accepted batch until its conditions
+are established; otherwise retain it as exploratory and collect three consistently
+configured new cold runs. Its individual metrics are within the numerical budgets.
+
+The report's load long-task audit lists **134 ms** (start 604.088 ms,
+unattributable) and **126 ms** (start 738.088 ms, document attribution). These are
+reported audit values, not manually inspected trace intervals. Zero lab TBT does
+not imply zero >50 ms tasks. Without load/interaction traces or a comparable
+baseline, introduced-regression attribution and mitigation cannot be determined.
+Inspect load, reveal, return and date refresh, attribute relevant >50 ms tasks,
+mitigate measured regressions, and retain before/after evidence. No unsupported
+optimization was made from this audit alone.
+
+The owner did not supply browser-quit, midnight elapsed, resume/history or time-zone
+observations after clarification; “Results ready” was not treated as a result.
+Those E62 cases remain NOT RUN/UNVERIFIED. The earlier explicit four-step Chrome
+journey confirmation remains evidence for its stated scope.
+
+**Unmeasured gates:** valid three-cold-run mobile Lighthouse medians; production
+load/reveal/return/date-refresh traces and >50 ms task attribution; the physical
+SC-005 C01–C03/R01–R20 batch. No INP, calibration, reset verification or painted
+endpoints are inferred. T044 remains incomplete despite its passing JS sub-gate.
+
+### E66 — Acceptance-to-evidence matrix (T045)
+
+Evidence labels: **D** = deterministic suite passed in [E60](#e60--prerequisites-and-fresh-automated-results);
+**B** = owner-operated Chrome observations in [E62](#e62--production-browser-observations-owner-operated);
+**A** = artifact measurements in [E61](#e61--isolated-production-artifacts) /
+[E64](#e64--performance-evidence-and-limits); **L** = single Lighthouse report in
+[E65](#e65--received-lighthouse-report-one-run-partial-evidence). A passing subset
+does not imply the row's remaining release acceptance passed. Physical-device
+gaps are detailed in [E63](#e63--touch-and-device-evidence); scenario IDs B/V/D
+refer to [the run sheet](release-checks.md).
+
+#### Story and maintenance scenarios
+
+| Acceptance                             | Actual evidence                                                                                                                             | Status / missing release evidence                                                                                 |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| US1.1 initial states/no spoilers       | D: [calendar](../../tests/integration/calendar.test.tsx), [domain calendar](../../tests/unit/calendar.test.ts); B: B01/B02                  | Partial; physical Safari, empty/retained-state browser variants and complete deep-link checks pending             |
+| US1.2 intentional complete reveal      | D: [reveal](../../tests/integration/reveal.test.tsx); B: B01                                                                                | Chrome journey passed; intended Safari pending                                                                    |
+| US1.3 explicit listening               | D: [controls](../../tests/integration/foundation-controls.test.tsx), calendar; B: B01                                                       | Synthetic new-tab action passed; T039 actual destination approval and Safari pending                              |
+| US1.4 repeat and any-order catch-up    | D: calendar; B: B02                                                                                                                         | Chrome sequence passed; intended Safari pending                                                                   |
+| US1.5 future navigation guards         | D: calendar, reveal, domain calendar; B: day 11 locked                                                                                      | Partial; all browser route/rollback variants pending                                                              |
+| US1.6 long-text touch/scroll return    | D: calendar text and mocked scroll assertions; B: long day-10 journey                                                                       | Physical touch, computed layout/target sizes, rotation and Safari controls pending; mocks are not layout evidence |
+| US1.7 nontechnical feedback            | D: calendar, reveal, [persistence](../../tests/integration/persistence.test.tsx); B: ordinary journey                                       | Browser failure/retry states and physical Safari pending                                                          |
+| US2.1 before-season retained/locked    | D: calendar, [lifecycle](../../tests/integration/lifecycle.test.tsx), persistence; B: initial load and retained entries on real-date reload | Partial; empty retained variant/complete before-season browser inspection pending                                 |
+| US2.2 next date and earlier catch-up   | D: domain calendar and SC-007 UI cases; B: B02/B10                                                                                          | Rendered Chrome copy passed; Safari pending                                                                       |
+| US2.3 visible midnight ≤60 s           | D: fake-timer lifecycle tests                                                                                                               | B03 actual elapsed observation and Safari pending                                                                 |
+| US2.4 resume/fresh date/rollback       | D: lifecycle, persistence                                                                                                                   | B03/B05 actual resume/history and full rollback pending; Date shim alone not real-device lifecycle evidence       |
+| US2.5 last scheduled date              | D: domain calendar/calendar                                                                                                                 | B07 December 24 browser/device run pending                                                                        |
+| US2.6 post-season/later years          | D: domain calendar, persistence                                                                                                             | B07 with/without progress, empty dates and actual Safari pending                                                  |
+| US3.1 reload/tab/browser persistence   | D: persistence and [progress store](../../tests/integration/progress-store.test.ts); B: actual Chrome reload and tab closure                | Chrome full browser quit/reopen and all intended-Safari closure checks pending                                    |
+| US3.2 unlimited revisits/catch-up      | D: calendar/persistence; B: B02                                                                                                             | Chrome sequence passed; broader post-season/Safari pending                                                        |
+| US3.3 silent saving failure            | D: progress store/persistence throwing getter/read/write cases                                                                              | Deterministic acceptance passed; device reading/listening journey still pending                                   |
+| US3.4 salvage/edition separation       | D: [progress model](../../tests/unit/progress.test.ts), progress store/persistence                                                          | Deterministic malformed/partial/other-edition cases passed; device gate still pending                             |
+| US3.5 missing/cleared progress         | D: persistence                                                                                                                              | B09 explicit real-browser cleared-progress journey and Safari pending                                             |
+| US3.6 retained openings after rollback | D: persistence/lifecycle; B: reload/tab closure with removed date shim                                                                      | Partial Chrome rollback evidence; full browser closure and Safari pending                                         |
+| US3.7 edits/deletion/restoration       | D: [maintenance](../../tests/integration/maintenance.test.tsx); A: isolated variants built                                                  | Same-origin whole-artifact replacement B06 and Safari pending; remounts are not deployment evidence               |
+| Maintenance 1 complete/empty readiness | D: [edition](../../tests/unit/edition.test.ts), [publication](../../tests/integration/build-content.test.ts); A: full synthetic builds      | Structural gate passed; owner content and empty-date approval T039 blocked                                        |
+| Maintenance 2 malformed rejection      | D: edition/publication invalid date/field/link/text fixtures                                                                                | Automated publication rejection passed; owner readiness remains blocked                                           |
+| Maintenance 3 type/full text           | D: calendar/edition; B: long day-10 view                                                                                                    | All types/long cases in actual Safari pending                                                                     |
+| Maintenance 4 stable assigned order    | D: calendar/domain calendar; B: B02                                                                                                         | Chrome repeated assignments passed; intended Safari pending                                                       |
+| Maintenance 5 add/edit deployment      | D: maintenance; A: beforeAdd/added/edited builds                                                                                            | B06 deployed replacement pending                                                                                  |
+| Maintenance 6 delete/restore/retry     | D: maintenance/reveal; A: deleted/restored builds                                                                                           | B06/B08/B09 actual deployment, preserved progress and retry pending                                               |
+
+#### Functional requirements
+
+| Acceptance                                           | Actual evidence                                                               | Status / missing release evidence                                                            |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| FR-001 edition/year/24 ordered doors                 | D: edition/calendar; B: initial load                                          | Structural/Chrome evidence; T039 curated edition and physical Safari pending                 |
+| FR-002 labelled independent states                   | D: domain calendar/calendar/persistence; B: available/opened/locked           | Empty/opened-unavailable, schedule boundaries and Safari pending                             |
+| FR-003 intentional reveal, no account                | D: calendar/reveal; B: B01                                                    | Chrome passed; Safari pending                                                                |
+| FR-004 any order/future guards/rollback              | D: domain calendar/calendar/lifecycle/persistence; B: B02 and reload rollback | Browser route/full closure and device cases pending                                          |
+| FR-005 device-local midnight                         | D: local-zone/domain calendar/lifecycle                                       | Actual boundary/time-zone/device observations pending                                        |
+| FR-006 refresh/resume ≤60 s                          | D: lifecycle fake-time guards                                                 | B03 elapsed/actual resume and Safari pending                                                 |
+| FR-007 first/next/final schedule                     | D: domain calendar/calendar; B: B10                                           | Active-date rendered wording passed; first/final/ended browser variants pending              |
+| FR-008 complete plain text and type                  | D: edition/calendar/reveal; B: B01                                            | Computed long-text layout/all-type Safari checks pending                                     |
+| FR-009 intentional independent listening             | D: controls/calendar/reveal; B: B01                                           | Synthetic action passed; owner music approval and actual Safari pending                      |
+| FR-010 silent successful saved continuity            | D: progress/persistence/maintenance; B: Chrome reload/tab                     | Full Chrome/Safari closure and real maintenance replacement pending                          |
+| FR-011 post-season/year access                       | D: domain calendar/persistence/maintenance                                    | B07 browser/device with/without progress pending                                             |
+| FR-012 silent invalid/unavailable storage            | D: progress/progress store/persistence                                        | Deterministic failure and salvage checks passed; B09 cleared-progress/device journey pending |
+| FR-013 owner content maintenance                     | D: edition/publication/maintenance; A: variants                               | B06 actual replacement plus T039 model/content approval pending                              |
+| FR-014 publication readiness and correct destination | D: edition/publication invalid/empty cases                                    | Syntax/build gate passed; actual destination identity confirmation T039 BLOCKED              |
+| FR-015 feedback/retry/no substitution                | D: reveal/calendar/lifecycle/persistence; B: ordinary journey                 | B08/B09 failure/retry/rendered-copy and Safari pending                                       |
+
+#### Quality and success criteria
+
+| Acceptance                           | Actual evidence                                                                     | Status / missing release evidence                                                                                            |
+| ------------------------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| QR-001 touch/44px/return             | D: controls, mocked scroll; B: desktop journey                                      | BLOCKED: V01–V04 computed targets/touch, D01 physical journey                                                                |
+| QR-002 responsive long text/rotation | D: literal/full DOM text; A: historical T041 CSS inspection                         | BLOCKED: four actual viewport results, rotation/visible controls; DOM/CSS assertions not computed layout                     |
+| QR-003 timely feedback/budgets       | D: pending/error/reveal states; A: JS budget PASS; L: one run                       | BLOCKED: three-run mobile medians, traces, physical SC-005                                                                   |
+| QR-004 intended phone/oldest Safari  | E63 available iPhone 13 metadata only                                               | BLOCKED: intended SE generation/versions/viewport and oldest Safari actual journeys                                          |
+| QR-005 governance and verification   | D: 326 tests, strict checks/build; B/A/L as scoped above; this matrix               | BLOCKED: outstanding owner/browser/touch/Safari/performance release gates; no approved exception                             |
+| SC-001 unassisted first use ≤30 s    | No eligible visitor/device timing                                                   | BLOCKED: D03 on intended SE, during active date with today's content populated/unopened; developer practice not substituted  |
+| SC-002 release pacing/catch-up       | D: calendar/lifecycle/reveal/persistence; B: B01/B02                                | Partial; B03/B05/B07–B09 and intended Safari pending                                                                         |
+| SC-003 continuity/post-season        | D: progress/persistence/maintenance; B: reload/tab/rollback                         | Partial; full browser/Safari closure, actual maintenance and later-year fresh/retained visits pending                        |
+| SC-004 maintainable content          | D: edition/publication/maintenance; A: variants                                     | Partial; T039 approvals and B06 same-path deployment outcomes pending                                                        |
+| SC-005 calendar/reveal paint timing  | A: frozen fixture and immutable artifact verified                                   | BLOCKED: physical SE/A9, capture/calibration/reset and every C01–C03/R01–R20 sample absent; no median/pass count claimed     |
+| SC-006 small-screen touch completion | No qualifying physical/viewport results                                             | BLOCKED: V01–V04 and intended-phone critical journey                                                                         |
+| SC-007 self-explanatory calendar     | D: December 1/10/23 UI assertions; B: December 10 rendered inspection at both paths | **PASS for defined developer-verification criterion**, owner-reported Chrome inspection; global Safari gate remains separate |
+
+### E67 — Task disposition and release gates
+
+- **T042 INCOMPLETE:** partial owner-operated Chrome production-artifact evidence
+  at root/subdirectory; actual full browser closure, midnight/resume/history,
+  complete rollback/post-season/cleared-progress/failure/retry scenarios,
+  successive same-path whole deployments, network/base-aware artwork and final
+  console review remain. Chrome root/subdirectory reload is not live HTTPS-host
+  validation or Safari acceptance.
+- **T043 BLOCKED/INCOMPLETE:** all four measured viewports (including 375 × 667 at
+  2×), ≥44px targets, long text, orientation, visible controls and touch; intended
+  SE/oldest Safari versions/viewport/outcomes; SC-001 eligible intended-visitor
+  timing. SC-007 alone is supported by deterministic and rendered-copy evidence.
+- **T044 INCOMPLETE:** JS upper-bound budget passes; one exploratory Lighthouse
+  report preserved. Need valid three-run mobile medians, confirmed cold-reset and
+  viewport settings, four interaction traces/long-task review and mitigation, plus
+  the complete calibrated physical-SE SC-005 batch with trace/frame references,
+  uncertainty bounds and all indexed attempts. Missing evidence is not a pass.
+- **T045 COMPLETE:** every story/maintenance scenario and FR/QR/SC ID is mapped to
+  actual available evidence with its explicit gaps. This is completion of evidence
+  review, **not** completion of T042–T044 or authorization to release.
+- **T039 remains BLOCKED:** pending model refinement, curated content, intentional
+  empty-date approval and owner confirmation of changed listening destinations.
+  Rebuild and repeat affected checks after those changes; this checkpoint cannot
+  certify a future revised model/content artifact.
+
+The [run sheet](release-checks.md) supplies the remaining collection procedure.
+No device outcome, three-run median, SC-005 sample, zero-long-task result, or
+exception has been invented. **The feature is not release-ready.**
+
+### E68 — Final document and hook verification
+
+After the evidence/run-sheet/status edits, `vp fmt --check`, `vp check` and
+`git diff --check` passed. Local document validation resolved **84 repository-local
+links/anchors**, with no failures; the two documented external homelab-checkout
+links are outside this environment. All **53** required story/maintenance/FR/QR/SC
+matrix entries are present. Locally exercised the run sheet's Date shim in a Node
+VM for default local date, explicit constructor arguments, static parse/now,
+advancing midnight and restoration; that validates the helper, not browser/device
+behavior. No app/test/config/dependency, owner-content or checklist changes occurred.
+Documentation/evidence-only edits need no new application behavior tests; the fresh
+326-test/build results in E60 remain applicable to the unchanged runtime revision.
+
+Pre- and post-execution checks found no `.specify/extensions.yml`; no extension
+hooks were registered or dispatched. T045 is checked; T039 and T042–T044 remain
+unchecked. No release or deployment was performed.
