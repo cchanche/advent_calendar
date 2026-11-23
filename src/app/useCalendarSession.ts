@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { EditionLoader } from "../browser/edition-loader";
 import type { CalendarNavigation } from "../browser/navigation";
-import { deriveDoor, deriveDoors, localDate, type DoorPresentation } from "../domain/calendar";
+import { createClock, isVisible } from "../browser/clock";
+import {
+  deriveDoor,
+  deriveDoors,
+  deriveSchedule,
+  type CalendarSchedule,
+  type DoorPresentation,
+} from "../domain/calendar";
 import type { CalendarEdition, MusicalDiscovery } from "../domain/edition";
 
 export interface ReadableCandidate {
@@ -33,7 +40,9 @@ interface SessionOptions {
 
 /** Imperative browser/commit events own mutations; renders only read snapshots. */
 function createSession(options: SessionOptions, progress: Map<string, Set<string>>) {
+  const clock = createClock({ now: options.now });
   let view: SessionView = { kind: "loading" };
+  let snapshot: { view: SessionView; schedule?: CalendarSchedule; year?: number } = { view };
   let edition: CalendarEdition | undefined;
   let opened = new Set<string>();
   let generation = 0;
@@ -41,8 +50,13 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
   let loadPending = false;
   const listeners = new Set<() => void>();
 
-  function publish(next: SessionView) {
+  function publish(next: SessionView, today = clock.today()) {
     view = next;
+    snapshot = {
+      view,
+      schedule: edition ? deriveSchedule(edition, today, opened) : undefined,
+      year: edition?.year,
+    };
     for (const listener of listeners) listener();
   }
 
@@ -50,9 +64,9 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
     generation += 1;
     if (!edition) return;
     const route = options.navigation.getRoute();
-    const today = localDate(options.now());
+    const today = clock.today();
     if (route.kind === "calendar") {
-      publish({ kind: "calendar", edition, doors: deriveDoors(edition, today, opened) });
+      publish({ kind: "calendar", edition, doors: deriveDoors(edition, today, opened) }, today);
       return;
     }
     const entry =
@@ -72,6 +86,27 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
     } else {
       publish({ kind: door.state === "locked" ? "locked" : "unavailable", door });
     }
+  }
+
+  function refresh() {
+    if (!active || !edition) return;
+    const today = clock.today();
+    const route = options.navigation.getRoute();
+    if (view.kind === "readable" || view.kind === "revealing" || view.kind === "unavailable") {
+      const date = view.kind === "readable" ? view.candidate.date : view.door.date;
+      const entry = edition.doors.find((door) => door.date === date);
+      if (route.kind === "day" && route.date === date && entry) {
+        const door = deriveDoor(entry, today, opened);
+        if (door.state !== "locked") {
+          // Refresh messages/labels without cancelling intention, remounting a
+          // successful discovery, or silently retrying a failed readable view.
+          publish(view.kind === "readable" ? view : { ...view, door }, today);
+          return;
+        }
+      }
+    }
+    // A newly locked pending candidate is cancelled by select's generation bump.
+    select();
   }
 
   async function load() {
@@ -114,7 +149,7 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
     if (!current(candidate) || !edition) return false;
     const entry = edition.doors.find((door) => door.date === candidate.date);
     if (!entry || entry.discovery !== candidate.discovery) return false;
-    if (!opened.has(candidate.date) && candidate.date > localDate(options.now())) {
+    if (!opened.has(candidate.date) && candidate.date > clock.today()) {
       select();
       return false;
     }
@@ -122,7 +157,7 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
   }
 
   return {
-    getSnapshot: () => view,
+    getSnapshot: () => snapshot,
     subscribe(this: void, listener: () => void) {
       listeners.add(listener);
       return () => {
@@ -136,11 +171,13 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
       });
       if (edition) select();
       else void load();
+      const unsubscribeClock = clock.subscribe(refresh);
       return () => {
         active = false;
         generation += 1;
         loadPending = false;
         unsubscribe();
+        unsubscribeClock();
       };
     },
     load,
@@ -158,14 +195,14 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
         try {
           await options.prepareReveal();
           if (!active || candidate.generation !== generation) return;
-          if (!opened.has(date) && date > localDate(options.now())) {
+          if (!opened.has(date) && date > clock.today()) {
             select();
             return;
           }
           publish({ kind: "readable", candidate });
         } catch {
           if (active && candidate.generation === generation) {
-            const door = deriveDoor(entry, localDate(options.now()), opened);
+            const door = deriveDoor(entry, clock.today(), opened);
             publish({ kind: door.state === "locked" ? "locked" : "unavailable", door });
           }
         }
@@ -173,10 +210,11 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
     },
     authorize,
     acknowledge(candidate: ReadableCandidate): boolean {
-      if (document.visibilityState === "hidden" || !authorize(candidate) || !edition) return false;
+      if (!isVisible() || !authorize(candidate) || !edition) return false;
       if (!opened.has(candidate.date)) {
         opened.add(candidate.date);
         options.onOpened?.(edition.id, candidate.date);
+        publish(view);
       }
       return true;
     },
@@ -184,7 +222,7 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
       if (!current(candidate) || !edition) return;
       const entry = edition.doors.find((door) => door.date === candidate.date);
       if (entry) {
-        const door = deriveDoor(entry, localDate(options.now()), opened);
+        const door = deriveDoor(entry, clock.today(), opened);
         publish({ kind: door.state === "locked" ? "locked" : "unavailable", door });
       }
     },
@@ -198,9 +236,9 @@ export function useCalendarSession(options: SessionOptions) {
     () => createSession({ loader, now, navigation, prepareReveal, onOpened }, progress),
     [loader, now, navigation, prepareReveal, onOpened, progress],
   );
-  const view = useSyncExternalStore(session.subscribe, session.getSnapshot);
+  const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
   useEffect(() => session.start(), [session]);
-  return { view, session };
+  return { ...snapshot, session };
 }
 
 export type CalendarSession = ReturnType<typeof useCalendarSession>["session"];

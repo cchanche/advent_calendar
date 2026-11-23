@@ -5,16 +5,8 @@ import {
   type DiscoveryViewProps,
 } from "../components/DiscoveryView";
 import { StatusMessage } from "../components/StatusMessage";
+import { isVisible, subscribeVisibility } from "../browser/clock";
 import type { CalendarSession, ReadableCandidate } from "./useCalendarSession";
-
-function subscribeVisibility(listener: () => void) {
-  document.addEventListener("visibilitychange", listener);
-  return () => document.removeEventListener("visibilitychange", listener);
-}
-
-function visible() {
-  return document.visibilityState !== "hidden";
-}
 
 function readableElement(element: Element): boolean {
   if (!element.isConnected || element.closest('[hidden], [aria-hidden="true"]')) return false;
@@ -61,11 +53,11 @@ export function ReadableDiscovery({
   Discovery?: ComponentType<DiscoveryViewProps>;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const isVisible = useSyncExternalStore(subscribeVisibility, visible);
+  const visible = useSyncExternalStore(subscribeVisibility, isVisible);
   const [committed, setCommitted] = useState(false);
 
   useLayoutEffect(() => {
-    if (!isVisible || !session.authorize(candidate)) return;
+    if (!visible || !isVisible() || !session.authorize(candidate)) return;
     if (!root.current || root.current.closest('[hidden], [aria-hidden="true"]')) return;
     if (!complete(root.current, props)) {
       session.fail(candidate);
@@ -77,11 +69,11 @@ export function ReadableDiscovery({
       // eslint-disable-next-line react/set-state-in-effect -- Required successful-view commit boundary.
       setCommitted(true);
     }
-  }, [isVisible, session, candidate, props, committed]);
+  }, [visible, session, candidate, props, committed]);
 
   // The narrow layout effect rejects ineligible candidates before paint. Hidden
   // candidates mount no selection DOM; artwork starts only after a successful commit.
-  if (!isVisible && !committed)
+  if (!visible && !committed)
     return (
       <StatusMessage state="loading" message="Your discovery is on its way…" actions={props.back} />
     );

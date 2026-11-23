@@ -7,6 +7,7 @@ import { Calendar } from "../components/Calendar";
 import { DiscoveryPreview } from "../components/DiscoveryPreview";
 import { DiscoveryView, type DiscoveryViewProps } from "../components/DiscoveryView";
 import { StatusMessage } from "../components/StatusMessage";
+import { ScheduleMessage } from "../components/ScheduleMessage";
 import { TouchAction } from "../components/TouchAction";
 import { DiscoveryBoundary } from "./DiscoveryBoundary";
 import { ReadableDiscovery } from "./ReadableDiscovery";
@@ -32,13 +33,15 @@ export function CalendarApp(props: CalendarAppProps) {
     navigation: createNavigation(),
   }));
   const navigation = props.navigation ?? defaults.navigation;
-  const { view, session } = useCalendarSession({
+  const { view, session, schedule, year } = useCalendarSession({
     loader: props.loader ?? defaults.loader,
     navigation,
     now: props.now ?? nowDefault,
     prepareReveal: props.prepareReveal ?? prepareDefault,
     onOpened: props.onOpened,
   });
+  const scheduleMessage =
+    schedule && year ? <ScheduleMessage schedule={schedule} year={year} /> : null;
   const back = (
     <TouchAction
       label="Back to calendar"
@@ -93,6 +96,7 @@ export function CalendarApp(props: CalendarAppProps) {
           year={view.edition.year}
           doors={view.doors}
           navigation={navigation}
+          schedule={scheduleMessage}
         />
       );
       break;
@@ -150,7 +154,15 @@ export function CalendarApp(props: CalendarAppProps) {
   }
   return (
     <main className="calendar-page">
-      <div className="calendar-surface">{content}</div>
+      <div className="calendar-surface">
+        {content}
+        {view.kind !== "calendar" &&
+        view.kind !== "invalid" &&
+        view.kind !== "loading" &&
+        view.kind !== "load-unavailable"
+          ? scheduleMessage
+          : null}
+      </div>
     </main>
   );
 }

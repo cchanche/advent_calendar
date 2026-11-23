@@ -310,3 +310,87 @@ review, intended-iPhone and oldest-supported Safari checks remain **unverified**
 Lighthouse, long-task traces and SC-005 measurements also remain uncollected.
 The deterministic checkpoint is not full-feature or release acceptance; those
 device/performance gates remain open for the later evidence tasks.
+
+## Phase 4 — User Story 2 (T025–T030)
+
+Execution date: 2026-11-23. Scope: Phase 4 only, on `main`.
+
+### Gates and test-first execution
+
+- The prerequisite script succeeded with the existing feature directory and tasks.
+  Read-only checklists passed: `calendar.md` 35/35 and `requirements.md` 16/16.
+- The working tree was initially clean; T001–T024 were already complete. Existing
+  Git ignores cover the private Node frontend; tracked VS Code configuration was
+  retained. No other setup-specific ignore file was applicable.
+- Selected and verified Node **v24.22.3** with nvm in every project-command shell.
+  Used the installed pinned Vite+ toolchain and existing dependencies.
+- Added schedule/UI and lifecycle behavior tests before implementation. A temporary
+  minimal schedule return allowed behavior assertions to run: **30 expected failures,
+  35 passes across 3 files**. Replaced the temporary return with the derived model.
+- The initial integrated US1/US2/entry checkpoint passed **88 tests across 5 files**.
+  Added first/final/post-season midnight transitions and initially-hidden adapter
+  cleanup coverage. Four lint warnings from timer callbacks returning the timer
+  utility were resolved by making those callbacks return void.
+
+### Completed tasks and acceptance coverage
+
+| Task | Implemented behavior / evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| T025 | 12 new domain tests and 9 new UI tests: November 30; December 1/10/23/24/25; January and December in later years; first/next/no-next opening; local midnight; null content; known opened-date counts independent of release/content; ended versus fully opened. SC-007 wording is asserted after December 1/10/23 reveals, on return, and with empty content. Post-season journeys reveal dates in arbitrary order and revisit without expiry.                                       |
+| T026 | 20 lifecycle tests with injected clocks, fake timers and Strict Mode: visible midnight within 30 seconds; hidden suspension; immediate visibility/focus/persisted-pageshow refresh; history restoration; local-component time-zone correction; pending-reveal preservation; rollback cancellation; pre-paint authorization; hidden completion/resume; retained readable DOM/image-failure state; initially-hidden subscription and complete cleanup.                                 |
+| T027 | Pure `CalendarSchedule` derivation in `src/domain/calendar.ts`, using the fixed edition's complete dates and known opened membership. Neither observing a released date nor an ended schedule adds progress.                                                                                                                                                                                                                                                                         |
+| T028 | Injectable `src/browser/clock.ts`: fresh local-date reads, one 30-second visible poll, immediate lifecycle refresh, hidden-page suspension and listener/timer cleanup. Shared visibility helpers support the readable commit boundary.                                                                                                                                                                                                                                               |
+| T029 | `src/components/ScheduleMessage.tsx`: first/next opening at midnight, final December 24 wording, ended-season catch-up/revisits, unrestricted earlier releases, and continued availability of supplied discoveries. Shared text/spacing styles retain ordinary wrapping and document flow.                                                                                                                                                                                           |
+| T030 | Integrated schedule snapshots and clock refresh in the app/session/readable boundary. The calendar renders its schedule before the doors; detail states retain visible schedule information. Eligible pending reveals keep their intention; rollback invalidates their generation. Successfully opened readable components are preserved across polling/resume/rollback, including failed-image state. Fresh pre-paint authorization and idempotent acknowledgement remain required. |
+
+Coverage adds **41 tests** to the prior 221. The combined calendar-domain,
+calendar-UI, lifecycle, reveal-boundary and entry-smoke coverage now comprises
+**92 tests across 5 files**. The full suite also includes the foundation and
+publication-validation tests. Acceptance coverage was reviewed against US2.1–6,
+FR-005–007/011 and SC-007, not inferred from a line-coverage percentage.
+
+Lifecycle checks are deterministic jsdom simulations. History-event simulation is
+supplemented by the existing real-jsdom back/forward test. Synchronous layout-effect
+checks verify stale candidates are rejected before returning control; they are not
+physical Safari paint measurements. No test contacts a listening service or uses
+persistent progress.
+
+### Final checks and artifact impact
+
+| Command/check      | Result                                                                 |
+| ------------------ | ---------------------------------------------------------------------- |
+| `vp fmt --check`   | PASS, exit 0                                                           |
+| `vp check`         | PASS, exit 0; formatting, lint and strict types; no remaining warnings |
+| `vp test run`      | PASS, exit 0; **262 tests, 9 files**, no skipped failures              |
+| `vp build`         | PASS, exit 0; validated active edition emitted as separate hashed JSON |
+| `git diff --check` | PASS; no whitespace errors                                             |
+
+All-production artifact measurements use Python gzip level 9 with `mtime=0`,
+consistent with the Phase 3 baseline measured again before building:
+
+| Category     | Files | Raw bytes | Gzip bytes | Gzip delta from Phase 3 |
+| ------------ | ----: | --------: | ---------: | ----------------------: |
+| JavaScript   |     1 |   240,454 |     74,668 |                    +666 |
+| CSS          |     1 |     7,423 |      2,384 |                     +65 |
+| Edition JSON |     1 |     2,471 |        537 |                       0 |
+
+All-production JavaScript is **72.92 KiB gzip**, below the 250 KiB entry budget.
+These are artifact sizes rather than mobile performance results.
+
+### Phase 4 checkpoint and remaining evidence gates
+
+**PASS: T025–T030 complete for the independent deterministic US2 checkpoint.**
+All six task checkboxes are checked; execution stops before T031.
+
+No `.specify/extensions.yml` exists at the pre/post hook checks, so no extension
+hooks are registered. Checklist markers were retained read-only.
+
+No browser executable, browser automation dependency/integration or physical
+iPhone was available in this environment. The rendered-browser SC-007 inspection,
+four SE viewport/orientation checks (including 375 × 667 at 2×), touch targets,
+visible Safari controls, native resume/history behavior, browser-console review,
+intended-iPhone and oldest-supported Safari checks remain **unverified**. The
+existing later device/performance gates also still require Lighthouse, long-task
+traces and SC-005 measurement evidence. No development/preview server was started
+or restarted. This checkpoint establishes Phase 4 behavior under controlled tests;
+it is not full-feature release acceptance.

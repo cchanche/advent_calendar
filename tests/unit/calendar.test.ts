@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import { deriveDoors, localDate } from "../../src/domain/calendar";
+import { deriveDoors, deriveSchedule, localDate } from "../../src/domain/calendar";
 import { validateEdition } from "../../src/domain/edition";
 import { createEdition } from "../fixtures/editions";
 
@@ -70,5 +70,65 @@ describe("local dates and spoiler-free doors", () => {
       new Set(opened ? ["2026-12-10"] : []),
     );
     expect(doors[9].state).toBe(expected);
+  });
+});
+
+describe("fixed-edition schedule and progress counts", () => {
+  test.each([
+    ["2026-11-30", "not-started", "2026-12-01"],
+    ["2026-12-01", "active", "2026-12-02"],
+    ["2026-12-10", "active", "2026-12-11"],
+    ["2026-12-23", "active", "2026-12-24"],
+    ["2026-12-24", "active", undefined],
+    ["2026-12-25", "ended", undefined],
+    ["2027-01-01", "ended", undefined],
+    ["2027-12-01", "ended", undefined],
+    ["2028-12-24", "ended", undefined],
+  ])("%s has phase %s and next opening %s", (today, phase, nextOpeningDate) => {
+    const schedule = deriveSchedule(edition(), today, new Set());
+    expect(schedule).toEqual({ phase, nextOpeningDate, openedCount: 0, allDoorsOpened: false });
+  });
+
+  test("the next scheduled date changes at local midnight, not after elapsed reveal hours", () => {
+    const source = edition([11]);
+    for (const [instant, next, state] of [
+      [new Date(2026, 11, 10, 23, 59, 59), "2026-12-11", "locked"],
+      [new Date(2026, 11, 11, 0, 0, 0), "2026-12-12", "unavailable"],
+    ] as const) {
+      const today = localDate(instant);
+      expect(deriveSchedule(source, today, new Set(["2026-12-10"])).nextOpeningDate).toBe(next);
+      expect(deriveDoors(source, today, new Set())[10].state).toBe(state);
+    }
+  });
+
+  test("empty content and array order never change scheduled openings", () => {
+    const source = edition(Array.from({ length: 24 }, (_, index) => index + 1));
+    expect(
+      deriveSchedule({ ...source, doors: [...source.doors].reverse() }, "2026-12-10", new Set()),
+    ).toEqual(deriveSchedule(edition(), "2026-12-10", new Set()));
+  });
+
+  test("counts only known opened dates, including empty and future doors after rollback", () => {
+    const source = edition([24]);
+    const opened = new Set(["2026-12-01", "2026-12-24", "2026-12-25", "2027-12-01"]);
+    for (const today of ["2026-11-30", "2026-12-25", "2027-12-10"]) {
+      expect(deriveSchedule(source, today, opened)).toMatchObject({
+        openedCount: 2,
+        allDoorsOpened: false,
+      });
+    }
+    const all = new Set(source.doors.map((door) => door.date));
+    expect(deriveSchedule(source, "2026-11-30", all)).toMatchObject({
+      phase: "not-started",
+      openedCount: 24,
+      allDoorsOpened: true,
+    });
+    all.delete("2026-12-24");
+    all.add("2026-12-25");
+    expect(deriveSchedule(source, "2027-12-24", all)).toMatchObject({
+      phase: "ended",
+      openedCount: 23,
+      allDoorsOpened: false,
+    });
   });
 });

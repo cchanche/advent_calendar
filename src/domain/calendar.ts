@@ -10,6 +10,28 @@ export interface DoorPresentation {
   readonly availability?: "today" | "catch-up";
 }
 
+export interface CalendarSchedule {
+  readonly phase: "not-started" | "active" | "ended";
+  readonly nextOpeningDate?: LocalDate;
+  readonly openedCount: number;
+  readonly allDoorsOpened: boolean;
+}
+
+export function deriveSchedule(
+  edition: CalendarEdition,
+  today: LocalDate,
+  opened: ReadonlySet<string>,
+): CalendarSchedule {
+  const dates = edition.doors.map((door) => door.date).sort();
+  const openedCount = dates.filter((date) => opened.has(date)).length;
+  return {
+    phase: today < dates[0] ? "not-started" : today > dates[dates.length - 1] ? "ended" : "active",
+    nextOpeningDate: dates.find((date) => date > today),
+    openedCount,
+    allDoorsOpened: openedCount === dates.length,
+  };
+}
+
 export function localDate(value: Date): LocalDate {
   return `${String(value.getFullYear()).padStart(4, "0")}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
 }

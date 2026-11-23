@@ -19,9 +19,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function start(source: FixtureEdition = createEdition(), fragment = "") {
+function start(
+  source: FixtureEdition = createEdition(),
+  fragment = "",
+  clock = createLocalClock(),
+) {
   window.history.replaceState(null, "", `/${fragment}`);
-  const clock = createLocalClock();
   const loader = createEditionLoader({ fetch: async () => createJsonResponse(source) });
   const reload = vi.fn();
   const navigation = createNavigation({ reload });
@@ -81,6 +84,67 @@ test("independent reveal/listen/return journey and repeated any-order catch-up",
   await select("09");
   expect(screen.getByText(/Locked/)).toBeTruthy();
   expectNoSpoilers();
+});
+
+test.each([1, 10, 23])(
+  "SC-007 explains all three schedule facts after revealing December %s",
+  async (day) => {
+    start(
+      createEdition({ emptyDays: [day + 1] }),
+      "",
+      createLocalClock({ year: 2026, month: 12, day }),
+    );
+    await select(String(day));
+    fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
+    await screen.findByRole("link", { name: "Listen" });
+    const next = new RegExp(`Next scheduled opening: December ${day + 1}, 2026 at midnight`);
+    expect(screen.getByText(next)).toBeTruthy();
+    fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+    expect(screen.getByText(next)).toBeTruthy();
+    expect(screen.getByText(/earlier.*any order.*no daily limit/i)).toBeTruthy();
+    expect(
+      screen.getByText(/supplied discoveries.*catch-up and revisiting after December 24/i),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("radio")).toBeNull();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  },
+);
+
+test("empty today's content still explains the next scheduled opening", async () => {
+  start(createEdition({ emptyDays: [10, 11] }), "#day/2026-12-10");
+  await screen.findByText("This discovery isn't available right now.");
+  expect(screen.getByText(/Next scheduled opening: December 11, 2026 at midnight/)).toBeTruthy();
+});
+
+test.each([
+  [2026, 11, 30, /First scheduled opening: December 1, 2026 at midnight/],
+  [2026, 12, 24, /December 24, 2026 is the last scheduled opening/],
+  [2026, 12, 25, /All scheduled opening dates have passed/],
+  [2027, 1, 1, /All scheduled opening dates have passed/],
+  [2027, 12, 10, /All scheduled opening dates have passed/],
+])("schedule wording at %s-%s-%s", async (year, month, day, message) => {
+  start(createEdition({ emptyDays: [2] }), "", createLocalClock({ year, month, day }));
+  await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
+  expect(screen.getByText(message)).toBeTruthy();
+  expect(screen.queryByText(/Next scheduled opening/)).toBeNull();
+  expect(screen.queryByText(/all.*doors.*opened/i)).toBeNull();
+  if (month === 11) {
+    expect(screen.getAllByRole("link", { name: /Locked/ })).toHaveLength(24);
+    return;
+  }
+  expect(screen.getByRole("link", { name: "December 2, 2026 · Unavailable" })).toBeTruthy();
+  for (const date of ["24", "03", "01"]) {
+    await select(date);
+    fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
+    await screen.findByRole("heading", { name: `Synthetic Selection ${date}` });
+    expect(screen.getByText(message)).toBeTruthy();
+    fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+  }
+  await select("24");
+  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Reveal discovery" })).toBeNull();
 });
 
 test.each(["#day/2026-12-11", "#day/2026-12-12"])(
