@@ -132,3 +132,57 @@
 .calendar-status--success {
   border-color: var(--calendar-accent);
 }
+
+.calendar-eyebrow {
+  margin-bottom: var(--calendar-space-2);
+  color: var(--calendar-muted);
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--calendar-space-1);
+  padding: 0;
+  margin: var(--calendar-space-3) 0 0;
+  list-style: none;
+}
+
+.calendar-door .calendar-action {
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+}
+
+.calendar-door--opened .calendar-action {
+  background: var(--calendar-accent);
+  color: var(--calendar-surface);
+}
+
+.discovery-section {
+  margin-top: var(--calendar-space-3);
+}
+
+.discovery-section h2 {
+  margin-bottom: var(--calendar-space-1);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.discovery-section p + p {
+  margin-top: var(--calendar-space-2);
+}
+
+.discovery-artwork {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--calendar-space-3) auto 0;
+  border-radius: var(--calendar-radius);
+}
+
+@media (min-width: 568px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

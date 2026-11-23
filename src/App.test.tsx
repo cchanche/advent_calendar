@@ -1,17 +1,24 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, expect, test } from "vite-plus/test";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, expect, test, vi } from "vite-plus/test";
+import { createJsonResponse } from "../tests/fixtures/browser";
+import { createEdition } from "../tests/fixtures/editions";
 import App from "./App";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
-test("shows the starter page and opens Home Screen instructions", () => {
+test("loads the integrated 24-door calendar without automatically revealing", async () => {
+  window.history.replaceState(null, "", "/#calendar");
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  const fetch = vi.fn(async () => createJsonResponse(createEdition()));
+  vi.stubGlobal("fetch", fetch);
   render(<App />);
-
-  expect(screen.getByRole("heading", { name: "Advent calendar" })).toBeTruthy();
-  const instructions = screen.getByText("Add to your iPhone Home Screen");
-  const details = instructions.closest("details");
-  expect(details?.open).toBe(false);
-  fireEvent.click(instructions);
-  expect(details?.open).toBe(true);
-  expect(screen.getByText(/Open this page in Safari/)).toBeTruthy();
+  expect(screen.getByText("Loading your calendar…")).toBeTruthy();
+  await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
+  expect(screen.getAllByRole("link")).toHaveLength(24);
+  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(fetch).toHaveBeenCalledOnce();
 });

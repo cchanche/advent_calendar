@@ -222,3 +222,91 @@ controls, actual target measurement, console review, intended-device and legacy
 Safari acceptance, Lighthouse, and SC-005 paint timings were not performed.
 CSS/DOM/build evidence does not establish those release gates. These are the
 later browser/device/performance evidence tasks, not a foundation checkpoint pass.
+
+## Phase 3 — User Story 1 (T014–T024)
+
+Execution date: 2026-11-23. Scope: Phase 3 only, on `main`.
+
+### Gate and test-first evidence
+
+- Prerequisite script succeeded; both read-only checklists passed (35/35 and
+  16/16). Checklist files were not modified. Foundation tasks were already complete.
+- Existing Git ignores cover the private Node frontend. No additional applicable
+  ignore file or dependency installation was needed.
+- Selected and verified Node **v24.22.3** through nvm in each check/build shell;
+  retained the installed standalone Vite+ **1.6.0** and pinned project dependencies.
+- Wrote the three US1 suites first, using temporary minimal module boundaries to
+  exercise behavior assertions. Initial result: **41 expected failures, 1 pass**.
+  Replaced the temporary implementations with the actual feature.
+- A long-text assertion initially read the preview heading before reveal completion;
+  corrected it to wait for the expected discovery title.
+- Added regressions before fixes: rejected pending work after clock rollback
+  incorrectly offered retry; hidden required descendant content could acknowledge
+  success. Observed the failures, then corrected state derivation and committed-DOM
+  visibility checks. All cases pass without skips.
+
+### Completed tasks and acceptance coverage
+
+| Task | Implemented behavior / evidence                                                                                                                                                                                                                                                                                                                                                             |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T014 | 11 pure date/state cases: explicit positive/negative UTC-boundary local components, full years, chronological doors, today/catch-up, all eight opened/released/content combinations, rollback precedence and spoiler-free future presentations.                                                                                                                                             |
+| T015 | 17 navigation/UI cases: 24 initial labels, root/date/invalid routes, no preview selection DOM/links/images, intentional reveal, repeated and nonchronological catch-up, four selection types, full literal long text, Listen attributes/activation, empty-date retry, calendar return, browser back/forward and cold-entry return.                                                          |
+| T016 | 22 reveal-boundary cases: deferred loading, duplicate suppression, failure/retry, cancellation including return to the same date, unmount, stale initial loads and edition replacement, current-visit opened-unavailable state, hidden completion/resume, pre-paint rollback, render/incomplete/hidden-content failures, Strict Mode idempotence, artwork and observable listening failure. |
+| T017 | Pure local date keys and safe door presentation with opened-first precedence. No discovery details are included in calendar/preview models.                                                                                                                                                                                                                                                 |
+| T018 | Native fragment/history adapter with strict date routes, fresh session authorization, captured offset/source date, orientation-aware door fallback, known cold-detail return, and same-date document-reload retry.                                                                                                                                                                          |
+| T019 | Chronological labelled 24-door calendar with edition name/year, today/catch-up and opened-unavailable labels, using shared touch controls.                                                                                                                                                                                                                                                  |
+| T020 | Date-only preview; complete plain-text title/creator/type, separate trivia/note sections; normal isolated new-context Listen anchor; deferred decorative dimensioned artwork and image-error fallback.                                                                                                                                                                                      |
+| T021 | Visit-local session with injected boundaries, authoritative edition/date memory, synchronous duplicate suppression and generation-based cancellation. Previews and attempts do not add progress.                                                                                                                                                                                            |
+| T022 | Active visible required DOM plus listening action acknowledge success from a narrow layout effect after fresh authorization. Hidden/stale/failed candidates cannot open dates; replay is idempotent. Artwork starts after successful acknowledgement. One documented narrow lint suppression permits this required bounded pre-paint state update.                                          |
+| T023 | Integrated `CalendarApp` through `App`; the existing `main.tsx` StrictMode mount already supplies the entry wiring. First-load asset retry, known-date document retry, invalid return-only feedback and experience-focused failure copy are connected.                                                                                                                                      |
+| T024 | Updated entry smoke test. Independent injected-date preview → reveal → full text → explicit Listen → return/revisit journey passes without storage or a live listening service.                                                                                                                                                                                                             |
+
+The US1 coverage total is **51 tests across 4 files**, including the integrated
+entry smoke test. Coverage was reviewed against the US1 contract and failure-risk
+matrix above, not inferred from a line-coverage percentage. History, scroll and
+visibility assertions run in jsdom with controlled browser boundaries; they do not
+establish physical layout, native Safari restoration or actual external playback.
+
+### Final checks and production artifact
+
+| Command/check      | Result                                                                                                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vp fmt --check`   | PASS, exit 0                                                                                                                                                                        |
+| `vp check`         | PASS, exit 0; no warnings, lint errors or type errors across 30 code files                                                                                                          |
+| `vp test run`      | PASS, exit 0; **221 tests, 8 files**, including the 51 US1/entry cases and existing foundation/build suites                                                                         |
+| `vp build`         | PASS, exit 0; active edition validated and emitted as separate hashed JSON                                                                                                          |
+| CSS inspection     | PASS: 44px minimum width/height, readable wrapping and preserved paragraphs, 100vh fallback, responsive two/three-column layout, intrinsic artwork sizing, WebKit appearance prefix |
+| `git diff --check` | PASS; no whitespace errors; checklist and frozen performance fixtures unchanged                                                                                                     |
+
+Measured all production JavaScript/CSS/edition JSON with Python gzip level 9 and
+`mtime=0`, consistently with prior phases:
+
+| Category     | Files | Raw bytes | Gzip bytes | Gzip delta from Phase 2 |
+| ------------ | ----: | --------: | ---------: | ----------------------: |
+| JavaScript   |     1 |   238,370 |     74,002 |                  +5,753 |
+| CSS          |     1 |     7,198 |      2,319 |                    −380 |
+| Edition JSON |     1 |     2,471 |        537 |                    +537 |
+
+All-production-JavaScript upper bound: **72.27 KiB gzip**, below 250 KiB.
+No discovery artwork is authored in the active synthetic edition; artwork behavior
+uses synthetic injected URLs and the foundation's asset-pipeline tests. The old
+starter's removed utility usage accounts for the CSS reduction. These are artifact
+sizes, not mobile paint or interaction-time measurements.
+
+### Phase 3 checkpoint and unavailable device evidence
+
+**PASS: T014–T024 complete for the independent deterministic US1 checkpoint.**
+Stopped before T025. Automatic schedule/lifecycle refresh and cross-visit saved
+progress remain the later user stories. The visibility listener here serves only
+the successful-readable-view boundary.
+
+No `.specify/extensions.yml` exists at the pre- or post-execution hook checks;
+there are no hooks to dispatch. No server was started or restarted.
+
+No browser executable, browser integration or physical iPhone was available.
+The real production-browser journey, four SE viewports/orientations including
+375 × 667 at 2×, measured touch targets, visible Safari controls, browser-console
+review, intended-iPhone and oldest-supported Safari checks remain **unverified**.
+Lighthouse, long-task traces and SC-005 measurements also remain uncollected.
+The deterministic checkpoint is not full-feature or release acceptance; those
+device/performance gates remain open for the later evidence tasks.
