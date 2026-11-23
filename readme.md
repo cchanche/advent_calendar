@@ -2,7 +2,7 @@
 
 A frontend-only music advent calendar for the intended visitor's iPhone SE in Safari. One edition has 24 December doors, intentional musical discoveries, device-local date unlocking, unrestricted catch-up, and silent best-effort saved progress. Listening uses an explicit external link; there is no autoplay.
 
-**Status: calendar behavior implemented; release acceptance pending.** The owner has selected the edition identity in `src/content/edition.json`. Its door data still contains development examples. Production content is blocked separately by **pending owner refinement of the door data model** and **curated content not yet supplied**. New or changed listening destinations also need owner confirmation. Automated results and remaining gates are recorded in [implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md#phase-6--owner-decisions-documentation-and-automated-gates-t039t041).
+**Status: calendar behavior implemented; release acceptance pending.** The owner has selected the edition identity in `src/content/edition.json` and accepted the existing edition data model on 2026-11-23. Its door data still contains development examples. T039 awaits curated production content, intentional empty-date approval, and owner confirmation of new or changed listening destinations. Automated results and remaining gates are recorded in [implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md).
 
 ## Development
 
@@ -66,7 +66,7 @@ After installation, open a JSON file and use **Format Document With… → Oxc**
 
 ## Content authoring and continuity
 
-The current [data model](specs/001-music-advent-calendar/data-model.md) and [edition contract](specs/001-music-advent-calendar/contracts/edition-content.md) remain the implemented contract while the owner's model refinement is pending. Agree that refinement in the specification, then update the plan, contracts, tasks, and implementation before supplying content against a changed shape.
+The current [data model](specs/001-music-advent-calendar/data-model.md) and [edition contract](specs/001-music-advent-calendar/contracts/edition-content.md) are accepted for content authoring. The owner withdrew the proposed refinement in [the specification clarification](specs/001-music-advent-calendar/spec.md#session-2026-11-23); production content can use the existing shape.
 
 - Keep the edition `id` and `year` stable for its lifetime. Keep every December 1–24 date present exactly once. A different edition/year uses a new ID and separate progress.
 - Each `discovery` is either explicitly `null` or complete: title, creator, supported type, full HTTP(S) listening URL without credentials, and nonblank trivia and/or note. `other` requires `typeLabel`. Text is plain text and displayed in full. Null dates are valid, including a deliberately all-empty edition; the current sample's empty dates are not owner publication approval.
@@ -93,7 +93,7 @@ The support floor is **Safari 15.8+ on iPhone SE**. Tailwind 3.4/PostCSS/Autopre
 
 Remaining work is tracked in [Phase 6 tasks](specs/001-music-advent-calendar/tasks.md#phase-6-polish--cross-cutting-concerns):
 
-- **T039:** owner door-model refinement, curated content, intentional empty-date approval, and listening-destination confirmation before publication.
+- **T039:** curated content, intentional empty-date approval, and listening-destination confirmation before publication; the model-refinement dependency is resolved.
 - **T042:** partial owner-operated Chrome evidence at root/subdirectory covers reveal/catch-up, reload/tab closure and visible schedule copy. Full browser closure, boundary/lifecycle, maintenance/retry/failure, and network/deployment checks remain.
 - **T043:** touch/readability at 320 × 568, 375 × 667 (including 2× density), 568 × 320, and 667 × 375 CSS pixels; long text, ≥44 × 44 targets, scroll return, rotation, and visible Safari controls. Verify the intended physical phone and oldest-supported Safari, recording generation, actual viewport, iOS and Safari/WebKit versions; collect applicable first-use timing and inspect schedule wording.
 - **T044:** production JavaScript budget passes; one Lighthouse report is preserved. Valid three-cold-run mobile medians, long-task traces/review, and the canonical physical-SE SC-005 timing protocol remain.

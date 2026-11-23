@@ -1,5 +1,7 @@
 # Implementation Evidence: Daily Music Advent Calendar
 
+**Current owner decision — 2026-11-23**: After the checkpoints below, the owner accepted the existing edition data model and withdrew the discovery-type/content refinement request; see [the clarification](spec.md#session-2026-11-23). Earlier model-refinement blockers in this historical evidence are resolved. The owner subsequently reconfirmed that curated production content is not ready, so T039 remains deferred and incomplete pending that content, intentional empty-date approval, listening-destination confirmation, and publication-readiness evidence. This requirements decision supplies no new release-verification evidence.
+
 ## Phase 1 — Setup (T001–T004)
 
 Execution date: 2026-11-23. Scope: Phase 1 only, on `main`.
