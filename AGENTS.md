@@ -12,9 +12,11 @@ Work directly on `main` as the single trunk; do not create feature branches.
 
 ## Browser and device checks
 
-- Design for the iPhone SE viewport in the README: 375 × 667 CSS pixels, 2× pixel density and touch. Check responsive behavior, accessibility, and console warnings; don't assume all users have that size.
+- Follow constitution 2.0.0 and the approved feature specification for acceptance scope: the sole intended visitor uses an iPhone SE in Safari, with a Safari 15.8+ support floor. This supersedes broader accessibility and other-device/browser acceptance guidance, including older README advice.
+- Until the intended iPhone SE generation is confirmed, check touch operation and responsive readability at 320 × 568 and 375 × 667 CSS pixels and their landscape orientations (568 × 320 and 667 × 375), including the 375 × 667 target at 2× pixel density. Check long text, orientation changes, visible Safari controls, clearly labelled states, touch targets of at least 44 × 44 CSS pixels, and console warnings. Essential actions must not depend on hover, a physical keyboard, or precision gestures.
+- Mandatory keyboard, assistive-technology, formal accessibility-conformance, and other-device/browser checks are outside required acceptance coverage. Before release, verify the critical journey on the intended iPhone and compatibility with the oldest supported Safari; record the phone generation, actual CSS viewport, iOS and Safari/WebKit versions, and outcomes.
 - When useful, inspect the live URL in a separate Chrome session. An agent does not automatically have access to the owner's Chrome tab or its console; don't claim it does. Ask for a screenshot or console output if an issue cannot be reproduced independently.
-- VS Code's integrated browser can help with visual debugging, but this session did not have an OpenCode integration for it. Do not install an extension or configure an MCP server without asking. Neither Chromium emulation nor a desktop preview proves real iPhone Safari behavior; verify Home Screen installation on a real device when possible.
+- VS Code's integrated browser can help with visual debugging, but this session did not have an OpenCode integration for it. Do not install an extension or configure an MCP server without asking. Neither Chromium emulation nor a desktop preview proves real iPhone Safari behavior. Home Screen installation checks apply only when installation is explicitly in feature scope; the music calendar specification does not include it.
 
 ## Deployment
 
