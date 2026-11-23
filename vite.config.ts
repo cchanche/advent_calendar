@@ -12,6 +12,17 @@ export default defineConfig({
 
   plugins: [react(), validateEditionPlugin()],
 
+  fmt: {
+    overrides: [
+      {
+        files: ["**/*.json"],
+        // Preserve the exact bytes of the frozen SC-005 measurement fixture.
+        excludeFiles: ["tests/fixtures/performance/edition.json"],
+        options: { objectWrap: "collapse" },
+      },
+    ],
+  },
+
   // This capability family includes the legacy WebKit in iOS 15.8.
   build: {
     target: ["safari15.6", "ios15.6"],

@@ -1,58 +1,104 @@
 # Advent calendar
 
-A frontend-only advent calendar intended to be hosted on the owner's home server and added to an iPhone Home Screen from Safari.
+A frontend-only music advent calendar for the intended visitor's iPhone SE in Safari. One edition has 24 December doors, intentional musical discoveries, device-local date unlocking, unrestricted catch-up, and silent best-effort saved progress. Listening uses an explicit external link; there is no autoplay.
 
-**Status: starter foundation.** The responsive page and Home Screen metadata are in place, but the calendar, Spotify links, date unlocking, and saved progress are not implemented. There is no service worker or offline support.
+**Status: calendar behavior implemented; release acceptance pending.** The owner has selected the edition identity in `src/content/edition.json`. Its door data still contains development examples. Production content is blocked separately by **pending owner refinement of the door data model** and **curated content not yet supplied**. New or changed listening destinations also need owner confirmation. Automated results and remaining gates are recorded in [implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md#phase-6--owner-decisions-documentation-and-automated-gates-t039t041).
 
 ## Development
 
-The project pins Node.js 24.22.3 in `.nvmrc`. With [nvm](https://github.com/nvm-sh/nvm) and the [global Vite+ CLI](https://viteplus.dev/guide/global-cli) installed, run:
+Work directly on `main`. Use nvm and the standalone global Vite+ CLI with the existing npm lockfile. In **every new shell**, select and verify the exact `.nvmrc` version before running project commands:
 
-```sh
-nvm install  # Install the pinned Node version if needed
-nvm use      # Select it in this terminal
-vp pm ci    # Install the locked dependencies with npm
-vp dev
+```bash
+export NVM_DIR="$HOME/.nvm"
+. "$NVM_DIR/nvm.sh"
+nvm use "$(cat .nvmrc)" || exit 1
+node --version
+test "$(node --version)" = "v$(cat .nvmrc)" || exit 1
 ```
 
-Run `nvm use` in each new terminal before using the project: the pin alone does not switch nvm automatically. `node --version` and `vp env current node` show the active version. npm's engine check rejects installs with the wrong version; it does not prevent `vp dev` from running with another Node version. The pin is an exact version, so update `.nvmrc`, `package.json`, and the lockfile together when upgrading Node.
+The current pin is **24.22.3**. If absent, run `nvm install "$(cat .nvmrc)"` and repeat the preamble. `.nvmrc` and npm engine checks do not automatically select Node. Keep `.nvmrc`, package engines, and the lockfile aligned on deliberate upgrades; retain the owner's Node manager and global defaults.
 
-The project uses React, TypeScript, Tailwind CSS, and a project-local Vite+ toolchain. The standalone global `vp` is independent of the active Node version and delegates development commands to the pinned local toolchain. This machine retains nvm for Node management rather than using Vite+'s Node shims. The npm configuration uses the public npm registry.
+After selection in that shell:
 
-```sh
-vp fmt        # Format files
-vp check      # Check formatting, lint, and types
-vp test run   # Run tests once
-vp build      # Build static files in dist/
-vp preview    # Preview the build locally
+```bash
+vp pm ci      # Clean install from package-lock.json
+vp dev        # Owner starts this in a visible terminal
 ```
 
-shadcn/ui was recommended but has not been selected or initialized; no component primitive family has been chosen. Add components only when needed.
+The stack is React, strict TypeScript, Vite+ 1.6.0, Tailwind 3.4, PostCSS, and Autoprefixer. Source-owned components and shared styles provide the controls. The standalone `vp` delegates to the pinned project toolchain. Run all automated gates before accepting changes:
 
-## CI and deployment artifact
+```bash
+vp fmt --check # Non-mutating format validation; vp fmt applies formatting
+vp check      # Formatting, type-aware lint, and strict types
+vp test run   # Deterministic unit/integration and isolated publication tests
+vp build      # Validate edition/artwork and generate dist/
+```
 
-GitHub Actions runs the clean install, checks, tests, and build on pull requests and pushes to `main`. Only a successful `main` push uploads `advent-calendar-dist`, containing the contents of `dist/` at the archive root. The artifact is retained for 30 days; a rerun can replace it with a new artifact ID. Select a successful workflow run ID for deployment, not an arbitrary latest artifact. Update the Vite+ version in `.github/workflows/ci.yml` when updating the project pin.
+The `npm run check`, `npm run test`, and `npm run build` aliases invoke the same gates. Strict checking includes app code, tests, tooling, and Vite/Tailwind configuration. Tests use synthetic content and controlled dates/storage; they never depend on live listening services. See the [validation guide](specs/001-music-advent-calendar/quickstart.md).
 
-The [homelab repository](https://github.com/cchanche/debugged-cloud) has a separate [deployment plan](../debugged-cloud/docs/advent-calendar-deployment-plan.md) in the adjacent local checkout. Deployment is not yet implemented or verified, and the plan link requires that checkout.
+### VS Code formatting
 
-## Mobile preview
+`vp fmt` uses **Oxfmt**, supplied by the pinned Vite+ dependency (currently Oxfmt **0.78.0** with Vite+ **1.6.0**). The `fmt` block in `vite.config.ts` sets `objectWrap: "collapse"` for `**/*.json` only: objects collapse to one line when they fit. The frozen SC-005 performance fixture is excluded to preserve its recorded bytes. Other file types retain Oxfmt's defaults. Keep custom options in that block rather than a separate Prettier/Oxfmt configuration. JSON, JSONC, and JSON5 are supported; the collapse override applies to JSON, including `src/content/edition.json`.
 
-The primary design target is the **iPhone SE viewport: 375 × 667 CSS pixels**, 2× pixel density, with touch. In Chrome, open DevTools with **⌘ Option I**, toggle device emulation with **⌘ Shift M**, and choose **iPhone SE**. Keep the layout usable on other screen sizes as well.
+Install the recommended [Oxc extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode), identifier **`oxc.oxc-vscode`**. In VS Code Quick Open (`Ctrl+P`, or `Cmd+P` on macOS), run:
 
-The starter has been inspected in Chrome at that size, without horizontal overflow or console warnings. Chrome emulation uses Chromium, not iPhone Safari; it cannot verify Safari-specific behavior or the actual Add to Home Screen flow. Those still require a real iPhone.
+```text
+ext install oxc.oxc-vscode
+```
 
-## Hosting and installation
+For a Remote SSH, WSL, or container workspace, install it in that workspace's extension host when VS Code offers **Install in …**. Run `vp pm ci` after the Node selection preamble so the local toolchain is available. Current Oxc versions detect Vite+ and use its local formatter and configuration; no separate formatter dependency is needed.
 
-Build the app and serve the contents of `dist/` as static files over HTTPS on the home server. No application server or Node runtime is required for serving the build. Configure the server to serve HTML, JavaScript, CSS, PNG, and the web app manifest with appropriate content types. For a subpath, serve the app at a directory URL ending in `/` (redirect the path without the trailing slash). Assets and manifest URLs are relative to that directory. The plan is to serve `https://advent.home/` on the home network via Caddy, using a manually selected GitHub Actions artifact; this has not been implemented or tested. `vp preview` is for local preview, not production hosting.
+The shared `.vscode/settings.json` selects Oxc as the project default, enables whole-file format on save, and includes individual language overrides for JSON and the other project file types. Those overrides prevent user-level language-specific defaults (for example, Prettier for JSON) from taking precedence. `.vscode/extensions.json` recommends the extension; it does not install it automatically.
 
-On an iPhone, open the HTTPS site in Safari, tap Share, and choose Add to Home Screen. The page has a manifest and an Apple touch icon, but the installation flow has not been verified on a real device. Home Screen installation does not make the app available offline, and there is no offline Spotify playback.
+After installation, open a JSON file and use **Format Document With… → Oxc** to confirm it is available, then save. `vp fmt --check` should agree with the editor. If the formatter is not detected, run **Oxc: Restart oxfmt Server** and inspect **Output → Oxc (Fmt)**. See the official [Vite+ editor setup](https://viteplus.dev/guide/ide-integration) and [formatter guide](https://viteplus.dev/guide/fmt).
 
-Deployment is the intended next area of work. The separate homelab plan covers infrastructure and verification; local static URL checks do not prove the actual deployment works.
+## Implemented paths
 
-## Product context
+| Path                                                   | Responsibility                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `src/content/edition.json`, `src/content/artwork/`     | Single active owner-maintained edition and optional local images                                 |
+| `src/domain/`                                          | Pure edition validation, local-date/calendar rules, and progress validation                      |
+| `src/browser/`                                         | Build-pinned edition loading, clock/lifecycle refresh, fragment navigation, and progress storage |
+| `src/app/`                                             | Calendar orchestration and successful readable-view acknowledgement                              |
+| `src/components/`, `src/styles/calendar.css`           | Source-owned touch controls, views, and shared styles                                            |
+| `tooling/validate-edition-plugin.ts`                   | Publication validation through the normal Vite build                                             |
+| `tests/unit/`, `tests/integration/`, `tests/fixtures/` | Deterministic behavior, publication checks, and synthetic fixtures                               |
 
-The eventual app is a daily advent calendar revealing a Spotify song and a corresponding phrase, with hardcoded content and per-device opened-entry progress. Product features are intended for a session after deployment; calendar year, timezone, unlocking and missed-day behavior, and playback UX remain undecided.
+## Content authoring and continuity
 
-The proposed simplest approach is browser `localStorage` and ordinary Spotify links; neither is implemented or finalized. Browser storage is not a backup or cross-device sync mechanism, and Safari and the Home Screen app may not share progress. Frontend-only future entries are inspectable, and a device-clock-based unlock can be bypassed.
+The current [data model](specs/001-music-advent-calendar/data-model.md) and [edition contract](specs/001-music-advent-calendar/contracts/edition-content.md) remain the implemented contract while the owner's model refinement is pending. Agree that refinement in the specification, then update the plan, contracts, tasks, and implementation before supplying content against a changed shape.
 
-The [scaffold handoff](docs/scaffold-handoff-2026-11-13.md) and [original session notes](docs/session-2026-11-13.md) preserve prior decisions and research; their implementation status is historical.
+- Keep the edition `id` and `year` stable for its lifetime. Keep every December 1–24 date present exactly once. A different edition/year uses a new ID and separate progress.
+- Each `discovery` is either explicitly `null` or complete: title, creator, supported type, full HTTP(S) listening URL without credentials, and nonblank trivia and/or note. `other` requires `typeLabel`. Text is plain text and displayed in full. Null dates are valid, including a deliberately all-empty edition; the current sample's empty dates are not owner publication approval.
+- Optional artwork lives under `src/content/artwork/`, with a relative `file` and positive intrinsic `width`/`height`. Use an image format supported by Safari 15.8+; the build checks containment, existence, and file signatures, not actual rendering on that browser.
+- `vp build` rejects malformed JSON, invalid schedules/discoveries, unknown fields, and invalid artwork. Diagnostics identify safe date/field/error categories without echoing personal prose or destination URLs. Fix all issues and rebuild; never deploy an earlier `dist/` after a failed build.
+- Follow every new or changed listening destination yourself and confirm the intended selection before publication. Record confirmation by date/status in implementation evidence, keeping personal prose and full URLs in the content source.
+- Adding, editing, deleting (`discovery: null`), or restoring content preserves edition/date identity and retained opened progress. Progress contains no content snapshots or build identifiers. Storage failure is silent and keeps current-visit openings usable; reload can lose memory-only progress.
+
+Each document loads a validated, separate hashed JSON asset and retains that snapshot. Initial load retry can request the same build asset. Retry for a known unavailable discovery reloads the document at its date fragment to pick up the current deployment. Retained opened content is directly readable; an eligible unopened discovery still requires intentional reveal. An invalid/unknown date link offers only return to the calendar. Optional image bytes are deferred until a readable discovery and image failure preserves text and actions.
+
+## CI and deployment
+
+The app is already accessible over HTTPS on the owner's home Wi-Fi. GitHub Actions runs `vp pm ci`, `vp check`, `vp test run`, and `vp build` on pull requests and pushes to `main`. A successful `main` push uploads **`advent-calendar-dist`**, containing `dist/` contents at the archive root, retained for 30 days. Choose a successful workflow **run ID**, not an arbitrary latest artifact; a rerun can produce a new artifact ID. Keep the CI Vite+ version aligned with the project pin.
+
+Releases are deployed manually with Ansible using the existing [homelab README](../debugged-cloud/README.md) in the owner's adjacent checkout (also identified in `AGENTS.md`). That external checkout is required to open the procedure. Hosting and deployment infrastructure remain owned there.
+
+Serve the **whole artifact** as static files; no application server or serving-time Node runtime is needed. Publish it as one unit or retain prior hashed assets during replacement. Revalidate HTML normally and allow immutable caching for hashed assets. Serve HTML, JavaScript, CSS, JSON, images, and the manifest with appropriate content types.
+
+The relative Vite base supports a directory URL ending in `/`; redirect its slashless form. Calendar/day navigation uses `#calendar` and `#day/YYYY-MM-DD`, with no per-route server rewrites. Before release, verify the actual production artifact at both root and subdirectory URLs: initial load/reload, JSON and deferred artwork requests, fragments, retry, and complete-artifact replacement. Automated base-aware asset checks do not replace this browser gate. `vp preview` is local rehearsal only; the owner starts it when browser verification is scheduled.
+
+## Safari support and remaining release gates
+
+The support floor is **Safari 15.8+ on iPhone SE**. Tailwind 3.4/PostCSS/Autoprefixer and the explicit `safari15.6`/`ios15.6` capability targets cover the older WebKit family in the production build; they do not prove real Safari behavior or development-server compatibility.
+
+Remaining work is tracked in [Phase 6 tasks](specs/001-music-advent-calendar/tasks.md#phase-6-polish--cross-cutting-concerns):
+
+- **T039:** owner door-model refinement, curated content, intentional empty-date approval, and listening-destination confirmation before publication.
+- **T042:** production-browser critical journey at root/subdirectory URLs, including actual reload/tab/browser closure, maintenance/retry, and console review.
+- **T043:** touch/readability at 320 × 568, 375 × 667 (including 2× density), 568 × 320, and 667 × 375 CSS pixels; long text, ≥44 × 44 targets, scroll return, rotation, and visible Safari controls. Verify the intended physical phone and oldest-supported Safari, recording generation, actual viewport, iOS and Safari/WebKit versions; collect applicable first-use timing and inspect schedule wording.
+- **T044:** production JavaScript budget, three cold mobile Lighthouse runs, long-task traces, and the canonical physical-SE SC-005 timing protocol.
+- **T045:** complete the acceptance-to-evidence review using those actual results.
+
+The current T039–T041 checkpoint stops before production-browser/device/performance execution. Chromium emulation and jsdom do not establish iPhone Safari acceptance. The app is frontend-only, with no service worker, offline caching, or backend; existing Home Screen metadata does not add installation acceptance to this feature. Future bundled content remains inspectable, and device-clock/progress rules are experience behavior rather than access control.
+
+The approved [specification](specs/001-music-advent-calendar/spec.md) and constitution govern the feature. Handoffs in `docs/` preserve historical context; their starter/deployment status is outdated.

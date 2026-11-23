@@ -2,13 +2,15 @@
 
 ## Status and prerequisites
 
-This is the Phase 1 validation guide for extending the existing starter. `index.html`, `src/main.tsx`, `src/App.tsx`, `src/style.css`, `src/App.test.tsx`, strict `tsconfig.json`, Vite configuration, public metadata/icons, and `.github/workflows/ci.yml` already exist. Check/test/build commands can run now. Calendar modules and fixtures, their acceptance tests, content validation, and legacy-Safari configuration are implementation deliverables; a starter pass does not prove them. See the [repository inventory](plan.md#existing-repository-baseline-inspected-2026-11-19). This plan claims no runtime/build/browser/performance result.
+This guide covers the implemented calendar and its remaining release verification. Phases 1–5 provide edition validation/loading, intentional reveal, local-date/lifecycle rules, navigation, and silent saved progress. The source boundaries are `src/domain/`, `src/browser/`, `src/app/`, `src/components/`, `src/content/`, shared styles, and `tooling/validate-edition-plugin.ts`; deterministic coverage is in `tests/unit/`, `tests/integration/`, and `src/App.test.tsx`. See [implementation evidence](implementation-evidence.md#phase-6--owner-decisions-documentation-and-automated-gates-t039t041) for actual command outcomes, rather than treating this procedure as a passing result.
+
+**Current checkpoint: T039–T041 only.** The owner selected the identity fields locally in `src/content/edition.json`, but its door data remains synthetic. T039 has two distinct owner blockers: refinement of the door data model, and curated content not yet ready. Listening-destination confirmation and intentional empty-date approval are pending. The current approved model remains enforced until a separate specification/plan/contracts/tasks refinement is implemented. Sections 3–6 retain the later production/browser/device/performance procedures; T042–T045 are pending and are not executed at this checkpoint.
 
 - Use the repository root as the working directory and work directly on `main`; do not create a feature branch.
 - In **every shell**, load nvm and select the **exact** `.nvmrc` version, currently **24.22.3**, before running any project command. Verify it, rather than relying on the parent shell or a compatible minimum. Retain nvm and standalone global `vp`; use `vp pm ci` with `package-lock.json`.
-- The user selected Safari on iOS 15.8.x+ during planning. Implement Tailwind 3.4/PostCSS/Autoprefixer and the `safari15.6`/`ios15.6` production capability targets in [research.md](research.md) first. This is an implementation prerequisite, not an assertion that the current Tailwind 4 scaffold supports that browser.
+- The support floor is Safari 15.8+ on iPhone SE, including iOS 15.8.x. Tailwind 3.4/PostCSS/Autoprefixer, `safari15.6`/`ios15.6` production capability targets, and matching CSS prefix targets are implemented. Actual oldest-supported Safari verification remains a release gate.
 - Have the intended physical iPhone SE for final release checks and an oldest-supported Safari environment for the compatibility smoke check. Record actual OS/browser versions; screen-size simulation alone is insufficient.
-- Use complete synthetic fixture content for repeatable boundary and deployment-change tests. The fixtures listed below are implementation deliverables, not existing files.
+- Use the existing synthetic factories in `tests/fixtures/editions.ts`, browser doubles in `tests/fixtures/browser.ts`, and frozen performance fixture under `tests/fixtures/performance/` for repeatable checks. Keep destructive scenarios in isolated validation directories.
 - Use a static host for the complete production `dist/`; no application server is needed. For performance lab results, use Chrome DevTools Lighthouse with the same browser/tool version and mobile settings for all three runs.
 
 See [data-model.md](data-model.md), [content contract](contracts/edition-content.md), [progress contract](contracts/reveal-progress.md), and [UI contract](contracts/calendar-ui.md) for the expected states and data rules.
@@ -32,19 +34,24 @@ vp pm ci
 vp dev
 ```
 
-The owner runs `vp dev` in a visible terminal; an agent asks them to start it when needed. The current app shows the starter page and disclosure. After implementation, expect a calendar-loading state followed by the configured edition's 24 dated doors. The real local date determines unopened-door eligibility. A first load reveals no musical details. Calendar-load failures and known released/opened doors with unavailable content show experience-focused feedback and retry. Invalid/unknown date links offer **Back to calendar** only.
+The owner runs `vp dev` in a visible terminal; an agent asks them to start it when needed. Expect a calendar-loading state followed by the configured edition's 24 dated doors. The real local date determines unopened-door eligibility. A first load reveals no musical details. Calendar-load failures and known released/opened doors with unavailable content show experience-focused feedback and retry. Invalid/unknown date links offer **Back to calendar** only.
 
-Before feature changes, record the starter baseline; before merge, run the same existing checks against the feature:
+Run the full automated gates after content/documentation changes, in a shell that passed the selection preamble:
 
 ```bash
+vp fmt --check
 vp check
 vp test run
 vp build
 ```
 
-Expected now: format/lint/types cover the existing source and Vite config, the starter test runs, and the starter builds. Expected after implementation: strict coverage extends to feature tests/tooling/Tailwind config, deterministic calendar acceptance tests pass, and the production build validates the active edition/assets and rejects malformed supplied content. `vp check` validates formatting without modifying files; `vp fmt` alone is not format-check evidence. The constitution's `npm run check`, `npm run test`, and `npm run build` aliases invoke these same tools. Existing CI already runs clean install/check/test/build for PRs and pushes to `main`; a successful `main` push uploads `dist/` with 30-day retention. Extend that pipeline rather than adding a second CI system. Keep its Vite+ version aligned when upgrading the project pin.
+Strict coverage includes app code, tests, tooling, `vite.config.ts`, and `tailwind.config.ts`. The suite exercises calendar acceptance and isolated valid/empty/invalid publication cases. The build validates the active edition and local artwork before publishing output. `vp check` validates formatting without modifying files; `vp fmt` alone is not format-check evidence. The constitution's `npm run check`, `npm run test`, and `npm run build` aliases invoke these same tools. Existing CI runs clean install/check/test/build for PRs and pushes to `main`; a successful `main` push uploads `advent-calendar-dist` (the contents of `dist/` at the archive root) with 30-day retention. Keep its Vite+ version aligned when upgrading the project pin.
 
-Run the production artifact locally for rehearsal:
+For T041, inspect the generated artifact without opening a browser: verify a separate hashed edition JSON, relevant generated utility selectors/WebKit prefixes and viewport fallbacks, and effective strict TypeScript inclusion across app/tests/config/tooling. The build-content suite checks malformed synthetic editions and base-aware JSON/artwork wiring through the registered build plugin; emitted wiring executed with a Node fetch double is not a production-browser result.
+
+Deployment already uses the home-Wi-Fi HTTPS static site and manual Ansible releases from a selected successful GitHub Actions run ID. Follow the existing [homelab README](../../../debugged-cloud/README.md) in the owner's adjacent checkout, also referenced in repository `AGENTS.md`; that checkout is external to this repository. Do not deploy stale output after a failed build. Publish the whole artifact as a unit or retain prior hashed assets during replacement, revalidate HTML, and use appropriate content types for HTML/JS/CSS/JSON/images/manifest. Retain the existing relative `base: './'`; directory URLs must end in `/` with the slashless path redirected.
+
+When T042 browser verification is scheduled, the owner can start the production artifact locally for rehearsal (after the same Node preamble):
 
 ```bash
 vp preview --host 127.0.0.1 --port 4173 --strictPort
@@ -56,7 +63,7 @@ Open `http://127.0.0.1:4173/` locally. For the intended phone, serve the same pr
 
 Use injected clocks, fake timers, stub storage, and controllable fetch responses/deferred promises in the existing `vite-plus/test` runner. No test waits for an actual December day or contacts a listening service. Browser lifecycle and UI interactions use the existing Testing Library/jsdom setup; physical layout checks are in section 5.
 
-| Group / planned file                      | Runnable scenario after implementation                                                                                                                                   | Expected result / coverage                                                                                                                             |
+| Group / implemented file                  | Runnable scenario                                                                                                                                                        | Expected result / coverage                                                                                                                             |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `tests/unit/edition.test.ts`              | Full, partly empty, and all-empty 24-door fixtures; missing/duplicate/out-of-schedule dates; malformed field/type/link/note; missing artwork reference at build boundary | Valid empty days pass; each invalid case fails with affected date/field; FR-001, 013–014; maintenance 1–4; SC-004                                      |
 | `tests/unit/calendar.test.ts`             | November 30, December 1, December 10, December 23–25, January and December of a later year                                                                               | Correct schedule phase, today/catch-up labels, next date/midnight text, no quota or annual reset; FR-002, 004–007, 011; US2.1–6                        |
@@ -72,7 +79,21 @@ Run the suite through `vp test run`. Tests should assert observable outcomes, no
 
 ## 3. Owner publication validation
 
-Prepare fixture variants during implementation: a complete edition, one with null days, an all-empty edition, invalid schedule/content cases, and successive add/edit/delete/restore snapshots sharing the same ID/year/dates. Keep fixture text and links synthetic.
+### Authoring the active edition
+
+Edit `src/content/edition.json` and optional files under `src/content/artwork/` locally. The current schema requires version 1, a stable lowercase slug `id`, a nonblank `name`, a fixed four-digit `year`, and exactly one door for every December 1–24 date. Each `discovery` is explicitly `null` or a complete selection with title, creator, type, HTTP(S) listening URL without credentials, and nonblank trivia and/or note. `other` needs `typeLabel`; predefined types omit it. Unknown fields and blank supplied optional text are errors. Plain text is rendered in full. Artwork uses a contained relative `file` plus positive intrinsic `width`/`height`; choose an image format that works in oldest-supported Safari, since build signature validation is not browser decoding evidence. See the [data model](data-model.md) for the canonical field rules.
+
+Before authoring against a different shape, resolve the owner's separate **door-model refinement blocker** in the specification, plan, data model, contracts, and tasks, then implement/verify the change. `/speckit.clarify` can resolve in-scope requirements; use `/speckit.specify` for changed requirements before downstream planning. **Curated-content readiness is a separate blocker**: the current identity selection does not approve the retained synthetic discoveries or their null dates for publication.
+
+Keep `id`, `year`, and each dated door stable through name/content/artwork/link edits. Delete a discovery by setting it to `null`, never by removing its door. A different edition/year uses a new ID. Progress remains keyed by edition/date and contains no content or build versions; edits/deletion/restoration preserve retained opened markings. An all-empty edition is structurally valid only with all 24 explicit doors, and production empty dates require the owner's intentional choice.
+
+`vp build` runs `tooling/validate-edition-plugin.ts` with the shared `src/domain/edition.ts` validator. Malformed JSON gives a safe parse-location category; schedule/field/artwork failures identify safe affected dates and field paths, without printing personal prose or destination URLs. Correct every issue and rebuild. The owner must follow each new/changed listening destination and confirm the intended selection. Record confirmation by date/status in `implementation-evidence.md`, not by copying its URL or notes. Automated URL validation establishes syntax only.
+
+The document retains one build-pinned validated snapshot from a separate hashed JSON asset. Initial fetch retry can retry that same asset. A known unavailable discovery's retry reloads at `#day/YYYY-MM-DD` to acquire the current deployment. Retained opened content needs no new reveal; an eligible unopened date still needs an intentional reveal. Still-empty content stays unavailable, and invalid/unknown dates have return only. Optional artwork bytes are deferred until readable display; image failure preserves text/listen/return. Storage failures preserve visit-local successes silently, but a document reload can lose memory-only progress.
+
+### Isolated publication and deployment scenarios
+
+Use the existing complete, partly empty, all-empty, invalid, and add/edit/delete/restore synthetic factories, sharing the same edition identity for maintenance scenarios. The automated subset runs in `tests/integration/build-content.test.ts` during T041; deployed-artifact and browser portions below belong to T042. Keep fixture text and links synthetic.
 
 In an isolated temporary validation directory, use the same `vp build` pipeline with each fixture selected as the active edition. Select the exact Node pin in that shell too. Keep source work on `main` and the owner's active content intact:
 
@@ -88,6 +109,8 @@ The expected structural contract is [edition-content.md](contracts/edition-conte
 ## 4. Production-browser critical journey
 
 Use a complete synthetic edition with a chosen year and a controllable browser/device local date for boundary runs. Keep clock overrides in test adapters/fixtures only; no visitor-facing production date override is needed. On physical-device runs, set the test device's date as needed and record it. Record release identifier, scenario, environment, and outcome for each check.
+
+Execute against the complete production artifact at both a root URL and a subdirectory URL ending in `/`. Check initial load and refresh, same-origin hashed JSON, deferred artwork, calendar/day fragments, same-date retry, and whole-artifact replacement. Review browser console warnings and record the environment and results. Use isolated synthetic deployment variants for destructive/error cases; build-time URL checks alone do not satisfy these scenarios.
 
 1. **First use, December 10**: Set the local date to December 10 of the edition's year and start with no progress and today's discovery populated. All 24 dates are present. Populated December 1–10 doors are intentionally revealable in any order; December 11–24 are locked. Open day 10, read the complete note/trivia, tap Listen, return to the app and then the calendar. Confirm no autoplay, correct scroll return, and next scheduled date at midnight. First-time user identifies/reveals today's selection and finds the text/listening action within 30 seconds of seeing the calendar, using touch without assistance (SC-001). Assess this timing target only during December 1–24 of the edition's year with today's discovery populated and unopened; record it as not applicable otherwise and assess the existing availability, waiting, and catch-up requirements.
 2. **Catch-up and duplicate actions**: Open days 3, 8, and 1 in that order. Revisit and rapidly activate the same entry. Confirm no daily limit, no replacement discovery, and unchanged future dates.
@@ -106,6 +129,8 @@ Validate all of these CSS viewports, with long titles, a long unbroken word, mul
 
 - 320 × 568 and 375 × 667 portrait.
 - 568 × 320 and 667 × 375 landscape.
+
+Include the 375 × 667 touch target at 2× pixel density. Record actual viewports as well as the intended sizes.
 
 Expected: no horizontal scroll for ordinary content, no concealed text, no clipped/unreachable controls, every target ≥44 × 44 CSS pixels, meaningful text state labels, successful touch reveal/listen/retry/return, and correct scroll restoration after an orientation change. Check with Safari browser controls visible and after returning from the external listening destination. Essential access never waits for animation.
 
@@ -163,7 +188,7 @@ Before counting runs, verify capture correlation/resolution and network shaping 
 
 #### Versioned synthetic fixture
 
-Implement `tests/fixtures/performance/edition.json` and its local artwork during feature implementation, selecting them only in an isolated production-build validation directory. This is not a second owner-maintained edition. Use the content/data contracts unchanged:
+Use the frozen `tests/fixtures/performance/edition.json` and its local artwork, selecting them only in an isolated production-build validation directory. Their bytes, digests, and encoder metadata are recorded in [the fixture README](../../tests/fixtures/performance/README.md) and Phase 1 implementation evidence. This is not a second owner-maintained edition. Use the content/data contracts unchanged:
 
 - Fixture revision `sc005-v1`: schema 1, ID `sc005-synthetic-2026`, name `Synthetic Performance Calendar`, year 2026, exactly December 1–24 doors in ascending order, every discovery populated. Record the fixture and final artifact digests and JSON raw/gzip byte sizes. Freeze these bytes before the baseline; fixture changes require a new revision and whole-batch remeasurement.
 - For two-digit day `DD`, ordinary content uses title `Synthetic Selection DD`, creator `Synthetic Creator DD`, type `song`, listening URL `https://example.com/listen/DD`, two trivia items `Synthetic trivia DD A.` and `Synthetic trivia DD B.`, and a note consisting of `Synthetic note DD. ` repeated 20 times, then outer-trimmed. Substitute `DD` consistently; all text is synthetic plain text.
@@ -207,4 +232,6 @@ Missing tooling, an unavailable physical device, or a failing budget is a blocke
 
 Record command outcomes, content-readiness/owner link confirmation, actual-browser scenarios, layout/touch outcomes, legacy-Safari outcome, and performance reports with safe environment metadata. Include acceptance IDs and any remaining blockers. Never include browser storage contents, personal notes, private deployment addresses, or credentials in shared diagnostics.
 
-For this documentation-only refinement, validate Markdown/content consistency, changed relative links, data examples, exact Node guidance, repository inventory, and constitution alignment. Existing runtime checks are available but are not required for these documentation-only edits; they remain implementation baseline and runtime-change gates. No new behavioral tests or unrelated build run is needed to validate this plan.
+For the T039–T041 checkpoint, validate documentation content/links and run all four automated gates in section 1 against the current approved model. Leave T039 unchecked while either owner blocker or required content/link approval remains unresolved. Mark T040/T041 complete only on actual documentation/check evidence. No new behavioral tests are needed for these documentation-only changes; the existing acceptance suite and isolated publication cases provide the required T041 automated coverage.
+
+Remaining release gates are T039 owner model/content/confirmation, T042 production-browser and deployment scenarios, T043 all four viewport/touch checks plus intended-phone/oldest-Safari/first-use/visible-copy evidence, T044 bundle/Lighthouse/long-task/physical SC-005 measurements, and T045 final acceptance mapping. Stop before T042 at this checkpoint. Passing automated gates is not release readiness and does not establish real tab/browser closure, physical touch, Safari compatibility, or paint timing.

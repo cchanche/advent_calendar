@@ -9,9 +9,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["node", "vite/client"],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src", "tests", "tooling", "vite.config.ts", "tailwind.config.ts"]
 }

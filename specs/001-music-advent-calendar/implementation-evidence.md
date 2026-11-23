@@ -481,3 +481,119 @@ deployment or device result is inferred from these tests. The existing touch,
 viewport, Safari-controls, browser-console, Lighthouse, long-task and SC-005
 physical-device evidence remains outstanding. This checkpoint is not a
 full-feature release acceptance claim.
+
+## Phase 6 — Owner decisions, documentation and automated gates (T039–T041)
+
+Execution date: 2026-11-23. Scope: T039–T041 on `main`, with the owner's explicit
+direction to record T039 blocked and continue independent documentation/checks.
+Production-browser, device, and performance verification (T042–T045) remains pending.
+
+### Prerequisites and owner decisions
+
+- Prerequisite script passed. Read-only checklist gate: `calendar.md` 35/35 and
+  `requirements.md` 16/16 checked. All T001–T038 tasks were already checked.
+- Owner selected the edition identity locally in `src/content/edition.json`.
+  Local comparison with the starting revision found only `id` and `name` changed;
+  the year and all door data were unchanged. The agent preserved those owner edits.
+  Identity values, personal prose, and destination URLs are not copied here.
+- Current structural inventory: 24 dated doors, 4 synthetic supplied discoveries,
+  20 null discoveries. These are retained development examples, not publication
+  approval or confirmation that those dates should intentionally remain empty.
+- **T039 blocker — door data model refinement:** the owner explicitly wants to
+  refine the door model before supplying content. Resolve the requirements through
+  `/speckit.clarify` for an in-scope clarification or `/speckit.specify` for changed
+  requirements, then reconcile plan/data model/contracts/tasks and implementation.
+  The current approved schema remains the basis of this automated checkpoint.
+- **T039 blocker — curated content not ready:** the owner has not supplied final
+  discoveries/artwork or approved the production empty-date schedule. Each new or
+  changed listening destination still needs owner confirmation of musical identity.
+  No listening destinations were followed or represented as owner-confirmed here.
+- **Publication readiness: BLOCKED. T039 remains unchecked.** A structurally valid
+  build does not resolve either owner blocker or replace content/link approval.
+
+### T040 — Operational documentation
+
+Updated `readme.md` and `quickstart.md` for the implemented source boundaries,
+exact per-shell Node selection/verification, clean npm-lockfile installation,
+all four Vite+ gates, content diagnostics and owner workflow, stable edition/date
+identity, build-pinned snapshots, same-date document retry, and progress continuity.
+Documented the existing GitHub Actions artifact/manual Ansible procedure,
+whole-artifact publication, relative-base/subdirectory checks, Safari 15.8+ scope,
+and the actual outstanding owner/browser/device/performance/acceptance gates.
+Historical design and handoff documents are not current runtime-status evidence.
+
+Setup inspection found adequate existing Git ignores, intentionally shared tracked
+VS Code configuration, no Docker/separate ESLint/Prettier/Terraform/Helm setup,
+and a private npm package. No additional ignore file was needed.
+
+Documentation validation passed: 51 repository-local links/anchors resolved across
+the four edited Markdown files. The two external homelab links are explicitly
+documented as requiring the owner's adjacent checkout; they were not verified in
+this environment. Reviewed current source/configuration, CI command/artifact
+metadata, content/retry semantics, exact Node guidance, and constitution alignment.
+No behavior changed, so no new implementation-mirroring tests were added.
+
+### T041 — Automated gate results
+
+Selected and verified Node **v24.22.3** with nvm in each command shell. Project
+Vite+ remains **1.6.0**. Clean `vp pm ci` passed (exit 0; 192 packages added;
+0 reported vulnerabilities). Ran the four required gates sequentially:
+
+| Command/check                                | Actual outcome                                                    |
+| -------------------------------------------- | ----------------------------------------------------------------- |
+| `vp fmt --check`                             | PASS, exit 0; 86 files checked                                    |
+| `vp check`                                   | PASS, exit 0; format, type-aware lint, strict types               |
+| `vp test run`                                | PASS, exit 0; **326 tests across 13 files**, all passed           |
+| `vp build`                                   | PASS, exit 0; current edition and artwork publication gate passed |
+| Artifact/CSS/effective TypeScript inspection | PASS; assertions described below                                  |
+| `git diff --check`                           | PASS, exit 0                                                      |
+
+The initial format check identified drift in the owner's edited edition JSON.
+Applied the existing formatter only and compared parsed data before/after: **all
+owner values preserved**. A subsequent format check identified task-checkbox casing
+after marking T040; normalized it with the project formatter. Final gates passed
+without changes to runtime behavior, validation rules, or tests.
+
+`tests/integration/build-content.test.ts` ran within the passing full suite. Its
+isolated synthetic builds confirm complete/partly empty/all-empty schedules pass;
+malformed JSON, missing/duplicate dates, invalid destinations, unreadable content,
+and invalid/missing/out-of-root artwork reject publication with safe diagnostics.
+Direct builds cannot bypass the validator. Configuration import alone does not
+validate content. Relative-base and subdirectory asset wiring is tested through
+emitted code with a Node fetch double; this remains automated artifact evidence,
+not T042 production-browser verification. The actual owner source was not used for
+destructive test variants, and no listening service was contacted.
+
+Local inspection of the successful production output confirmed:
+
+- Exactly one separately emitted hashed edition JSON; decoded output matches the
+  active source. JavaScript references the emitted asset and contains none of the
+  inspected authored identity/title/creator/link/note/trivia values. No content or
+  asset hash is copied into this record.
+- All **16** class selectors declared in the shared calendar stylesheet are present
+  in generated CSS, with no missing selectors. Generated Tailwind utilities include
+  `block`, `hidden`, `relative`, and `visible`; WebKit text-size/appearance prefixes,
+  `100vh` fallback, supports-guarded `100dvh`, the 44px target token, and plain-text
+  wrapping declarations are present. This is output inspection, not a computed
+  layout or Safari rendering result.
+- The effective TypeScript project has strict mode enabled and no config parse
+  errors. All **22 app files** (including the colocated smoke test), **14 files
+  under tests** (including fixtures), **1 tooling file**, and **2 config files**
+  are included. Vite+ type-aware lint and type checking are enabled.
+
+### Checkpoint status and remaining gates
+
+**T040 and T041 complete; T039 blocked.** Owner identity selection is recorded;
+the separate door-model refinement and curated-content blockers remain open,
+including production empty-date approval and confirmation of new/changed listening
+destinations. These automated results apply to the currently implemented schema
+and retained sample door data; repeat affected gates after model/content changes.
+
+T042–T045 remain unchecked. No production-browser journey, actual tab/browser
+closure, root/subdirectory live deployment, touch/viewport/device/Safari run,
+console review, first-use timing, Lighthouse/long-task/SC-005 measurement, or final
+acceptance matrix was performed in this checkpoint. The guide retains their
+procedures and required evidence. **This build is not release-ready.**
+
+Pre/post execution checks found no `.specify/extensions.yml`; no extension hooks
+were registered. Checklist files and their markers were retained read-only.
