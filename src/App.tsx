@@ -1,6 +1,6 @@
 export default function App() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-5 py-12 text-[#183c32]">
+    <main className="flex min-h-screen supports-[min-height:100dvh]:min-h-dvh items-center justify-center px-5 py-12 text-[#183c32]">
       <div className="w-full max-w-xl">
         <p className="text-xs font-bold tracking-[0.2em] uppercase">A little December ritual</p>
         <div className="mt-6 rounded-3xl bg-[#183c32] px-7 py-12 text-[#f7f4eb] sm:px-12 sm:py-16">
@@ -14,7 +14,7 @@ export default function App() {
           <p className="mt-8 text-sm font-semibold tracking-wide text-[#e2bd72]">Coming soon</p>
         </div>
         <details className="mt-8 border-b border-[#aab9ae] pb-5">
-          <summary className="cursor-pointer rounded-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#183c32]">
+          <summary className="cursor-pointer rounded font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#183c32]">
             Add to your iPhone Home Screen
           </summary>
           <p className="mt-4 leading-relaxed">

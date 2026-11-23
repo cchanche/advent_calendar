@@ -1,5 +1,16 @@
 node_modules/
 dist/
+build/
+coverage/
+*.log
+.env*
+
+# Generated/editor-local files.
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.idea/
 
 # Keep this machine's tool permissions out of shared project history.
 .claude/settings.local.json

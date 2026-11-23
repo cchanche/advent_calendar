@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "id": "sc005-synthetic-2026",
+  "name": "Synthetic Performance Calendar",
+  "year": 2026,
+  "doors": [
+    {
+      "date": "2026-12-01",
+      "discovery": {
+        "title": "Synthetic Selection 01",
+        "creator": "Synthetic Creator 01",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/01",
+        "trivia": ["Synthetic trivia 01 A.", "Synthetic trivia 01 B."],
+        "note": "Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01. Synthetic note 01."
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "discovery": {
+        "title": "Synthetic Selection 02",
+        "creator": "Synthetic Creator 02",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/02",
+        "trivia": ["Synthetic trivia 02 A.", "Synthetic trivia 02 B."],
+        "note": "Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02. Synthetic note 02.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "discovery": {
+        "title": "Synthetic Selection 03",
+        "creator": "Synthetic Creator 03",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/03",
+        "trivia": ["Synthetic trivia 03 A.", "Synthetic trivia 03 B."],
+        "note": "Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03. Synthetic note 03."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "discovery": {
+        "title": "Synthetic Selection 04",
+        "creator": "Synthetic Creator 04",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/04",
+        "trivia": ["Synthetic trivia 04 A.", "Synthetic trivia 04 B."],
+        "note": "Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04. Synthetic note 04.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "discovery": {
+        "title": "Synthetic long title 05 Synthetic long title 05 Synthetic long title 05 Synthetic long title 05 Synthetic long title 05 Synthetic long title 05 Synthetic long title 05 Synthetic long title 05",
+        "creator": "Synthetic creator 05 Synthetic creator 05 Synthetic creator 05 Synthetic creator 05",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/05",
+        "trivia": [
+          "Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05.",
+          "Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05.",
+          "Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05.",
+          "Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05. Synthetic trivia 05."
+        ],
+        "note": "Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05.\n\nSynthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05.\n\nSynthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05.\n\nSynthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05.\n\nSynthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05.\n\nSynthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05.\n\nSynthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05.\n\nSynthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05. Synthetic note 05."
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "discovery": {
+        "title": "Synthetic Selection 06",
+        "creator": "Synthetic Creator 06",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/06",
+        "trivia": ["Synthetic trivia 06 A.", "Synthetic trivia 06 B."],
+        "note": "Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06. Synthetic note 06.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "discovery": {
+        "title": "Synthetic Selection 07",
+        "creator": "Synthetic Creator 07",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/07",
+        "trivia": ["Synthetic trivia 07 A.", "Synthetic trivia 07 B."],
+        "note": "Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07. Synthetic note 07."
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "discovery": {
+        "title": "Synthetic Selection 08",
+        "creator": "Synthetic Creator 08",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/08",
+        "trivia": ["Synthetic trivia 08 A.", "Synthetic trivia 08 B."],
+        "note": "Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08. Synthetic note 08.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "discovery": {
+        "title": "Synthetic Selection 09",
+        "creator": "Synthetic Creator 09",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/09",
+        "trivia": ["Synthetic trivia 09 A.", "Synthetic trivia 09 B."],
+        "note": "Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09. Synthetic note 09."
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "discovery": {
+        "title": "Synthetic long title 10 Synthetic long title 10 Synthetic long title 10 Synthetic long title 10 Synthetic long title 10 Synthetic long title 10 Synthetic long title 10 Synthetic long title 10",
+        "creator": "Synthetic creator 10 Synthetic creator 10 Synthetic creator 10 Synthetic creator 10",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/10",
+        "trivia": [
+          "Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10.",
+          "Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10.",
+          "Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10.",
+          "Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10. Synthetic trivia 10."
+        ],
+        "note": "Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.\n\nSynthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.\n\nSynthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.\n\nSynthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.\n\nSynthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.\n\nSynthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.\n\nSynthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.\n\nSynthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10. Synthetic note 10.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "discovery": {
+        "title": "Synthetic Selection 11",
+        "creator": "Synthetic Creator 11",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/11",
+        "trivia": ["Synthetic trivia 11 A.", "Synthetic trivia 11 B."],
+        "note": "Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11. Synthetic note 11."
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "discovery": {
+        "title": "Synthetic Selection 12",
+        "creator": "Synthetic Creator 12",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/12",
+        "trivia": ["Synthetic trivia 12 A.", "Synthetic trivia 12 B."],
+        "note": "Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12. Synthetic note 12.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "discovery": {
+        "title": "Synthetic Selection 13",
+        "creator": "Synthetic Creator 13",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/13",
+        "trivia": ["Synthetic trivia 13 A.", "Synthetic trivia 13 B."],
+        "note": "Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13. Synthetic note 13."
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "discovery": {
+        "title": "Synthetic Selection 14",
+        "creator": "Synthetic Creator 14",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/14",
+        "trivia": ["Synthetic trivia 14 A.", "Synthetic trivia 14 B."],
+        "note": "Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14. Synthetic note 14.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "discovery": {
+        "title": "Synthetic long title 15 Synthetic long title 15 Synthetic long title 15 Synthetic long title 15 Synthetic long title 15 Synthetic long title 15 Synthetic long title 15 Synthetic long title 15",
+        "creator": "Synthetic creator 15 Synthetic creator 15 Synthetic creator 15 Synthetic creator 15",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/15",
+        "trivia": [
+          "Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15.",
+          "Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15.",
+          "Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15.",
+          "Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15. Synthetic trivia 15."
+        ],
+        "note": "Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15.\n\nSynthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15.\n\nSynthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15.\n\nSynthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15.\n\nSynthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15.\n\nSynthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15.\n\nSynthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15.\n\nSynthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15. Synthetic note 15."
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "discovery": {
+        "title": "Synthetic Selection 16",
+        "creator": "Synthetic Creator 16",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/16",
+        "trivia": ["Synthetic trivia 16 A.", "Synthetic trivia 16 B."],
+        "note": "Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16. Synthetic note 16.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "discovery": {
+        "title": "Synthetic Selection 17",
+        "creator": "Synthetic Creator 17",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/17",
+        "trivia": ["Synthetic trivia 17 A.", "Synthetic trivia 17 B."],
+        "note": "Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17. Synthetic note 17."
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "discovery": {
+        "title": "Synthetic Selection 18",
+        "creator": "Synthetic Creator 18",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/18",
+        "trivia": ["Synthetic trivia 18 A.", "Synthetic trivia 18 B."],
+        "note": "Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18. Synthetic note 18.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "discovery": {
+        "title": "Synthetic Selection 19",
+        "creator": "Synthetic Creator 19",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/19",
+        "trivia": ["Synthetic trivia 19 A.", "Synthetic trivia 19 B."],
+        "note": "Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19. Synthetic note 19."
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "discovery": {
+        "title": "Synthetic long title 20 Synthetic long title 20 Synthetic long title 20 Synthetic long title 20 Synthetic long title 20 Synthetic long title 20 Synthetic long title 20 Synthetic long title 20",
+        "creator": "Synthetic creator 20 Synthetic creator 20 Synthetic creator 20 Synthetic creator 20",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/20",
+        "trivia": [
+          "Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20.",
+          "Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20.",
+          "Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20.",
+          "Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20. Synthetic trivia 20."
+        ],
+        "note": "Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.\n\nSynthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.\n\nSynthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.\n\nSynthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.\n\nSynthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.\n\nSynthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.\n\nSynthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.\n\nSynthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20. Synthetic note 20.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "discovery": {
+        "title": "Synthetic Selection 21",
+        "creator": "Synthetic Creator 21",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/21",
+        "trivia": ["Synthetic trivia 21 A.", "Synthetic trivia 21 B."],
+        "note": "Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21. Synthetic note 21."
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "discovery": {
+        "title": "Synthetic Selection 22",
+        "creator": "Synthetic Creator 22",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/22",
+        "trivia": ["Synthetic trivia 22 A.", "Synthetic trivia 22 B."],
+        "note": "Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22. Synthetic note 22.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "discovery": {
+        "title": "Synthetic Selection 23",
+        "creator": "Synthetic Creator 23",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/23",
+        "trivia": ["Synthetic trivia 23 A.", "Synthetic trivia 23 B."],
+        "note": "Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23. Synthetic note 23."
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "discovery": {
+        "title": "Synthetic Selection 24",
+        "creator": "Synthetic Creator 24",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/24",
+        "trivia": ["Synthetic trivia 24 A.", "Synthetic trivia 24 B."],
+        "note": "Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24. Synthetic note 24.",
+        "artwork": {
+          "file": "example.png",
+          "width": 600,
+          "height": 600
+        }
+      }
+    }
+  ]
+}
