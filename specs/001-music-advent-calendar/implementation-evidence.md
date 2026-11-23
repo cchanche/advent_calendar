@@ -142,3 +142,83 @@ capture/calibration, or long-task trace was performed. This environment supplied
 physical iPhone or owner-provided production preview for those checks. The build
 target and successful starter test do not establish those release gates. Calendar
 acceptance coverage and owner production content/confirmation belong to later phases.
+
+## Phase 2 — Foundational (T005–T013)
+
+Execution date: 2026-11-23. Scope: Phase 2 only, on `main`.
+
+### Gate and test-first evidence
+
+- Prerequisite script succeeded. Read-only checklist gate passed: `calendar.md`
+  35/35 and `requirements.md` 16/16 checked. No checklist edits.
+- Phase 1 work was present with a clean starting tree. Existing Git ignore patterns
+  cover Node/build/coverage/environment files; shared VS Code configuration is
+  intentional. No additional tool-specific ignore file applies to this private app.
+- Selected and verified Node **v24.22.3** with nvm in each project-command shell;
+  used the existing standalone Vite+ and installed pinned dependencies.
+- Wrote T005–T007 before implementation. Temporary minimal validator/loader
+  boundaries allowed assertions to run rather than fail on missing imports.
+  Initial result: **159 expected failures, 4 passes, 3 files**. Invalid synthetic
+  content demonstrably published before the plugin existed; snapshot/loading and
+  validation assertions failed. The temporary implementations were replaced.
+- A validator test was corrected to expect the more precise invalid trivia-item
+  index. A JSON syntax fixture was adjusted to exercise a native parser error that
+  supplies a numeric location; Node does not provide one for every parse failure.
+  Raw parser messages are never included in publication diagnostics.
+
+### Completed foundation
+
+| Task | Implemented behavior and evidence                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T005 | **142 unit cases**: all authored fields, complete/partly empty/all-empty schedules, normalization and preserved plain text, chronological output, missing/duplicate/out-of-schedule dates, malformed shapes, conditional labels, HTTP(S)/credentials, accompanying text, artwork paths/dimensions, safe aggregated diagnostics, and all-or-nothing results.                                                                         |
+| T006 | **18 isolated build cases** using the repository's actual Vite configuration: valid/empty content, missing edition, invalid JSON/schema, missing/non-image/wrong-format/directory/out-of-root artwork, original authored indices after sorting, and configuration import without validation. Direct build calls enforce the registered gate. Temporary fixtures are removed and never replace active content.                       |
+| T007 | **7 loader cases**: normalized deeply frozen snapshots, one pending request, unsuccessful responses, JSON/schema/network/synchronous failures, retry, visit pinning, independent subsequent loaders, supplied base-aware URL, and no artwork fetch.                                                                                                                                                                                 |
+| T008 | Pure readonly edition/door types, supported schema, slug/year/schedule rules, canonical safe dates, normalized chronological output, unknown-field rejection, and stable diagnostic categories.                                                                                                                                                                                                                                     |
+| T009 | Discriminated discovery types, complete listening URLs, text combinations, preserved paragraphs/trivia ordering, optional local artwork and positive integer dimensions. No React, Node, storage, or clock dependencies.                                                                                                                                                                                                            |
+| T010 | One labelled synthetic development JSON, 24 explicit doors, four supplied selection types and 20 empty dates. The production build passes it through the shared validator. Production edition/content confirmation remains T039.                                                                                                                                                                                                    |
+| T011 | Build-only plugin with awaited `buildStart`, safe aggregated errors through `this.error`, realpath containment including symlinks, regular-file checks, and image format-signature checks. No listening-service requests.                                                                                                                                                                                                           |
+| T012 | Same-origin GET of the Vite `?url&no-inline` asset, retryable failure, immutable visit snapshot, and Vite URL-only artwork manifest. Isolated production entries import the actual loader and manifest at relative and subdirectory bases, emit hashed JSON/images, execute generated URL wiring with a local fetch double, and confirm zero requests before load and one JSON request afterward. Mixed-case image extensions work. |
+| T013 | Labelled native button/link and status primitives; pending/disabled feedback and recovery; isolated new-context links; shared typography, spacing, state, 44px target and wrapping tokens. Three DOM behavior checks cover pending/disabled activation, normal links, and plain-text status with recovery.                                                                                                                          |
+
+### Final checks and artifact inspection
+
+| Command/check                | Actual result                                                                                                                                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vp fmt --check`             | PASS, exit 0                                                                                                                                                                                                   |
+| `vp check`                   | PASS, exit 0; no warnings, lint errors, or type errors across 17 code files                                                                                                                                    |
+| `vp test run`                | PASS, exit 0; **171 tests, 5 files** (167 boundary cases, 3 primitive cases, 1 existing starter smoke test)                                                                                                    |
+| `vp build`                   | PASS, exit 0; active synthetic edition validated by the registered publication gate                                                                                                                            |
+| CSS artifact assertions      | PASS: 44px minimum target width/height, readable wrapping and preserved paragraphs, `100vh` fallback, supports-gated `100dvh`, safe-area bottom space, WebKit appearance prefix, no absolute/fixed positioning |
+| Isolated JSON/artwork builds | PASS: hashed non-inlined assets, base-aware emitted URL wiring, no image request during module initialization or edition loading; this is build/Node evidence, not browser rendering                           |
+
+Measured all production JS/CSS using the same Python gzip level 9, `mtime=0`
+method as Phase 1:
+
+| Asset category | Files | Raw bytes | Gzip bytes | Gzip delta from Phase 1 |
+| -------------- | ----: | --------: | ---------: | ----------------------: |
+| JavaScript     |     1 |   220,842 |     68,249 |                       0 |
+| CSS            |     1 |     8,387 |      2,699 |                    +663 |
+
+The existing starter remains the application entry until T023. Therefore this
+main build validates the edition but does not yet import/emit its JSON or artwork;
+the actual foundation modules and their asset emission are exercised by the
+isolated builds above. These bundle numbers are not the eventual calendar entry
+size or measured mobile performance. Frozen SC-005 fixture files were not changed.
+
+### Foundation checkpoint and remaining evidence
+
+**PASS: T005–T013 complete.** Shared boundary suites pass, development content
+builds through validation, invalid fixture builds fail, and the loader returns
+only validated immutable content or content-free loading/failure states.
+**Stopped before Phase 3; T014 onward remain unchecked.**
+
+No `.specify/extensions.yml` existed at the pre- or post-implementation hook checks.
+No hooks were registered for dispatch. No live server was needed or started.
+
+Physical browser/touch acceptance is still pending: this environment has no
+browser executable, browser automation integration, owner-provided preview, or
+physical iPhone. The four viewport/orientation checks, 2× target, visible Safari
+controls, actual target measurement, console review, intended-device and legacy
+Safari acceptance, Lighthouse, and SC-005 paint timings were not performed.
+CSS/DOM/build evidence does not establish those release gates. These are the
+later browser/device/performance evidence tasks, not a foundation checkpoint pass.

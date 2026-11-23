@@ -1,0 +1,134 @@
+:root {
+  --calendar-font:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --calendar-text: #252f28;
+  --calendar-muted: #515e54;
+  --calendar-paper: #f7f4eb;
+  --calendar-surface: #fffdf7;
+  --calendar-accent: #28543d;
+  --calendar-accent-pressed: #193b29;
+  --calendar-border: #adb9ab;
+  --calendar-unavailable: #74532a;
+  --calendar-space-1: 0.5rem;
+  --calendar-space-2: 1rem;
+  --calendar-space-3: 1.5rem;
+  --calendar-space-4: 2rem;
+  --calendar-radius: 0.75rem;
+  --calendar-target: 44px;
+}
+
+.calendar-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  width: 100%;
+  padding: var(--calendar-space-2);
+  padding-bottom: calc(var(--calendar-space-4) + env(safe-area-inset-bottom, 0px));
+  color: var(--calendar-text);
+  background: var(--calendar-paper);
+  font-family: var(--calendar-font);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+@supports (min-height: 100dvh) {
+  .calendar-page {
+    min-height: 100dvh;
+  }
+}
+
+.calendar-surface {
+  width: 100%;
+  max-width: 42rem;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.calendar-title {
+  margin: 0 0 var(--calendar-space-2);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.calendar-text {
+  min-width: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.calendar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--calendar-space-1);
+  margin-top: var(--calendar-space-2);
+}
+
+.calendar-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--calendar-target);
+  min-height: var(--calendar-target);
+  max-width: 100%;
+  padding: 0.625rem var(--calendar-space-2);
+  border: 1px solid var(--calendar-accent);
+  border-radius: var(--calendar-radius);
+  color: var(--calendar-surface);
+  background: var(--calendar-accent);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.calendar-action--secondary {
+  color: var(--calendar-accent);
+  background: var(--calendar-surface);
+}
+
+.calendar-action:active:not(:disabled) {
+  color: var(--calendar-surface);
+  background: var(--calendar-accent-pressed);
+}
+
+.calendar-action:focus-visible {
+  outline: 2px solid var(--calendar-accent);
+  outline-offset: 3px;
+}
+
+.calendar-action:disabled {
+  color: var(--calendar-muted);
+  background: var(--calendar-paper);
+  border-color: var(--calendar-border);
+  cursor: default;
+}
+
+.calendar-status {
+  min-width: 0;
+  padding: var(--calendar-space-2);
+  border: 1px solid var(--calendar-border);
+  border-radius: var(--calendar-radius);
+  background: var(--calendar-surface);
+}
+
+.calendar-status--unavailable {
+  border-color: var(--calendar-unavailable);
+}
+
+.calendar-status--success {
+  border-color: var(--calendar-accent);
+}

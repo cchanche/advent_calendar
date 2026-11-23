@@ -4,12 +4,13 @@ import autoprefixer from "autoprefixer";
 import tailwindcss from "tailwindcss";
 import { defineConfig } from "vite-plus";
 import tailwindConfig from "./tailwind.config";
+import { validateEditionPlugin } from "./tooling/validate-edition-plugin";
 
 export default defineConfig({
   // Relative asset URLs support static hosting under any directory.
   base: "./",
 
-  plugins: [react()],
+  plugins: [react(), validateEditionPlugin()],
 
   // This capability family includes the legacy WebKit in iOS 15.8.
   build: {

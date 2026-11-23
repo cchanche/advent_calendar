@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "example-music-2026",
+  "name": "Synthetic Development Music Calendar",
+  "year": 2026,
+  "doors": [
+    {
+      "date": "2026-12-01",
+      "discovery": {
+        "title": "Example Song",
+        "creator": "Example Artist",
+        "type": "song",
+        "listeningUrl": "https://example.com/listen/selection",
+        "trivia": ["Synthetic musical trivia for development."],
+        "note": "This is a synthetic development edition.\n\nProduction selections require owner confirmation."
+      }
+    },
+    { "date": "2026-12-02", "discovery": null },
+    {
+      "date": "2026-12-03",
+      "discovery": {
+        "title": "Example Album",
+        "creator": "Example Ensemble",
+        "type": "album",
+        "listeningUrl": "https://example.com/listen/album",
+        "note": "A synthetic album note for development."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "discovery": {
+        "title": "Example Live Performance",
+        "creator": "Example Performers",
+        "type": "live-performance",
+        "listeningUrl": "https://example.com/listen/live",
+        "trivia": ["A synthetic performance fact for development."]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "discovery": {
+        "title": "Example Listening Session",
+        "creator": "Example Curator",
+        "type": "other",
+        "typeLabel": "Listening session",
+        "listeningUrl": "https://example.com/listen/session",
+        "note": "A synthetic session note for development."
+      }
+    },
+    { "date": "2026-12-06", "discovery": null },
+    { "date": "2026-12-07", "discovery": null },
+    { "date": "2026-12-08", "discovery": null },
+    { "date": "2026-12-09", "discovery": null },
+    { "date": "2026-12-10", "discovery": null },
+    { "date": "2026-12-11", "discovery": null },
+    { "date": "2026-12-12", "discovery": null },
+    { "date": "2026-12-13", "discovery": null },
+    { "date": "2026-12-14", "discovery": null },
+    { "date": "2026-12-15", "discovery": null },
+    { "date": "2026-12-16", "discovery": null },
+    { "date": "2026-12-17", "discovery": null },
+    { "date": "2026-12-18", "discovery": null },
+    { "date": "2026-12-19", "discovery": null },
+    { "date": "2026-12-20", "discovery": null },
+    { "date": "2026-12-21", "discovery": null },
+    { "date": "2026-12-22", "discovery": null },
+    { "date": "2026-12-23", "discovery": null },
+    { "date": "2026-12-24", "discovery": null }
+  ]
+}
