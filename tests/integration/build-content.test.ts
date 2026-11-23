@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFile } from "node:child_process";
@@ -17,7 +18,7 @@ afterEach(async () => {
 });
 
 async function fixture(value: unknown, raw = false) {
-  const root = await mkdtemp("/tmp/opencode/edition-build-");
+  const root = await mkdtemp(resolve(tmpdir(), "edition-build-"));
   roots.push(root);
   await mkdir(resolve(root, "src/content/artwork"), { recursive: true });
   await writeFile(
