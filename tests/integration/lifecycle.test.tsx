@@ -15,6 +15,7 @@ import {
 import { createEdition } from "../fixtures/editions";
 
 let visibility: ReturnType<typeof installVisibility>;
+const memoryOnly = () => undefined;
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -54,6 +55,7 @@ async function start(overrides: CalendarAppProps = {}, fragment = "#calendar") {
           now={now}
           navigation={navigation}
           onOpened={onOpened}
+          getProgressStorage={memoryOnly}
           {...overrides}
         />
       </StrictMode>,

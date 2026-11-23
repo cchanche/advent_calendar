@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { EditionLoader } from "../browser/edition-loader";
 import type { CalendarNavigation } from "../browser/navigation";
+import { createProgressStore, type GetProgressStorage } from "../browser/progress-store";
 import { createClock, isVisible } from "../browser/clock";
 import {
   deriveDoor,
@@ -36,15 +37,17 @@ interface SessionOptions {
   navigation: CalendarNavigation;
   prepareReveal: () => Promise<void>;
   onOpened?: (editionId: string, date: string) => void;
+  getProgressStorage?: GetProgressStorage;
 }
 
 /** Imperative browser/commit events own mutations; renders only read snapshots. */
-function createSession(options: SessionOptions, progress: Map<string, Set<string>>) {
+function createSession(options: SessionOptions, progress: Map<string, ReadonlySet<string>>) {
   const clock = createClock({ now: options.now });
   let view: SessionView = { kind: "loading" };
   let snapshot: { view: SessionView; schedule?: CalendarSchedule; year?: number } = { view };
   let edition: CalendarEdition | undefined;
-  let opened = new Set<string>();
+  let opened: ReadonlySet<string> = new Set();
+  let progressStore: ReturnType<typeof createProgressStore> | undefined;
   let generation = 0;
   let active = false;
   let loadPending = false;
@@ -123,7 +126,13 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
       }
       edition = result.edition;
       const identity = `${edition.id}:${edition.year}`;
-      opened = progress.get(identity) ?? new Set<string>();
+      progressStore = createProgressStore(
+        edition,
+        options.getProgressStorage,
+        progress.get(identity),
+      );
+      progressStore.restore();
+      opened = progressStore.opened;
       progress.set(identity, opened);
       select();
     } catch {
@@ -210,9 +219,9 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
     },
     authorize,
     acknowledge(candidate: ReadableCandidate): boolean {
-      if (!isVisible() || !authorize(candidate) || !edition) return false;
+      if (!isVisible() || !authorize(candidate) || !edition || !progressStore) return false;
       if (!opened.has(candidate.date)) {
-        opened.add(candidate.date);
+        progressStore.open(candidate.date);
         options.onOpened?.(edition.id, candidate.date);
         publish(view);
       }
@@ -230,11 +239,15 @@ function createSession(options: SessionOptions, progress: Map<string, Set<string
 }
 
 export function useCalendarSession(options: SessionOptions) {
-  const [progress] = useState(() => new Map<string, Set<string>>());
-  const { loader, now, navigation, prepareReveal, onOpened } = options;
+  const [progress] = useState(() => new Map<string, ReadonlySet<string>>());
+  const { loader, now, navigation, prepareReveal, onOpened, getProgressStorage } = options;
   const session = useMemo(
-    () => createSession({ loader, now, navigation, prepareReveal, onOpened }, progress),
-    [loader, now, navigation, prepareReveal, onOpened, progress],
+    () =>
+      createSession(
+        { loader, now, navigation, prepareReveal, onOpened, getProgressStorage },
+        progress,
+      ),
+    [loader, now, navigation, prepareReveal, onOpened, getProgressStorage, progress],
   );
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
   useEffect(() => session.start(), [session]);

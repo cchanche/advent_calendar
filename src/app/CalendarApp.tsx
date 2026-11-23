@@ -1,6 +1,7 @@
 import { useState, type ComponentType, type ReactNode } from "react";
 import { createEditionLoader, type EditionLoader } from "../browser/edition-loader";
 import { createNavigation, type CalendarNavigation } from "../browser/navigation";
+import type { GetProgressStorage } from "../browser/progress-store";
 import { getArtworkUrl } from "../content/artwork";
 import { dateLabel, doorLabel } from "../domain/calendar";
 import { Calendar } from "../components/Calendar";
@@ -19,6 +20,7 @@ export interface CalendarAppProps {
   navigation?: CalendarNavigation;
   prepareReveal?: () => Promise<void>;
   onOpened?: (editionId: string, date: string) => void;
+  getProgressStorage?: GetProgressStorage;
   Discovery?: ComponentType<DiscoveryViewProps>;
   artworkUrl?: (file: string) => string | undefined;
   onListen?: () => void;
@@ -39,6 +41,7 @@ export function CalendarApp(props: CalendarAppProps) {
     now: props.now ?? nowDefault,
     prepareReveal: props.prepareReveal ?? prepareDefault,
     onOpened: props.onOpened,
+    getProgressStorage: props.getProgressStorage,
   });
   const scheduleMessage =
     schedule && year ? <ScheduleMessage schedule={schedule} year={year} /> : null;

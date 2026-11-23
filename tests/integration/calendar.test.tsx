@@ -7,6 +7,7 @@ import { createJsonResponse, createLocalClock } from "../fixtures/browser";
 import { createEdition, type FixtureEdition } from "../fixtures/editions";
 
 const scrollIntoView = vi.fn();
+const memoryOnly = () => undefined;
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/");
@@ -28,7 +29,14 @@ function start(
   const loader = createEditionLoader({ fetch: async () => createJsonResponse(source) });
   const reload = vi.fn();
   const navigation = createNavigation({ reload });
-  render(<CalendarApp loader={loader} now={clock.now} navigation={navigation} />);
+  render(
+    <CalendarApp
+      loader={loader}
+      now={clock.now}
+      navigation={navigation}
+      getProgressStorage={memoryOnly}
+    />,
+  );
   return { clock, reload, navigation };
 }
 

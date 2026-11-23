@@ -394,3 +394,90 @@ existing later device/performance gates also still require Lighthouse, long-task
 traces and SC-005 measurement evidence. No development/preview server was started
 or restarted. This checkpoint establishes Phase 4 behavior under controlled tests;
 it is not full-feature release acceptance.
+
+## Phase 5 — User Story 3 (T031–T038)
+
+Execution date: 2026-11-23. Scope: Phase 5 only, on `main`.
+
+### Gates and test-first execution
+
+- The prerequisite script succeeded. Read-only checklists passed: `calendar.md`
+  35/35 and `requirements.md` 16/16. The working tree was initially clean and
+  T001–T030 were already complete.
+- Verified the existing Git ignores for the private Node frontend. Existing
+  tracked editor configuration was retained; no other setup-specific ignore file
+  was applicable. Used the installed pinned dependencies, with Node **v24.22.3**
+  selected and verified through nvm in every project-command shell.
+- Wrote the four requested behavior suites before implementation. Temporary
+  no-op domain/adapter interfaces let the actual assertions run: **25 expected
+  failures, 37 passes across 4 files**. Failures demonstrated missing salvage,
+  merging, serialization, writes, restoration and current-content continuity.
+  The temporary interfaces were replaced with the implementation.
+- Sequential checkpoints passed: **22 domain tests** (T035), **13 adapter tests**
+  (T036), then **20 persistence journey tests** (T037). Added two integration cases
+  for write-time observed progress and visit-pinned content; the combined story
+  regression checkpoint passed **132 tests across 7 files**.
+
+### Completed tasks and acceptance coverage
+
+| Task | Implemented behavior / evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T031 | 22 tests in `tests/unit/progress.test.ts`: envelope type/version/edition rejection, forward-tolerant fields, per-element salvage, exact known-date membership, duplicate removal, empty/future retention, nonmutating union and canonical sorted serialization. Changed content and ignored expiry/build metadata cannot invalidate history.                                                                                                                                                                                          |
+| T032 | 13 tests in `tests/integration/progress-store.test.ts`: exact edition key, missing or malformed data, getter/read/write exceptions, unavailable storage object, no initialization rewrite, merge-before-write, other-edition isolation, idempotent writes, memory-before-storage ordering and preservation through later failures.                                                                                                                                                                                                    |
+| T033 | 21 tests in `tests/integration/persistence.test.tsx`: nonchronological catch-up during/after the season and in later years; repeated remounts and rollback; partial salvage; cleared/invalid/inaccessible records; complete visible-view-only saving in Strict Mode; rejected/cancelled/stale/unmounted/incomplete/failed-render guards; optional-image failure; write-time reconciliation. Failure journeys assert usable reading/listening, zero saving-related UI messages and no console warnings/errors from storage exceptions. |
+| T034 | 8 tests in `tests/integration/maintenance.test.tsx`: successive add/edit/delete/still-empty/restore snapshots; current text; retained opened-unavailable markings; unchanged other-door history; rollback/post-season visits; unopened future populated/empty guards; same-date document-retry remounts; intentional first reveal; new-edition separation; same-visit memory continuity through failure; visit-pinned content until a new document loads.                                                                             |
+| T035 | `src/domain/progress.ts` validates compatible envelopes, salvages individual known dates, unions valid sets and serializes only schema version, edition identity and sorted date identities. No React, browser, wall clock or content-revision dependency.                                                                                                                                                                                                                                                                            |
+| T036 | `src/browser/progress-store.ts` owns a monotonic in-memory set, obtains storage within its exception boundary, restores silently without writing, and saves only after adding a successful date to memory. It merges valid observed data before each new-opening write; read and write failures cannot erase history.                                                                                                                                                                                                                 |
+| T037 | `src/app/useCalendarSession.ts` restores after edition validation and before initial door/schedule derivation. Its existing active/visible/idempotent readable-view acknowledgement owns persistence. Same-edition memory survives session/snapshot replacement and different editions remain separate.                                                                                                                                                                                                                               |
+| T038 | `src/app/CalendarApp.tsx` forwards the injectable storage boundary. Existing opened-first rendering and same-date retry now consume restored progress: current supplied content is direct-readable, empty doors retain markings, and unopened dates still obey release/intention rules. Earlier US1/US2 suites inject memory-only storage to retain their independent test scope.                                                                                                                                                     |
+
+Coverage adds **64 tests** to the prior 262. Reviewed against US3.1–7,
+FR-010–013/015, maintenance 5–6 and the reveal-progress contract rather than
+inferring acceptance from a line-coverage percentage. Tests use only synthetic
+content, controlled clocks and isolated storage doubles.
+
+### Final checks and artifact impact
+
+| Command/check      | Result                                                              |
+| ------------------ | ------------------------------------------------------------------- |
+| `vp fmt --check`   | PASS, exit 0                                                        |
+| `vp check`         | PASS, exit 0; formatting, lint and strict types; no warnings/errors |
+| `vp test run`      | PASS, exit 0; **326 tests, 13 files**, no skipped failures          |
+| `vp build`         | PASS, exit 0; validated content emitted as separate hashed JSON     |
+| `git diff --check` | PASS; no whitespace errors                                          |
+
+One full-suite attempt concurrent with build/check hit the default five-second
+timeout in a multi-visit persistence journey (325 passed, 1 timed out). Rerunning
+the complete suite on its own passed all 326 tests without changing the test or
+its timeout. The build also emitted an informational plugin-timing diagnostic;
+this is build-time output, not a browser-console result.
+
+All-production artifact measurements use Python gzip level 9 with `mtime=0`,
+consistent with the Phase 4 artifact measured before building:
+
+| Category     | Files | Raw bytes | Gzip bytes | Gzip delta from Phase 4 |
+| ------------ | ----: | --------: | ---------: | ----------------------: |
+| JavaScript   |     1 |   241,440 |     74,992 |                    +324 |
+| CSS          |     1 |     7,423 |      2,384 |                       0 |
+| Edition JSON |     1 |     2,471 |        537 |                       0 |
+
+All-production JavaScript is **73.23 KiB gzip**, below the 250 KiB entry budget.
+No runtime dependency was added. These artifact sizes do not establish mobile
+performance or physical Safari timing.
+
+### Phase 5 checkpoint and remaining evidence gates
+
+**PASS: T031–T038 complete for the deterministic US3 checkpoint.** All eight task
+checkboxes are checked; execution stops before T039.
+
+No `.specify/extensions.yml` exists at the pre/post hook checks, so no extension
+hooks are registered. Checklist markers were retained read-only.
+
+Persistence and deployment continuity here are deterministic jsdom/adapter
+evidence using remounts and successive validated snapshots. Real tab/browser
+closure, deployed-artifact replacement at root/subdirectory URLs, intended-iPhone
+and Safari 15.8+ behavior remain **unverified Phase 6 release gates**. No live
+deployment or device result is inferred from these tests. The existing touch,
+viewport, Safari-controls, browser-console, Lighthouse, long-task and SC-005
+physical-device evidence remains outstanding. This checkpoint is not a
+full-feature release acceptance claim.

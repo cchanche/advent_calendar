@@ -14,6 +14,8 @@ import {
 } from "../fixtures/browser";
 import { createEdition } from "../fixtures/editions";
 
+const memoryOnly = () => undefined;
+
 beforeEach(() => {
   window.history.replaceState(null, "", "/#day/2026-12-10");
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -32,7 +34,14 @@ function setup(overrides: CalendarAppProps = {}) {
   const loader = createEditionLoader({
     fetch: async () => createJsonResponse(createEdition({ artworkDays: [10] })),
   });
-  const props = { loader, now: clock.now, navigation, onOpened, ...overrides };
+  const props = {
+    loader,
+    now: clock.now,
+    navigation,
+    onOpened,
+    getProgressStorage: memoryOnly,
+    ...overrides,
+  };
   const rendered = render(
     <StrictMode>
       <CalendarApp {...props} />
