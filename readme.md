@@ -77,6 +77,14 @@ The current [data model](specs/001-music-advent-calendar/data-model.md) and [edi
 
 Each document loads a validated, separate hashed JSON asset and retains that snapshot. Initial load retry can request the same build asset. Retry for a known unavailable discovery reloads the document at its date fragment to pick up the current deployment. Retained opened content is directly readable; an eligible unopened discovery still requires intentional reveal. An invalid/unknown date link offers only return to the calendar. Optional image bytes are deferred until a readable discovery and image failure preserves text and actions.
 
+## Release drafts
+
+The **Release Drafter** workflow creates or updates the next draft release on every push to `main`. It can also be run manually from the Actions tab on `main`. The draft collects merged pull requests and individual commits since the previous published release; commits associated with a pull request are omitted to avoid duplicate entries. Before the first release, it includes the available branch history.
+
+`.github/release-drafter.yml` enables `include-commits` and formats both kinds of change with a title, linked PR number or short commit SHA, and authors, newest first. The proposed release name and tag use the next patch version (`vX.Y.Z`). Review the draft and adjust its version if needed before publishing it in GitHub Releases. Subsequent pushes update the same draft until it is published, then start the next one.
+
+The action is pinned to commit `c1991dc2a5eab50aeb12828bbe2d3f3924fe665d` from upstream [`feat/individual-commit-support`](https://github.com/release-drafter/release-drafter/tree/feat/individual-commit-support). That branch supplies individual-commit support and the v8 `$CHANGE_*` template variables. When updating the pin, retain support for this configuration. The workflow uses the built-in GitHub token with `contents: write` and `pull-requests: read` permissions; publication remains manual.
+
 ## CI and deployment
 
 The app is already accessible over HTTPS on the owner's home Wi-Fi. GitHub Actions runs `vp pm ci`, `vp check`, `vp test run`, and `vp build` on pull requests and pushes to `main`. A successful `main` push uploads **`advent-calendar-dist`**, containing `dist/` contents at the archive root, retained for 30 days. Choose a successful workflow **run ID**, not an arbitrary latest artifact; a rerun can produce a new artifact ID. Keep the CI Vite+ version aligned with the project pin.

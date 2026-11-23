@@ -1,0 +1,26 @@
+name: Release Drafter
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release-drafter-main
+  cancel-in-progress: false
+
+jobs:
+  update-release-draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned upstream feat/individual-commit-support branch (v8 template syntax).
+      - uses: release-drafter/release-drafter@c1991dc2a5eab50aeb12828bbe2d3f3924fe665d
+        with:
+          config-name: release-drafter.yml
+          commitish: main
+          publish: false
