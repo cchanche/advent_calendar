@@ -12,6 +12,8 @@ Use native fragments so static hosting needs no per-route rewrites:
 | `#day/YYYY-MM-DD` for a known door    | Locked feedback, date-only reveal preview, current opened content, or unavailable state according to the state table |
 | Unrecognized or invalid fragment/date | Brief unavailable feedback and a return-to-calendar action; no fallback to another discovery                         |
 
+Invalid fragments and dates outside the loaded edition's 24 doors offer **Back to calendar** only, with no **Try again** action. This differs from a known released or previously opened door with unavailable content, which offers both actions; unopened future doors remain locked.
+
 Tapping an available door opens its date-only preview; tapping **Reveal discovery** intentionally reveals it. Tapping an opened door shows its current content directly. Opening a link, resuming a page, using back/forward, reloading, or a clock refresh cannot bypass the same eligibility guard. No title/creator/listening URL/artwork/notes are included in a preview for an unopened door.
 
 Capture the calendar's scroll position and source date before entering detail. **Back to calendar** and browser-back return to that position, with the door scrolled into view if orientation/layout changes make the old offset unsuitable. On a cold detail load, the return destination is the requested door when known. Return and listening actions remain reachable by ordinary vertical scrolling with Safari controls visible.
@@ -22,7 +24,7 @@ Capture the calendar's scroll position and source date before entering detail. *
 - Use visible state words: **Locked**, **Available today**, **Available · catch up**, **Opened**, **Unavailable**, or **Opened · unavailable**.
 - A future unopened door stays locked whether populated or empty. Opened status takes precedence over the date.
 - Before season: identify the first opening date.
-- December 1–23: identify the next scheduled opening date and **midnight**, with catch-up available for earlier released populated dates. Do not promise that the next date already contains content.
+- December 1–23: identify the next scheduled opening date and **midnight**, state that earlier released populated dates can be opened in any order without a daily limit, and explain that supplied discoveries remain available for catch-up and revisiting after December 24 (SC-007). Do not promise that the next date already contains content. Use ordinary visible calendar wording, without visitor questions or evaluation controls.
 - December 24: indicate the last scheduled date and offer catch-up/revisits without a next release.
 - December 25 onward, including later years: indicate the schedule has ended and keep all content usable. Do not call the edition fully opened unless all 24 dates actually have progress.
 - Refresh visible availability every 30 seconds, plus visibility/pageshow/focus refresh. Always read the real current clock instead of incrementing a cached day. Recheck on navigation and immediately before a new reveal is committed.
@@ -44,7 +46,7 @@ Capture the calendar's scroll position and source date before entering detail. *
 
 The reveal success boundary is complete required text plus the listening action in a committed readable view. Playback, artwork downloads, and decorative effects are not prerequisites. Stale/cancelled/failed attempts cannot add opened progress or substitute content from another date. Repeated successful activation returns the same discovery in the loaded deployment.
 
-**Retry**: A failed initial edition load can retry the same asset request. For an unavailable discovery, **Try again** reloads the document at its date to acquire the current deployment. The reloaded page reapplies current date and restored-progress rules. Unopened entries require a fresh intentional reveal, while retained opened entries require none.
+**Retry**: A failed initial edition load can retry the same asset request. For an unavailable discovery behind a known released or previously opened door, **Try again** reloads the document at its date to acquire the current deployment. The reloaded page reapplies current date and restored-progress rules. Unopened entries require a fresh intentional reveal, while retained opened entries require none. Invalid/unknown date links use the return-only navigation flow, not document-reload retry.
 
 ## Listening
 

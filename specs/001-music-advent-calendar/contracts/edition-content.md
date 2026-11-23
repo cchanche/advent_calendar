@@ -59,14 +59,16 @@ Malformed dates use their index/path when a canonical date cannot be identified.
 
 The browser obtains a build-generated URL for the active JSON using Vite's explicit non-inlined URL-asset handling. Request it with GET as a same-origin asset; require a successful response and valid JSON. Validate the decoded `unknown` object before use. A successful load returns one immutable edition snapshot. The loading/error result never includes an unvalidated discovery for display.
 
-| Outcome                                                               | Application behavior                                             |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Valid edition, including null days                                    | Show 24 doors using the current clock and valid progress         |
-| Missing asset, unsuccessful response, decode failure, invalid edition | Calendar unavailable, brief experience-focused message, retry    |
-| Valid edition with requested date absent/invalid in navigation        | Discovery unavailable with retry/return; no substitute discovery |
-| Optional image fails after reveal                                     | Keep complete discovery text and listening action readable       |
+| Outcome                                                               | Application behavior                                          |
+| --------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Valid edition, including null days                                    | Show 24 doors using the current clock and valid progress      |
+| Missing asset, unsuccessful response, decode failure, invalid edition | Calendar unavailable, brief experience-focused message, retry |
+| Valid edition with requested date absent/invalid in navigation        | Unavailable; Back to calendar only; no retry or substitution  |
+| Optional image fails after reveal                                     | Keep complete discovery text and listening action readable    |
 
 Owner-facing diagnostics belong in build/check output. Visitor copy follows [calendar-ui.md](calendar-ui.md); it does not expose paths, HTTP errors, validation details, or storage explanations.
+
+A known released or previously opened door with empty or undisplayable discovery content offers **Try again** and **Back to calendar**, preserving any opened marking. An unopened future door stays locked. These content failures differ from an invalid/unknown date link, which offers return only; an invalid edition asset follows the calendar-unavailable retry flow.
 
 ## Deployment and freshness
 
