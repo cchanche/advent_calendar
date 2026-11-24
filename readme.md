@@ -54,6 +54,11 @@ After installation, open a JSON file and use **Format Document With… → Oxc**
 
 ## Implemented paths
 
+The first UI iteration presents a scrolling record box: tap a dated sleeve to inspect it, then
+**Pick up record** to reveal it in an animated modal. Opened artwork can appear in the
+collection; unopened records use themed abstract covers. **Help** contains the longer
+calendar explanation. See the [record-box refinement and verification](specs/001-music-advent-calendar/record-box-ui.md).
+
 | Path                                                   | Responsibility                                                                                   |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `src/content/edition.json`, `src/content/artwork/`     | Single active owner-maintained edition and optional local images                                 |

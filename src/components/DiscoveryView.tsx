@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import type { MusicalDiscovery } from "../domain/edition";
 import { dateLabel } from "../domain/calendar";
 import { TouchAction } from "./TouchAction";
+import { RecordCover } from "./RecordCover";
 
 export interface DiscoveryViewProps {
   date: string;
@@ -25,73 +26,64 @@ export function selectionLabel(discovery: MusicalDiscovery): string {
 }
 
 export function DiscoveryView({ date, discovery, back, artworkUrl, onListen }: DiscoveryViewProps) {
-  const [imageFailed, setImageFailed] = useState(false);
   const [listenFailed, setListenFailed] = useState(false);
-  const image = discovery.artwork && !imageFailed ? artworkUrl(discovery.artwork.file) : undefined;
   return (
-    <article className="discovery">
-      <p className="calendar-eyebrow">{dateLabel(date)}</p>
-      <h1 className="calendar-title" data-readable="title">
-        {discovery.title}
-      </h1>
-      <p className="calendar-text" data-readable="creator">
-        {discovery.creator}
-      </p>
-      <p className="calendar-text" data-readable="type">
-        {selectionLabel(discovery)}
-      </p>
-      {image && discovery.artwork ? (
-        <img
-          className="discovery-artwork"
-          src={image}
-          alt=""
-          width={discovery.artwork.width}
-          height={discovery.artwork.height}
-          loading="lazy"
-          decoding="async"
-          onError={() => setImageFailed(true)}
-        />
-      ) : null}
-      {discovery.trivia ? (
-        <section className="discovery-section">
-          <h2>Trivia</h2>
-          {discovery.trivia.map((item, index) => (
-            <p className="calendar-text" data-readable="trivia" key={index}>
-              {item}
-            </p>
-          ))}
-        </section>
-      ) : null}
-      {discovery.note ? (
-        <section className="discovery-section">
-          <h2>A note for you</h2>
-          <p className="calendar-text" data-readable="note">
-            {discovery.note}
-          </p>
-        </section>
-      ) : null}
-      {listenFailed ? (
-        <p className="calendar-text" role="status">
-          Please try that again.
+    <article className="discovery record-gatefold">
+      <div className="record-gatefold__cover">
+        <RecordCover date={date} artwork={discovery.artwork} artworkUrl={artworkUrl} />
+      </div>
+      <div className="record-gatefold__notes">
+        <p className="calendar-eyebrow">{dateLabel(date)}</p>
+        <h1 className="calendar-title" data-readable="title">
+          {discovery.title}
+        </h1>
+        <p className="calendar-text" data-readable="creator">
+          {discovery.creator}
         </p>
-      ) : null}
-      <div className="calendar-actions">
-        <TouchAction
-          label="Listen"
-          href={discovery.listeningUrl}
-          target="_blank"
-          data-readable="listen"
-          onClick={(event) => {
-            try {
-              onListen?.();
-              setListenFailed(false);
-            } catch {
-              event.preventDefault();
-              setListenFailed(true);
-            }
-          }}
-        />
-        {back}
+        <p className="calendar-text" data-readable="type">
+          {selectionLabel(discovery)}
+        </p>
+        {discovery.trivia ? (
+          <section className="discovery-section">
+            <h2>Trivia</h2>
+            {discovery.trivia.map((item, index) => (
+              <p className="calendar-text" data-readable="trivia" key={index}>
+                {item}
+              </p>
+            ))}
+          </section>
+        ) : null}
+        {discovery.note ? (
+          <section className="discovery-section">
+            <h2>A note for you</h2>
+            <p className="calendar-text" data-readable="note">
+              {discovery.note}
+            </p>
+          </section>
+        ) : null}
+        {listenFailed ? (
+          <p className="calendar-text" role="status">
+            Please try that again.
+          </p>
+        ) : null}
+        <div className="calendar-actions">
+          <TouchAction
+            label="Listen"
+            href={discovery.listeningUrl}
+            target="_blank"
+            data-readable="listen"
+            onClick={(event) => {
+              try {
+                onListen?.();
+                setListenFailed(false);
+              } catch {
+                event.preventDefault();
+                setListenFailed(true);
+              }
+            }}
+          />
+          {back}
+        </div>
       </div>
     </article>
   );

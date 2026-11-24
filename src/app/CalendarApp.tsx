@@ -5,6 +5,7 @@ import type { GetProgressStorage } from "../browser/progress-store";
 import { getArtworkUrl } from "../content/artwork";
 import { dateLabel, doorLabel } from "../domain/calendar";
 import { Calendar } from "../components/Calendar";
+import { CalendarModal } from "../components/CalendarModal";
 import { DiscoveryPreview } from "../components/DiscoveryPreview";
 import { DiscoveryView, type DiscoveryViewProps } from "../components/DiscoveryView";
 import { StatusMessage } from "../components/StatusMessage";
@@ -35,7 +36,7 @@ export function CalendarApp(props: CalendarAppProps) {
     navigation: createNavigation(),
   }));
   const navigation = props.navigation ?? defaults.navigation;
-  const { view, session, schedule, year } = useCalendarSession({
+  const { view, session, schedule, year, calendar } = useCalendarSession({
     loader: props.loader ?? defaults.loader,
     navigation,
     now: props.now ?? nowDefault,
@@ -93,15 +94,7 @@ export function CalendarApp(props: CalendarAppProps) {
       );
       break;
     case "calendar":
-      content = (
-        <Calendar
-          name={view.edition.name}
-          year={view.edition.year}
-          doors={view.doors}
-          navigation={navigation}
-          schedule={scheduleMessage}
-        />
-      );
+      content = null;
       break;
     case "invalid":
       content = unavailable();
@@ -114,6 +107,7 @@ export function CalendarApp(props: CalendarAppProps) {
           pending={view.kind === "revealing"}
           reveal={session.reveal}
           back={back}
+          artworkUrl={props.artworkUrl ?? getArtworkUrl}
         />
       );
       break;
@@ -155,16 +149,46 @@ export function CalendarApp(props: CalendarAppProps) {
       );
       break;
   }
+  const inCollection = view.kind === "calendar";
+  const overlay =
+    calendar && !inCollection && view.kind !== "loading" && view.kind !== "load-unavailable";
   return (
     <main className="calendar-page">
       <div className="calendar-surface">
-        {content}
-        {view.kind !== "calendar" &&
-        view.kind !== "invalid" &&
-        view.kind !== "loading" &&
-        view.kind !== "load-unavailable"
-          ? scheduleMessage
-          : null}
+        {calendar ? (
+          <Calendar
+            name={calendar.name}
+            year={calendar.year}
+            doors={calendar.doors}
+            navigation={navigation}
+            schedule={scheduleMessage}
+            active={inCollection}
+            onInspect={() => session.refresh()}
+            artworkUrl={props.artworkUrl ?? getArtworkUrl}
+            onPickUp={(date) => {
+              navigation.toDay(date);
+              session.reveal();
+            }}
+          />
+        ) : null}
+        {overlay ? (
+          <CalendarModal
+            label="Record discovery"
+            onClose={() => navigation.toCalendar()}
+            className="calendar-overlay--record"
+          >
+            <div className="record-modal-top">
+              <TouchAction
+                label="Close record"
+                variant="secondary"
+                onClick={() => navigation.toCalendar()}
+              />
+            </div>
+            {content}
+          </CalendarModal>
+        ) : (
+          content
+        )}
       </div>
     </main>
   );

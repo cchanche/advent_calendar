@@ -94,7 +94,7 @@ test.each([false, true])("visible midnight refresh within 30 seconds (empty=%s)"
   });
   expect(door(11, empty ? "Unavailable" : "Available today")).toBeTruthy();
   expect(door(10, "Available · catch up")).toBeTruthy();
-  expect(screen.getByText(/Next scheduled opening: December 12, 2026 at midnight/)).toBeTruthy();
+  expect(screen.getByText(/Next opening: 12 Dec · midnight/)).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
   expectNoDiscovery();
 });
@@ -122,9 +122,9 @@ test("hidden pages suspend reads and resume immediately with the current date", 
 });
 
 test.each([
-  [11, 30, 12, 1, /Next scheduled opening: December 2, 2026 at midnight/],
-  [12, 23, 12, 24, /December 24, 2026 is the last scheduled opening/],
-  [12, 24, 12, 25, /All scheduled opening dates have passed/],
+  [11, 30, 12, 1, /Next opening: 2 Dec · midnight/],
+  [12, 23, 12, 24, /24 Dec 2026 · Last opening/],
+  [12, 24, 12, 25, /All opening dates have passed/],
 ])(
   "visible schedule crosses %s/%s into %s/%s without reload",
   async (month, day, nextMonth, nextDay, message) => {
@@ -149,7 +149,7 @@ test.each(["focus", "visibility", "pageshow"] as const)(
     local.setLocal({ year: 2027, month: 1, day: 1 });
     act(() => resume(event));
     expect(door(24, "Available · catch up")).toBeTruthy();
-    expect(screen.getByText(/All scheduled opening dates have passed/)).toBeTruthy();
+    expect(screen.getByText(/All opening dates have passed/)).toBeTruthy();
     local.setLocal({ year: 2026, month: 11, day: 30 });
     act(() => resume(event));
     expect(screen.getAllByRole("link", { name: /Locked/ })).toHaveLength(24);
@@ -180,20 +180,20 @@ test("time-zone correction rereads local components at the same instant", async 
 
 test("resume refreshes an already visible locked detail and navigation guards before polling", async () => {
   const { local, onOpened } = await start({}, "#day/2026-12-11");
-  expect(screen.getByText(/Locked/)).toBeTruthy();
+  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
   local.advance(1_000);
   act(() => resume("pageshow"));
   expect(screen.getByRole("button", { name: "Reveal discovery" })).toBeTruthy();
   expectNoDiscovery();
   local.setLocal({ year: 2026, month: 11, day: 30 });
   fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
-  expect(screen.getByText(/Locked/)).toBeTruthy();
+  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
 });
 
 test("history restoration reauthorizes the selected date with no timer dependency", async () => {
-  const { local, onOpened } = await start();
-  fireEvent.click(door(10, "Available today"));
+  const { local, onOpened, navigation } = await start();
+  act(() => navigation.toDay("2026-12-10"));
   local.setLocal({ year: 2026, month: 11, day: 30 });
   // Model native history traversal deterministically; actual back/forward is also
   // exercised in calendar.test.tsx with real jsdom history dispatch.
@@ -207,7 +207,7 @@ test("history restoration reauthorizes the selected date with no timer dependenc
     window.dispatchEvent(new PopStateEvent("popstate"));
     resume("pageshow");
   });
-  expect(screen.getByText(/Locked/)).toBeTruthy();
+  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
   expectNoDiscovery();
 });
@@ -241,7 +241,7 @@ test("rollback cancels a pending reveal immediately and a late completion cannot
   fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
   local.setLocal({ year: 2026, month: 11, day: 30 });
   act(() => resume("focus"));
-  expect(screen.getByText(/Locked/)).toBeTruthy();
+  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
   local.setLocal({ year: 2026, month: 12, day: 10 });
   act(() => resume("focus"));
   await act(async () => pending.resolve());
@@ -261,7 +261,7 @@ test("rollback after candidate rendering is rejected by the pre-paint layout gua
     "#day/2026-12-10",
   );
   await act(async () => fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" })));
-  expect(screen.getByText(/Locked/)).toBeTruthy();
+  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
   expectNoDiscovery();
 });
@@ -282,7 +282,7 @@ test.each([false, true])(
     local.setLocal({ year: 2026, month: rollback ? 11 : 12, day: rollback ? 30 : 11 });
     act(() => visibility.set("visible"));
     if (rollback) {
-      expect(screen.getByText(/Locked/)).toBeTruthy();
+      expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
       expectNoDiscovery();
       expect(onOpened).not.toHaveBeenCalled();
     } else {
@@ -302,7 +302,7 @@ test("successful readable content and image failure survive refresh, resume, and
   );
   await act(async () => fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" })));
   const listen = screen.getByRole("link", { name: "Listen" });
-  const image = document.querySelector("img");
+  const image = screen.getByRole("dialog").querySelector("img");
   if (!image) throw new Error("Missing synthetic image");
   fireEvent.error(image);
   local.setLocal({ year: 2026, month: 11, day: 30 });
@@ -312,7 +312,7 @@ test("successful readable content and image failure survive refresh, resume, and
     resume("pageshow");
   });
   expect(screen.getByRole("link", { name: "Listen" })).toBe(listen);
-  expect(document.querySelector("img")).toBeNull();
+  expect(screen.getByRole("dialog").querySelector("img")).toBeNull();
   expect(onOpened).toHaveBeenCalledOnce();
   fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
   expect(door(10, "Opened")).toBeTruthy();

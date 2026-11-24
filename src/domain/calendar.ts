@@ -1,4 +1,4 @@
-import type { CalendarEdition, DailyEntry } from "./edition";
+import type { CalendarEdition, DailyEntry, MusicalDiscovery } from "./edition";
 
 export type LocalDate = string;
 export type DoorState = "locked" | "available" | "opened" | "unavailable" | "opened-unavailable";
@@ -8,6 +8,7 @@ export interface DoorPresentation {
   readonly date: LocalDate;
   readonly state: DoorState;
   readonly availability?: "today" | "catch-up";
+  readonly artwork?: MusicalDiscovery["artwork"];
 }
 
 export interface CalendarSchedule {
@@ -42,7 +43,11 @@ export function deriveDoor(
   opened: ReadonlySet<string>,
 ): DoorPresentation {
   if (opened.has(entry.date))
-    return { date: entry.date, state: entry.discovery ? "opened" : "opened-unavailable" };
+    return {
+      date: entry.date,
+      state: entry.discovery ? "opened" : "opened-unavailable",
+      ...(entry.discovery?.artwork ? { artwork: entry.discovery.artwork } : {}),
+    };
   if (entry.date > today) return { date: entry.date, state: "locked" };
   if (!entry.discovery) return { date: entry.date, state: "unavailable" };
   return {

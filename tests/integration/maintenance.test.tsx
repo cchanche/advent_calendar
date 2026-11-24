@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { CalendarApp } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
@@ -61,7 +61,7 @@ test.each([
     await screen.findByRole("heading", { name: "Synthetic Selection 07" });
     fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
     fireEvent.click(screen.getByRole("link", { name: "December 3, 2026 · Available · catch up" }));
-    fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
+    fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
     await screen.findByRole("link", { name: "Listen" });
     mounted.unmount();
     const saved = browser.storage.getItem(key);
@@ -80,7 +80,7 @@ test.each([
         if (source === snapshots.edited)
           expect(screen.getByText("Synthetic replacement note.")).toBeTruthy();
       } else {
-        await screen.findByText("Opened · unavailable");
+        await within(await screen.findByRole("dialog")).findByText("Opened · unavailable");
         fireEvent.click(screen.getByRole("button", { name: "Try again" }));
         expect(mounted.reload).toHaveBeenCalledOnce();
         expect(window.location.hash).toBe("#day/2026-12-07");
@@ -119,7 +119,7 @@ test.each([false, true])(
       snapshots.restored,
     ]) {
       const mounted = start(source);
-      await screen.findByText(/Locked/);
+      await screen.findByText(/Locked · Opens/);
       expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
       expect(document.querySelector("[data-readable]")).toBeNull();
       mounted.unmount();
@@ -166,7 +166,7 @@ test("same-visit snapshot replacement preserves memory through failed storage an
         />
       </StrictMode>,
     );
-    await screen.findByText(expected);
+    await within(await screen.findByRole("dialog")).findByText(expected);
     expect(screen.queryByRole("button", { name: "Reveal discovery" })).toBeNull();
   }
   expect(browser.calls.writes).toHaveLength(1);
@@ -203,6 +203,7 @@ test("the visit keeps its build-pinned content until a new document loads the ed
   published = snapshots.edited;
   fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
   fireEvent.click(screen.getByRole("link", { name: "December 7, 2026 · Opened" }));
+  fireEvent.click(screen.getByRole("button", { name: "Open record" }));
   expect(screen.getByRole("heading", { name: "Synthetic Selection 07" })).toBeTruthy();
   expect(fetch).toHaveBeenCalledOnce();
   first.unmount();

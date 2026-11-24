@@ -1,5 +1,11 @@
 # Contract: Calendar Navigation and Visitor Experience
 
+**Record-box refinement:** [record-box-ui.md](../record-box-ui.md) supersedes the
+full-page detail presentation and always-visible catch-up/continuity paragraphs.
+First-tap inspection stays on the calendar; deliberate pickup opens a modal while
+retaining guarded date fragments, retry, browser history, and scroll return. The
+short schedule line remains on the calendar and longer explanations live in Help.
+
 **Interface**: Touch-first static web UI in Safari 15.8+ on iPhone SE, including the legacy WebKit shipped with the first-generation phone's iOS 15.8 line. This is the user's final browser-floor clarification and supersedes the earlier Safari 16.4+ answer. Record the actual OS and browser-engine versions in compatibility evidence.
 
 ## Navigation

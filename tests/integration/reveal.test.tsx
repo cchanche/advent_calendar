@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { CalendarApp, type CalendarAppProps } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
@@ -88,6 +88,7 @@ test("pending reveal disables repeats and only the complete committed view ackno
   expect(onOpened).toHaveBeenCalledExactlyOnceWith("synthetic-music-2026", "2026-12-10");
   fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
   fireEvent.click(screen.getByRole("link", { name: "December 10, 2026 · Opened" }));
+  fireEvent.click(screen.getByRole("button", { name: "Open record" }));
   expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
   expect(onOpened).toHaveBeenCalledOnce();
 });
@@ -178,7 +179,7 @@ test("retained visit openings stay marked unavailable after same-edition replace
       <CalendarApp {...props} loader={loader} />
     </StrictMode>,
   );
-  await screen.findByText("Opened · unavailable");
+  await within(await screen.findByRole("dialog")).findByText("Opened · unavailable");
   expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
   fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
   expect(
@@ -198,7 +199,7 @@ test.each(["activation", "rejected-result"])("rollback is guarded at %s", async 
     await act(async () => {
       pending.reject(new Error("Synthetic failure"));
     });
-  expect(screen.getByText(/Locked/)).toBeTruthy();
+  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   expect(onOpened).not.toHaveBeenCalled();
 });
@@ -220,7 +221,7 @@ test.each([false, true])(
       act(() => visibility.set("visible"));
       if (rollback) {
         expect(onOpened).not.toHaveBeenCalled();
-        expect(screen.getByText(/Locked/)).toBeTruthy();
+        expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
         expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
       } else {
         await screen.findByRole("link", { name: "Listen" });
@@ -260,7 +261,7 @@ test("fresh pre-paint guard rejects rollback even after candidate rendering", as
     },
   });
   fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
-  await screen.findByText(/Locked/);
+  await screen.findByText(/Locked · Opens/);
   expect(onOpened).not.toHaveBeenCalled();
   expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
 });
@@ -300,7 +301,7 @@ test("returning to a cancelled date requires another intentional reveal", async 
   await act(async () => {
     pending.resolve();
   });
-  expect(screen.getByRole("button", { name: "Reveal discovery" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Pick up record" })).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
   expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
 });
@@ -314,13 +315,13 @@ test("artwork failure and observable listening failure preserve successful reada
   });
   fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
   await screen.findByRole("link", { name: "Listen" });
-  const image = document.querySelector("img");
+  const image = screen.getByRole("dialog").querySelector("img");
   expect(image?.getAttribute("alt")).toBe("");
   expect(image?.getAttribute("width")).toBe("600");
   expect(image?.getAttribute("height")).toBe("600");
   if (!image) throw new Error("Missing synthetic artwork");
   fireEvent.error(image);
-  expect(document.querySelector("img")).toBeNull();
+  expect(screen.getByRole("dialog").querySelector("img")).toBeNull();
   fireEvent.click(screen.getByRole("link", { name: "Listen" }));
   expect(screen.getByText("Please try that again.")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();

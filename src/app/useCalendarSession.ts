@@ -44,7 +44,12 @@ interface SessionOptions {
 function createSession(options: SessionOptions, progress: Map<string, ReadonlySet<string>>) {
   const clock = createClock({ now: options.now });
   let view: SessionView = { kind: "loading" };
-  let snapshot: { view: SessionView; schedule?: CalendarSchedule; year?: number } = { view };
+  let snapshot: {
+    view: SessionView;
+    schedule?: CalendarSchedule;
+    year?: number;
+    calendar?: { name: string; year: number; doors: readonly DoorPresentation[] };
+  } = { view };
   let edition: CalendarEdition | undefined;
   let opened: ReadonlySet<string> = new Set();
   let progressStore: ReturnType<typeof createProgressStore> | undefined;
@@ -59,6 +64,9 @@ function createSession(options: SessionOptions, progress: Map<string, ReadonlySe
       view,
       schedule: edition ? deriveSchedule(edition, today, opened) : undefined,
       year: edition?.year,
+      calendar: edition
+        ? { name: edition.name, year: edition.year, doors: deriveDoors(edition, today, opened) }
+        : undefined,
     };
     for (const listener of listeners) listener();
   }
@@ -190,6 +198,7 @@ function createSession(options: SessionOptions, progress: Map<string, ReadonlySe
       };
     },
     load,
+    refresh,
     reveal(this: void) {
       if (!active || view.kind !== "preview" || !edition) return;
       const date = view.door.date;

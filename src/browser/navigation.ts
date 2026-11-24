@@ -51,7 +51,6 @@ export function createNavigation(options: { reload?: () => void } = {}) {
       }
       window.history.pushState(null, "", `#day/${date}`);
       notify();
-      window.scrollTo(0, 0);
     },
     toCalendar() {
       window.history.pushState(null, "", "#calendar");

@@ -1,10 +1,16 @@
 # Feature Specification: Daily Music Advent Calendar
 
+**UI refinement (2026-11-23/24):** The approved [record-box addendum](record-box-ui.md)
+governs sleeve inspection, deliberate pickup, modal discoveries, opened artwork, and
+moving the longer catch-up/continuity explanation into Help. It supersedes earlier
+full-page presentation and always-visible explanatory-copy requirements below.
+
 **Feature Branch**: Existing working branch retained; no branch-creation hook configured.
 
 **Created**: 2026-11-18
 
-**Status**: Draft
+**Status**: Calendar behavior and first record-box UI iteration implemented; release
+acceptance pending. This specification and its record-box addendum describe the baseline.
 
 **Input**: User description: "Build an app that presents a daily advent calendar unboxing experience. Every day, a user may reveal the day's content, and will have to wait until the next day to obtain further content. Content will focus on musical discoveries. I'd like users to discover a song (or similar), each with some trivia and/or custom notes from me."
 

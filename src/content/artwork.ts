@@ -1,5 +1,5 @@
 // Eager URL strings, not image bytes: Vite rewrites these for the deployment base.
-// The image is requested only when a readable view uses the URL as an image source.
+// Image requests start in a committed readable view or an already-opened sleeve.
 const artworkUrls = import.meta.glob<string>(
   "./artwork/**/*.{[pP][nN][gG],[jJ][pP][gG],[jJ][pP][eE][gG],[gG][iI][fF],[wW][eE][bB][pP],[aA][vV][iI][fF],[sS][vV][gG]}",
   { eager: true, query: "?url&no-inline", import: "default" },

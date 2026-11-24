@@ -1,12 +1,18 @@
 # Implementation Plan: Daily Music Advent Calendar
 
+The approved [record-box UI refinement](record-box-ui.md) supplies the implementation
+and verification plan for the 2026-11-23/24 presentation changes.
+
 **Branch**: `main` | **Date**: 2026-11-19 | **Spec**: [spec.md](spec.md)
 
 **Branch context**: Work directly on `main`, the single trunk. `001-music-advent-calendar` is the feature identifier returned as `BRANCH` by setup-plan, not the Git branch. Planning and implementation do not create a feature branch.
 
 **Input**: Feature specification from `specs/001-music-advent-calendar/spec.md`. User direction: reuse the existing technology stack and automation; prefer a simple edition JSON unless a better fit is demonstrated. This refinement resolves A1 (repeatable SC-005 measurements), I1 (current repository baseline), and I2 (exact Node selection in every shell), with owner-confirmed measurement choices. Approved product scope and constitution 2.0.0 are unchanged.
 
-**Status**: Phase 0 research and Phase 1 design complete. Application implementation and runtime/release verification are subsequent work.
+**Status**: Original planning complete; calendar behavior and the first record-box UI
+iteration are now implemented. Release verification remains incomplete. The original
+plan below records the foundation; the record-box addendum records iteration-one changes
+and their implementation evidence.
 
 ## Summary
 

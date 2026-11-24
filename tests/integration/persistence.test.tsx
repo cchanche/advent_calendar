@@ -54,7 +54,7 @@ function expectSilent() {
 
 async function open(day: number) {
   fireEvent.click(await screen.findByRole("link", { name: new RegExp(`December ${day}, 2026`) }));
-  fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
+  fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
   await screen.findByRole("link", { name: "Listen" });
   fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
   expect(screen.getByRole("link", { name: `December ${day}, 2026 · Opened` })).toBeTruthy();
@@ -85,6 +85,7 @@ test.each([
       expect(screen.getByRole("link", { name: "December 9, 2026 · Locked" })).toBeTruthy();
       for (const day of [3, 8, 1]) {
         fireEvent.click(screen.getByRole("link", { name: `December ${day}, 2026 · Opened` }));
+        fireEvent.click(screen.getByRole("button", { name: "Open record" }));
         expect(
           screen.getByRole("heading", {
             name: `Synthetic Selection ${String(day).padStart(2, "0")}`,
@@ -102,6 +103,9 @@ test.each([
     }
     expect(browser.calls.writes).toHaveLength(3);
   },
+  // Nine complete modal journeys across remounted visits exercise the larger record
+  // collection DOM; allow headroom when publication tests build in parallel.
+  15_000,
 );
 
 test("saves only the complete visible committed view, once through Strict Mode and repeated visits", async () => {
@@ -121,6 +125,7 @@ test("saves only the complete visible committed view, once through Strict Mode a
   expect(browser.calls.writes).toHaveLength(1);
   fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
   fireEvent.click(screen.getByRole("link", { name: "December 10, 2026 · Opened" }));
+  fireEvent.click(screen.getByRole("button", { name: "Open record" }));
   expect(browser.calls.writes).toHaveLength(1);
 });
 
@@ -135,6 +140,7 @@ test.each(["getter", "read", "write"] as const)(
     await open(3);
     clock.setLocal({ year: 2026, month: 11, day: 30 });
     fireEvent.click(screen.getByRole("link", { name: "December 10, 2026 · Opened" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open record" }));
     expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
     fireEvent.click(screen.getByRole("link", { name: "Listen" }));
     expect(screen.getByRole("link", { name: "Back to calendar" })).toBeTruthy();
@@ -212,6 +218,7 @@ test("progress observed before a new save updates the calendar and remains usabl
   await open(8);
   for (const day of [1, 3, 8, 24]) {
     fireEvent.click(screen.getByRole("link", { name: `December ${day}, 2026 · Opened` }));
+    fireEvent.click(screen.getByRole("button", { name: "Open record" }));
     expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
     expectSilent();
     fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
@@ -274,7 +281,7 @@ test("artwork failure preserves saved success independently of listening", async
   });
   fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
   await screen.findByRole("link", { name: "Listen" });
-  const image = document.querySelector("img");
+  const image = screen.getByRole("dialog").querySelector("img");
   if (!image) throw new Error("Missing synthetic image");
   fireEvent.error(image);
   expect(browser.calls.writes).toHaveLength(1);
