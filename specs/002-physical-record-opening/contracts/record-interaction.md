@@ -1,0 +1,188 @@
+# Contract: Physical Record Interaction
+
+**Status**: Phase 1 visitor/UI contract. Source authority is [feature 002](../spec.md),
+with inherited calendar behavior except for explicitly approved D1–D3 changes. All music
+types use the same construction; this is a gift metaphor, not a vinyl-release claim.
+
+## 1. Stable visitor states and actions
+
+| State                              | Visible content / labelled actions                                                               | Successful action result                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Collection                         | 24 chronological dividers, edition/year/schedule, Help; safe wrapping/covers and distinct labels | Tap inspects one sleeve only                                                                |
+| Inspected eligible                 | Modest lift in fixed slot; Pick up record and Put back                                           | Pickup extracts same object to held-wrapped or held-closed; Put back settles inspection     |
+| Inspected future never-unwrapped   | Restrained/lower wrapped response; opening date/midnight, return                                 | No pickup; no difference for supplied versus empty                                          |
+| Inspected unavailable              | Restrained/lower response; unavailable, applicable opened/unwrapped label, Try again, return     | Same-date retry; no pickup or artwork                                                       |
+| Held-wrapped                       | Christmas gift concealing cover/details; Unwrap gift, Put back                                   | Explicit unwrap prepares usable closed cover/fallback; return stays wrapped if U not earned |
+| Held-closed                        | Square current cover/fallback, Open sleeve, Put back                                             | Explicit eligible open starts left; return retains unwrapped state                          |
+| Held-closed before release, U only | Cover remains; Open sleeve disabled with opening date/midnight; Put back                         | Return usable; no first inside disclosure                                                   |
+| Inside left                        | Full title/creator/type; View right inside, Listen, Close sleeve, Put back                       | Switch to right, listen explicitly, close to cover, or return                               |
+| Inside right                       | All trivia/notes; View left inside, Listen, Close sleeve, Put back                               | Switch to left, listen explicitly, close to cover, or return                                |
+
+Held states persist indefinitely without input. Tests observe at least ten seconds; this
+is not a time limit. Unwrapping never opens automatically; left never advances automatically
+to right. Reopening after Close sleeve always starts left. Actions must remain reachable
+while scrolling, including on short landscape screens.
+
+One inspected sleeve at a time: tap another to settle the prior one, or tap selected/Put
+back to settle it. Inspection adds no route/progress and no full-cover-height row. Previously
+unwrapped supplied covers are permitted; never-unwrapped covers/details are not.
+
+## 2. Permission and disclosure
+
+Use the full [capability matrix](../data-model.md#3-derived-capabilities-and-presentation),
+not a single status-string check. Recheck current content/date/progress before pickup,
+first unwrap, first opening, and their committed acknowledgements. Current visibility and
+candidate currency also matter.
+
+- Wrapped browsing, inspection and pickup show stable edition/date Christmas paper only.
+  They must not resolve/mount/request authored artwork, expose separate discovery details,
+  open listening destinations or create either milestone.
+- Active eligible explicit unwrap intent permits the first cover/fallback presentation.
+  Separate title/creator/type/trivia/note/listening details wait for Open sleeve. Text printed
+  on a cover becomes visible with that intentionally disclosed cover.
+- Retained U permits supplied current artwork/cover and pickup after rollback; it does not
+  authorize first inside reading before release. Retained O permits full supplied access.
+- Unavailable content suppresses artwork/pickup while retaining U/O and applicable markings.
+  Never-unwrapped future empty and populated entries remain indistinguishable.
+- A date address grants no new reveal intent. [Navigation rules](navigation.md) define safe
+  restored poses, including direct current readable access for retained opened dates.
+
+Future bundled content remains inspectable; these are ordinary-use experience rules,
+not an access-control or secrecy claim.
+
+## 3. Physical identity and construction
+
+All slots share a coherent plane/scale with overlap, dated dividers and recognizable box
+floor/sides/front lip. Native vertical browsing has subtle visible-sleeve motion and settles;
+locked/unavailable response is restrained. Neighbors remain fixed through inspection/pickup.
+
+Pickup starts at the actual on-screen proportions/orientation/position, moves toward the
+visitor and settles frontal. Source slot remains a gap with divider/context, not a second
+visible record. Held silhouette is the wrapped gift or free-standing jacket; utility controls
+are outside paper/artwork rather than a surrounding framed title-bar card.
+
+The jacket has a square frontal cover, visible cardboard thickness/spine/edges, matte
+paper surfaces, coherent lighting/contact/cast shadows, and an inner face on the hinged
+front leaf. Christmas paper visibly encloses the same object and is removed without
+replacing it. Artwork follows the surface without distortion. Open sleeve turns the front
+cover left around its spine, hiding outward artwork and showing connected content-bearing
+inside panels. The normal-motion brief spread cue then centers left. Panel switching moves
+the view across that open jacket, without closing it or turning another leaf.
+
+Close sleeve folds to the same held cover. Put back gathers open leaves and returns the
+same object to its current slot, preserving wrapping/progress. Lost geometry uses a short
+coherent settle/fade and selected-divider restoration. No duplicates, unexplained teleports,
+wrong-slot returns, spontaneous rewrapping or neighboring-slot rearrangement are acceptable.
+
+Exact textures, lighting, easing and durations are proposed visual details to review live.
+They are not hardcoded authorization or timing requirements. One common construction and
+fallback serves song, album, live-performance and custom-labelled other selections.
+
+## 4. Two-panel content and complete presentation
+
+Allocate existing authored fields without adding authoring requirements:
+
+- **Left inside:** complete title, credited creator, authored type label.
+- **Right inside:** every trivia item and complete note under separate headings when supplied.
+- **Either panel:** date/panel context, a persistent labelled route to the other panel,
+  Listen, Close sleeve and Put back. Panel switching is an explicit ≥44 × 44 touch action,
+  never dependent on seeing the opening cue, dragging, swiping or a physical keyboard.
+
+Each panel uses normal vertical scrolling; text must not shrink to fit a physical square.
+Long/unbroken titles, credits and prose wrap fully. Both panels contain discovery content
+for valid note-only/trivia-only discoveries. The selected panel is a reading position,
+not another discovery or an additional saved milestone.
+
+Before a first opening can establish O, the left is successfully committed/readable and
+all right content has successfully prepared/rendered and is reachable through its working
+action without another fallible loading step. An intentionally inactive right panel may
+be concealed as a whole; missing text, render failure, pending content or hidden descendants
+cannot masquerade as complete readiness. Both panels share the current discovery snapshot
+and render-error boundary. A data-only ready flag, brief preview or motion event is insufficient.
+
+Use an injectable renderer/readiness seam to exercise failure/incomplete-content cases.
+Real-browser checks must verify actual visibility/layout; DOM tests cannot certify painted
+readability. Missing, obscured or illegibly scaled initial left text is not success.
+
+## 5. Progress acknowledgements
+
+The session accepts a new U only from a current explicit eligible unwrap candidate whose
+closed jacket with cover/fallback and actions is successfully presented. It accepts a new
+O only from a current explicit eligible open candidate meeting both-panel readiness above.
+
+Artwork loading, paper removal/fold completion, right visitation, scrolling every passage
+and reading completion are irrelevant to these boundaries. Return alone saves nothing.
+Repeated actions and Strict Mode replay must create no duplicate event. Failed/stale work
+before a boundary creates no milestone; later failure retains already earned milestones.
+See [storage contract](record-progress.md) for silent persistence, legacy import and retention.
+
+## 6. Loading, empty, disabled and failed states
+
+| Condition                                         | Required response / recovery                                                                                                      |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Calendar loading                                  | Experience-focused loading feedback                                                                                               |
+| Calendar load failure                             | Calendar unavailable and Try again                                                                                                |
+| Unknown/invalid date                              | Brief unavailable feedback and Back to calendar only                                                                              |
+| Future never-unwrapped date                       | Wrapped locked feedback with opening date/midnight; no pickup/content-presence leak                                               |
+| Unwrapped-only rollback                           | Keep supplied cover/pickup; disabled first Open sleeve and opening-date/midnight label                                            |
+| Known applicable unavailable discovery            | Unavailable, Try again and return; no art/pickup; preserve earned markings                                                        |
+| Unwrap/open preparing                             | Clear loading state; suppress duplicate initiating action; keep Put back reachable                                                |
+| Either-panel incomplete/failed preparation/render | No new O; loading or brief unavailable/retry feedback as applicable; Close/Put back or Back to calendar remain usable; preserve U |
+| Unwrap failed before closed success               | No new U/O; safe wrapped/unavailable state with applicable retry/return                                                           |
+| Optional artwork absent/delayed/failed            | Generic unwrapped cover fallback with reserved shape; no content/action/progress wait                                             |
+| Storage read/write unavailable                    | Silent best-effort fallback; successful visit-local milestones retained                                                           |
+| Listening action failure visible to app           | Brief retry feedback; keep current readable content and return usable                                                             |
+| Decorative animation failure/cancellation         | Settle to current authorized semantic pose; actions remain usable                                                                 |
+
+If eligibility disappears before successful unwrapping, cancel new disclosure and settle
+the wrapped gift safely with locked feedback. After successful U but before O, retain
+the cover and disable first Open sleeve until release. Existing O retains supplied reading.
+Content loss retains history but prevents new artwork/detail disclosure and never substitutes
+another record. Retry behavior follows the navigation contract and fresh permissions.
+
+## 7. Motion, responsiveness and interruptions
+
+Normal motion differentiates in-box lift, extraction, paper removal, spine fold/spread cue,
+left/right movement and reverse return, with departure/travel/deceleration/settle. Decoration
+must coexist with immediately readable content and usable actions. Input may supersede or
+settle the decorative movement immediately; required text/actions cannot wait for its end.
+
+Reduced motion preserves all stable states, explicit unwrap/open actions, left-first reading,
+persistent right discovery and return destination through instant placement or restrained
+fades. Mid-journey preference changes settle coherently. No animation promise/callback can
+grant permission, save progress, reopen a date or strand the scene.
+
+Close works from either panel and during panel travel/opening. Put back works throughout
+handling, including pending operations and motion. Rapid repeated actions settle on one
+usable destination. Back/Forward, hidden/resume and rotation cancel stale motion/work as
+specified in [navigation.md](navigation.md); a continuing readable jacket keeps its selected
+panel and usable scrolling position. Return remeasures current geometry.
+
+## 8. Artwork and external listening
+
+Separate cover permission from image readiness. After permission, reuse local artwork,
+reserved square shape and intrinsic dimensions. `contain`/complementary borders preserve
+meaningful non-square artwork edges. Failed image URLs use a stable generic fallback;
+new current artwork can be retried on a later loaded snapshot. A fallback is not rewrapping.
+Deferring permitted offscreen collection artwork improves performance; it never substitutes
+for gating unauthorized image URLs.
+
+Listen is the existing explicit external link and remains available on either readable
+panel. No autoplay, music-service preconnect/prefetch/player or service request results from
+calendar entry, pickup, unwrap, open or switching. External service failure/login/region
+restrictions do not prevent reading the calendar. Production destination confirmation
+remains the owner's inherited publication responsibility.
+
+## 9. Acceptance requirements
+
+Required touch viewports: 320 × 568, 375 × 667, 568 × 320 and 667 × 375 CSS pixels,
+including 375 × 667 at 2× density. Check visible Safari controls, long text, ordinary vertical
+scrolling, rotation, ≥44 × 44 targets even during movement, and console warnings. Keep
+controls unscaled outside moving cover surfaces and reachable on short landscape screens.
+
+Live owner review must approve SC-006's five physical qualities before broad integration.
+Release requires the intended iPhone and Safari 15.8+ floor verification, recording actual
+generation/viewport/iOS/Safari-WebKit versions. The [quickstart](../quickstart.md) defines
+behavioral scenarios, normal-speed recordings and SC-004 timing: calendar ≤2.5 s median,
+≥19/20 opening and ≥19/20 each-direction switching within 1 s, and applicable first-use
+journey ≤30 s. Constitutional JavaScript/Lighthouse/long-task budgets remain additional gates.

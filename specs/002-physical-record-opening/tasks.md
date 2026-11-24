@@ -1,0 +1,312 @@
+---
+description: "Executable, story-organized implementation tasks for Physical Record Opening"
+---
+
+# Tasks: Physical Record Opening
+
+**Input**: Design documents in `specs/002-physical-record-opening/`.
+
+**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [record-interaction contract](contracts/record-interaction.md), [record-progress contract](contracts/record-progress.md), [navigation contract](contracts/navigation.md), and [quickstart.md](quickstart.md).
+
+**Authority**: [Constitution 2.0.0](../../.specify/memory/constitution.md) and the clarified specification govern acceptance. Preserve inherited calendar behavior except for the explicit 002 changes. Work on `main` in the existing frontend project.
+
+**Tests**: Behavioral test tasks are required by spec QR-004 and constitution II. Use the existing Vite+ runner, Testing Library, synthetic content, injected clocks/storage/renderers, controlled promises and lifecycle events. Write or update each behavioral test before its corresponding implementation and establish the relevant failing assertion. Materials and painted readability require recorded live/browser evidence; animation-end events and DOM-only checks do not establish either milestone.
+
+**Organization**: Setup and shared foundations precede one phase per user story. US1 and US2 are both P1; US3 is P2. US1 contains the limited live demonstration and mandatory owner-review gate before broad integration. All checkboxes describe future implementation or verification, not completed work.
+
+**Rendering follow-up:** [Realism research](design/realism-research.md) reopens the
+CSS-only approach for evaluation after owner feedback. At T001, reconcile any
+selected renderer with the baseline plan and update affected scene/material/motion
+tasks before implementation. This list does not pre-approve WebGL, a new dependency
+or an exception to the existing performance and device requirements.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- `[P]` identifies work that can share an execution wave with another task using different files once the stated prerequisites are complete. It does not bypass phase dependencies or the owner-review gate.
+- `[US1]`, `[US2]` and `[US3]` map to the specification's stories. Setup, foundation and final-phase tasks have no story label.
+- File paths are relative to the repository root. New modules follow the source-owned boundaries in the plan; existing modules and tests are extended in place.
+- Field citations point to canonical definitions in `data-model.md`. Their constraints apply without duplicating or changing the authored schema.
+
+## Phase 1: Setup (Shared Infrastructure)
+
+**Purpose**: Prepare the existing toolchain, baseline and synthetic validation inputs.
+
+- [ ] T001 Recheck the current specification, selected visual handoff if present, and constitution gates; select and verify `.nvmrc` in every project-command shell, use `vp pm ci` only when a clean install is needed, and create `specs/002-physical-record-opening/implementation-evidence.md` with revision, toolchain, acceptance mapping, owner-review and release-evidence sections per `specs/002-physical-record-opening/quickstart.md`.
+- [ ] T002 Establish the pre-change production baseline using the README's Vite+ checks and `specs/002-physical-record-opening/quickstart.md` production-budget procedure; record eager gzip JavaScript, separate CSS/JSON/artwork measurements, three cold mobile Lighthouse results and representative interaction traces in `specs/002-physical-record-opening/implementation-evidence.md`, including explicit blockers for unavailable measurement tooling; ask the owner to start any needed visible server.
+- [ ] T003 [P] Add reusable synthetic wrapped/unwrapped/opened, empty, note-only, trivia-only, long/unbroken-text, all-type and artwork-failure cases in `tests/fixtures/record-opening.ts`, reusing `tests/fixtures/editions.ts` and controlled browser adapters from `tests/fixtures/browser.ts`; add controllable panel-readiness and animation doubles in `tests/fixtures/record-opening-browser.ts` without changing the frozen performance fixture or authored edition.
+
+**Checkpoint**: The baseline evidence has outcomes or named blockers, and fixtures support deterministic implementation. No production-content approval is inferred from synthetic data.
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Establish shared progress, permission and semantic-state contracts before story implementation.
+
+### Shared behavior tests
+
+- [ ] T004 [P] Extend `tests/unit/progress.test.ts` for the v2 envelope and v1 normalization in `specs/002-physical-record-opening/contracts/record-progress.md`: independent malformed-array salvage, exact known dates, wrong versions/editions, duplicates, sorted serialization, monotonic union, opened-implies-unwrapped and retention despite rollback/content loss.
+- [ ] T005 [P] Extend `tests/integration/progress-store.test.ts` for independent v1/v2 reads, getter/read/parse/write failures, read-only restore, intact legacy storage, memory-first success, merge-before-write, one canonical v2 write per new milestone, idempotence and edition isolation under `specs/002-physical-record-opening/contracts/record-progress.md`.
+- [ ] T006 [P] Extend `tests/unit/calendar.test.ts` with the full supplied/released/unwrapped/opened capability matrix from `specs/002-physical-record-opening/data-model.md` section 3 and `research.md` R2; assert independent cover/pickup/unwrap/open permissions, indistinguishable future wrapped supplied/empty states and opened-only counts.
+- [ ] T007 [P] Add pure transition and candidate-authorization tests in `tests/unit/record-handling.test.ts` for `specs/002-physical-record-opening/data-model.md` sections 4–5: explicit intents, legal poses, left-first opening, fresh snapshot/date/stage/generation checks, immediate invalidation, same-date reentry, hidden-page rejection and idempotent acknowledgements independent of motion.
+
+### Shared implementation
+
+- [ ] T008 Implement two-set progress parsing, normalization, union and canonical v2 serialization in `src/domain/progress.ts`, including independent v1 recovery according to `specs/002-physical-record-opening/contracts/record-progress.md`; implement the canonical fields [data-model.md — `RecordProgress.editionId`, `RecordProgress.unwrapped`, `RecordProgress.opened`](data-model.md#2-recordprogress--retained-history).
+- [ ] T009 Extend `src/browser/progress-store.ts` to restore and commit through the new progress domain, independently salvage both storage versions, retain visit memory before best-effort persistence, merge current stored history before new writes, preserve the v1 key and suppress duplicate events/writes; implement the canonical fields [data-model.md — `RecordProgress.editionId`, `RecordProgress.unwrapped`, `RecordProgress.opened`](data-model.md#2-recordprogress--retained-history) under the complete storage contract.
+- [ ] T010 Implement independent capabilities and wrapping/opened/availability presentation in `src/domain/calendar.ts` using `specs/002-physical-record-opening/data-model.md` section 3 and `research.md` R2; consume the canonical fields [data-model.md — `DailyEntry.date`, `DailyEntry.discovery`](data-model.md#dailyentry--datedslot) and [data-model.md — `RecordProgress.unwrapped`, `RecordProgress.opened`](data-model.md#2-recordprogress--retained-history) while preserving inherited schedule and catch-up rules.
+- [ ] T011 Add the pure semantic reducer and transient candidate guards in `src/app/record-handling.ts` per `specs/002-physical-record-opening/data-model.md` sections 4–5, importing the validated authored types from `src/domain/edition.ts`; bind the canonical fields [data-model.md — `CalendarEdition.schemaVersion`, `CalendarEdition.id`, `CalendarEdition.name`, `CalendarEdition.year`, `CalendarEdition.doors`](data-model.md#calendaredition), [data-model.md — `DailyEntry.date`, `DailyEntry.discovery`](data-model.md#dailyentry--datedslot), and [data-model.md — `PresentationCandidate.editionId`, `PresentationCandidate.date`, `PresentationCandidate.operation`](data-model.md#5-presentationcandidate--transient-authorization). Include the section-5 snapshot identity, monotonic generation and expected-stage requirements, with separate motion revision ownership and no serialization of transient intent.
+
+**Checkpoint**: T004–T007 pass against T008–T011. Shared authorization and progress are testable without layout. Story work can begin; broad application integration still waits for T021.
+
+---
+
+## Phase 3: User Story 1 — Hold, Open, and Return One Physical Record (Priority: P1) — MVP
+
+**Goal**: Deliver one continuously handled gift with deliberate pickup, unwrap, held-closed pause, left-first opening, panel switching, close and same-slot return, with separately acknowledged progress.
+
+**Independent Test**: From a scrolled collection, complete inspect → pickup → held wrapped → unwrap → held closed → open left → right → left → close → put back. Observe each held state for at least ten seconds without automatic advancement. Unwrap and return without opening, then reload: retain the cover but no opened marking. Open with all right content ready, close without visiting right and retain opened progress. Repeat with incomplete/throwing right content and verify no new opening. Repeat an already unwrapped pickup. Normal-speed recordings must show one object and the correct slot throughout.
+
+### Tests for User Story 1
+
+- [ ] T012 [P] [US1] Add the interaction-contract journey in `tests/integration/physical-record.test.tsx`: single inspection, unchanged neighbors, explicit held stages with fake-time pauses, no wrapped image resolution/details/listening contact, two distinct success boundaries, both switch directions, left-first reopening, correct return and no repeat events under Strict Mode; map assertions to `specs/002-physical-record-opening/contracts/record-interaction.md`.
+- [ ] T013 [P] [US1] Add readiness/progress-boundary integration tests in `tests/integration/record-readiness.test.tsx` using the controlled renderer seam: usable closed-cover fallback, complete readable left and prepared/reachable right, unvisited-right success, omitted/hidden/pending/throwing content on either panel, cancellation before and after each acknowledgement, stale completions and retained U after failed opening; assert neither image nor animation completion is required.
+
+### Implementation for User Story 1 — Limited Demonstration
+
+- [ ] T014 [P] [US1] Build the shared source-owned jacket in `src/components/RecordJacket.tsx` using the `RecordJacket` construction in `specs/002-physical-record-opening/data-model.md` section 7: deterministic edition/date Christmas paper, cover, outer/inner front-leaf faces, spine/thickness and connected right/back inside; use one construction across every selection type and keep controls outside the object surfaces.
+- [ ] T015 [P] [US1] Build the complete two-panel projection and labelled shared actions in `src/components/RecordInside.tsx` according to `InsideProjection` and readiness in `specs/002-physical-record-opening/data-model.md` section 6; consume the canonical fields [data-model.md — `MusicalDiscovery.title`, `MusicalDiscovery.creator`, `MusicalDiscovery.type`, `MusicalDiscovery.typeLabel`, `MusicalDiscovery.trivia`, `MusicalDiscovery.note`, `MusicalDiscovery.listeningUrl`](data-model.md#musicaldiscovery), preserving complete text, authored order, distinct headings, left-first selection and explicit external listening.
+- [ ] T016 [P] [US1] Adapt `src/components/RecordCover.tsx` to accept only authorized supplied artwork inputs before URL resolution/mounting, use deterministic generic fallback distinct from wrapping, and retain shape/proportions through absent/delayed/failed images; consume the canonical field [data-model.md — `MusicalDiscovery.artwork`, including `MusicalDiscovery.artwork.file`, `MusicalDiscovery.artwork.width` and `MusicalDiscovery.artwork.height`](data-model.md#musicaldiscovery) and permission rules in `specs/002-physical-record-opening/contracts/record-interaction.md` section 8.
+- [ ] T017 [US1] Implement the shared box, paper/cardboard materials, free-standing silhouette, hinge faces, readable panel layouts and unscaled touch controls in `src/styles/calendar.css` for T014–T016; provide ordinary vertical reading, persistent opposite-panel actions and the target portrait/landscape compositions under `specs/002-physical-record-opening/contracts/record-interaction.md`, keeping visual tuning subject to T021.
+- [ ] T018 [US1] Implement the bounded scene-motion adapter in `src/browser/useRecordSceneMotion.ts` using the `SceneGeometry` and motion ownership in `specs/002-physical-record-opening/data-model.md` section 7: capture source bounds/tilt/origin/perspective before scroll locking, separate travel/tilt/hinge transforms, cancellable basic WAAPI handles, current-slot return measurement and coherent missing-geometry settle; motion follows semantics and never grants permission or acknowledges progress.
+- [ ] T019 [US1] Compose `src/components/RecordScene.tsx` from the reducer, jacket, inside and motion boundaries for one visible object, controlled held/open/panel poses, atomic slot/scene ownership, immediate usable content/actions, book-like outward-cover hiding and brief two-panel cue; expose a controlled synthetic-demonstration seam before connecting application storage/routing.
+- [ ] T020 [US1] Add a limited dev-only live demonstration in `tools/record-scene-preview/index.html` and `tools/record-scene-preview/main.tsx`, reusing `tests/fixtures/record-opening.ts` and the real scene components to show a scrolled fixed-slot collection, each stable/moving state, all types and long content. Keep it outside the production entry graph and include it in the existing `tsconfig.json` checks as needed; use `tools/penpot/README.md` for any canvas exploration/handoff, and ask the owner to run the visible server.
+- [ ] T021 [US1] Obtain and record the live owner review required by QR-005/SC-006 in `specs/002-physical-record-opening/implementation-evidence.md`: reviewed revision, all four viewports and the 2× target, normal-speed recordings, all supported types/custom label, five physical qualities, held pauses and immediately usable text/actions. Revise T014–T020 until the owner explicitly approves; this task blocks T022–T027 and all subsequent broad UI integration.
+
+### Implementation for User Story 1 — Approved Integration
+
+- [ ] T022 [US1] Connect explicit pickup/unwrap/open/close/panel/return commands in `src/app/useCalendarSession.ts` to the semantic reducer and two-set store after T021; recheck live permission and candidate currency before disclosure and each commit, synchronously revoke cancelled work, suppress hidden acknowledgements and keep already-earned milestones independent of current pose or decorative motion.
+- [ ] T023 [US1] Implement candidate-bound closed-presentation and complete-inside acknowledgements in `src/app/ReadableDiscovery.tsx`, covering both panels with `src/app/DiscoveryBoundary.tsx`; establish success from committed usable presentation, reject incomplete/hidden required descendants and render failures, expose the renderer/readiness seam for T013, and preserve applicable loading/retry/close/return actions without image or animation waits.
+- [ ] T024 [US1] Connect deliberate pickup and return to the date-only adapter in `src/browser/navigation.ts` and `src/app/useCalendarSession.ts` under `specs/002-physical-record-opening/contracts/navigation.md`: inspection does not navigate, live pickup carries only transient held intent, same-date pickup adds no entry, internal handling adds no history, and cold wrapped/unwrapped routes cannot manufacture reveal intent.
+- [ ] T025 [US1] Integrate fixed dated footprints, modest single-sleeve inspection, shared wrapping/covers and the active source gap in `src/components/Calendar.tsx` and `src/components/CalendarDoor.tsx`; preserve the `DatedSlot` identity/divider/wrapping seed rules and canonical fields [data-model.md — `DailyEntry.date`, `DailyEntry.discovery`](data-model.md#dailyentry--datedslot), with no neighboring expansion and no progress or navigation from inspection.
+- [ ] T026 [US1] Integrate the approved persistent scene and acknowledgement boundaries in `src/app/CalendarApp.tsx`, replacing pickup-immediately-reveals composition from `src/components/DiscoveryPreview.tsx` and `src/components/DiscoveryView.tsx`; keep the collection mounted, transfer rendering ownership in one paint, use one scroll-lock/return owner, and coordinate `src/browser/useRecordMotion.ts` and `src/components/CalendarModal.tsx` so collection motion pauses during handling and Help still works.
+- [ ] T027 [US1] Run the US1 targeted Vite+ tests and independent touch journey from `specs/002-physical-record-opening/quickstart.md`; record milestone counts, reload outcomes, failed-right cases, normal-speed continuity and usable presentation before motion completion in `specs/002-physical-record-opening/implementation-evidence.md`, resolving failures in the affected US1 modules before accepting the MVP checkpoint.
+
+**Checkpoint**: US1 works end to end with the owner-approved physical construction. The MVP is ready for an implementation demo; release still requires both remaining stories and applicable final gates.
+
+---
+
+## Phase 4: User Story 2 — Inspect Without Losing the Surprise (Priority: P1)
+
+**Goal**: Preserve anticipation with correct independent wrapping, cover, opened, availability and action states under current local dates and changing content.
+
+**Independent Test**: Inspect wrapped-eligible, U-only, opened-supplied, future-populated, future-empty, released-empty and opened-empty dates using controlled clocks/progress. Compare labels/actions and prove no new milestones or unauthorized artwork. Roll back a supplied U-only date: cover/pickup remain, first opening stays disabled with its date/midnight label. Cross midnight and resume to verify timely fresh permissions. This test does not require a successful new opening.
+
+### Tests for User Story 2
+
+- [ ] T028 [P] [US2] Extend `tests/integration/calendar.test.tsx` with the US2 browsing/inspection matrix and `specs/002-physical-record-opening/contracts/record-interaction.md` feedback states: settle/change inspection, indistinguishable future supplied/empty entries, wrapped versus generic-unwrapped unavailable states, retained opened labels, rollback U-only cover/pickup with locked first open, and opened-only counts.
+- [ ] T029 [P] [US2] Extend `tests/integration/lifecycle.test.tsx` with controlled midnight, November/December boundaries, December 25/later years, time-zone changes, rollback between action and acknowledgement and visible resume; verify the existing polling meets the visible-update limit, all revealing actions recheck immediately and arbitrary-order catch-up never expires.
+
+### Implementation for User Story 2
+
+- [ ] T030 [P] [US2] Apply the independent capability matrix to labels, restrained locked/unavailable inspection, wrapping/retained covers, disabled first-open feedback and opened-only summary wording in `src/components/CalendarDoor.tsx`, `src/components/Calendar.tsx` and `src/components/ScheduleMessage.tsx`, following `specs/002-physical-record-opening/contracts/record-interaction.md` sections 1–2 and 6 without leaking future content presence.
+- [ ] T031 [P] [US2] Integrate fresh date/capability refresh in `src/browser/clock.ts` and `src/app/useCalendarSession.ts`, preserving the existing 30-second visible polling and immediate focus/pageshow/resume refresh; implement safe pre-U rollback return, post-U locked held-cover behavior, retained-O reading and content-loss cancellation using `specs/002-physical-record-opening/data-model.md` section 4 transitions.
+- [ ] T032 [US2] Wire distinct calendar-load failure, invalid-date return-only, known-unavailable retry/return and pending/failed-operation feedback in `src/app/CalendarApp.tsx`, `src/components/RecordScene.tsx` and `src/browser/navigation.ts`; retain the build-pinned initial retry and same-date document-reload retry in `specs/002-physical-record-opening/contracts/navigation.md`, with no substituted discovery and no storage warnings.
+- [ ] T033 [US2] Run the US2 unit/integration checks and controlled inspection-only acceptance matrix in `specs/002-physical-record-opening/quickstart.md`; record date, state, image-permission, label/count, retry and milestone outcomes in `specs/002-physical-record-opening/implementation-evidence.md` and resolve deviations before completing the story.
+
+**Checkpoint**: Every US2 state can be verified by inspection without earning a new milestone. The P1 increment now includes both physical handling and date/surprise behavior.
+
+---
+
+## Phase 5: User Story 3 — Revisit and Read Through Interruptions (Priority: P2)
+
+**Goal**: Keep current content, full reading, listening and same-date return usable through restored history, content changes, artwork failures, navigation, lifecycle changes and reduced motion.
+
+**Independent Test**: Seed legacy opened, v2 opened and v2 U-only history; load long synthetic content with every type and missing/non-square artwork. Revisit through live pickup and cold/history links, read both panels, listen explicitly and return. Edit/delete/restore the same dated content in a newly loaded snapshot. Repeat with rapid input, rotation, background/resume and reduced motion: retain earned history and selected reading panel where applicable, reject stale work and restore the correct divider.
+
+### Tests for User Story 3
+
+- [ ] T034 [P] [US3] Extend `tests/integration/persistence.test.tsx` for legacy/v2 restored journeys, U-only reload without opened marking or repeat unwrap, opened direct reading, silent getter/read/write failures, memory-only success and edition isolation; assert restored history emits no new visitor milestones under `specs/002-physical-record-opening/contracts/record-progress.md`.
+- [ ] T035 [P] [US3] Extend `tests/integration/maintenance.test.tsx` for same-edition/date edited, deleted and restored loaded snapshots, including rollback and changed artwork; verify current content, both retained milestones, unavailable fallback without image/pickup, same-date deployment retry and no substitution under `specs/002-physical-record-opening/contracts/navigation.md`.
+- [ ] T036 [P] [US3] Add navigation-contract coverage in `tests/integration/record-navigation.test.tsx` for cold/reloaded wrapped/U-only/opened dates, malformed/unknown dates, live opened pickup versus restored direct-left reading, same-date pickup, deduplicated hash/popstate, rapid Back/Forward and late completions after same-date reentry.
+- [ ] T037 [P] [US3] Add interruption coverage in `tests/integration/record-interruptions.test.tsx` using controlled promises/events: repeated initiating/panel actions, close/return during each preparation or motion, unmount/replacement, hidden acknowledgement rejection, visible refresh, selected-panel preservation, reduced-motion changes and missing/rejected animation APIs; assert usable state, no duplicate milestones or unhandled animation rejections, and immediate exit.
+- [ ] T038 [P] [US3] Add content/artwork/listening coverage in `tests/integration/record-reading.test.tsx` for every supported type/custom label, note-only/trivia-only/both, complete long/unbroken text, missing/delayed/failed/non-square artwork and explicit Listen on either panel; assert current full content/actions and no music-service contact from any handling action, keeping painted-layout claims for browser checks.
+
+### Implementation for User Story 3
+
+- [ ] T039 [US3] Integrate restored progress and changed build-pinned snapshots in `src/app/useCalendarSession.ts` and the existing `src/browser/edition-loader.ts` boundary, invalidating old candidates while preserving known-date U/O, recovering legacy history without new events and applying safe current-content/unavailable presentations; retain the canonical fields [data-model.md — `RecordProgress.editionId`, `RecordProgress.unwrapped`, `RecordProgress.opened`](data-model.md#2-recordprogress--retained-history) through the existing store.
+- [ ] T040 [US3] Complete cold/history/reload resolution and notification deduplication in `src/browser/navigation.ts` and `src/app/useCalendarSession.ts` using the entire restored-route table in `specs/002-physical-record-opening/contracts/navigation.md`; restore retained-opened dates to complete left reading without new events, keep live pickup held closed, invalidate departed generations synchronously and locate the correct divider for cold-entry return.
+- [ ] T041 [US3] Complete semantic lifecycle and replacement handling in `src/app/useCalendarSession.ts` and `src/app/CalendarApp.tsx`: reject stale same-date callbacks, suspend hidden acknowledgements, refresh before continuing on visibility/pageshow/focus, preserve the selected readable panel when still authorized, and keep close/return usable during repeated actions and pending work as required by `specs/002-physical-record-opening/contracts/navigation.md`.
+- [ ] T042 [US3] Complete viewport, lifecycle and motion-preference recovery in `src/browser/useRecordSceneMotion.ts` and `src/components/RecordScene.tsx`: rebase/settle from current visual viewport and source geometry, handle missing APIs and rejected/cancelled animation promises, support reduced motion from every pose, preserve current reading selection and coherently locate the divider when continuous return is impossible; release temporary layers/handles without letting cleanup overwrite a newer scene.
+- [ ] T043 [US3] Implement visit-local per-panel reading offsets, fresh-open reset, resize clamping and short-landscape/Safari-controls-safe reading in `src/components/RecordInside.tsx` and `src/styles/calendar.css` per `specs/002-physical-record-opening/data-model.md` section 6; keep every passage vertically reachable, the opposite panel discoverable and shared controls unscaled/reachable throughout interrupted motion.
+- [ ] T044 [US3] Complete artwork/listening recovery in `src/components/RecordCover.tsx` and `src/components/RecordInside.tsx`: refresh permitted artwork after a new loaded snapshot, defer offscreen collection image bytes, retain shape/fallback and usable text independently of image readiness, and preserve reading/return if a listening failure is observable; maintain explicit external-link behavior from either panel under `specs/002-physical-record-opening/contracts/record-interaction.md` section 8.
+- [ ] T045 [US3] Run the US3 targeted suites and independent interruption/revisit journey from `specs/002-physical-record-opening/quickstart.md`, including all types, both panel directions and reduced motion; record continuity, current-content, restored-progress, listening and selected-panel outcomes in `specs/002-physical-record-opening/implementation-evidence.md` and resolve failures in their responsible modules.
+
+**Checkpoint**: All three stories are functionally complete and independently verifiable with synthetic state. Final release evidence remains separate from passing automated tests.
+
+---
+
+## Phase 6: Polish & Cross-Cutting Concerns
+
+**Purpose**: Complete regression alignment, documentation, production and physical-device verification, performance measurements and inherited publication gates.
+
+- [ ] T046 Remove superseded discovery-presentation branches from `src/app/CalendarApp.tsx`, `src/components/DiscoveryPreview.tsx`, `src/components/DiscoveryView.tsx` and `src/styles/calendar.css` after checking remaining references and existing local edits; preserve shared Help/control behavior, keep the preview outside production, and update `tests/integration/record-box.test.tsx` and `tests/integration/reveal.test.tsx` assertions only where 002 explicitly supersedes iteration one.
+- [ ] T047 [P] Update `readme.md` and `specs/002-physical-record-opening/quickstart.md` with implemented module/preview usage, two-milestone migration, action/navigation behavior, verification commands and current evidence links; distinguish implemented behavior from pending review/release results and retain existing authoring/deployment responsibilities.
+- [ ] T048 Run `vp fmt --check`, `vp check`, `vp test run` and `vp build` after selecting `.nvmrc` in that shell; retain inherited edition-validation/publication, loading, schedule, storage, retry and maintenance coverage, resolve failures without skipping required checks, and record exact revision/toolchain/results in `specs/002-physical-record-opening/implementation-evidence.md`.
+- [ ] T049 Verify the complete production artifact at root and trailing-slash subdirectory URLs using `specs/002-physical-record-opening/quickstart.md`: critical journey, fragment reload/Back/Forward, build-pinned JSON/artwork resolution, changed-deployment retry, tab/full-browser closure restoration, unavailable/invalid states and network absence of wrapped artwork/music-service requests; record scenario outcomes and console warnings in `specs/002-physical-record-opening/implementation-evidence.md` using owner-run preview or existing static hosting.
+- [ ] T050 Record production touch/readability and normal-speed continuity at 320 × 568, 375 × 667, 568 × 320 and 667 × 375 CSS pixels, including 375 × 667 at 2× density, in `specs/002-physical-record-opening/implementation-evidence.md`; execute `quickstart.md` sections 3–4 with long text, every type, visible Safari controls, ≥44 × 44 targets, orientation changes, selected-panel preservation, all motion/return paths and reduced motion, correcting clipped content, duplicates and wrong-slot returns.
+- [ ] T051 Verify the production critical journey on the intended iPhone SE and oldest-supported Safari environment under the Safari 15.8+ floor; record actual phone generation, CSS viewport, iOS and Safari/WebKit versions, console warnings and scenario outcomes in `specs/002-physical-record-opening/implementation-evidence.md`, marking missing device/browser evidence as a release blocker rather than treating emulation as a pass.
+- [ ] T052 Measure before/after production budgets against T002 using `specs/002-physical-record-opening/quickstart.md`: unique eager gzip JavaScript ≤250 KiB, separate asset/request counts including all-24-unwrapped browsing, three cold mobile Lighthouse medians within LCP/CLS/TBT budgets, and traces of all critical interactions/resume for introduced tasks over 50 ms; optimize responsible source modules and record results/mitigations and applicable field metrics in `specs/002-physical-record-opening/implementation-evidence.md`.
+- [ ] T053 Execute the calibrated physical SC-004 protocol in `specs/002-physical-record-opening/quickstart.md` with the unchanged fixture documented in `tests/fixtures/performance/README.md`, using an isolated fixture build; retain all C01–C03, O01–O20, LR01–LR20 and RL01–RL20 results/uncertainty, verify calendar median ≤2.5 s and independently ≥19/20 ≤1 s in each action batch, and record the ≤30 s unassisted first-use result only under its specified conditions in `specs/002-physical-record-opening/implementation-evidence.md`.
+- [ ] T054 Reconcile inherited publication and remaining release gates from `specs/001-music-advent-calendar/tasks.md`, `specs/001-music-advent-calendar/implementation-evidence.md` and `readme.md` in `specs/002-physical-record-opening/implementation-evidence.md`; obtain or reference owner confirmation of curated content, intentional empty dates and new/changed listening destinations before publication, recording only safe date/status evidence and leaving unconfirmed approvals explicitly blocked.
+- [ ] T055 Finalize the acceptance-to-evidence matrix in `specs/002-physical-record-opening/implementation-evidence.md`, linking every US scenario, FR-001–FR-016, QR-001–QR-005, SC-001–SC-006, contract failure boundary and inherited regression to automated or recorded evidence; recheck constitution compliance, owner approval and unresolved blockers after fixes, reporting implementation completion separately from release eligibility.
+
+**Checkpoint**: Required automated checks pass. Release is eligible only when applicable owner-review, physical-device, production, performance and publication evidence is complete or an explicitly permitted governance exception is recorded.
+
+---
+
+## Dependencies & Execution Order
+
+### Phase dependencies
+
+```text
+Setup: T001 → {T002, T003}
+  ↓
+Foundation tests: {T004, T005, T006, T007}
+  ↓
+Foundation implementation: T008 → T009 → T010 → T011
+  ↓
+US1 contract tests: {T012, T013}
+  ↓
+US1 limited scene: {T014, T015, T016} → T017 → T018 → T019 → T020
+  ↓
+T021: live owner approval (required before broad integration)
+  ↓
+US1 integration: T022 → T023 → T024 → T025 → T026 → T027
+  ↓
+US2: {T028, T029} → {T030, T031} → T032 → T033
+  ↓
+US3: {T034, T035, T036, T037, T038} → T039 → T040 → T041 → T042 → T043 → T044 → T045
+  ↓
+Polish/regressions: {T046, T047} → T048
+  ↓
+Production/device/performance/publication evidence: T049–T054
+  ↓
+Acceptance reconciliation: T055
+```
+
+- The diagram gives a conservative executable order. An implementation follows its corresponding failing test and consumes completed upstream interfaces; braces represent safe independent file groups.
+- T002 and T003 can proceed together after T001. Baseline measurement limitations must be recorded and resolved for the performance/release gate; they never count as measured results.
+- T004–T007 operate on separate test files. T008 is the prerequisite for storage integration and shared progress consumers; complete the whole foundation before story implementation.
+- T014–T016 use the agreed component contracts and separate files. They precede shared CSS, motion and scene composition. T021 requires the actual live demonstration and owner decision, not merely prepared review notes.
+- T022–T026 share integration state and execute serially after approval. US2 and US3 use those completed boundaries; their source edits must not race on session, calendar, scene or CSS files.
+- T048 follows source/test/document changes. Evidence captured for T049–T053 must identify the tested production revision; relevant checks must be repeated if a later fix changes their behavior or measured artifact.
+- T049–T054 are separate verification/publication activities, but several append to the same evidence file and share devices/artifacts. Coordinate runs and serialize evidence edits rather than labelling them unrestricted `[P]` work.
+
+### User story dependencies and independent acceptance
+
+| Story | Priority | Implementation prerequisites                                                | Independent acceptance boundary                                                                    |
+| ----- | -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| US1   | P1       | Setup, foundation, then its own T021 review gate                            | One supplied eligible record completes deliberate handling and both success-boundary failure cases |
+| US2   | P1       | Foundation capability rules and US1's approved collection/scene integration | Seeded date/progress inspection matrix; no successful new opening required                         |
+| US3   | P2       | US1 handling/navigation plus US2 fresh-permission/unavailable feedback      | Seeded legacy/v2 history and synthetic loaded snapshots; no prior manual US1/US2 journey required  |
+
+These are incremental changes to shared application files, so story implementation is intentionally ordered **US1 → US2 → US3**. Their acceptance setups are independent; parallel work does not require pretending the shared source edits are independent.
+
+### Contract and model allocation
+
+| Design boundary                                             | Implementing tasks               | Observable verification                                    |
+| ----------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------- |
+| Authored edition/date constraints and unchanged validation  | T010–T011, T025                  | T006–T007; inherited edition/build suites retained by T048 |
+| Discovery fields, artwork and complete two-panel projection | T015–T016, T023, T043–T044       | T012–T013, T038, painted reading in T050–T051              |
+| `RecordProgress` and v1/v2 storage contract                 | T008–T009, T022–T023, T039       | T004–T005, T013, T034–T035, restoration in T049            |
+| `RecordHandling` and `PresentationCandidate` authorization  | T011, T022–T024, T031, T039–T041 | T007, T012–T013, T029, T036–T037                           |
+| Interaction contract and `RecordJacket`/`SceneGeometry`     | T014–T026, T030–T032, T042–T044  | T012–T013, T021, T027–T029, T037–T038, T050–T053           |
+| Navigation contract, retries and interruption               | T024, T026, T031–T032, T039–T042 | T029, T034–T037, T049–T051                                 |
+
+Every explicitly named constrained field in `data-model.md` has a resolving citation in an implementing task: authored edition/date fields in T010–T011/T025, discovery fields in T015–T016, progress fields in T008–T010/T039, and named candidate fields in T011. T011 also implements the prose-defined candidate/state constraints; T015/T023/T043 and T014/T018/T019/T042 implement the prose-defined projection and scene constraints. Citation coverage preserves canonical definitions rather than introducing a competing schema.
+
+---
+
+## Parallel Example: User Story 1
+
+After the foundation, write the independent contract tests together:
+
+```text
+T012 — tests/integration/physical-record.test.tsx
+T013 — tests/integration/record-readiness.test.tsx
+```
+
+Once their expected contracts are established, develop the separate presentation modules together:
+
+```text
+T014 — src/components/RecordJacket.tsx
+T015 — src/components/RecordInside.tsx
+T016 — src/components/RecordCover.tsx
+```
+
+Join before shared styles/scene composition and the live review. Broad integration starts only after T021 approval.
+
+## Parallel Example: User Story 2
+
+After US1 integration, write the independent browsing and date-refresh checks together:
+
+```text
+T028 — tests/integration/calendar.test.tsx
+T029 — tests/integration/lifecycle.test.tsx
+```
+
+Then implement separate UI and refresh boundaries concurrently:
+
+```text
+T030 — CalendarDoor.tsx, Calendar.tsx, ScheduleMessage.tsx
+T031 — clock.ts, useCalendarSession.ts
+```
+
+Join before T032, which integrates shared feedback and routing, and T033 validation.
+
+## Parallel Example: User Story 3
+
+After US2, independent regression files can be prepared together:
+
+```text
+T034 — tests/integration/persistence.test.tsx
+T035 — tests/integration/maintenance.test.tsx
+T036 — tests/integration/record-navigation.test.tsx
+T037 — tests/integration/record-interruptions.test.tsx
+T038 — tests/integration/record-reading.test.tsx
+```
+
+Implement T039–T044 serially because session, navigation, scene, reading and artwork integration share files. Run T045 after all relevant behavior checks pass.
+
+---
+
+## Implementation Strategy
+
+### MVP First — User Story 1
+
+1. Complete setup and shared tested contracts, T001–T011.
+2. Build the limited synthetic scene and obtain live approval, T012–T021.
+3. Integrate deliberate handling and guarded presentation acknowledgements, T022–T026.
+4. Stop at T027 to verify the complete US1 journey, U-only reload, optional right visitation and failed-panel rejection.
+5. Demonstrate the MVP. US1 alone is an implementation checkpoint, not approval to release an incomplete P1/date or resilience contract.
+
+### Incremental Delivery
+
+1. Add US2 to complete the P1 browsing/date/surprise increment; verify it with seeded progress and clocks.
+2. Add US3 to complete retention, current-content reading and interruption resilience; verify each independent seeded journey.
+3. Reconcile superseded tests and documentation, then run all required Vite+ gates.
+4. Validate the immutable production artifact, intended phone/oldest Safari, performance protocol and inherited publication approvals.
+5. Finalize the evidence matrix with explicit outcomes and blockers. Evidence from iteration one does not certify the redesigned presentation.
+
+### Parallel Work Strategy
+
+Use the task waves above for independent test files and component boundaries. Agree on the canonical model/contract interfaces first, join before shared-file integration, and keep one owner for evidence updates. No additional runtime library, backend, service worker, hosting change or authoring-schema expansion is needed by this plan.
+
+## Notes
+
+- Use `.nvmrc`, the existing npm lockfile and Vite+; do not introduce a second build/test toolchain.
+- Keep sensitive authored prose and destination URLs in their existing source. Use synthetic fixtures and safe scenario/date/status evidence.
+- Ask the owner to start development/preview servers in a visible terminal; follow the project Penpot workflow for any visual canvas work.
+- Record unavailable owner/device/tooling evidence as blocked at its applicable gate. Do not equate a prepared checklist, DOM test or still image with a completed live review or physical Safari result.
+- Use current source geometry on return; use current date/content/candidate identity for authorization. Neither animation state nor saved unwrapped status alone can authorize a first opening.
