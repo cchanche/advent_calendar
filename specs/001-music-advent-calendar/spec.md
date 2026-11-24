@@ -12,6 +12,12 @@ full-page presentation and always-visible explanatory-copy requirements below.
 **Status**: Calendar behavior and first record-box UI iteration implemented; release
 acceptance pending. This specification and its record-box addendum describe the baseline.
 
+**Feature boundary:** This folder owns the calendar foundation and implemented iteration 1.
+[Feature 002](../002-physical-record-opening/spec.md) owns the next opening-experience
+redesign. Its draft does not yet supersede these requirements; after approval, only its
+explicit presentation or semantic changes take precedence. Inherited calendar behavior
+continues to be governed here.
+
 **Input**: User description: "Build an app that presents a daily advent calendar unboxing experience. Every day, a user may reveal the day's content, and will have to wait until the next day to obtain further content. Content will focus on musical discoveries. I'd like users to discover a song (or similar), each with some trivia and/or custom notes from me."
 
 The experience schedules one personally curated musical surprise each day from December 1–24. Locked unopened future doors, an intentional reveal, and a clear next-opening date create anticipation and a reason to return. Visitors can catch up on any released discoveries in any order without a daily limit, and the entire app and all currently supplied edition content remain available after December 24 without a season-based expiry. The owner is the sole developer and maintains content through code deployments; published editions may have empty days, whose released doors show an unavailable message until content is supplied.

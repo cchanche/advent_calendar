@@ -9,6 +9,11 @@ Approval to build this iteration does not imply acceptance of its visual treatme
 the final physical-record experience. Its expanding inspection layout and framed modal
 are the starting point for further redesign, not constraints on that redesign.
 
+**Next iteration:** [Feature 002](../002-physical-record-opening/spec.md) is the canonical
+working specification for physical pickup, a held-closed jacket, hinged opening, and
+spatial return. It remains a draft pending owner decisions. Its approval will supersede
+only explicitly changed requirements; this document remains the record of iteration 1.
+
 ## Experience and acceptance
 
 - The calendar is a chronological box of 24 overlapping record sleeves with taller

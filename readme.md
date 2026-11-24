@@ -59,6 +59,12 @@ The first UI iteration presents a scrolling record box: tap a dated sleeve to in
 collection; unopened records use themed abstract covers. **Help** contains the longer
 calendar explanation. See the [record-box refinement and verification](specs/001-music-advent-calendar/record-box-ui.md).
 
+The next opening-experience redesign is the draft [Physical Record Opening feature](specs/002-physical-record-opening/spec.md).
+`specs/001-music-advent-calendar/` owns the calendar foundation and implemented first
+iteration; `specs/002-physical-record-opening/` owns the canonical redesign specification
+and its future plan/tasks. The two `record-object-*` drafts still under `001` are historical
+inputs, not parallel specifications. Feature 002 awaits clarification and approval.
+
 | Path                                                   | Responsibility                                                                                   |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `src/content/edition.json`, `src/content/artwork/`     | Single active owner-maintained edition and optional local images                                 |
