@@ -26,3 +26,10 @@ The app is accessible on home Wi-Fi at `https://advent.home/`. GitHub Actions pr
 
 - Calendar features are intended for a later session. Confirm unspecified hosting and product decisions with the owner rather than inventing them.
 - Keep the site frontend-only and statically hosted. Do not add a service worker, offline caching, backend, or deployment infrastructure unless the owner changes the scope.
+
+## Penpot design workflow
+
+- For visual design tasks, follow `tools/penpot/README.md` and use the project-scoped `penpot` MCP server. `/penpot.design` provides the Spec Kit-to-canvas workflow.
+- Resolve the active feature through `.specify/feature.json`; keep its requirements and the constitution authoritative. Distinguish proposed visual choices from approved behavior and preserve existing spec edits.
+- The owner manages the Penpot Docker Compose stack separately in `~/work/penpot`. The project's integration uses its built-in MCP service at `http://localhost:9001/mcp/stream`.
+- Follow the manual connection instructions in `tools/penpot/README.md`: save Penpot's copied MCP server URL in `tools/penpot/.local/mcp-url`, which OpenCode loads through its native `{file:...}` configuration substitution. Never read or print that private file or an authenticated MCP URL into agent context.
