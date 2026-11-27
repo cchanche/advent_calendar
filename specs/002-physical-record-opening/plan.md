@@ -12,15 +12,17 @@ implementation, live owner review and release verification are subsequent work.
 WebGL2 object + HTML reading study. The CSS/WAAPI and no-new-dependency choices
 below remain the recorded baseline, not approval of a replacement renderer.
 Reconcile the selected approach, maintenance/bundle impact and affected tasks at
-T001 before implementation. D1–D3 and all acceptance/release gates remain intact.
+T001 before implementation. D1–D3 remain intact; acceptance follows the 2026-11-27 amendment.
 
 **Study/workflow update (2026-11-27):** The owner cannot install Blender and suggested
 HTML/CSS. The [live-study handoff](../../tools/record-material-study/README.md#current-handoff)
 is the default review surface through R3.C6: same-jacket HTML reading, continuous
 unwrap, interruptible open/close and integrated handling, with supplementary Chromium
 evidence. The [geometry-first brief](design/3d-study-brief.md) connects it to requirements.
-Panel travel, pickup/return, Safari/device review and owner physical-feel approval
-remain pending. This fits the baseline below but does not complete T020/T021.
+The owner accepts R3.C6's existing physical result. Animated panel travel, optional swipe
+and a separate pickup/return study are scoped in [S01–S03](design/study-follow-ups.md).
+Full real-scene owner review and selected-device verification remain pending; T020/T021
+are not completed by the existing study approval.
 Routine Penpot synchronization is retired; retain concise repository decisions and
 evidence, with [archived designs](../../design/archive/README.md) as optional history.
 
@@ -58,18 +60,16 @@ enforce opened ⊆ unwrapped and write v2 only on a successful new milestone.
 fixtures, injected clocks/storage/renderers, controlled promises and lifecycle events.
 Recorded live owner review, production-browser journeys and physical Safari checks.
 
-**Target Platform**: Intended iPhone SE, Safari 15.8+ floor. Required CSS viewports:
-320 × 568, 375 × 667, 568 × 320, 667 × 375, including 375 × 667 at 2× density;
-visible Safari controls and orientation changes. Confirm actual phone generation at release.
+**Target Platform**: Confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with its
+bundled Safari (27.2 release line). Standard CSS layouts: 375 × 667 and 667 × 375
+at 2× density; verify actual layout/visual viewports, zoom, visible controls and rotation.
+See [current acceptance scope](../acceptance-scope.md); the old Safari floor is retired.
 
 **Project Type**: Existing frontend-only static React application.
 
-**Performance Goals**: Entry JavaScript ≤250 KiB gzip; medians of three cold mobile
-Lighthouse runs LCP ≤2.5 s, CLS ≤0.1, TBT ≤200 ms; inspect introduced tasks >50 ms.
-Where representative field results exist, p75 LCP ≤2.5 s, CLS ≤0.1, INP ≤200 ms.
-Calendar visible ≤2.5 s median of three first visits; ≥19/20 Open sleeve attempts and
-≥19/20 panel switches in each direction readable within 1 s; applicable first-use journey
-to both panels and listening action ≤30 s. See [measurement protocol](quickstart.md#sc-004-physical-timing-protocol).
+**Usable response**: Formal performance budgets and calibrated timing gates were
+retired by the owner on 2026-11-27 under constitution 3.0.0. Reading, actions and exit
+remain independent of decorative motion (SC-004); no benchmark campaign is required.
 
 **Constraints**: ≥44 × 44 labelled touch targets, complete vertical reading, stable slots,
 one visible active jacket, no required precision gesture, no motion-gated access/progress.
@@ -86,17 +86,17 @@ later review gates rather than assumed outcomes.
 
 ## Constitution Check
 
-Gate required before Phase 0 and re-evaluated after Phase 1 against constitution 2.0.0.
+Updated for owner-approved constitution 3.0.0 on 2026-11-27. Re-evaluate before implementation.
 
-| Principle / constraint      | Pre-research                                          | Post-design assessment and evidence obligation                                                                                                                                            |
-| --------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I — Maintainable quality    | PASS: existing strict stack and module boundaries fit | PASS: pure permission/progress logic, small session reducer, browser motion/storage adapters, source-owned scene; no new dependency; runtime changes require format/lint/types/build      |
-| II — Behavior-focused tests | PASS: acceptance and failure boundaries identified    | PASS: deterministic matrix in quickstart covers migration, both presentation acknowledgements, dates, content changes, stale work and navigation; visual checks cover physical appearance |
-| III — Touch-first SE        | PASS: four viewports and explicit actions specified   | PASS: reading model supports full vertical text, persistent panel action, unscaled controls, reduced motion and viewport recovery; intended-phone production evidence still required      |
-| IV — Performance            | PASS: budgets and new rendering impact identified     | PASS: dependency-free bounded scene, gated/deferred artwork, before/after bundles, three cold lab runs, calibrated action batches and long-task review specified                          |
-| Static platform/toolchain   | PASS: reuse React/Vite+/npm lockfile and nvm          | PASS: no runtime server, hosting change or service-worker dependency; existing static/edition/listening contracts retained                                                                |
-| Scope and authority         | PASS: D1–D3 resolved in current canonical spec        | PASS: only the explicit 002 changes supersede 001; authored schema stays sufficient; historical drafts do not prescribe implementation                                                    |
-| Design/release gates        | PASS: QR-005/SC-006 and device gates identified       | PASS for planning: limited live owner approval precedes broad integration; real Safari, performance and publication evidence precede release                                              |
+| Principle / constraint      | Pre-research                                                       | Post-design assessment and evidence obligation                                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I — Maintainable quality    | PASS: existing strict stack and module boundaries fit              | PASS: pure permission/progress logic, small session reducer, browser motion/storage adapters, source-owned scene; no new dependency; runtime changes require format/lint/types/build      |
+| II — Behavior-focused tests | PASS: acceptance and failure boundaries identified                 | PASS: deterministic matrix in quickstart covers migration, both presentation acknowledgements, dates, content changes, stale work and navigation; visual checks cover physical appearance |
+| III — Touch-first SE        | PASS: confirmed A2275, two orientations at 2× and explicit actions | PASS for planning: vertical reading, labelled taps plus optional swipe, reduced motion and viewport recovery; actual selected-phone verification remains pending                          |
+| Retired performance scope   | Owner removed formal benchmark gates                               | No required size/Lighthouse/trace/timing evidence; functional motion-independent usability remains required                                                                               |
+| Static platform/toolchain   | PASS: reuse React/Vite+/npm lockfile and nvm                       | PASS: no runtime server, hosting change or service-worker dependency; existing static/edition/listening contracts retained                                                                |
+| Scope and authority         | PASS: D1–D3 resolved in current canonical spec                     | PASS: only the explicit 002 changes supersede 001; authored schema stays sufficient; historical drafts do not prescribe implementation                                                    |
+| Design/release gates        | PASS: QR-005/SC-006 and device gates identified                    | R3.C6 baseline accepted; full real-scene owner approval precedes broad integration; selected-phone and publication evidence precede release                                               |
 
 **Result:** Both planning reviews PASS, with no unjustified violation or exception.
 These results assess the design, not delivered behavior. Before implementation begins,
@@ -187,7 +187,7 @@ consolidated [research](research.md) selects:
 7. Full identity/type on left; all labelled trivia/notes on right; no content-schema change.
 8. Existing toolchain/test adapters and bounded source-owned components.
 9. Permission-gated local artwork, unchanged explicit listening and static deployment.
-10. Limited live review and the inherited performance protocol extended to panel switching.
+10. Limited live review and selected-phone verification; formal performance protocols retired on 2026-11-27.
 
 ## Phase 1 — Design and Contracts
 
@@ -219,6 +219,13 @@ success. Panel action and exit can supersede decoration immediately. On return, 
 the current source; use the specified coherent settle/fade if the route is impossible.
 Viewport/lifecycle changes rebase motion and retain the selected readable panel.
 
+The owner accepted R3.C6's existing material/reading/unwrap/fold/handling on 2026-11-27.
+Retain paper exit and opening pacing. Follow [S01–S03](design/study-follow-ups.md) in
+later sessions: animated panel travel within the current study; optional horizontal
+swipe routed through the same panel intent; and a separate synthetic pickup/return
+study. Gesture arbitration preserves vertical scrolling, controls and Safari edge
+navigation. These explorations do not implement storage/routing or complete T020/T021.
+
 ### External interfaces
 
 - [Record interaction](contracts/record-interaction.md): touch actions, safe disclosure,
@@ -233,8 +240,8 @@ Viewport/lifecycle changes rebase motion and retain the selected readable panel.
 
 ### Delivery ordering and review gates
 
-1. Recheck constitution and contract consistency; establish a reproducible current production
-   size/performance baseline. Evolve deterministic domain/progress and session contracts.
+1. Recheck constitution and contract consistency against the accepted study baseline and
+   future study decisions. Evolve deterministic domain/progress and session contracts.
 2. Develop a limited synthetic live scene, informed by the live study and concise
    repository decisions/evidence. Cover the required poses, panels, long text, types and
    viewports. Record owner QR-005/SC-006 approval of construction and physical handling;
@@ -243,22 +250,22 @@ Viewport/lifecycle changes rebase motion and retain the selected readable panel.
 3. Only after that approval, broadly integrate the selected presentation with calendar,
    storage, routing, lifecycle and content boundaries; retain meaningful regressions.
 4. Run the [validation guide](quickstart.md), including all automated gates, production
-   journeys, intended iPhone/oldest Safari and measured performance. Record results and
+   journeys and the confirmed A2275/iOS 27.2.1 bundled Safari. Record results and
    inherited publication/release blockers; no earlier iteration result substitutes for these.
 
 This sequence guides later task generation; Phase 1 ends with design artifacts.
 
 ## Acceptance and Risk Coverage
 
-| Scope                              | Planned evidence                                                                                                                                                           |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| US1; FR-001–009; SC-001, 006       | Fixed-slot inspection, extraction/wrapping/hinge/panel/return touch recordings and live owner review; semantic action integration tests                                    |
-| US1 boundaries; FR-010–012; SC-002 | No artwork before eligible unwrap; two committed milestone boundaries; return without open; no-right-visit success; incomplete-panel rejection; v1/v2 restore              |
-| US2; FR-003, 013; SC-005           | Controlled local-date/rollback/midnight/resume and content-availability matrix; no future supplied/empty leak; unlimited catch-up/year boundaries                          |
-| US3; FR-008–016; SC-003, 005       | Long text/type cases, art failures, current deployment edits/delete/restore, repeated actions/history/stale generations, reduced motion and preserved panel after rotation |
-| QR-001–002; SC-003                 | Four viewports + 2× density, ≥44 × 44 controls, Safari controls, intended-phone and oldest-Safari production records                                                       |
-| QR-003–004; SC-004                 | Before/after bundle/assets, cold Lighthouse medians, long-task traces, calibrated 3/20/20/20 timing batches and conditional first-use timing                               |
-| Inherited calendar contract        | Existing validation/build, date/schedule, storage, retry, navigation, maintenance, listening and publication regression suites                                             |
+| Scope                              | Planned evidence                                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US1; FR-001–009; SC-001, 006       | Fixed-slot inspection, extraction/wrapping/hinge/panel/return touch recordings and live owner review; semantic action integration tests                       |
+| US1 boundaries; FR-010–012; SC-002 | No artwork before eligible unwrap; two committed milestone boundaries; return without open; no-right-visit success; incomplete-panel rejection; v1/v2 restore |
+| US2; FR-003, 013; SC-005           | Controlled local-date/rollback/midnight/resume and content-availability matrix; no future supplied/empty leak; unlimited catch-up/year boundaries             |
+| US3; FR-008–017; SC-003, 005       | Long text/types, artwork failures, content changes, repeated intent/history, reduced motion, selected-panel retention and swipe/scroll arbitration            |
+| QR-001–002; SC-003                 | Both A2275 orientations at 2×, actual Safari controls/viewports, ≥44 × 44 controls and physical-phone production records                                      |
+| QR-003–004; SC-004                 | Reading/action/exit usable during motion; interruption and gesture outcomes, without timed benchmark batches                                                  |
+| Inherited calendar contract        | Existing validation/build, date/schedule, storage, retry, navigation, maintenance, listening and publication regression suites                                |
 
 Highest-risk seams are cover permission during an uncommitted unwrap, right-panel render
 readiness, same-date stale completions, old history migration, 3D text readability and
@@ -281,4 +288,5 @@ dependency is planned.
   migration, navigation, interruption rules and measurement conditions for consistency.
 - Documentation-only verification is sufficient for this checkpoint under constitution II
   and the workflow gates: runtime behavior is unchanged. Application tests/build, live review,
-  physical-device checks and performance outcomes are later implementation evidence.
+  physical-device checks are later implementation evidence. Formal performance gates
+  were subsequently retired on 2026-11-27.

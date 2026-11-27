@@ -1,5 +1,13 @@
 # R3.C6 — expose the cover and keep handling visible
 
+**Later owner decision — 2026-11-27:** R3.C6's demonstrated material, reading,
+unwrap/fold and integrated lean are accepted by explicit owner direction; paper exit
+and opening pacing stay as-is. The pending-review/device/performance/export notes below
+record the original checkpoint, not current obligations. See the [current handoff](../../README.md#current-handoff),
+[future briefs](../../../../specs/002-physical-record-opening/design/study-follow-ups.md)
+and [acceptance scope](../../../../specs/acceptance-scope.md). The 116-check JSON and
+captures are unchanged historical evidence; no checks were rerun for this decision.
+
 **2026-11-26 · proposal following live owner feedback.** The owner reported that
 C5's falling paper hid the unwrap tilt and seemed to move differently, and that
 no tilt was perceptible during opening/closing. C5's transform checks established

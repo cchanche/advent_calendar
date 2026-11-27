@@ -1,6 +1,6 @@
 # CSS record material study — R3.C6
 
-**Proposal / standalone design artifact / 2026-11-26.** The owner cannot install
+**Standalone design artifact / R3.C6 baseline owner-accepted 2026-11-27.** The owner cannot install
 Blender on this machine and suggested HTML/CSS. This is a geometry-first CSS
 comparison following the [active-feature study brief](../../specs/002-physical-record-opening/design/3d-study-brief.md),
 not the application's record-opening implementation or T020's live demonstration.
@@ -39,7 +39,7 @@ If the owner already runs `vp dev`, the same artifact is at
    Printed artwork is on initially. Tilt is now part of the unwrap/fold, with no
    dedicated control. Reading always faces you. Lighting is fixed upper-left,
    with authored CSS shading.
-7. Review at 320 × 568, 375 × 667 (including 2× density), 568 × 320 and 667 × 375,
+7. Future checks target 375 × 667 and 667 × 375 at 2× density,
    with visible Safari controls, rotation and reduced motion.
 
 CSS uses perspective, separate front/back faces, a spine, edge strips and nested
@@ -66,8 +66,8 @@ the open/close tilt. This pass changes the timing and scale as well as the angle
 Opening during removal samples the current jacket tilt. Mid-fold reversal settles
 from the current pose directly, without starting a second handling arc. Skip,
 reset, reduced motion and interruption cleanup also clear the jacket motion.
-These are proposed material-motion values for live review, not approved behavior
-or broader physical-feel approval.
+The owner accepted the existing material-motion result on 2026-11-27. This is the
+design baseline, with full integrated-journey approval still reserved for T021.
 
 ## Deliberate study boundaries
 
@@ -79,15 +79,15 @@ or broader physical-feel approval.
   Reopening starts left. No swipe recognition, slot return, progress or permission
   logic is included.
 - The continuous unwrap is proposed CSS-surface choreography, not a paper simulation.
-  The angular folds, paper rigidity and removal pacing still need owner review.
+  The owner accepts the angular folds, paper rigidity and lower-boundary exit as-is.
   Skip, reset, another pose, viewport changes and lifecycle signals cancel decorative
   work; obsolete completion callbacks cannot reopen or rewrap the sample. Fold
   interruptions settle at the latest chosen open/closed destination. The 3D fold
   hands back to equivalent flat leaf geometry for reliable native text scrolling.
 - Listen is visibly disabled for synthetic content. Product Listen and Put back
   remain required; the lab does not pretend to exercise them.
-- Chromium evidence is supplementary. Safari rendering, visible browser controls,
-  intended-iPhone touch operation and physical feel still need owner/device review.
+- Chromium evidence is supplementary. Actual rendering, visible browser controls and
+  touch operation on A2275 / iOS 27.2.1 bundled Safari still need device verification.
 
 ## Recorded browser evidence
 
@@ -117,26 +117,44 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   No dedicated tilt control; paper clears before peak lean, open/close show near-cover
   handling, and rest/reading settle frontal/flat. Skip, reversal, cancellation,
   reduced motion and fallbacks remain supported.
-- **Next owner review:** try **Unwrap gift → Open sleeve → Close sleeve** at normal
-  speed, then **Replay unwrapping**. Is the exposed-cover lean perceptible and natural?
-  Record the owner's response rather than inferring approval from stills or angles.
-- **Open design topics:** rigid/segmented paper and lower-boundary exit, opening
-  pull-back/pacing, animated panel travel, pickup/return and optional swipe. The lab
-  does not exercise product listening, permission or progress behavior.
+- **Owner decision, 2026-11-27:** accept the existing same-jacket reading, unwrap,
+  interruptible folds, perceptible/natural integrated lean and settled poses, including
+  skips/reversal/cancellation/reduced-motion/fallback behavior. This is explicit owner
+  direction, not approval inferred from captures and not a newly performed live test.
+- **Keep as-is:** segmented paper with straight-down lower-boundary exit, and opening's
+  brief smaller two-inside view followed by full-size left reading (“pull-back”). The
+  former independent paper roll stays removed. No material/pacing iteration is pending.
+- **Later-session work:** [S01 animated panel travel, S02 optional swipe and S03 separate
+  pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md).
+  These briefs are specified, not implemented. The lab still does not exercise product
+  listening, permission or progress behavior.
 - **Evidence:** [R3.C6](evidence/r3-c6/README.md) preserves the previous 116-check
   Chromium run and captures. Keep future concise decisions, requirement references,
   owner feedback and new checks alongside this study; distinguish recorded results
   from checks actually rerun. Earlier evidence remains historical, including its
   then-pending export notes; those do not create a new synchronization obligation.
 - **Authority and gates:** resolve [the active selector](../../.specify/feature.json),
-  then follow the approved specification and constitution. The
+  then follow the approved specification, constitution 3.0.0 and
+  [current acceptance scope](../../specs/acceptance-scope.md). The
   [study brief](../../specs/002-physical-record-opening/design/3d-study-brief.md) maps
-  the exploration to them. T020's real-scene demonstration, T021/QR-005/SC-006 live
-  owner approval, intended-iPhone/Safari 15.8+ and performance acceptance remain
-  pending. Production integration needs explicit authorization.
+  the exploration to them. T020's real-scene demonstration and T021/QR-005/SC-006
+  complete-journey owner approval remain pending. Device acceptance now targets
+  iPhone SE (2nd generation, A2275), iOS 27.2.1 bundled Safari, 375 × 667 / 667 × 375
+  at 2× plus actual visible-controls viewports. Formal performance gates are retired.
+  Production integration needs explicit authorization.
 
 The [native archive](../../design/archive/README.md) and
 [historical Penpot record](../../specs/002-physical-record-opening/design/penpot.md)
 are optional references, especially for collection, return and fallback/error
 explorations beyond the study. They are not current design sources or synchronization
 targets; the supplied export's exact revision/board coverage is unverified.
+
+### Documentation review — 2026-11-27
+
+Recorded the owner's scoped R3.C6 acceptance, future S01–S03 study briefs and amended
+device/performance scope. Documentation only: 24 Markdown files changed, including the
+constitution and inherited acceptance notices; study runtime and historical captures/JSON
+are unchanged. Pinned Node 24.22.3 / `vp fmt --check` passed for the changed documents;
+40 introduced relative links resolved, requirement/task consistency and `git diff --check`
+passed. Two unchanged deployment links require the owner's external homelab checkout.
+No browser/device journey, capture, benchmark, application test or build was rerun.

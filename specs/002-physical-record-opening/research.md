@@ -13,12 +13,16 @@ for the unavailable mesh-renderer prerequisite and the owner's HTML/CSS directio
 The [live-study handoff](../../tools/record-material-study/README.md#current-handoff)
 is now the default review entry point through R3.C6, with same-jacket reading,
 continuous unwrap, interruptible folds and integrated handling. Supplementary
-Chromium evidence is retained; panel travel, pickup/return, Safari/device acceptance
-and owner physical-feel review remain pending. Routine Penpot synchronization is
+Chromium evidence is retained; the owner accepts R3.C6's existing result. Panel travel,
+optional swipe and a separate pickup/return study are specified in [S01–S03](design/study-follow-ups.md).
+Full integrated-journey and selected-device acceptance remain pending. Routine Penpot synchronization is
 retired; use concise repository decisions/evidence and optional historical archives.
 
 Authority: [clarified feature](spec.md), inherited calendar behavior, and constitution
-2.0.0. D1–D3 are approved behavior. The implementation choices below are planning
+3.0.0 and [current acceptance scope](../acceptance-scope.md). D1–D3 are approved behavior.
+The original tool/support rationale below is historical where superseded by the confirmed
+A2275/iOS 27.2.1 bundled Safari and retirement of formal performance gates.
+The implementation choices below are planning
 decisions; material values and physical-feel acceptance require the specified live owner
 review. No production-runtime or physical-device verification is claimed.
 
@@ -30,17 +34,17 @@ rendering. Additional planning review checked the pinned toolchain, inherited pe
 protocol, unchanged edition model and the then-current Penpot handoff workflow. No authored edition values
 or listening destinations were needed.
 
-| Initial technical unknown / dependency         | Resolution                                                                                    |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Two-milestone schema and migration             | R1: version-2 envelope and independent version-1 read-through                                 |
-| Permission rules after rollback/content loss   | R2: explicit orthogonal cover/pickup/unwrap/open capabilities                                 |
-| Milestone acknowledgement and stale work       | R3: candidate-bound committed presentation, separate from motion                              |
-| Date fragments and restored poses              | R4: retain date-only routes and distinguish explicit pickup from route restoration            |
-| Safari-compatible continuous scene             | R5–R6: source-owned jacket/scene plus cancellable basic WAAPI and CSS                         |
-| Two-panel allocation with current content      | R7: identity left, full trivia/notes right                                                    |
-| React/Vite+/testing best practices             | R8: existing toolchain, deterministic observable behavior, no added dependency                |
-| Artwork, external links and static integration | R9: permission-gated deferred local artwork and unchanged external listening/build snapshot   |
-| Design and performance validation              | R10: limited live review, inherited calibrated measurements extended to both panel directions |
+| Initial technical unknown / dependency         | Resolution                                                                                  |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Two-milestone schema and migration             | R1: version-2 envelope and independent version-1 read-through                               |
+| Permission rules after rollback/content loss   | R2: explicit orthogonal cover/pickup/unwrap/open capabilities                               |
+| Milestone acknowledgement and stale work       | R3: candidate-bound committed presentation, separate from motion                            |
+| Date fragments and restored poses              | R4: retain date-only routes and distinguish explicit pickup from route restoration          |
+| Safari-compatible continuous scene             | R5–R6: source-owned jacket/scene plus cancellable basic WAAPI and CSS                       |
+| Two-panel allocation with current content      | R7: identity left, full trivia/notes right                                                  |
+| React/Vite+/testing best practices             | R8: existing toolchain, deterministic observable behavior, no added dependency              |
+| Artwork, external links and static integration | R9: permission-gated deferred local artwork and unchanged external listening/build snapshot |
+| Design and device validation                   | R10: full limited live review and confirmed-phone verification; formal benchmarks retired   |
 
 ## R1 — Progress envelope and compatibility
 
@@ -186,7 +190,8 @@ viewport measurements; preserve existing JavaScript/CSS Safari capability target
 **Rationale:** Basic WAAPI is documented in
 [WebKit Safari 13.1](https://webkit.org/blog/10266/web-animations-in-safari-13-1/), before
 the supported floor. [Safari 15.4 viewport units](https://webkit.org/blog/12445/new-webkit-features-in-safari-15-4/)
-inform available capabilities, but real Safari 15.8 behavior remains a release check.
+informed the original support-floor choice. The 2026-11-27 amendment instead requires
+the Safari bundled with iOS 27.2.1 on A2275; older compatibility gates are retired.
 Existing body-scroll-lock concepts are reusable; `overscroll-behavior` alone cannot be
 the old-Safari scroll boundary. Geometry must distinguish layout and visual viewports.
 
@@ -256,32 +261,26 @@ No music service should be contacted by pickup, unwrap, open or panel switching.
 embedded playback, new authored texture fields or runtime content APIs add unsupported
 scope and failure dependencies. A service worker is not part of this feature.
 
-## R10 — Design review and measurable acceptance
+## R10 — Design review and current acceptance
 
-**Decision (workflow updated 2026-11-27):** Use a limited synthetic live scene before
-broad integration, informed by the live study and repository decisions/evidence.
-Penpot synchronization is not required. Record owner review
-of all five SC-006 qualities and each supported type. Preserve all constitution budgets
-and four viewport checks, plus intended-phone and oldest-Safari production evidence.
-Extend the inherited calibrated physical SC-005 protocol to feature SC-004: Open sleeve
-is the opening start; each panel direction has its own 20-attempt batch; decoration and
-artwork completion are excluded. Keep three first-visit calendar samples and the conditional
-30-second first-use journey.
+**Decision (updated 2026-11-27):** Carry forward the owner-accepted R3.C6 baseline and
+complete [S01–S03](design/study-follow-ups.md) in later authorized study sessions. Full
+QR-005/SC-006 live real-scene review still precedes broad integration. Penpot synchronization
+is not required. Confirm the five qualities and every supported type in the complete journey.
 
-**Rationale:** The [original timing protocol](../001-music-advent-calendar/quickstart.md#sc-005-calendar-and-reveal-protocol)
-already fixes device/network/capture/reset and frozen synthetic fixture. Reuse those
-conditions rather than inventing easier thresholds. New action endpoints reflect D1/D2.
-Unknown intended-phone generation is addressed by the approved dual-size/orientation
-scope; actual device details are evidence to collect, not an unresolved planning choice.
+**Acceptance amendment:** Use A2275/iOS 27.2.1 bundled Safari, standard 375 × 667 /
+667 × 375 layouts at 2× and actual visible-controls viewports. Record installed versions
+and physical outcomes. Formal size/Lighthouse/trace/calibrated timing gates are retired
+under constitution 3.0.0; SC-004 verifies motion-independent usability instead.
 
-**Alternatives considered:** Screenshots or unit tests cannot approve physical feel.
-Desktop emulation cannot certify Safari touch behavior. Previously recorded bundle/test
-results describe iteration one, not acceptance of this redesign. Performance exceptions
-would require governance approval; none is requested.
+**Rationale:** The owner now identifies the exact device and explicitly removes the
+benchmark programme. Preserve earlier results and frozen fixtures as history, not an
+obligation to measure again. Owner acceptance is recorded directly, not inferred from
+screenshots, matrix values or passing tests. Emulation cannot certify physical Safari use.
 
 ## Research exit
 
 All initial technical clarification markers are resolved by R1–R10. Phase 1 can define
-the entities, contracts and validation guide. Live owner review, phone identification,
-physical Safari outcomes, measurements and publication approvals remain explicit later
+the entities, contracts and validation guide. Full integrated owner review,
+physical Safari outcomes and publication approvals remain explicit later
 gates with no assumed passing result.

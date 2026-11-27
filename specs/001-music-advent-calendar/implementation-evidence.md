@@ -1,5 +1,12 @@
 # Implementation Evidence: Daily Music Advent Calendar
 
+**Scope amendment — 2026-11-27:** The results below are preserved historical evidence,
+not rerun or reclassified as passing. [Current acceptance scope](../acceptance-scope.md)
+retires formal performance/timed first-use gates (T044) and replaces old-device checks
+with confirmed A2275/iOS 27.2.1 bundled Safari, both orientations at 2× and actual
+visible-controls viewports. Old benchmark/oldest-Safari blockers below no longer govern;
+remaining functional/device/publication outcomes are still required under the amended spec.
+
 **Current owner decision — 2026-11-23**: After the checkpoints below, the owner accepted the existing edition data model and withdrew the discovery-type/content refinement request; see [the clarification](spec.md#session-2026-11-23). Earlier model-refinement blockers in this historical evidence are resolved. The owner subsequently reconfirmed that curated production content is not ready, so T039 remains deferred and incomplete pending that content, intentional empty-date approval, listening-destination confirmation, and publication-readiness evidence. This requirements decision supplies no new release-verification evidence.
 
 ## Phase 1 — Setup (T001–T004)

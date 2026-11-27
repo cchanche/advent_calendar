@@ -1,5 +1,11 @@
 # Physical realism investigation
 
+**Current-scope note — 2026-11-27:** The owner accepts R3.C6's existing CSS material/
+reading/unwrap/fold/handling as the baseline. Follow [later study briefs](study-follow-ups.md)
+for panel travel, optional swipe and a separate pickup/return study. Device/performance
+findings below retain their original research context; [current acceptance scope](../../acceptance-scope.md)
+replaces the old Safari/device matrix and retires formal performance gates.
+
 **Date:** 2026-11-24
 
 **Status:** Research recommendation, not an approved rendering-stack change or implemented prototype.

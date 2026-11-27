@@ -1,5 +1,11 @@
 # Implementation Plan: Daily Music Advent Calendar
 
+**Current-scope amendment — 2026-11-27:** This original plan is historical where it
+requires performance budgets/timing, unknown-generation coverage or oldest Safari.
+Use [current acceptance scope](../acceptance-scope.md), constitution 3.0.0 and the amended
+spec: A2275/iOS 27.2.1 bundled Safari; no formal benchmark gate. Preserve runtime and
+historical evidence; remaining functional, device and publication checks still apply.
+
 The approved [record-box UI refinement](record-box-ui.md) supplies the implementation
 and verification plan for the 2026-11-23/24 presentation changes.
 

@@ -1,0 +1,110 @@
+# Accepted R3.C6 baseline and future studies
+
+**Owner decisions: 2026-11-27. Status: specified for later sessions; no runtime work begun.**
+Authority: [specification](../spec.md#session-2026-11-27), [current acceptance scope](../../acceptance-scope.md).
+Review surface: [record-material study](../../../tools/record-material-study/README.md#current-handoff).
+
+## Accepted baseline
+
+The owner explicitly accepts what R3.C6 already demonstrates and closes the pending
+normal-speed judgment questions: same-jacket full-size reading, complete one-tap unwrap,
+interruptible opening/closing, left-first settling, integrated perceptible/natural handling
+lean, frontal cover/flat reading, skips, reversal, cancellation, reduced motion and fallbacks.
+This records owner acceptance by instruction, not a newly observed live/device test.
+
+Keep the current paper removal, segmented construction and lower-boundary exit. The former
+independent roll looked odd; do not restore it. A short exit fade could soften clipping cheaply,
+but is only an option for a future owner request. More articulated strips, curved meshes or
+cloth simulation add complexity without a current need. Paper refinement is not pending work.
+
+“Opening pull-back” means briefly reducing the jacket's apparent size to show both insides,
+then centering/enlarging the left face for reading. Keep the existing sequence and pacing;
+there is no separate pacing iteration scheduled. Existing angles/durations are accepted
+design-reference values, not new timing thresholds or a requirement to copy lab internals.
+
+This baseline does not mark T020/T021 complete: animated panel travel and pickup/return are
+not demonstrated yet, and the integrated real-scene/type coverage remains to be reviewed.
+
+## S01 — Animated inside-panel travel
+
+**Future iteration of the existing material study.** Trace: FR-007–009, FR-014–015;
+US1.4–5, US3.3/5–6; QR-001/005; SC-001/003/004/006.
+
+- **View right inside** animates the view across the already-open jacket to the right;
+  **View left inside** returns. Both faces remain attached; do not close/reopen, turn
+  another leaf, crossfade between unrelated articles or shrink the destination text to fit.
+- Keep the accepted unwrap/open/close/handling baseline. Opening/reopening starts left;
+  the right is reached only by explicit tap or the S02 gesture.
+- Preserve each panel's visit-local scroll position when switching; reset for a fresh
+  opening and clamp after resize. Controls stay labelled, unscaled and ≥44 × 44.
+- Selection commits intent immediately. Reading/exit must not require decorative travel
+  to finish; provide an immediate settle/skip path consistent with existing study controls.
+  Rapid opposite actions retarget from the current pose or settle coherently; no stale
+  completion may override the latest selected panel.
+- Close, reset, pose changes and rotation cancel/rebase travel. The eventual product's
+  Put back and navigation also supersede it. Reduced motion or failed animation settles
+  immediately on the selected readable face. Panel travel creates no progress event.
+
+**Review:** both directions at normal speed; long/unbroken text and retained scrolling;
+rapid reversal, close during travel, rotation and reduced motion at the two target
+orientations. Record owner feedback and actual checks separately. No benchmark campaign.
+
+## S02 — Optional horizontal swipe between inside panels
+
+**Future interaction addition, preferably after S01.** Trace: FR-017, FR-007–009/014–015;
+US3.9; QR-001; SC-003/005. Required to implement, optional for the visitor to use.
+
+- Swipe left within the reading region to go from left inside to right inside; swipe
+  right to return. Use the same destination command and travel as labelled taps.
+- Recognize deliberate predominantly horizontal intent with forgiving distance/direction
+  thresholds tuned in the study. No minimum flick speed, precision drag or edge-to-edge
+  gesture is required. An outward swipe at the first/last panel does nothing; no wrapping.
+- Vertical or ambiguous/diagonal movement remains native vertical scrolling; do not
+  switch panels on ordinary reading scrolls. Preserve text selection, links/buttons,
+  multi-touch/pinch and Safari edge navigation; do not claim those gestures.
+- Cancellation settles to the last committed destination without a late switch. Repeated
+  gestures/taps use the same latest-intent and close/return precedence as S01.
+- Labelled taps remain visible and fully sufficient, including reduced motion. Do not add
+  new progress, automatic opening, listening or another page-turn metaphor.
+
+**Review:** both directions, long-text scroll, ambiguous/short/cancelled gestures, control
+taps, boundaries, rapid tap/swipe alternation and reduced motion. Verify the gesture/scroll
+tradeoff on the intended Safari device before release; emulation is supplementary.
+
+## S03 — Separate pickup and return study
+
+**New standalone study for a later session**, suggested location
+`tools/record-pickup-study/`. Create it only when that session is authorized. Trace:
+FR-001–006/009/014–015; US1.1–3/6, US3.5–6; QR-005; SC-001/006.
+
+- Use a small synthetic, vertically scrollable record box with stable dated slots,
+  neighboring sleeves, dividers and recognizable box context. This is a geometry/motion
+  study; a full calendar, real content, storage and date authorization are not needed.
+- First tap lifts one sleeve modestly in its existing slot; a separate **Pick up record**
+  moves that same object from measured on-screen position/scale/orientation toward a
+  frontal held pose. Leave a recognizable gap, not a second visible jacket. Neighbors
+  and collection scroll position stay stable; no full-cover-height action row appears.
+- Include wrapped and already-unwrapped samples. Pickup preserves wrapping; each held
+  state persists until input. Reuse the accepted jacket treatment where practical.
+- **Put back** works from wrapped hold, unwrapped hold and either open inside face,
+  including during pickup/folding/panel travel. Gather open leaves, then return the same
+  object to its current dated slot. Keep earned unwrapping; do not spontaneously rewrap.
+- Remeasure after scrolling/orientation/viewport changes. When a continuous route is
+  impossible, use a coherent short settle/fade and locate the selected divider rather
+  than teleporting to stale coordinates or jumping to the collection start.
+- Repeated input, cancellation, background/resume and reduced motion leave one usable
+  scene. Stale completion cannot duplicate/reopen the object. Put back supersedes motion.
+
+**Review:** normal-speed continuity in both orientations, multiple scrolled slot positions,
+wrapped/unwrapped return, open-leaf gathering, interrupted pickup/return, rotation and lost
+geometry fallback. Lab reset is clearly labelled. No listening/progress acceptance is
+claimed by synthetic state controls. Keep a concise README, decisions and actual evidence
+beside the new study. This exploration informs, but does not replace, T020's real scene.
+
+## Suggested sequence and completion boundary
+
+S01 → S02; S03 is independently schedulable. The owner chooses which later session starts
+next. Do not reopen accepted material/pacing topics as prerequisites. Later explicitly
+authorized implementation carries the chosen interactions into T014–T020; T021 reviews
+the complete integrated journey before broad integration. Device and publication checks
+remain separate. No implementation task is marked complete by these briefs.

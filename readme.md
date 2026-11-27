@@ -1,6 +1,6 @@
 # Advent calendar
 
-A frontend-only music advent calendar for the intended visitor's iPhone SE in Safari. One edition has 24 December doors, intentional musical discoveries, device-local date unlocking, unrestricted catch-up, and silent best-effort saved progress. Listening uses an explicit external link; there is no autoplay.
+A frontend-only music advent calendar for the intended visitor's iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. One edition has 24 December doors, intentional musical discoveries, device-local date unlocking, unrestricted catch-up, and silent best-effort saved progress. Listening uses an explicit external link; there is no autoplay.
 
 **Status: calendar behavior implemented; release acceptance pending.** The owner has selected the edition identity in `src/content/edition.json` and accepted the existing edition data model on 2026-11-23. Its door data still contains development examples. T039 awaits curated production content, intentional empty-date approval, and owner confirmation of new or changed listening destinations. Automated results and remaining gates are recorded in [implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md).
 
@@ -74,7 +74,7 @@ and release gates remain pending.
 The owner reviews the [live record-material study](tools/record-material-study/README.md#current-handoff)
 directly. Open `tools/record-material-study/index.html` in a browser, or use
 `/tools/record-material-study/` on the owner's existing dev server. Its README is
-the current handoff for R3.C6, normal-speed review, repository evidence and remaining
+the current handoff for the owner-accepted R3.C6 baseline, repository evidence and remaining
 questions. The [geometry-first brief](specs/002-physical-record-opening/design/3d-study-brief.md)
 connects the exploration to feature requirements and acceptance gates.
 
@@ -84,6 +84,12 @@ evidence, without Penpot connection, uploads, boards, audits or exports. The
 [historical Penpot record](specs/002-physical-record-opening/design/penpot.md) remain
 optional references for earlier explorations. The standalone study is not production
 integration or completion of the specified live owner-review and device gates.
+
+The owner accepted the existing material/reading/unwrap/fold/handling on 2026-11-27;
+keep paper exit and opening pacing. [Future study briefs](specs/002-physical-record-opening/design/study-follow-ups.md)
+cover animated panel travel, optional swipe and a separate pickup/return study for later
+sessions. Formal performance acceptance is retired; [current acceptance scope](specs/acceptance-scope.md)
+defines the confirmed phone/browser and remaining functional/device requirements.
 
 | Path                                                   | Responsibility                                                                                   |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
@@ -101,7 +107,7 @@ The current [data model](specs/001-music-advent-calendar/data-model.md) and [edi
 
 - Keep the edition `id` and `year` stable for its lifetime. Keep every December 1–24 date present exactly once. A different edition/year uses a new ID and separate progress.
 - Each `discovery` is either explicitly `null` or complete: title, creator, supported type, full HTTP(S) listening URL without credentials, and nonblank trivia and/or note. `other` requires `typeLabel`. Text is plain text and displayed in full. Null dates are valid, including a deliberately all-empty edition; the current sample's empty dates are not owner publication approval.
-- Optional artwork lives under `src/content/artwork/`, with a relative `file` and positive intrinsic `width`/`height`. Use an image format supported by Safari 15.8+; the build checks containment, existence, and file signatures, not actual rendering on that browser.
+- Optional artwork lives under `src/content/artwork/`, with a relative `file` and positive intrinsic `width`/`height`. Use an image format supported by the selected phone's Safari; the build checks containment, existence, and file signatures, not actual device rendering.
 - `vp build` rejects malformed JSON, invalid schedules/discoveries, unknown fields, and invalid artwork. Diagnostics identify safe date/field/error categories without echoing personal prose or destination URLs. Fix all issues and rebuild; never deploy an earlier `dist/` after a failed build.
 - Follow every new or changed listening destination yourself and confirm the intended selection before publication. Record confirmation by date/status in implementation evidence, keeping personal prose and full URLs in the content source.
 - Adding, editing, deleting (`discovery: null`), or restoring content preserves edition/date identity and retained opened progress. Progress contains no content snapshots or build identifiers. Storage failure is silent and keeps current-visit openings usable; reload can lose memory-only progress.
@@ -128,16 +134,21 @@ The relative Vite base supports a directory URL ending in `/`; redirect its slas
 
 ## Safari support and remaining release gates
 
-The support floor is **Safari 15.8+ on iPhone SE**. Tailwind 3.4/PostCSS/Autoprefixer and the explicit `safari15.6`/`ios15.6` capability targets cover the older WebKit family in the production build; they do not prove real Safari behavior or development-server compatibility.
+The target is **iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari
+(27.2 release line)**. Check standard **375 × 667 / 667 × 375 CSS layouts at 2×**
+and actual visible-controls viewports. The former Safari 15.8+ and first-generation-SE
+matrix are retired. Existing conservative `safari15.6`/`ios15.6` build targets remain
+implementation settings, not an acceptance obligation. See [acceptance scope](specs/acceptance-scope.md)
+for public device references and exact-version recording.
 
 Remaining work is tracked in [Phase 6 tasks](specs/001-music-advent-calendar/tasks.md#phase-6-polish--cross-cutting-concerns):
 
 - **T039:** curated content, intentional empty-date approval, and listening-destination confirmation before publication; the model-refinement dependency is resolved.
 - **T042:** partial owner-operated Chrome evidence at root/subdirectory covers reveal/catch-up, reload/tab closure and visible schedule copy. Full browser closure, boundary/lifecycle, maintenance/retry/failure, and network/deployment checks remain.
-- **T043:** touch/readability at 320 × 568, 375 × 667 (including 2× density), 568 × 320, and 667 × 375 CSS pixels; long text, ≥44 × 44 targets, scroll return, rotation, and visible Safari controls. Verify the intended physical phone and oldest-supported Safari, recording generation, actual viewport, iOS and Safari/WebKit versions; collect applicable first-use timing and inspect schedule wording.
-- **T044:** production JavaScript budget passes; one Lighthouse report is preserved. Valid three-cold-run mobile medians, long-task traces/review, and the canonical physical-SE SC-005 timing protocol remain.
+- **T043:** touch/readability on the confirmed A2275/iOS 27.2.1 bundled Safari, both target orientations at 2×, actual viewports/zoom, long text, ≥44 × 44 targets, scroll return, rotation, visible controls and real background/resume; record installed versions and outcomes, and inspect schedule wording.
+- **T044 — retired 2026-11-27:** the owner removed formal performance budgets, Lighthouse/trace campaigns and calibrated timing. Existing reports remain historical evidence, not a newly passed gate.
 - **T045:** the acceptance-to-evidence matrix is complete with explicit blocked gates; update it as additional results arrive.
 
-See [release verification evidence](specs/001-music-advent-calendar/implementation-evidence.md#phase-6--release-verification-t042t045) and the [remaining check run sheet](specs/001-music-advent-calendar/release-checks.md). T039 and T042–T044 remain incomplete. The available iPhone 13 is supplementary; Chromium emulation and jsdom do not establish intended-iPhone-SE or oldest-Safari acceptance. The app is frontend-only, with no service worker, offline caching, or backend; existing Home Screen metadata does not add installation acceptance to this feature. Future bundled content remains inspectable, and device-clock/progress rules are experience behavior rather than access control.
+See [release verification evidence](specs/001-music-advent-calendar/implementation-evidence.md#phase-6--release-verification-t042t045) and the [remaining check run sheet](specs/001-music-advent-calendar/release-checks.md), applying their current-scope notices to historical procedures/results. T039 and T042–T043 remain incomplete. The available iPhone 13, Chromium emulation and jsdom are supplementary to the confirmed phone's acceptance. The app is frontend-only, with no service worker, offline caching, or backend; existing Home Screen metadata does not add installation acceptance to this feature. Future bundled content remains inspectable, and device-clock/progress rules are experience behavior rather than access control.
 
 The approved [specification](specs/001-music-advent-calendar/spec.md) and constitution govern the feature. Handoffs in `docs/` preserve historical context; their starter/deployment status is outdated.

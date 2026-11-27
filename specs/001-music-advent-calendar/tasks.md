@@ -6,7 +6,14 @@ description: "Executable implementation tasks for the Daily Music Advent Calenda
 
 **Input**: Design documents in `specs/001-music-advent-calendar/`: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/](contracts/).
 
-**Governance**: [Constitution 2.0.0](../../.specify/memory/constitution.md), repository `AGENTS.md`, and the current pinned toolchain.
+**Governance**: [Constitution 3.0.0](../../.specify/memory/constitution.md), repository `AGENTS.md`, and the current pinned toolchain.
+
+**Current-scope amendment — 2026-11-27:** Apply [acceptance scope](../acceptance-scope.md)
+and the amended spec to this historical task ledger. T044's formal performance work is
+retired, not completed/passed. T043 now targets A2275/iOS 27.2.1 bundled Safari, standard
+375 × 667 / 667 × 375 layouts at 2× plus actual visible-controls viewports. Oldest-Safari,
+first-generation-SE and calibrated/first-use timing obligations below are superseded.
+Preserve earlier task outcomes/evidence; T039 and remaining T042/T043 still apply.
 
 **Tests**: Included because spec QR-005 explicitly requires deterministic behavior checks and production-browser evidence. Write each phase's behavior tests first, observe the expected behavioral failures, and then implement. Use the existing `vite-plus/test`, React Testing Library, and jsdom stack; layout and Safari acceptance require actual browser/device evidence.
 
@@ -155,8 +162,8 @@ description: "Executable implementation tasks for the Daily Music Advent Calenda
 - [x] T040 Update `readme.md` and `specs/001-music-advent-calendar/quickstart.md` for the implemented paths, exact Node selection/verification in every shell, `vp pm ci` and Vite+ checks, existing CI/manual deployment workflow, content authoring/build diagnostics, edition/date continuity, build-pinned reload/retry behavior, whole-artifact/subdirectory verification, Safari support, and actual remaining release gates; preserve hosting decisions and reference the existing deployment procedure.
 - [x] T041 Run `vp fmt --check`, `vp check`, `vp test run`, and `vp build` after selecting and verifying the exact `.nvmrc` version in that shell, resolve applicable failures, and record actual outcomes in `specs/001-music-advent-calendar/implementation-evidence.md`; confirm malformed synthetic content rejects publication, the JSON emits as a separate hashed asset, generated CSS contains the required utilities/prefixes, and strict checks cover app/tests/config/tooling.
 - [ ] T042 Execute `specs/001-music-advent-calendar/quickstart.md` sections 3–4 against production artifacts at root and subdirectory URLs, using isolated synthetic deployment variants for destructive cases; record first use, any-order catch-up, midnight/resume, reload/tab/browser closure, rollback, add/edit/delete/restore, retry, failed imagery, post-season/new-year access with and without progress, and explicit listening in `specs/001-music-advent-calendar/implementation-evidence.md`, including browser console-warning review and observed base-aware JSON/artwork/navigation behavior.
-- [ ] T043 Perform the touch/readability journey from `specs/001-music-advent-calendar/quickstart.md` section 5 at 320 × 568, 375 × 667, 568 × 320, and 667 × 375 CSS pixels, including the 375 × 667 2× touch target; verify semantic labelled controls, long text, target sizes, scroll return, rotation, visible Safari controls, and reachable actions, then record intended-physical-iPhone and oldest-supported Safari results plus actual generation/viewport/OS/browser versions in `specs/001-music-advent-calendar/implementation-evidence.md`; collect SC-001's first-use timing with the intended visitor. Verify SC-007 through developer inspection of the visible calendar wording per quickstart section 4.10 and T025's UI assertions, without visitor evaluation or response collection.
-- [ ] T044 Measure the production baseline against T001 in `specs/001-music-advent-calendar/implementation-evidence.md` following `specs/001-music-advent-calendar/quickstart.md` section 6: unique eager JavaScript gzip ≤250 KiB, separately reported JSON/artwork, three cold mobile Lighthouse runs with median LCP ≤2.5 s/CLS ≤0.1/TBT ≤200 ms, and load/reveal/return/refresh traces for tasks >50 ms. Execute the canonical [SC-005 calendar and reveal measurement protocol](quickstart.md#sc-005-calendar-and-reveal-protocol) using T004's fixed `sc005-v1` fixture in an isolated immutable production build, physical first-generation SE/A9 at native CPU speed, iOS 15.8.x Safari, 320 × 568 at 2×, calibrated 10/1 Mbit/s network with 100 ms added RTT and zero configured loss, and the fixed December 24, 2026 noon UTC date. Capture correlated Safari timelines/screen recordings for C01–C03 navigation-to-qualifying-calendar-paint (median ≤2.5 s) and R01–R20 first reveals of days 01–20, from the originating activation timestamp including input queueing to complete readable paint (≥19/20 ≤1 s), with the protocol's full cache/progress/document reset before every sample and ready-preview setup before each reveal. Record build/fixture digests, exact environment/capture versions, calibration/reset evidence, all indexed samples including slow/failed attempts, uncertainty upper bounds and trace/frame references; follow the protocol's full-batch remeasurement policy, block acceptance when required evidence is missing, and mitigate measured regressions before accepting the gate.
+- [ ] T043 Perform touch/readability verification on confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari at standard 375 × 667 / 667 × 375 CSS layouts at 2× and actual visible-controls viewports. Verify long text, ≥44 × 44 labelled targets, scroll return, rotation, real background/resume and reachable actions; record installed versions, actual layout/visual viewports, density/zoom, console warnings and outcomes in `specs/001-music-advent-calendar/implementation-evidence.md`. Verify unassisted discovery without a timed gate and SC-007 wording through developer inspection/UI assertions.
+- **T044 — Retired 2026-11-27:** formal size/Lighthouse/trace, calibrated SC-005 and timed first-use measurements removed by owner decision under constitution 3.0.0. Historical evidence and frozen fixtures remain preserved; no passing measurement is claimed.
 - [x] T045 Complete the acceptance-to-evidence matrix in `specs/001-music-advent-calendar/implementation-evidence.md` for US1–US3, maintenance scenarios, FR-001–015, QR-001–005, and SC-001–007; link actual command/browser/device/performance results, distinguish deterministic simulation from real Safari/closure evidence, and identify any unavailable or failing release gate explicitly before declaring the feature release-ready.
 
 **Checkpoint**: Required checks have evidence from the actual build/environment. Unavailable devices, missing owner confirmation, and failed budgets remain explicit blockers to their corresponding release gates.
@@ -189,7 +196,7 @@ Phase 6: Owner content, quality and release evidence (T039–T045)
 - US2 depends on US1's door/reveal/navigation boundaries, but not US3 persistence; use injected in-memory progress for independent tests.
 - US3 depends on US1's successful-view boundary and existing any-order reveal behavior, but not US2's polling or schedule messaging; use a fixed injected date for independent tests.
 - US2 and US3 can develop their distinct tests and pure/adaptor modules concurrently after US1. Serialize their shared orchestration edits: T030 before T037–T038 in the default order. This avoids conflicts in `src/app/CalendarApp.tsx` and `src/app/useCalendarSession.ts`.
-- T039–T040 precede final checks. T041 precedes production evidence tasks T042–T044, which use the same verified code revision; synthetic variants, including T044's SC-005 fixture build, use the same checked production pipeline in isolated validation directories with their own recorded artifact digests. T044 additionally depends on T004's fixed performance fixture and uses one immutable artifact throughout each SC-005 batch. T045 closes the evidence review. Record a blocker if owner/device access is unavailable, while continuing independent checks that remain feasible.
+- T039–T040 precede final checks. T041 precedes production evidence tasks T042–T043 using the same verified code revision; synthetic variants use isolated validation directories and identified artifacts. T044 is retired and creates no dependency. T045 closes the evidence review. Record unavailable owner/device evidence as a blocker while continuing independent applicable checks.
 
 ### Within-Phase Ordering
 
@@ -200,21 +207,21 @@ Phase 6: Owner content, quality and release evidence (T039–T045)
 | US1        | T014/T015/T016 in parallel → T017 → T018/T019/T020 in parallel → T021 → T022 → T023 → T024               |
 | US2        | T025/T026 in parallel → T027/T028 in parallel → T029 → T030                                              |
 | US3        | T031/T032/T033/T034 in parallel → T035 → T036 → T037 → T038                                              |
-| Polish     | T039 → T040 → T041 → T042 → T043 → T044 → T045                                                           |
+| Polish     | T039 → T040 → T041 → T042 → T043 → T045 (T044 retired)                                                   |
 
 Tests are written before their implementation. A missing module can be a temporary test-first setup failure, but verify the intended behavior assertions fail before considering the implementation exercised. Domain models precede adapters; independent components precede shared orchestration. No runtime endpoint phase is needed for the static asset/UI/storage contracts.
 
 ### Contract and Acceptance Mapping
 
-| Design surface                                               | Implementing tasks               | Behavior/evidence tasks    | Story ownership                      |
-| ------------------------------------------------------------ | -------------------------------- | -------------------------- | ------------------------------------ |
-| `contracts/edition-content.md` authoring/publication         | T008–T011, T039                  | T005–T006, T041–T042       | Shared foundation; owner maintenance |
-| `contracts/edition-content.md` static loading/retry          | T012, T023                       | T007, T016, T042           | US1; deployment continuity in US3    |
-| `contracts/calendar-ui.md` navigation/reveal/listening       | T017–T023                        | T014–T016, T024, T042–T043 | US1.1–7                              |
-| `contracts/calendar-ui.md` release/schedule/lifecycle        | T027–T030                        | T025–T026, T042            | US2.1–6                              |
-| `contracts/reveal-progress.md` storage and successful reveal | T021–T022, T035–T038             | T016, T031–T033, T042      | US1 success boundary; US3.1–6        |
-| Content add/edit/delete/restore and permanent identity       | T008–T012, T037–T039             | T034, T042                 | US3.7; maintenance 1–6               |
-| Touch, readability, browser support, and timing              | T002, T013, T018–T023, T028–T030 | T043–T044                  | QR-001–005; SC-001, SC-005–007       |
+| Design surface                                                   | Implementing tasks               | Behavior/evidence tasks    | Story ownership                      |
+| ---------------------------------------------------------------- | -------------------------------- | -------------------------- | ------------------------------------ |
+| `contracts/edition-content.md` authoring/publication             | T008–T011, T039                  | T005–T006, T041–T042       | Shared foundation; owner maintenance |
+| `contracts/edition-content.md` static loading/retry              | T012, T023                       | T007, T016, T042           | US1; deployment continuity in US3    |
+| `contracts/calendar-ui.md` navigation/reveal/listening           | T017–T023                        | T014–T016, T024, T042–T043 | US1.1–7                              |
+| `contracts/calendar-ui.md` release/schedule/lifecycle            | T027–T030                        | T025–T026, T042            | US2.1–6                              |
+| `contracts/reveal-progress.md` storage and successful reveal     | T021–T022, T035–T038             | T016, T031–T033, T042      | US1 success boundary; US3.1–6        |
+| Content add/edit/delete/restore and permanent identity           | T008–T012, T037–T039             | T034, T042                 | US3.7; maintenance 1–6               |
+| Touch, readability, selected-browser support and usable response | T002, T013, T018–T023, T028–T030 | T043                       | QR-001–005; SC-001, SC-005–007       |
 
 ---
 

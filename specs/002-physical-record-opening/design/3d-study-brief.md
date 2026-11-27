@@ -2,11 +2,13 @@
 
 **Started:** 2026-11-24. **Updated:** 2026-11-27 (review workflow).
 
-**Status:** Proposed design exploration. Offline mesh rendering is paused. The
+**Status:** R3.C6 existing result owner-accepted on 2026-11-27. Offline mesh rendering is paused. The
 standalone R3.C6 HTML/CSS comparison now integrates visible handling tilt into
 one-tap unwrapping and sleeve opening/closing, with same-jacket reading and
-supplementary Chromium checks. Intended-iPhone Safari and
-owner physical-feel review remain pending.
+supplementary Chromium checks. Acceptance is by explicit owner direction, not a new
+test. Full integrated-journey review and selected-phone verification remain pending.
+Keep existing paper exit and opening pacing; [S01–S03](study-follow-ups.md) specify
+animated panel travel, optional swipe and a separate pickup/return study for later sessions.
 
 **Current review/handoff:** [Live-study README](../../../tools/record-material-study/README.md#current-handoff).
 The owner reviews the study directly. Routine Penpot synchronization was retired
@@ -31,7 +33,7 @@ writing the selector; its specification, plan, research, data model, contracts,
 quickstart and tasks were present. Sources:
 
 - [Specification](../spec.md): D1–D3; FR-004–FR-016; QR-001–QR-005; SC-003/004/006.
-- [Constitution 2.0.0](../../../.specify/memory/constitution.md).
+- [Constitution 3.0.0](../../../.specify/memory/constitution.md) and [current acceptance scope](../../acceptance-scope.md).
 - [Record interaction](../contracts/record-interaction.md), especially construction,
   two-panel readiness and motion; [navigation](../contracts/navigation.md), especially
   cancellation and return; [progress](../contracts/record-progress.md).
@@ -40,7 +42,7 @@ quickstart and tasks were present. Sources:
 
 The [plan](../plan.md) retains CSS/native WAAPI and no new runtime dependency.
 WebGL2 + HTML remains a research candidate, not a selected replacement. The CSS
-comparison is compatible with that baseline, but does not approve its visual result.
+comparison is compatible with that baseline; the owner now accepts its existing visual result.
 At [T001](../tasks.md), reconcile the eventual selected approach with the plan;
 T020's real-scene demonstration and T021's live owner review remain future work.
 No implementation task is completed by this study.
@@ -101,7 +103,7 @@ Source: [`tools/record-material-study/index.html`](../../../tools/record-materia
 **Limits:** CSS gradients and shadows are authored cues, not a lighting engine.
 Segmented flaps approximate curvature. R3.C3 now plays continuous paper removal to
 the held-closed jacket; paused paper is an explicitly labelled optional inspection.
-The deterministic CSS-surface rig still needs live owner review of feel and pacing.
+The owner accepts the deterministic CSS-surface rig's current feel and pacing.
 The miniature spread contains the same text, but is only an overview. Full-size
 reading is on the selected jacket face, with the other face attached offscreen.
 R3.C4 animates opening through a brief two-inside cue to left reading and closing
@@ -165,7 +167,7 @@ comparison; do not present CSS screenshots as offline 3D renders.
 | Intermediate hinge + open spread | Are inner/outer faces distinct, spine connected and outward artwork turned away?         | FR-007/008/015 |
 | Plain stock + reversed light     | Does depth survive without artwork? Which cues respond to pose versus remain painted on? | FR-006; QR-005 |
 
-## Reading, interaction and unchanged budgets
+## Reading, interaction and current acceptance
 
 Reading and controls stay at normal HTML size. The eventual live feature must align
 the readable plane with the same jacket, keep required text/actions immediately
@@ -176,37 +178,30 @@ complete and reachable before first opened progress; no decorative callback gran
 progress. Close/Put back must supersede motion; reduced motion and rendering failure
 must preserve authorized usable states.
 
-Required environment remains Safari 15.8+ on the intended iPhone SE: 320 × 568,
-375 × 667 including 2× density, 568 × 320 and 667 × 375. Check long text, visible
-Safari controls, rotation, selected-panel retention, touch operation and console
-warnings. Record actual generation, viewport, iOS and Safari/WebKit versions.
-CSS `preserve-3d` must be checked for flattening, clipping and backface artifacts on
-oldest Safari. The study avoids opacity/filter/overflow on its 3D ancestor chain;
-that source choice does not prove correct WebKit painting.
+Required environment is confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with
+bundled Safari. Standard layouts are 375 × 667 and 667 × 375 CSS pixels at 2×; record
+actual layout/visual viewport, zoom and installed versions. Check long text, visible
+Safari controls, rotation, selected-panel retention, touch, actual background/resume and
+console warnings. Verify CSS 3D flattening/clipping/backfaces on this phone; source
+choices alone do not prove correct WebKit painting.
 
-The study is outside the production entry graph. Its source size is not a runtime
-performance result. Before any integration, measure baseline/after impact against:
-
-- Entry application JS ≤250 KiB gzip, including all eager startup chunks.
-- Three cold mobile Lighthouse medians: LCP ≤2.5 s, CLS ≤0.1, TBT ≤200 ms.
-- Inspect introduced main-thread tasks >50 ms; CSS layers/compositing also have cost.
-- Applicable field p75: LCP ≤2.5 s, CLS ≤0.1, INP ≤200 ms; TBT is not INP.
-- SC-004: calendar ≤2.5 s median; ≥19/20 Open sleeve attempts and ≥19/20 switches
-  in each direction readable within 1 s; applicable first-use journey ≤30 s.
+The study stays outside the production entry graph. The owner retired formal performance
+budgets and timing campaigns under constitution 3.0.0; SC-004 retains usable reading/actions
+independent of decoration. See [acceptance scope](../../acceptance-scope.md).
 
 ## Next evidence
 
-1. Owner opens the revised standalone CSS study in Safari and compares readable
-   jacket faces, flap silhouette, hinge and frontal cover. Record screenshots/outcomes
-   at the four sizes, including touch, long text, rotation and visible Safari controls.
+1. Continue from the accepted R3.C6 baseline and choose S01, S02 or S03 in the
+   [future study briefs](study-follow-ups.md). Material/pacing approval is recorded;
+   do not reopen it as a prerequisite to the new interactions.
 2. Record owner feedback, requirement references and any new checks alongside the
    live study; distinguish new results from the retained R3.C6 and earlier evidence.
    Optional historical reference is available in the native archive; no canvas
    synchronization or export is required.
-3. Decide whether CSS construction is convincing enough. If not, record its specific
-   limits; revisiting mesh rendering needs an available renderer, not more texture.
+3. Preserve accepted paper/handling construction. Any future alternative is separately
+   requested work; a mesh renderer is not a prerequisite to the planned studies.
 4. After separate authorization, carry same-jacket reading and left-first reset into
    the limited live proof; evaluate the proposed unwrap and resolve fold/spread/panel choreography,
    optional swipe and interruptible return.
-5. Obtain QR-005/SC-006 owner review and performance/device evidence before broad
-   integration. Offline renders or this study cannot pass those gates.
+5. Obtain full QR-005/SC-006 owner review before broad integration and selected-phone
+   evidence before release. Existing study approval does not complete those gates.

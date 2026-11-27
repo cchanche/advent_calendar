@@ -1,5 +1,13 @@
 # Quickstart and Validation Guide
 
+**Current-scope amendment — 2026-11-27:** Apply [acceptance scope](../acceptance-scope.md)
+and the amended spec before using this historical procedure. Formal performance budgets,
+Lighthouse/traces, SC-005 calibrated batches and timed first-use checks below are retired,
+not passed. Device checks now use A2275/iOS 27.2.1 bundled Safari, 375 × 667 / 667 × 375
+CSS layouts at 2× and actual visible-controls viewports; no oldest-Safari/320px gate.
+Remaining behavior, physical-device and publication verification still applies. Earlier
+results and frozen fixtures are preserved; do not rerun retired protocols as obligations.
+
 ## Status and prerequisites
 
 This guide covers the implemented calendar and its remaining release verification. Phases 1–5 provide edition validation/loading, intentional reveal, local-date/lifecycle rules, navigation, and silent saved progress. The source boundaries are `src/domain/`, `src/browser/`, `src/app/`, `src/components/`, `src/content/`, shared styles, and `tooling/validate-edition-plugin.ts`; deterministic coverage is in `tests/unit/`, `tests/integration/`, and `src/App.test.tsx`. See [implementation evidence](implementation-evidence.md#phase-6--owner-decisions-documentation-and-automated-gates-t039t041) for actual command outcomes, rather than treating this procedure as a passing result.

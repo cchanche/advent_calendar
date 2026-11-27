@@ -1,5 +1,11 @@
 # Record-box UI — implemented iteration 1
 
+**Acceptance amendment — 2026-11-27:** This iteration-one record retains its original
+results. [Current acceptance scope](../acceptance-scope.md) and the amended calendar
+spec supersede its old-device/performance obligations: confirmed A2275/iOS 27.2.1
+bundled Safari; formal benchmark and oldest-Safari gates retired. Existing results
+are not new verification or acceptance of feature 002.
+
 **Status:** Implemented first iteration; working baseline, with release checks still
 outstanding. The evidence below covers this iteration only.
 

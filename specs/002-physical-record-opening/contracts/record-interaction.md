@@ -78,6 +78,11 @@ Exact textures, lighting, easing and durations are proposed visual details to re
 They are not hardcoded authorization or timing requirements. One common construction and
 fallback serves song, album, live-performance and custom-labelled other selections.
 
+R3.C6's existing material/reading/unwrap/fold/handling is owner-accepted on 2026-11-27.
+Keep paper exit and opening pacing. [S01–S03](../design/study-follow-ups.md) specify
+later animated panel travel, optional swipe and a separate pickup/return study; complete
+integrated-journey review remains pending.
+
 ## 4. Two-panel content and complete presentation
 
 Allocate existing authored fields without adding authoring requirements:
@@ -92,6 +97,14 @@ Each panel uses normal vertical scrolling; text must not shrink to fit a physica
 Long/unbroken titles, credits and prose wrap fully. Both panels contain discovery content
 for valid note-only/trivia-only discoveries. The selected panel is a reading position,
 not another discovery or an additional saved milestone.
+
+Provide optional horizontal swipe through the same panel commands (FR-017): leftward
+from left to right, rightward back. Persistent labelled taps remain sufficient. Recognize
+deliberate horizontal intent without a precision drag or minimum flick speed; preserve
+vertical/ambiguous scrolling, controls/links, selection, pinch and Safari edge navigation.
+Short/cancelled or outward-at-boundary gestures do not switch. Retain visit-local panel
+scroll offsets on switching, reset on fresh open and clamp after resize. Latest intent,
+close/return precedence, reduced motion and failure settling apply equally to taps/swipes.
 
 Before a first opening can establish O, the left is successfully committed/readable and
 all right content has successfully prepared/rendered and is reachable through its working
@@ -175,14 +188,14 @@ remains the owner's inherited publication responsibility.
 
 ## 9. Acceptance requirements
 
-Required touch viewports: 320 × 568, 375 × 667, 568 × 320 and 667 × 375 CSS pixels,
-including 375 × 667 at 2× density. Check visible Safari controls, long text, ordinary vertical
+Required layouts: 375 × 667 and 667 × 375 CSS pixels at 2× on A2275. Record actual
+layout/visual viewports and zoom. Check visible Safari controls, long text, ordinary vertical
 scrolling, rotation, ≥44 × 44 targets even during movement, and console warnings. Keep
 controls unscaled outside moving cover surfaces and reachable on short landscape screens.
 
 Live owner review must approve SC-006's five physical qualities before broad integration.
-Release requires the intended iPhone and Safari 15.8+ floor verification, recording actual
-generation/viewport/iOS/Safari-WebKit versions. The [quickstart](../quickstart.md) defines
-behavioral scenarios, normal-speed recordings and SC-004 timing: calendar ≤2.5 s median,
-≥19/20 opening and ≥19/20 each-direction switching within 1 s, and applicable first-use
-journey ≤30 s. Constitutional JavaScript/Lighthouse/long-task budgets remain additional gates.
+Release requires the confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled
+Safari verification, recording installed versions and actual background/resume outcomes.
+The [quickstart](../quickstart.md) defines behavioral scenarios, normal-speed recordings
+and SC-004 motion-independent usability. Formal benchmark/timing gates and the old Safari
+floor are retired under [current acceptance scope](../../acceptance-scope.md).

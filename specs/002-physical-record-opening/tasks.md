@@ -8,7 +8,7 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 **Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [record-interaction contract](contracts/record-interaction.md), [record-progress contract](contracts/record-progress.md), [navigation contract](contracts/navigation.md), and [quickstart.md](quickstart.md).
 
-**Authority**: [Constitution 2.0.0](../../.specify/memory/constitution.md) and the clarified specification govern acceptance. Preserve inherited calendar behavior except for the explicit 002 changes. Work on `main` in the existing frontend project.
+**Authority**: [Constitution 3.0.0](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md) and the clarified specification govern acceptance. Preserve inherited calendar behavior except for explicit approved changes. Work on `main`.
 
 **Tests**: Behavioral test tasks are required by spec QR-004 and constitution II. Use the existing Vite+ runner, Testing Library, synthetic content, injected clocks/storage/renderers, controlled promises and lifecycle events. Write or update each behavioral test before its corresponding implementation and establish the relevant failing assertion. Materials and painted readability require recorded live/browser evidence; animation-end events and DOM-only checks do not establish either milestone.
 
@@ -18,7 +18,7 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 CSS-only approach for evaluation after owner feedback. At T001, reconcile any
 selected renderer with the baseline plan and update affected scene/material/motion
 tasks before implementation. This list does not pre-approve WebGL, a new dependency
-or an exception to the existing performance and device requirements.
+or a change to the current device requirements.
 
 **Design/workflow follow-up (2026-11-27):** The [geometry-first brief](design/3d-study-brief.md)
 records the tooling blocker and owner's subsequent HTML/CSS direction. The
@@ -27,8 +27,28 @@ is the default review entry point through R3.C6, with reading, unwrap/fold/handl
 and supplementary Chromium evidence. Routine Penpot synchronization is retired;
 keep concise repository decisions/evidence and use the
 [archive](../../design/archive/README.md) only as optional historical reference.
-The study remains input to later review, not T020's real-scene demonstration or
-T021 approval. All implementation/verification checkboxes remain as recorded.
+The owner now accepts R3.C6's existing result, including perceptible/natural handling;
+keep paper exit and opening pacing as-is. This is not T020's real-scene demonstration
+or T021's complete-journey approval. Formal performance tasks T002/T052/T053 are
+retired, not completed. Device scope is confirmed A2275/iOS 27.2.1 bundled Safari.
+
+## Later-session study work
+
+These are design-study tasks, separately schedulable from the implementation phases.
+Full scope and review cases: [study-follow-ups.md](design/study-follow-ups.md).
+
+- [ ] S01 Implement animated labelled left/right panel travel in the existing material study, preserving the accepted R3.C6 baseline, connected jacket, scroll positions, interruption and immediate usable reading (FR-007–009/014–015).
+- [ ] S02 Add optional leftward/rightward swipe through the same panel commands after S01; preserve native vertical/ambiguous scrolling, controls, text selection, browser-edge navigation and reduced motion (FR-017).
+- [ ] S03 Create a separate synthetic pickup/return study with scrolled fixed slots, one visible object, wrapped/unwrapped holds, open-leaf gathering, current-slot return and interrupted/lost-geometry fallbacks (FR-004/009/014–015).
+
+The owner chooses the next study session. None starts in this documentation update;
+no study checkbox completes an implementation task or authorizes production integration.
+
+**Production allocation of FR-017:** T012 and T037 cover tap/swipe equivalence,
+gesture/scroll arbitration, cancellation and latest-intent outcomes; T015/T019 implement
+labelled and gesture input through one semantic panel command; T018 carries animated
+panel travel; T043 preserves scrolling/offsets; T050/T051 verify real touch behavior.
+Do not implement a separate gesture-owned scene/progress state machine.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -42,10 +62,10 @@ T021 approval. All implementation/verification checkboxes remain as recorded.
 **Purpose**: Prepare the existing toolchain, baseline and synthetic validation inputs.
 
 - [ ] T001 Recheck the current specification, selected visual handoff if present, and constitution gates; select and verify `.nvmrc` in every project-command shell, use `vp pm ci` only when a clean install is needed, and create `specs/002-physical-record-opening/implementation-evidence.md` with revision, toolchain, acceptance mapping, owner-review and release-evidence sections per `specs/002-physical-record-opening/quickstart.md`.
-- [ ] T002 Establish the pre-change production baseline using the README's Vite+ checks and `specs/002-physical-record-opening/quickstart.md` production-budget procedure; record eager gzip JavaScript, separate CSS/JSON/artwork measurements, three cold mobile Lighthouse results and representative interaction traces in `specs/002-physical-record-opening/implementation-evidence.md`, including explicit blockers for unavailable measurement tooling; ask the owner to start any needed visible server.
+- **T002 — Retired 2026-11-27:** formal pre-change performance baseline removed by owner decision. No measurement or pass is claimed; ordinary runtime quality checks remain required.
 - [ ] T003 [P] Add reusable synthetic wrapped/unwrapped/opened, empty, note-only, trivia-only, long/unbroken-text, all-type and artwork-failure cases in `tests/fixtures/record-opening.ts`, reusing `tests/fixtures/editions.ts` and controlled browser adapters from `tests/fixtures/browser.ts`; add controllable panel-readiness and animation doubles in `tests/fixtures/record-opening-browser.ts` without changing the frozen performance fixture or authored edition.
 
-**Checkpoint**: The baseline evidence has outcomes or named blockers, and fixtures support deterministic implementation. No production-content approval is inferred from synthetic data.
+**Checkpoint**: The current scope/evidence entry point is prepared and fixtures support deterministic implementation. No production-content approval is inferred from synthetic data.
 
 ---
 
@@ -91,7 +111,7 @@ T021 approval. All implementation/verification checkboxes remain as recorded.
 - [ ] T018 [US1] Implement the bounded scene-motion adapter in `src/browser/useRecordSceneMotion.ts` using the `SceneGeometry` and motion ownership in `specs/002-physical-record-opening/data-model.md` section 7: capture source bounds/tilt/origin/perspective before scroll locking, separate travel/tilt/hinge transforms, cancellable basic WAAPI handles, current-slot return measurement and coherent missing-geometry settle; motion follows semantics and never grants permission or acknowledges progress.
 - [ ] T019 [US1] Compose `src/components/RecordScene.tsx` from the reducer, jacket, inside and motion boundaries for one visible object, controlled held/open/panel poses, atomic slot/scene ownership, immediate usable content/actions, book-like outward-cover hiding and brief two-panel cue; expose a controlled synthetic-demonstration seam before connecting application storage/routing.
 - [ ] T020 [US1] Add a limited dev-only live demonstration in `tools/record-scene-preview/index.html` and `tools/record-scene-preview/main.tsx`, reusing `tests/fixtures/record-opening.ts` and the real scene components to show a scrolled fixed-slot collection, each stable/moving state, all types and long content. Keep it outside the production entry graph and include it in the existing `tsconfig.json` checks as needed; use `tools/record-material-study/README.md` as the design handoff, record decisions/evidence in the repository, and ask the owner to run the visible server. The standalone study does not complete this task; Penpot synchronization is not required.
-- [ ] T021 [US1] Obtain and record the live owner review required by QR-005/SC-006 in `specs/002-physical-record-opening/implementation-evidence.md`: reviewed revision, all four viewports and the 2× target, normal-speed recordings, all supported types/custom label, five physical qualities, held pauses and immediately usable text/actions. Revise T014–T020 until the owner explicitly approves; this task blocks T022–T027 and all subsequent broad UI integration.
+- [ ] T021 [US1] Obtain and record the full live owner review required by QR-005/SC-006 in `specs/002-physical-record-opening/implementation-evidence.md`: reviewed revision, both A2275 orientations at 2× and visible-controls viewports, normal-speed recordings, all types/custom label, five physical qualities, held pauses and immediately usable text/actions. Carry forward R3.C6's scoped approval; review the actual integrated panel/swipe/pickup/return journey. Revise T014–T020 until approved; this task blocks T022–T027 and subsequent broad UI integration.
 
 ### Implementation for User Story 1 — Approved Integration
 
@@ -158,20 +178,20 @@ T021 approval. All implementation/verification checkboxes remain as recorded.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-**Purpose**: Complete regression alignment, documentation, production and physical-device verification, performance measurements and inherited publication gates.
+**Purpose**: Complete regression alignment, documentation, production and physical-device verification and inherited publication gates.
 
 - [ ] T046 Remove superseded discovery-presentation branches from `src/app/CalendarApp.tsx`, `src/components/DiscoveryPreview.tsx`, `src/components/DiscoveryView.tsx` and `src/styles/calendar.css` after checking remaining references and existing local edits; preserve shared Help/control behavior, keep the preview outside production, and update `tests/integration/record-box.test.tsx` and `tests/integration/reveal.test.tsx` assertions only where 002 explicitly supersedes iteration one.
 - [ ] T047 [P] Update `readme.md` and `specs/002-physical-record-opening/quickstart.md` with implemented module/preview usage, two-milestone migration, action/navigation behavior, verification commands and current evidence links; distinguish implemented behavior from pending review/release results and retain existing authoring/deployment responsibilities.
 - [ ] T048 Run `vp fmt --check`, `vp check`, `vp test run` and `vp build` after selecting `.nvmrc` in that shell; retain inherited edition-validation/publication, loading, schedule, storage, retry and maintenance coverage, resolve failures without skipping required checks, and record exact revision/toolchain/results in `specs/002-physical-record-opening/implementation-evidence.md`.
 - [ ] T049 Verify the complete production artifact at root and trailing-slash subdirectory URLs using `specs/002-physical-record-opening/quickstart.md`: critical journey, fragment reload/Back/Forward, build-pinned JSON/artwork resolution, changed-deployment retry, tab/full-browser closure restoration, unavailable/invalid states and network absence of wrapped artwork/music-service requests; record scenario outcomes and console warnings in `specs/002-physical-record-opening/implementation-evidence.md` using owner-run preview or existing static hosting.
-- [ ] T050 Record production touch/readability and normal-speed continuity at 320 × 568, 375 × 667, 568 × 320 and 667 × 375 CSS pixels, including 375 × 667 at 2× density, in `specs/002-physical-record-opening/implementation-evidence.md`; execute `quickstart.md` sections 3–4 with long text, every type, visible Safari controls, ≥44 × 44 targets, orientation changes, selected-panel preservation, all motion/return paths and reduced motion, correcting clipped content, duplicates and wrong-slot returns.
-- [ ] T051 Verify the production critical journey on the intended iPhone SE and oldest-supported Safari environment under the Safari 15.8+ floor; record actual phone generation, CSS viewport, iOS and Safari/WebKit versions, console warnings and scenario outcomes in `specs/002-physical-record-opening/implementation-evidence.md`, marking missing device/browser evidence as a release blocker rather than treating emulation as a pass.
-- [ ] T052 Measure before/after production budgets against T002 using `specs/002-physical-record-opening/quickstart.md`: unique eager gzip JavaScript ≤250 KiB, separate asset/request counts including all-24-unwrapped browsing, three cold mobile Lighthouse medians within LCP/CLS/TBT budgets, and traces of all critical interactions/resume for introduced tasks over 50 ms; optimize responsible source modules and record results/mitigations and applicable field metrics in `specs/002-physical-record-opening/implementation-evidence.md`.
-- [ ] T053 Execute the calibrated physical SC-004 protocol in `specs/002-physical-record-opening/quickstart.md` with the unchanged fixture documented in `tests/fixtures/performance/README.md`, using an isolated fixture build; retain all C01–C03, O01–O20, LR01–LR20 and RL01–RL20 results/uncertainty, verify calendar median ≤2.5 s and independently ≥19/20 ≤1 s in each action batch, and record the ≤30 s unassisted first-use result only under its specified conditions in `specs/002-physical-record-opening/implementation-evidence.md`.
+- [ ] T050 Record production touch/readability and normal-speed continuity at 375 × 667 and 667 × 375 CSS layouts at 2× and actual visible-controls viewports in `specs/002-physical-record-opening/implementation-evidence.md`; execute `quickstart.md` sections 3–4 with long text, every type, ≥44 × 44 targets, rotation, selected-panel preservation, labelled travel/swipe arbitration, all motion/return paths and reduced motion.
+- [ ] T051 Verify the production critical journey on confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with bundled Safari. Record installed OS/build and identifiable Safari/WebKit version, actual layout/visual viewports, density/zoom, visible controls, real background/resume, console warnings and outcomes. Emulation is supplementary; there is no oldest-Safari gate.
+- **T052 — Retired 2026-11-27:** formal production size/Lighthouse/trace budgets removed by owner decision; historical evidence remains, no pass claimed.
+- **T053 — Retired 2026-11-27:** calibrated action and first-use timing batches removed by owner decision. SC-004 now checks motion-independent usability in the ordinary interaction journeys.
 - [ ] T054 Reconcile inherited publication and remaining release gates from `specs/001-music-advent-calendar/tasks.md`, `specs/001-music-advent-calendar/implementation-evidence.md` and `readme.md` in `specs/002-physical-record-opening/implementation-evidence.md`; obtain or reference owner confirmation of curated content, intentional empty dates and new/changed listening destinations before publication, recording only safe date/status evidence and leaving unconfirmed approvals explicitly blocked.
-- [ ] T055 Finalize the acceptance-to-evidence matrix in `specs/002-physical-record-opening/implementation-evidence.md`, linking every US scenario, FR-001–FR-016, QR-001–QR-005, SC-001–SC-006, contract failure boundary and inherited regression to automated or recorded evidence; recheck constitution compliance, owner approval and unresolved blockers after fixes, reporting implementation completion separately from release eligibility.
+- [ ] T055 Finalize the acceptance-to-evidence matrix in `specs/002-physical-record-opening/implementation-evidence.md`, linking every US scenario, FR-001–FR-017, QR-001–QR-005, SC-001–SC-006, contract failure boundary and inherited regression to automated or recorded evidence; distinguish retired benchmark tasks from passes, recheck constitution compliance/owner approval/blockers, and report implementation completion separately from release eligibility.
 
-**Checkpoint**: Required automated checks pass. Release is eligible only when applicable owner-review, physical-device, production, performance and publication evidence is complete or an explicitly permitted governance exception is recorded.
+**Checkpoint**: Required automated checks pass. Release is eligible only when applicable owner-review, physical-device, production and publication evidence is complete or an explicitly permitted governance exception is recorded.
 
 ---
 
@@ -180,7 +200,7 @@ T021 approval. All implementation/verification checkboxes remain as recorded.
 ### Phase dependencies
 
 ```text
-Setup: T001 → {T002, T003}
+Setup: T001 → T003 (T002 retired)
   ↓
 Foundation tests: {T004, T005, T006, T007}
   ↓
@@ -200,18 +220,18 @@ US3: {T034, T035, T036, T037, T038} → T039 → T040 → T041 → T042 → T043
   ↓
 Polish/regressions: {T046, T047} → T048
   ↓
-Production/device/performance/publication evidence: T049–T054
+Production/device/publication evidence: T049–T051, T054 (T052–T053 retired)
   ↓
 Acceptance reconciliation: T055
 ```
 
 - The diagram gives a conservative executable order. An implementation follows its corresponding failing test and consumes completed upstream interfaces; braces represent safe independent file groups.
-- T002 and T003 can proceed together after T001. Baseline measurement limitations must be recorded and resolved for the performance/release gate; they never count as measured results.
+- T003 follows T001. T002/T052/T053 are retired and create no dependencies or release blockers.
 - T004–T007 operate on separate test files. T008 is the prerequisite for storage integration and shared progress consumers; complete the whole foundation before story implementation.
 - T014–T016 use the agreed component contracts and separate files. They precede shared CSS, motion and scene composition. T021 requires the actual live demonstration and owner decision, not merely prepared review notes.
 - T022–T026 share integration state and execute serially after approval. US2 and US3 use those completed boundaries; their source edits must not race on session, calendar, scene or CSS files.
-- T048 follows source/test/document changes. Evidence captured for T049–T053 must identify the tested production revision; relevant checks must be repeated if a later fix changes their behavior or measured artifact.
-- T049–T054 are separate verification/publication activities, but several append to the same evidence file and share devices/artifacts. Coordinate runs and serialize evidence edits rather than labelling them unrestricted `[P]` work.
+- T048 follows source/test/document changes. Evidence captured for T049–T051 must identify the tested production revision; repeat relevant checks when a later fix changes their behavior.
+- T049–T051 and T054 are separate verification/publication activities sharing evidence and artifacts. Coordinate runs and serialize evidence edits.
 
 ### User story dependencies and independent acceptance
 
@@ -231,7 +251,7 @@ These are incremental changes to shared application files, so story implementati
 | Discovery fields, artwork and complete two-panel projection | T015–T016, T023, T043–T044       | T012–T013, T038, painted reading in T050–T051              |
 | `RecordProgress` and v1/v2 storage contract                 | T008–T009, T022–T023, T039       | T004–T005, T013, T034–T035, restoration in T049            |
 | `RecordHandling` and `PresentationCandidate` authorization  | T011, T022–T024, T031, T039–T041 | T007, T012–T013, T029, T036–T037                           |
-| Interaction contract and `RecordJacket`/`SceneGeometry`     | T014–T026, T030–T032, T042–T044  | T012–T013, T021, T027–T029, T037–T038, T050–T053           |
+| Interaction contract and `RecordJacket`/`SceneGeometry`     | T014–T026, T030–T032, T042–T044  | T012–T013, T021, T027–T029, T037–T038, T050–T051           |
 | Navigation contract, retries and interruption               | T024, T026, T031–T032, T039–T042 | T029, T034–T037, T049–T051                                 |
 
 Every explicitly named constrained field in `data-model.md` has a resolving citation in an implementing task: authored edition/date fields in T010–T011/T025, discovery fields in T015–T016, progress fields in T008–T010/T039, and named candidate fields in T011. T011 also implements the prose-defined candidate/state constraints; T015/T023/T043 and T014/T018/T019/T042 implement the prose-defined projection and scene constraints. Citation coverage preserves canonical definitions rather than introducing a competing schema.
@@ -306,7 +326,7 @@ Implement T039–T044 serially because session, navigation, scene, reading and a
 1. Add US2 to complete the P1 browsing/date/surprise increment; verify it with seeded progress and clocks.
 2. Add US3 to complete retention, current-content reading and interruption resilience; verify each independent seeded journey.
 3. Reconcile superseded tests and documentation, then run all required Vite+ gates.
-4. Validate the immutable production artifact, intended phone/oldest Safari, performance protocol and inherited publication approvals.
+4. Validate the production artifact, confirmed A2275/iOS 27.2.1 bundled Safari and inherited publication approvals under the current acceptance scope.
 5. Finalize the evidence matrix with explicit outcomes and blockers. Evidence from iteration one does not certify the redesigned presentation.
 
 ### Parallel Work Strategy

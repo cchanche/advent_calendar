@@ -1,5 +1,13 @@
 # Phase 6 release check run sheet
 
+**Current-scope amendment — 2026-11-27:** [Acceptance scope](../acceptance-scope.md)
+supersedes this original run sheet's performance and old-device obligations. T044 and
+all formal timing/Lighthouse/trace campaigns are retired, not passed. T043 now uses
+A2275/iOS 27.2.1 bundled Safari in both 375 × 667 / 667 × 375 standard CSS orientations
+at 2×, plus actual visible-controls viewports and real background/resume. No oldest-Safari
+or first-generation-SE gate remains. Preserve historical ledgers; collect remaining
+functional/device/publication outcomes under the amended spec.
+
 This is a collection procedure, **not passing evidence**. Actual outcomes belong in
 [implementation evidence](implementation-evidence.md#phase-6--release-verification-t042t045).
 The [quickstart](quickstart.md#4-production-browser-critical-journey) remains the

@@ -1,5 +1,10 @@
 # Contract: Calendar Navigation and Visitor Experience
 
+**Acceptance amendment — 2026-11-27:** Device/performance references in this original
+contract are superseded by the amended [specification](../spec.md) and
+[current acceptance scope](../../acceptance-scope.md): A2275/iOS 27.2.1 bundled Safari;
+no formal performance or oldest-Safari gate. Other inherited behavior remains applicable.
+
 **Record-box refinement:** [record-box-ui.md](../record-box-ui.md) supersedes the
 full-page detail presentation and always-visible catch-up/continuity paragraphs.
 First-tap inspection stays on the calendar; deliberate pickup opens a modal while
