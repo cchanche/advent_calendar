@@ -1,0 +1,219 @@
+{
+  "browser": "Chrome/159.0.8154.6",
+  "responsive": [
+    {
+      "viewport": [320, 568],
+      "pose": "wrapped",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [320, 568],
+      "pose": "partial",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [320, 568],
+      "pose": "closed",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [320, 568],
+      "pose": "open",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [320, 568],
+      "pose": "right",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [320, 568],
+      "pose": "spread",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [375, 667],
+      "pose": "wrapped",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [375, 667],
+      "pose": "partial",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [375, 667],
+      "pose": "closed",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [375, 667],
+      "pose": "open",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [375, 667],
+      "pose": "right",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [375, 667],
+      "pose": "spread",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [568, 320],
+      "pose": "wrapped",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [568, 320],
+      "pose": "partial",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [568, 320],
+      "pose": "closed",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [568, 320],
+      "pose": "open",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [568, 320],
+      "pose": "right",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [568, 320],
+      "pose": "spread",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [667, 375],
+      "pose": "wrapped",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [667, 375],
+      "pose": "partial",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [667, 375],
+      "pose": "closed",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": []
+    },
+    {
+      "viewport": [667, 375],
+      "pose": "open",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [667, 375],
+      "pose": "right",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    },
+    {
+      "viewport": [667, 375],
+      "pose": "spread",
+      "horizontalOverflow": false,
+      "undersized": 0,
+      "readable": [
+        { "panel": "right", "endReachable": true, "noHorizontalTextOverflow": true },
+        { "panel": "left", "endReachable": true, "noHorizontalTextOverflow": true }
+      ]
+    }
+  ],
+  "behavior": {
+    "closeThenReopenStartsLeft": true,
+    "panelLabelSelectsRight": true,
+    "rightTextScrolls": true
+  },
+  "rotation": { "rightStillSelected": true, "scrollPosition": 240 },
+  "rightTouch": { "insideScrolled": true, "hitIsReading": true },
+  "leftTouch": { "insideScrolled": true, "hitIsReading": true },
+  "reducedMotion": { "prefersReduced": true, "jacketDuration": "0s", "paperDuration": "0s" },
+  "warnings": []
+}

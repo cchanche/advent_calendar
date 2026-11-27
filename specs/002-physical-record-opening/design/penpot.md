@@ -2,13 +2,18 @@
 
 ## Status and source
 
-- Prepared and continued: 2026-11-24. **Proposal only; R2 is the latest canvas exploration, with realism still unresolved.**
+- Prepared: 2026-11-24. Continued: 2026-11-26. **Proposal only; R3.C6 now
+  exposes the unwrap tilt and keeps fold handling visible at near-cover size, with updated
+  Chromium evidence and a Penpot sequence board. Physical realism, owner approval
+  and intended-iPhone Safari acceptance remain pending.**
 - Follow-up: the owner found R2 too flat and requested investigation of true 3D
   objects and shading. [The realism investigation](realism-research.md) recommends
   a limited WebGL2 object + HTML reading study and records the rendering options,
   material/geometry recipe, Safari constraints and implications for the existing
-  CSS-only implementation plan. This was read-only canvas research; no R3 design
-  or application implementation has been created or approved.
+  CSS-only implementation plan. That investigation was read-only canvas research.
+  The subsequent [geometry-first study brief](3d-study-brief.md) records the tool
+  prerequisite, completed preparation boards and the owner's later HTML/CSS direction.
+  No mesh-rendered study or application integration has been created or approved.
 - The owner requested realistic sleeves/wrapping using public photographic
   references and selected **optional swipe plus subtle labelled tap controls**.
   R2 adds 18 boards to the right of R1 on the same page. The earlier exploration
@@ -365,3 +370,424 @@ proxy described in the earlier handoff.
   the material realism, exact interaction feel and intended iPhone SE generation.
   QR-005/SC-006 live review and real intended-iPhone / oldest-supported-Safari
   validation are still required. The source spec and UI contracts were preserved.
+
+## R3 — Tooling prerequisite and CSS comparison
+
+The following R3.C0 account preserves the initial study. The later
+[R3.C2 continuation](#r3c2--reading-on-the-jacket-and-browser-captures) supersedes its
+separate-reading, retained-tab and no-browser-capture limitations.
+
+### Connection, existing design and owner decisions
+
+On 2026-11-24 the local Penpot MCP confirmed **New File 1**, file/page IDs recorded
+above, **Page 1**, and Penpot **2.18.7** before any editing. R1/R2 and existing assets
+were inspected. The R2 closed-cover board has two raster-filled shapes with zero
+in-plane rotation and one fixed-shadow-bearing layer. R2.11's PNG export confirmed
+the flat cover/inside-strip treatment. This inspection supplies no mesh or lighting
+evidence. The earlier boards and assets were preserved.
+
+Tool inspection found no Blender, `bpy`, mesh renderer or glTF utilities in the
+checked environment. A portable official Blender 4.5 LTS download was offered;
+the owner selected **Record the prerequisite**, pausing before modelling/rendering.
+Three preparation-only boards were then created in undoable batches and all three
+PNG exports visually inspected. They use the existing color tokens and Source Sans
+Pro typography proxy. They contain instructions, not a material/pose render.
+
+After the server restart, the 2026-11-26 connection check reported **no connected
+Penpot browser instance**. After the owner reconnected, MCP confirmed the same
+**New File 1 / Page 1**, Penpot 2.18.7, and all three original preparation-board IDs.
+Persistence after restart is verified. The boards were updated in place, and a
+CSS review guide was added. No completed board was recreated. Native `.penpot`
+checkpoint export remains pending.
+
+The owner subsequently said Blender cannot be installed on this machine and
+suggested pure HTML/CSS. The next artifact is therefore a **CSS 3D comparison**,
+which fits the existing technical baseline. This does not establish that CSS can
+meet the requested physical feel; genuinely curved meshes and computed self-shadowing
+remain outside its capabilities. The WebGL research remains available for comparison.
+
+### Actual preparation-board references
+
+All are to the right of R2 on the recorded Page 1, starting at **5500, 0**.
+The `R3.P` prefix means preparation, not completed R3 rendered evidence.
+
+| Board                                                        | ID                                     | Contents / trace                                                                                                      |
+| ------------------------------------------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| R3.P0 — Tooling history and CSS direction — PROPOSAL         | `9d09c3c9-5244-80b4-8008-fed62b3b8822` | Tool blocker history, owner's CSS direction, R2 findings, D1–D3, T001 and T021 boundary                               |
+| R3.P1 — Geometry lighting and capture brief — PROPOSED       | `9d09c3c9-5244-80b4-8008-fed64574382c` | Construction, curved wrapping, light rig; wrapped/partial/closed/hinged capture matrix; FR-004–FR-008, FR-010, FR-015 |
+| R3.P2 — Reading device and performance gates — NOT VALIDATED | `9d09c3c9-5244-80b4-8008-fed661aba18a` | HTML reading, optional swipe + labelled taps, interruption/progress boundaries; QR-001–QR-005, SC-004/006             |
+
+**Canvas synchronized on reconnect:** P0–P2 now distinguish the original mesh
+brief from the HTML/CSS comparison, retain the tooling finding as history and
+identify authored CSS lighting/segmented-paper limits. Actual CSS browser captures
+remain pending; they must be labelled as browser appearance, not mesh renders.
+
+Added **R3.C0 — CSS material lab review guide — CAPTURES PENDING**, ID
+`5c38b31e-8473-80b8-8009-01529d03fe37`, at **5500, 2690** (1440 × 970).
+It provides the source path, four-pose/plain-stock review sequence, viewport capture
+request and Spec Kit references. This is a review guide, not a screenshot storyboard.
+The canvas was centered on this board for owner review.
+
+### R3.C — Standalone HTML/CSS study
+
+Open [`tools/record-material-study/index.html`](../../../tools/record-material-study/index.html)
+directly in a browser with its adjacent stylesheet. [Usage notes](../../../tools/record-material-study/README.md)
+explain the lab controls. This is outside the application entry graph and contains
+no JavaScript, authored calendar data, external font, texture download or listening URL.
+
+- **Wrapped:** layered enclosure, folded ends, generic printed kraft, tag and band.
+- **Partly unwrapped:** articulated paper segments bend out from the same closed
+  cover; the pose is inspectable rather than an implemented continuous unwrap.
+- **Closed:** thin front/back faces, edge strips and spine; frontal by default,
+  with a separate construction-angle toggle.
+- **Hinged open:** front leaf rotates left; distinct inward skin and back inner
+  face remain attached to the spine. An open spread is a construction reference.
+- **Geometry before texture:** plain stock selected initially. Printed synthetic
+  art can be enabled; a key-direction toggle compares authored gradient/shadow cues.
+- **Readable HTML:** long title/credit and right-panel notes use ordinary document
+  scrolling and immediate labelled panel selection. Motion is removed for reduced
+  motion. Controls specify minimum 44px dimensions.
+
+### Evidence limits and next steps
+
+No genuine mesh, physically computed lighting or validated interaction has been
+produced. CSS 3D surfaces establish perspective/hinge structure; segmented paper
+and fixed/authored shadows remain approximations. The separate HTML reading area
+does not resolve the same-object reading composition. Lab tabs retain their panel
+on reopen; the feature's left-first reset remains required. Optional swipe, real
+Listen/Put back, current-slot return, permission/progress and interruption logic
+remain future implementation work. The lab is not T020 or a QR-005 pass.
+
+The CSS study has not been visually inspected in a browser: no local browser
+capture tool was available. Source validation and document checks are the applicable
+automated checks; painted geometry, text, touch targets, console warnings and Safari
+behavior remain pending. No app behavior or production dependency changed, so an
+application test/build cannot establish the study's visual correctness.
+
+Recorded checks on 2026-11-26, using the pinned Node 24.22.3 and Vite+:
+
+- Targeted `vp fmt --check`: passed for all nine authored/updated files.
+- HTML/CSS source smoke check using existing jsdom/PostCSS: passed; four mutually
+  exclusive pose controls, 14 valid label targets, unique IDs, valid local anchors,
+  CSS parse, plain-stock default and reduced-motion rule present. No scripts,
+  embedded media or remote resource references. This is not a painted-browser test.
+- Relative file links: 75 checked, none missing. `git diff --check`: passed.
+- On reconnect, all three preparation boards were present with their original IDs.
+  Inspected updated PNG exports of P0–P2 and new C0: readable, no visible clipping.
+  Four-board descendant containment audit: zero violations. Penpot file validation:
+  zero errors before and after edits. These are canvas-document checks, not browser
+  rendering or touch validation. Native checkpoint export remains pending.
+
+Next review: compare plain stock and material poses at all four iPhone SE viewports,
+including 375 × 667 at 2×, visible Safari controls, long text and rotation. Obtain
+actual Safari screenshots/outcomes, add them to the connected Penpot file, and decide
+whether CSS can supply enough physical realism. Keep the [brief](3d-study-brief.md)
+and [SC-004 protocol](../quickstart.md) alongside that review. Live owner approval,
+oldest-Safari/intended-device checks and all constitutional performance budgets
+remain outstanding. T001 must reconcile any later selected approach; no task or
+acceptance criterion was marked complete by this exploration.
+
+## R3.C2 — Reading on the jacket and browser captures
+
+**Updated 2026-11-26 on session continuation.** The owner's follow-up asked to read
+directly on the rendered jacket and found the technical comparison labels and
+material treatment unclear. The preceding session authored this revision and
+captured it; continuation recovered the completed work and brought this handoff up
+to date. The standalone [study](../../../tools/record-material-study/README.md)
+and [browser evidence](../../../tools/record-material-study/evidence/README.md)
+are the current review references.
+
+### Revised design
+
+- Left title/artist/type and right trivia/note are live HTML on the respective
+  inside faces. Selecting a panel presents it frontally at normal reading size;
+  the other remains attached beyond the view's edge. Each face scrolls vertically.
+- **Open sleeve** / **Read inside** always selects left. **View right inside**,
+  **View left inside**, **Close sleeve**, and the disabled sample **Listen** sit
+  outside the object. **See both halves** is an optional small construction overview.
+- Printed synthetic artwork is the default. Comparison labels now explain their
+  effect: **Hide artwork and wrapping pattern** and **Tilt the closed jacket to
+  see its edges**. Tilt is suppressed for full-size reading.
+- Fixed upper-left CSS shading, layered cardboard edges, hinge cues, a local
+  procedural grain tile and articulated wrapping replace the earlier abstract
+  inner ink marks and separate reading block. This remains authored CSS lighting.
+- Settled reading removes cancelling 180-degree face rotations while preserving
+  the same leaf/content, enabling native hit testing and scrolling in Chromium.
+
+Trace: FR-006–FR-009/FR-016 and QR-001 for proposed material/reading composition;
+FR-015 and QR-005 remain incomplete because the required continuous motion and
+live full-journey review are not implemented by the pose lab.
+
+### Existing capture boards
+
+The previous session's successful tool results record these boards on the existing
+file/page. Seven 375px-wide, 2× Chromium scene crops were uploaded and the two boards
+were exported. These are actual browser appearance evidence, not mesh renders.
+
+| Board                                                      | ID                                     | Review focus                                              |
+| ---------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------- |
+| R3.C2a - Revised material poses - ACTUAL CHROMIUM CAPTURES | `5c38b31e-8473-80b8-8009-0157f7876241` | Wrapped, partial unwrap and frontal closed material poses |
+| R3.C2b - Read ON the jacket - ACTUAL CHROMIUM CAPTURES     | `5c38b31e-8473-80b8-8009-0157f872cbd8` | Left/right reading, scrolled right and two-panel overview |
+
+After the owner refocused the suspended Penpot tab, fresh MCP verification confirmed
+the recorded file/page and both original board IDs. C2a contains three image fills;
+C2b contains four. Both PNG exports were visually inspected: headings, captions and
+capture columns are readable, and the seven images are present. The screenshot
+crops intentionally show portions of surrounding study controls; they are not
+complete phone-viewport captures.
+
+Both boards passed descendant bounds and painted-text containment checks with no
+violations. Text ink slightly exceeds some auto-height selection boxes, but remains
+inside the boards without visible heading/caption clipping; no layout change was
+needed. Penpot file validation returned zero errors. The viewport was centered on
+**R3.C2b** for owner review. Native `.penpot` checkpoint export remains pending.
+
+### Browser results and remaining review
+
+The recovered Chromium `159.0.8154.6` run postdates the current study source. Evidence
+and seven scene crops are now retained alongside the study rather than only in
+temporary storage. Six poses across all four specified CSS viewports reported no
+page/text horizontal overflow or visible targets below 44 × 44. At 375 × 667 / 2×,
+both inside faces scrolled through emulated touch; labelled selection and left-first
+reopening passed. One portrait-to-landscape example retained the right panel and
+scroll offset. Reduced motion removed transitions; no warnings/errors were recorded.
+
+Metric limits are documented with the evidence: CSS visibility includes offscreen
+faces, DOM scrolling does not prove painted readability, and the small overview is
+not a full-size reading view. Settled screenshots disable transitions. Other-size
+touch operation, visible Safari controls and physical-iPhone behavior remain pending.
+The left, scrolled-right and partial-unwrap captures were re-inspected on continuation;
+reading sits on the jacket, while wrapping still has a rigid/faceted appearance for
+the owner to judge.
+
+Opening and panel selection currently settle immediately. The required book-like
+fold, brief content-bearing spread cue, animated panel travel, continuous unwrap,
+pickup/return, optional swipe, production listening, eligibility and saved progress
+remain future work. This study establishes neither T020/T021 completion nor QR-005,
+Safari 15.8+, intended-iPhone, or performance-budget acceptance.
+
+Next: owner reviews the revised live study and materials in Safari and saves a
+native Penpot checkpoint; use that feedback for the separately scoped limited live
+demonstration. The live capture-board audit is complete.
+
+## R3.C3 — Complete unwrapping from one tap
+
+**2026-11-26 · proposed design continuation.** The owner questioned why lifted
+paper remained halfway and whether complete unwrapping was actually demonstrated.
+This was not approval of the materials or a request to change the approved flow.
+FR-005/FR-015 already require complete paper removal ending held closed; the C2
+pose selector failed to demonstrate that. No specification change was necessary.
+
+### Revised live study
+
+- **Unwrap gift** plays the existing paper segments through lifting and complete
+  downward removal in approximately 1.6 seconds, automatically settling on the
+  same closed cover. Band/tag leave with the paper. No extra finish tap is needed.
+- **See cover now** skips the remainder. **Open sleeve** is immediately available
+  and can cancel decorative motion; it still requires a separate deliberate tap.
+- The primary controls now describe the current action. **Inspect lifted paper
+  (paused)** and **Inspect cover (still)** are explicitly optional comparisons.
+  **Replay unwrapping** and **Reset study** make repeated review easy and are lab-only.
+- Reduced motion removes paper immediately. Reset, pose changes, rotation/resize,
+  motion preference and lifecycle signals cancel motion; stale completion is guarded.
+- Added `tools/record-material-study/study.js`, a local classic script so direct-file
+  opening still works. Synthetic content, inside-face reading and disabled listening
+  remain part of the study. No dependency or production entry-graph change.
+
+Trace: proposed demonstration of FR-005/FR-006/FR-015; limited interruption checks
+related to FR-014, touch checks related to QR-001. Product milestones/permissions,
+pickup/return and the complete motion journey are still outside this artifact.
+
+### Penpot continuation
+
+Connected file `e6a56f4d-f331-80c7-8008-febdf45ae84a`, page
+`e6a56f4d-f331-80c7-8008-febdf45b00a5` were inspected before edits. C2a/C2b retain
+their original IDs and seven images; their footnotes now point to the completed
+unwrap demonstration rather than suggesting that the paused pose is an endpoint.
+
+| Board                                                       | ID                                     | Content                                                                                                        |
+| ----------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| R3.C3 — One tap, paper fully off — ACTUAL CHROMIUM CAPTURES | `5c38b31e-8473-80b8-8009-016edc3af706` | Wrapped → actual 480ms lift → actual 960ms removal → held cover, with explicit continuation/cancellation notes |
+
+The four 375 × 667 / 2× viewport screenshots were uploaded, the new board PNG was
+exported and visually inspected, and all three boards passed descendant and
+painted-text bounds checks. Penpot file validation returned zero errors. The
+canvas is centered on R3.C3. Native `.penpot` checkpoint export remains pending.
+
+### Actual evidence and remaining review
+
+[R3.C3 evidence](../../../tools/record-material-study/evidence/r3-c3/README.md) records
+the final Chromium run and six screenshots. All four target-size touch journeys
+completed one-tap unwrapping, left-first opening/reopening, panel selection and
+touch scrolling on both faces. No sampled horizontal overflow, undersized targets
+or warnings/errors. Skip/open/reset/replay/repeated intent, reduced motion, a resize
+interruption, a synthetic pagehide, stale completion and ten-second closed hold were
+checked; exact methods and limits are in the evidence.
+
+Pinned Vite+ format/check and build passed; all 329 tests in 14 files passed.
+The older study capture report needed formatting only; its JSON values were preserved.
+
+The first curve removed paper too early; segment-level easing made lift and travel
+more distinct. The final captures show full removal, but the paper remains visibly
+segmented/rigid with a frame-like outline, and departs through the clipped lower scene.
+Review the live timing and material feel; frozen animation frames do not approve them.
+
+Still pending: intended-iPhone/Safari 15.8+ and visible controls, actual lifecycle
+interruption, performance budgets, book-like opening/spread cue/panel travel,
+pickup/return and optional swipe. This is neither T020/T021 completion nor QR-005
+approval. Open `tools/record-material-study/index.html` or the existing dev server's
+`/tools/record-material-study/`, tap **Unwrap gift**, then **Replay unwrapping** to
+judge whether the gesture now feels complete and the held-cover pause is clear.
+
+## R3.C4 — Animated sleeve opening and closing
+
+**2026-11-26 · proposal responding to owner review.** The owner asked for opening
+to animate to “sleeve opened” and closing back to “unwrapped.” This matches the
+approved FR-007/FR-009/FR-015 and D2; no specification change was required.
+
+- Open turns the existing front leaf around its left spine, briefly shows content
+  on both inside faces, and settles at full-size left reading in 900ms.
+- Close folds the same sleeve to its unwrapped cover in 780ms from either inside
+  or the optional overview. Reopening always starts left. A mid-fold reversal
+  starts from computed current transforms, with a shorter 420ms settle.
+- “Read left now,” either labelled panel action, and “See cover now” provide
+  immediate destinations. Actions remain available throughout; reduced motion and
+  unavailable/failed animation support use immediate placement.
+- Reset/pose changes cancel; resize, motion preference and lifecycle signals
+  settle the latest destination. Old completions cannot overwrite newer intent.
+- Status explicitly distinguishes opening, sleeve opened, closing and unwrapped.
+  Reserved control/caption space anchors the jacket as labels change. The live
+  inside HTML hands back from hinged to equivalent flat reading geometry.
+
+### Canvas and evidence
+
+Expected file/page verified before editing. C2a/C2b/C3 and their eleven images
+remain; C2b/C3 footnotes now point to C4. New board:
+
+| Board                                                             | ID                                     | Contents                                                                                          |
+| ----------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| R3.C4 — Open and close the same sleeve — ACTUAL CHROMIUM CAPTURES | `5c38b31e-8473-80b8-8009-0172a77a21f6` | Six viewport captures: unwrapped → hinge turn → both insides → left reading → closing → unwrapped |
+
+Six local synthetic PNGs are embedded through MCP media-data upload. Canvas
+centered on C4. Final board PNG visually inspected; C2a/C2b/C3/C4 passed descendant
+and painted-text containment checks, with zero file validation errors. Native
+`.penpot` checkpoint export remains pending.
+
+[C4 evidence](../../../tools/record-material-study/evidence/r3-c4/README.md) records
+actual browser/check results and visual review. The first capture exposed a CSS
+specificity error that hid the moving front leaf; it was corrected before the
+passing run and final presentation. The reserved caption height also prevents a
+two-line transition label moving the object at 320px width.
+
+All 81 supplementary browser checks passed with no recorded warnings. Pinned Vite+
+format/check, 329 tests in 14 files, and build passed. Production JavaScript remained
+76,617 bytes gzipped by the same before/after measurement method; the study is outside
+the production entry graph. No performance acceptance or runtime trace is claimed.
+
+### Remaining review
+
+Review normal-speed opening/closing, the pull-back to the brief two-inside cue,
+and whether the return feels like the same sleeve. Full-size reading is reachable
+immediately through the controls; the moving reduced spread itself is not a
+readable destination. Panel travel, pickup/return and optional swipe remain future
+work. Paper rigidity and lower-boundary removal remain as recorded in C3.
+
+Intended-iPhone/Safari 15.8+, visible Safari controls, real background/resume,
+physical-feel approval and performance compliance remain unverified. No production
+integration, product progress/permission behavior, T020/T021 or QR-005 completion.
+
+## R3.C5 — Restrained handling within the actions
+
+**2026-11-26 · proposal responding to free-form owner review.** The owner likes the
+depth provided by the tilt comparison but finds a separate tilt exercise unnatural.
+The review asks for modest tilt within the animations, avoiding exaggerated movement
+to play with cover reflections. This is consistent with FR-006/FR-015; the stable
+held cover and flat reading remain consistent with FR-005/FR-007/FR-008. No approved
+behavior needed changing. Positive feedback is not approval of the entire design.
+
+### Revised live study
+
+- Dedicated tilt input/control and its large comparison pose removed.
+- Unwrap carries the whole jacket/paper rig through one 4° pitch / −7° yaw / −0.8°
+  roll arc, returning frontal. Open/close adds a 3° / −5° / −0.6° handling arc around
+  the existing hinge motion, settling flat for reading or frontal for the cover.
+- No added duration, separate interaction, reflection animation, opposite-direction
+  rock or idle movement. Fixed upper-left CSS shading remains an authored cue.
+- Opening during removal starts from the current tilt. Reversal settles directly
+  from sampled transforms rather than replaying another arc. Existing skip, reset,
+  reduced-motion and failure/interruption cleanup includes the jacket motion.
+- Reading, optional comparisons and replay remain easy to reach. Motion values are
+  proposed look-development choices for normal-speed review.
+
+### Canvas and actual evidence
+
+Expected file/page verified. C4 gained a continuation note; C2a/C2b/C3/C4 and their
+seventeen prior images remain. New board:
+
+| Board                                                      | ID                                     | Contents                                                                                                       |
+| ---------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| R3.C5 — Depth within the action — ACTUAL CHROMIUM CAPTURES | `5c38b31e-8473-80b8-8009-017839bd5229` | Six 375 × 667 / 2× captures: unwrap handling → frontal cover → opening → both insides → flat reading → closing |
+
+Final board PNG visually inspected. All five capture boards passed descendant and
+painted-text containment checks; file validation returned zero errors. Canvas
+centered on C5. Native `.penpot` checkpoint export remains pending.
+
+[C5 evidence](../../../tools/record-material-study/evidence/r3-c5/README.md) records
+104 passing supplementary Chromium checks with zero recorded warnings/errors,
+actual paused-frame captures, and the final repository checks. Both faces remain
+touch-scrollable at all four sizes. Tilt cancellation, unwrap-to-open continuity,
+reversal, reduced motion and partially started animation failure were checked.
+One initial exact-string matrix comparison was corrected to numerical tolerance
+after inspecting negligible browser decomposition rounding; the final run passed.
+
+### Next review
+
+Open `/tools/record-material-study/` (or its local `index.html`) and try **Unwrap gift →
+Open sleeve → Close sleeve**, repeating with **Replay unwrapping**. Does the degree
+of handling retain the appealing depth without drawing attention to tilt itself?
+
+These are still captures, not normal-speed motion evidence or overall approval.
+Opening pull-back/pacing, paper rigidity/clipping, panel travel, pickup/return and
+optional swipe remain separate review topics. Intended-iPhone/Safari 15.8+, visible
+browser controls, actual mobile lifecycle and performance compliance remain pending.
+Production integration requires an explicit request; T020/T021 and QR-005 remain open.
+
+## R3.C6 — Expose the cover and keep handling visible
+
+**2026-11-26 · corrective look-development pass.** The owner's live review found
+the C5 unwrap tilt hidden behind falling paper that seemed to move differently,
+and found no perceptible tilt during opening/closing. C5's passing transform checks
+did not establish the desired perceptual effect.
+
+- Paper now clears by 66% of the 1600ms unwrap and shares the jacket orientation
+  without an independent exit roll. The exposed cover has the remaining 544ms to
+  settle from the stronger 8° pitch / −16° yaw / −2° roll lean.
+- Opening establishes that lean at 94% scale with the hinge only 24° open, before
+  pulling back. Closing passes through the equivalent near-cover pose on approach.
+  A 6° / −12° / −1.5° lean stays present through the spread cue.
+- Full-size handling is displaced slightly down for the raised corner's clearance.
+  Cover and reading still settle frontal/flat. Timings, explicit actions, skipping,
+  reduced motion and interruption cleanup retain the previous destinations.
+- Material-motion tuning stays within FR-006/015 and FR-005/007/008. This is a
+  proposed correction, not owner approval or a specification change.
+
+[C6 evidence](../../../tools/record-material-study/evidence/r3-c6/README.md) records
+the actual checks, captures and Penpot continuation. The live study is the review
+surface; no video was made. Earlier C5 captures/results remain historical.
+
+Board **R3.C6 — Let the handling show — ACTUAL CHROMIUM CAPTURES**:
+`5c38b31e-8473-80b8-8009-017acfb90023`. Six actual 375 × 667 / 2× captures; C5 now
+points to C6. All earlier capture boards/images remain. The final browser run
+passed 116 supplementary checks with zero recorded warnings, including exposed
+cover/scene containment at peak handling across all four sizes. An initial raised
+corner clipping at 375px was corrected with the near-cover downward displacement.
+Final C6 board export visually inspected; all six capture boards passed descendant
+and painted-text containment checks, with zero file-validation errors. Canvas
+centered on C6.
+
+Review **Unwrap gift → Open sleeve → Close sleeve** at
+`/tools/record-material-study/`, checking whether the depth is now perceptible yet
+feels like handling rather than a dedicated tilt exercise. Safari/intended-iPhone,
+visible browser controls, normal-speed physical-feel approval and performance
+remain pending. Paper rigidity, panel travel, pickup/return and optional swipe
+remain separate topics. Native Penpot export remains pending.

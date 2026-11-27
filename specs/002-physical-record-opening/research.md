@@ -8,10 +8,16 @@ CSS-only rendering and proposes evaluating a WebGL2 object with HTML reading.
 The decisions below describe the original planning baseline; no new runtime
 dependency or rendering replacement has been approved or implemented.
 
+**Study continuation (2026-11-26):** See the [geometry-first study brief](design/3d-study-brief.md)
+for the unavailable mesh-renderer prerequisite, the owner's HTML/CSS direction,
+and the standalone R3.C2 CSS comparison. Same-jacket reading now has supplementary
+Chromium captures and touch-scroll evidence; Safari/device acceptance, continuous
+opening/panel choreography and owner physical-feel review remain pending.
+
 Authority: [clarified feature](spec.md), inherited calendar behavior, and constitution
 2.0.0. D1–D3 are approved behavior. The implementation choices below are planning
 decisions; material values and physical-feel acceptance require the specified live owner
-review. No runtime or physical-device verification is claimed.
+review. No production-runtime or physical-device verification is claimed.
 
 ## Research scope and findings
 

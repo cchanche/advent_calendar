@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unwrap, then read — record material study</title>
+    <link rel="stylesheet" href="./study.css" />
+    <script src="./study.js" defer></script>
+  </head>
+  <body>
+    <header class="intro">
+      <p class="eyebrow">Record study / design proposal R3.C6</p>
+      <h1>Open. Read. Close.</h1>
+      <p>Unwrap the gift, then unfold the sleeve. Close it to return to the same cover.</p>
+    </header>
+
+    <main class="study">
+      <input class="state-input" type="radio" name="pose" id="wrapped" checked />
+      <input class="state-input" type="radio" name="pose" id="partial" />
+      <input class="state-input" type="radio" name="pose" id="closed" />
+      <input class="state-input" type="radio" name="pose" id="open" />
+      <input class="state-input" type="radio" name="pose" id="right" />
+      <input class="state-input" type="radio" name="pose" id="spread" />
+      <input class="state-input" type="checkbox" id="neutral" />
+
+      <fieldset class="pose-controls">
+        <legend>Try the opening</legend>
+        <div class="pose-options">
+          <button class="when-wrapped" type="button" data-unwrap>Unwrap gift</button>
+          <button class="when-partial" type="button" data-unwrap>Continue unwrapping</button>
+          <button class="when-unwrapping when-closing" type="button" data-cover>
+            See cover now
+          </button>
+          <button class="when-closed" type="button" data-open>Open sleeve</button>
+          <button class="when-reading" type="button" data-close>Close sleeve</button>
+          <button class="when-opening" type="button" data-read>Read left now</button>
+        </div>
+      </fieldset>
+
+      <div class="pose-caption" aria-label="Current view">
+        <p class="when-wrapped">07 December · a gift to unwrap</p>
+        <p class="when-partial">Paused paper · continue when you’re ready</p>
+        <p class="when-unwrapping">Unwrapping · paper comes all the way off</p>
+        <p class="when-closed">Unwrapped · sleeve closed</p>
+        <p class="when-opening">Opening sleeve · unfolding to the left inside</p>
+        <p class="when-closing">Closing sleeve · returning to the unwrapped cover</p>
+        <p class="when-left">Sleeve opened · left inside</p>
+        <p class="when-right">Sleeve opened · right inside</p>
+        <p class="when-spread">Both halves · choose an inside to read at full size</p>
+      </div>
+
+      <div class="panel-controls" role="group" aria-label="Read an inside panel">
+        <label for="open">View left inside</label>
+        <label for="right">View right inside</label>
+      </div>
+
+      <!-- This outer viewport clips the off-screen leaf. It is outside the 3D chain. -->
+      <div class="scene-window">
+        <div class="stage">
+          <div class="object-position">
+            <div class="jacket">
+              <div class="back-leaf">
+                <div class="face back-inner">
+                  <article
+                    class="inside-copy right-copy"
+                    aria-label="Right inside: trivia and note"
+                    tabindex="0"
+                  >
+                    <p class="eyebrow">07 / Right inside</p>
+                    <h2>A little pause<br />in the day.</h2>
+                    <h3>Trivia</h3>
+                    <p>
+                      Imagine a recording made in a room where the last chord is allowed to fade
+                      completely before anyone moves. The room becomes part of the music, as much as
+                      the instruments.
+                    </p>
+                    <p>
+                      This is an invented release and an invented story, printed here as a reading
+                      sample. Every paragraph stays on this same paper surface as you scroll.
+                    </p>
+                    <h3>A note for you</h3>
+                    <p>
+                      A small gift for a long evening. Put a little time aside, let the first track
+                      find its pace, and see where it takes you. There is no hurry to turn the page.
+                    </p>
+                    <p>
+                      The long-text check continues here. A title, credit or message should have
+                      room to breathe, even on a small phone. The sleeve stays in your hands; only
+                      the writing moves beneath your finger.
+                    </p>
+                    <p class="sample-credit">
+                      Synthetic copy · wrapping check:
+                      AnEntirelySyntheticUnbrokenWinterListeningRoomReferenceForSmallScreenWrapping.
+                    </p>
+                    <p class="end-mark">End of the note · 07</p>
+                  </article>
+                </div>
+                <div class="face back-outer" aria-hidden="true"></div>
+                <div class="edge back-edge" aria-hidden="true"></div>
+                <div class="hinge-shadow" aria-hidden="true"></div>
+              </div>
+              <div class="spine" aria-hidden="true"></div>
+              <div class="front-leaf">
+                <div class="face front-outer" aria-hidden="true">
+                  <div class="cover-art">
+                    <div class="sun"></div>
+                    <div class="landscape ridge-one"></div>
+                    <div class="landscape ridge-two"></div>
+                    <div class="landscape ridge-three"></div>
+                    <div class="cover-print">
+                      <span>EXAMPLE ENSEMBLE</span>
+                      <strong>Winter<br />Study</strong>
+                      <small>SYNTHETIC COVER / 07</small>
+                    </div>
+                  </div>
+                  <div class="flap-shadow shadow-left"></div>
+                  <div class="flap-shadow shadow-right"></div>
+                </div>
+                <div class="face front-inner">
+                  <article
+                    class="inside-copy left-copy"
+                    aria-label="Left inside: title and artist"
+                    tabindex="0"
+                  >
+                    <p class="eyebrow">07 / Album</p>
+                    <h2>Winter Study</h2>
+                    <p class="subtitle">Music for a small,<br />quiet listening room.</p>
+                    <div class="printed-line" aria-hidden="true"></div>
+                    <p class="credit">Example Ensemble</p>
+                    <p>with the Imaginary Midwinter Orchestra</p>
+                    <p class="reading-hint">There is a story and a note on the right inside.</p>
+                    <p class="sample-credit">
+                      Synthetic title and credit. This deliberately long credit continues at its
+                      natural reading size: the Imaginary Midwinter Orchestra and the Entirely
+                      Fictional Small Hours Choir, recorded for this design study only.
+                    </p>
+                    <p class="end-mark">Left inside · 07</p>
+                  </article>
+                </div>
+                <div class="edge front-edge" aria-hidden="true"></div>
+                <div class="edge top-edge" aria-hidden="true"></div>
+              </div>
+
+              <div class="wrapping" aria-hidden="true">
+                <div class="wrapped-face"></div>
+                <div class="paper-underlay"></div>
+                <div class="paper-wall wall-left"></div>
+                <div class="paper-wall wall-right"></div>
+                <div class="paper-wall wall-top"></div>
+                <div class="paper-wall wall-bottom"></div>
+                <div class="paper-flap flap-left">
+                  <div class="paper-segment segment-one">
+                    <div class="paper-segment segment-two">
+                      <div class="paper-segment segment-three">
+                        <div class="paper-segment segment-four">
+                          <div class="paper-segment segment-five">
+                            <div class="paper-segment segment-six"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="paper-flap flap-right">
+                  <div class="paper-segment segment-one">
+                    <div class="paper-segment segment-two">
+                      <div class="paper-segment segment-three">
+                        <div class="paper-segment segment-four">
+                          <div class="paper-segment segment-five">
+                            <div class="paper-segment segment-six"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="paper-fold fold-top"></div>
+                <div class="paper-fold fold-bottom"></div>
+                <div class="gift-band"></div>
+                <div class="gift-tag">07<small>DECEMBER</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="scroll-hint">Scroll the writing on the sleeve · the full text continues inside</p>
+      <div class="held-actions" role="group" aria-label="Study actions">
+        <button class="when-closed replay" type="button" data-replay>Replay unwrapping</button>
+        <button class="when-reading" type="button" disabled>Listen · sample only</button>
+        <label class="when-reading" for="spread">See both halves</label>
+        <button type="button" data-reset>Reset study</button>
+      </div>
+
+      <fieldset class="comparisons">
+        <legend>Optional design comparisons</legend>
+        <label for="neutral">Hide artwork and wrapping pattern</label>
+        <div class="inspection-controls">
+          <label for="partial">Inspect lifted paper (paused)</label>
+          <label for="closed">Inspect cover (still)</label>
+        </div>
+        <p>These are preview options. Reading always faces you at full size.</p>
+      </fieldset>
+
+      <noscript>
+        <p>
+          Enable JavaScript to play the unwrap and fold. The optional still views work without it.
+        </p>
+      </noscript>
+
+      <details class="notes">
+        <summary>About this design study</summary>
+        <p>
+          The writing is live HTML on each inside face, not a picture of text or an article below
+          the record. The selected half faces you at normal text size; the other half stays
+          physically attached beyond the edge of the view. Each inside scrolls vertically.
+        </p>
+        <p>
+          Soft light comes from the upper left. Thin bright edges, darker cardboard layers, hinge
+          shading, paper fibres and shadows from lifted folds are authored CSS cues. They are a
+          proposed material treatment, not physically calculated lighting.
+        </p>
+        <p>
+          The paper clears before the cover finishes its handling tilt. Opening and closing show
+          that lean at near-full cover size, then settle. The cover rests facing you and the reading
+          faces stay flat. There is no separate tilt action.
+        </p>
+        <p>
+          Unwrap gift plays through lifted folds and complete paper removal in about 1.6 seconds.
+          See cover now finishes immediately; Open sleeve can also interrupt the paper. Reduced
+          motion removes it immediately. Reset study and Replay unwrapping are lab controls. Only
+          the explicitly paused inspection option holds the paper halfway.
+        </p>
+        <p>
+          Open sleeve turns the cover around its spine, briefly shows both insides, and settles on
+          the left in about 0.9 seconds. Close sleeve folds back to the unwrapped cover in about 0.8
+          seconds. Read left now or either panel control skips the opening motion immediately. You
+          can close or reopen mid-fold. Reduced motion places the destination instantly. See both
+          halves is an optional overview. Panel travel, optional swiping, return to a dated slot and
+          saved progress remain future work.
+        </p>
+        <p>
+          No application integration or physical-feel approval is implied. Review at 320 × 568, 375
+          × 667 including 2× density, 568 × 320 and 667 × 375, with Safari controls visible. Safari
+          15.8+ and intended-iPhone results are still required.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

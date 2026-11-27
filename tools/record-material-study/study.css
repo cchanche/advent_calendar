@@ -1,0 +1,1071 @@
+/* R3.C6: exposed-cover handling within unwrap/fold; standalone design only. */
+:root {
+  color-scheme: light;
+  font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  color: #302d27;
+  background: #eeeae2;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 24px 12px 40px;
+}
+.intro,
+.study {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.intro {
+  max-width: 510px;
+  margin-bottom: 12px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 16px;
+}
+h1 {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+h2 {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 26px;
+}
+p {
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.intro > p:last-child {
+  font-size: 13px;
+  color: #686255;
+  max-width: 390px;
+  margin-bottom: 8px;
+}
+.intro .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #85664d;
+}
+.state-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+legend {
+  font-size: 12px;
+  color: #686255;
+  margin-bottom: 4px;
+}
+.pose-options,
+.held-actions,
+.panel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 12px;
+}
+label,
+button,
+summary {
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+label,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: inherit;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+}
+label:active,
+button:active {
+  background: #e4dccb;
+}
+button:disabled {
+  color: #7b7467;
+  cursor: default;
+}
+.state-input:focus-visible ~ .pose-controls {
+  outline: 2px solid #85664d;
+  outline-offset: 2px;
+}
+#wrapped:checked ~ .pose-controls [for="wrapped"],
+#partial:checked ~ .pose-controls [for="partial"],
+#closed:checked ~ .pose-controls [for="closed"],
+#open:checked ~ .pose-controls [for="open"],
+#right:checked ~ .pose-controls [for="open"],
+#spread:checked ~ .pose-controls [for="open"],
+#open:checked ~ .panel-controls [for="open"],
+#right:checked ~ .panel-controls [for="right"] {
+  border-bottom-color: #9b432e;
+  color: #9b432e;
+}
+.pose-caption {
+  margin-top: 14px;
+  min-height: 38px;
+  text-align: center;
+}
+.pose-caption p {
+  font-size: 12px;
+  color: #686255;
+  margin-bottom: 0;
+}
+.when-wrapped,
+.when-partial,
+.when-unwrapping,
+.when-opening,
+.when-closing,
+.when-closed,
+.when-left,
+.when-right,
+.when-spread,
+.when-reading,
+.scroll-hint {
+  display: none;
+}
+#wrapped:checked ~ .pose-caption .when-wrapped,
+#partial:checked ~ .pose-caption .when-partial,
+#closed:checked ~ .pose-caption .when-closed,
+#open:checked ~ .pose-caption .when-left,
+#right:checked ~ .pose-caption .when-right,
+#spread:checked ~ .pose-caption .when-spread {
+  display: block;
+}
+#open:checked ~ .panel-controls,
+#right:checked ~ .panel-controls,
+#spread:checked ~ .panel-controls {
+  visibility: visible;
+}
+/* Keep the jacket anchored while opening/closing controls change. */
+.panel-controls {
+  visibility: hidden;
+  min-height: 44px;
+}
+#wrapped:checked ~ .held-actions .when-wrapped,
+#partial:checked ~ .held-actions .when-partial,
+#closed:checked ~ .held-actions .when-closed,
+#wrapped:checked ~ .pose-controls .when-wrapped,
+#partial:checked ~ .pose-controls .when-partial,
+#closed:checked ~ .pose-controls .when-closed,
+#open:checked ~ .pose-controls .when-reading,
+#right:checked ~ .pose-controls .when-reading,
+#spread:checked ~ .pose-controls .when-reading,
+#open:checked ~ .held-actions .when-reading,
+#right:checked ~ .held-actions .when-reading,
+#spread:checked ~ .held-actions .when-reading {
+  display: inline-flex;
+}
+.pose-controls .pose-options {
+  min-height: 44px;
+}
+.pose-controls .pose-options > * {
+  color: #9b432e;
+}
+.study[data-unwrapping] .pose-controls .when-unwrapping {
+  display: inline-flex;
+}
+.study[data-unwrapping] .pose-caption .when-unwrapping {
+  display: block;
+}
+.study[data-unwrapping] #closed:checked ~ .pose-caption .when-closed,
+.study[data-unwrapping] #closed:checked ~ .held-actions .replay {
+  display: none;
+}
+.study[data-folding="open"] .pose-controls .when-opening,
+.study[data-folding="closed"] .pose-controls .when-closing {
+  display: inline-flex;
+}
+.study[data-folding="open"] .pose-caption .when-opening,
+.study[data-folding="closed"] .pose-caption .when-closing {
+  display: block;
+}
+.study[data-folding] .pose-caption .when-left,
+.study[data-folding] .pose-caption .when-closed,
+.study[data-folding] .held-actions .replay {
+  display: none !important;
+}
+#open:checked ~ .scroll-hint,
+#right:checked ~ .scroll-hint {
+  display: block;
+}
+.scroll-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #756e61;
+  margin: 2px 6px 4px;
+}
+
+/* Clipping lives outside perspective. No opacity/filter/overflow on 3D ancestors. */
+.scene-window {
+  --size: 340px;
+  overflow: hidden;
+  padding: 0 0 6px;
+}
+.stage {
+  position: relative;
+  height: calc(var(--size) + 76px);
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+.object-position {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  top: 28px;
+  left: calc(50% - var(--size) / 2);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.jacket,
+.front-leaf,
+.back-leaf,
+.wrapping {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.back-leaf {
+  transform: translateZ(-2px);
+}
+.front-leaf {
+  transform-origin: left center;
+  transform: translateZ(2px);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  background: #e2d8bf;
+  border: 1px solid #c0b49b;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.front-outer {
+  transform: translateZ(1px);
+  padding: 7px;
+  background: #e8e0ce;
+  box-shadow:
+    inset 0 1px 0 #fff8e3,
+    inset 1px 0 0 #fff4d7;
+}
+.front-outer::after,
+.front-inner::after,
+.back-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("./paper-grain.svg");
+  opacity: 0.12;
+}
+.front-outer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(117deg, #fff8e71a, transparent 40%, #392a140d);
+  box-shadow:
+    inset 0 1px 1px #fff9e6b3,
+    inset -1px -1px 1px #5b462626;
+}
+.front-inner {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.front-inner,
+.back-inner {
+  background: radial-gradient(ellipse at 15% 0, #fffaf0ad, transparent 70%), #eee4cf;
+}
+.front-inner {
+  box-shadow:
+    inset -1px 0 0 #fff8e3,
+    inset -5px 0 5px #6751371f,
+    inset -18px 0 22px -13px #3b291c40;
+}
+.back-inner {
+  transform: translateZ(1px);
+  box-shadow:
+    inset 1px 0 0 #5b493554,
+    inset 7px 0 6px #56442e12,
+    inset 18px 0 22px -13px #3b291c40;
+}
+.back-outer {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.back-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  transform: translateZ(-2px);
+  box-shadow:
+    1px 2px 2px #30231626,
+    6px 10px 12px -6px #30231626,
+    18px 27px 30px -15px #3023163d;
+}
+.edge {
+  position: absolute;
+  background: repeating-linear-gradient(
+    0deg,
+    #c7bba0 0 0.7px,
+    #94836b 0.7px 1.2px,
+    #e1d4b8 1.2px 2px
+  );
+}
+.front-edge,
+.back-edge {
+  width: 2px;
+  height: 100%;
+  right: -1px;
+  transform: rotateY(90deg);
+}
+.top-edge {
+  width: 100%;
+  height: 2px;
+  top: -1px;
+  transform: rotateX(90deg);
+}
+.spine {
+  position: absolute;
+  width: 4px;
+  height: 100%;
+  left: -2px;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #73644f, #cdbf9e 60%, #ebddbd);
+}
+.hinge-shadow {
+  position: absolute;
+  width: 6px;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  transform: translateZ(1.2px);
+  background: linear-gradient(90deg, #f8edda, #63523b80 45%, #e8dbc0);
+  pointer-events: none;
+}
+
+/* The content is physically inside each leaf. Overflow is on its 2D reading child. */
+.inside-copy {
+  position: absolute;
+  inset: 1px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 26px 25px 22px;
+  visibility: hidden;
+  pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #a89b82 transparent;
+}
+.inside-copy::-webkit-scrollbar {
+  width: 4px;
+}
+.inside-copy::-webkit-scrollbar-thumb {
+  background: #a89b8280;
+  border-radius: 2px;
+}
+.inside-copy:focus-visible {
+  outline: 2px solid #9b432e;
+  outline-offset: -3px;
+}
+.inside-copy .eyebrow {
+  margin-bottom: 22px;
+}
+.inside-copy h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.7px;
+  font-size: 32px;
+}
+.inside-copy p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.inside-copy .eyebrow,
+.inside-copy .sample-credit {
+  font-size: 12px;
+}
+.inside-copy .subtitle {
+  color: #71614d;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.printed-line {
+  width: 30px;
+  height: 1px;
+  background: #a8865a;
+  margin: 24px 0;
+}
+.credit {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.reading-hint {
+  color: #85664d;
+  margin-top: 26px;
+}
+.sample-credit {
+  color: #766957;
+}
+.end-mark {
+  padding-top: 16px;
+  border-top: 1px solid #c7b99c;
+  font-size: 12px !important;
+  color: #85664d;
+}
+
+.cover-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #b3c0b7;
+}
+.sun {
+  position: absolute;
+  width: 32%;
+  height: 32%;
+  right: 12%;
+  top: 29%;
+  border-radius: 50%;
+  background: #ead7ae;
+}
+.landscape {
+  position: absolute;
+  width: 150%;
+  height: 68%;
+  border-radius: 45% 60% 0 0;
+}
+.ridge-one {
+  background: #6a7e76;
+  top: 51%;
+  left: -30%;
+  transform: rotate(-15deg);
+}
+.ridge-two {
+  background: #3e5853;
+  top: 64%;
+  left: 0;
+  transform: rotate(19deg);
+}
+.ridge-three {
+  background: #ac5a40;
+  top: 82%;
+  left: -30%;
+  transform: rotate(-12deg);
+}
+.cover-print {
+  position: absolute;
+  inset: 22px;
+}
+.cover-print span,
+.cover-print small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+}
+.cover-print strong {
+  display: block;
+  margin-top: 13px;
+  font:
+    48px/0.95 Georgia,
+    serif;
+  letter-spacing: -2px;
+}
+.cover-print small {
+  position: absolute;
+  bottom: 0;
+  color: #f7eed7;
+  font-size: 7px;
+}
+
+.wrapping {
+  transform: translateZ(7px);
+}
+.wrapped-face {
+  display: none;
+  position: absolute;
+  inset: -2px;
+  transform: translateZ(1px);
+  background:
+    url("./paper-grain.svg"),
+    radial-gradient(ellipse at 50% 34%, #50614666 0 1px, transparent 1.8px),
+    linear-gradient(115deg, #c4ae8b, #b79d75);
+  background-size:
+    128px 128px,
+    24px 38px,
+    100% 100%;
+  border: 1px solid #baa27a;
+  box-shadow:
+    inset 1px 1px 1px #dfc9a080,
+    inset -1px -1px #8e775526;
+}
+#wrapped:checked ~ .scene-window .wrapped-face {
+  display: block;
+}
+#wrapped:checked ~ .scene-window .paper-flap {
+  display: none;
+}
+#neutral:checked ~ .scene-window .wrapped-face {
+  background-image: url("./paper-grain.svg"), linear-gradient(115deg, #c4ae8b, #b79d75);
+  background-size:
+    128px 128px,
+    100% 100%;
+}
+.paper-underlay {
+  position: absolute;
+  inset: -2px;
+  transform: translateZ(-13px);
+  background: #a18c68;
+  box-shadow:
+    1px 2px 2px #3f2d1e24,
+    8px 13px 16px -8px #3f2d1e40,
+    15px 24px 27px -16px #3f2d1e2b;
+}
+.paper-wall {
+  position: absolute;
+  background: linear-gradient(110deg, #baa17b, #8e7755);
+}
+.wall-left,
+.wall-right {
+  top: -2px;
+  bottom: -2px;
+  width: 13px;
+  transform: rotateY(90deg);
+  transform-origin: left;
+}
+.wall-left {
+  left: -2px;
+}
+.wall-right {
+  right: -15px;
+}
+.wall-top,
+.wall-bottom {
+  left: -2px;
+  right: -2px;
+  height: 13px;
+  transform: rotateX(-90deg);
+  transform-origin: top;
+}
+.wall-top {
+  top: -2px;
+}
+.wall-bottom {
+  bottom: -15px;
+}
+.paper-flap,
+.paper-segment {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform-origin: left;
+  height: 100%;
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.paper-flap {
+  top: -2px;
+  height: calc(100% + 4px);
+  width: 53%;
+}
+.flap-left {
+  left: -2px;
+}
+.flap-right {
+  right: -2px;
+  transform: translateZ(0.8px);
+  transform-origin: right;
+}
+.paper-segment {
+  width: 16.9%;
+  left: 0;
+  background: linear-gradient(110deg, #c0aa86, #baa27e);
+}
+.paper-segment::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 50% 34%, #50614699 0 1px, transparent 1.8px),
+    radial-gradient(ellipse at 57% 41%, #50614680 0 1px, transparent 1.8px);
+  background-size: 24px 38px;
+  pointer-events: none;
+}
+.paper-segment::after,
+.paper-fold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./paper-grain.svg");
+  opacity: 0.22;
+  pointer-events: none;
+}
+.paper-segment .paper-segment {
+  left: 99.5%;
+  width: 100.5%;
+}
+.flap-right > .paper-segment {
+  left: auto;
+  right: 0;
+}
+.flap-right .paper-segment {
+  transform-origin: right;
+}
+.flap-right .paper-segment .paper-segment {
+  left: auto;
+  right: 99.5%;
+}
+.segment-six {
+  box-shadow:
+    1px 0 0 #f2dcaa99,
+    3px 0 3px #61442226;
+}
+.flap-right .segment-six {
+  box-shadow:
+    -1px 0 0 #dfc699b3,
+    -3px 1px 3px #49331d26;
+}
+#wrapped:checked ~ .scene-window .front-outer .cover-art {
+  visibility: hidden;
+}
+.paper-fold {
+  position: absolute;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 23%;
+  background: linear-gradient(
+    180deg,
+    #d1b992 0%,
+    #c2a77e 5%,
+    #baa078 94%,
+    #927b58 98%,
+    #ddc397 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 77% 100%, 23% 100%);
+  transform: translateZ(2px) rotateX(-1deg);
+  transform-origin: top;
+  transition: transform 650ms ease;
+}
+.fold-top {
+  top: -2px;
+}
+.fold-bottom {
+  bottom: -2px;
+  clip-path: polygon(23% 0, 77% 0, 100% 100%, 0 100%);
+  background: linear-gradient(0deg, #b89e74, #c5ab82 92%, #806c4c 98%, #dfc69b);
+  transform: translateZ(2px) rotateX(1deg);
+  transform-origin: bottom;
+}
+.gift-band {
+  position: absolute;
+  height: calc(100% + 4px);
+  width: 7%;
+  left: 63%;
+  top: -2px;
+  transform: translateZ(3px);
+  background:
+    repeating-linear-gradient(90deg, #fff3d80d 0 0.7px, transparent 0.7px 2px),
+    linear-gradient(90deg, #46503b, #72775b 6%, #60694f 70%, #454f3a);
+  border-left: 1px solid #c7ca9a80;
+  border-right: 1px solid #3f4a35;
+  box-shadow:
+    2px 1px 2px #3e2e2330,
+    4px 2px 4px #3e2e2314;
+}
+.gift-tag {
+  position: absolute;
+  width: 23%;
+  height: 28%;
+  left: 55%;
+  top: 19%;
+  padding-top: 13px;
+  transform: translateZ(5px) rotateZ(-7deg);
+  background: url("./paper-grain.svg"), #eee2c6;
+  border: 1px solid #ccba93;
+  border-radius: 1px;
+  box-shadow:
+    0 1px 1px #624a2b33,
+    2px 4px 4px #624a2b33,
+    4px 8px 8px #624a2b1a;
+  text-align: center;
+  font:
+    36px Georgia,
+    serif;
+}
+.gift-tag::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  left: calc(50% - 2px);
+  top: 6px;
+  background: #786744;
+  box-shadow: 0 1px 0 #fff8db;
+}
+.gift-tag small {
+  display: block;
+  font:
+    7px Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+.flap-shadow {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 36%;
+  pointer-events: none;
+  display: none;
+}
+.shadow-left {
+  left: 0;
+  background: linear-gradient(90deg, #3d291b66, #3d291b21 40%, transparent 95%);
+  clip-path: polygon(0 0, 95% 9%, 70% 91%, 0 100%);
+}
+.shadow-right {
+  right: 0;
+  background: linear-gradient(270deg, #3d291b45, #3d291b12 45%, transparent);
+  clip-path: polygon(0 7%, 100% 0, 100% 100%, 20% 90%);
+}
+
+#partial:checked ~ .scene-window .gift-band,
+#partial:checked ~ .scene-window .gift-tag {
+  visibility: hidden;
+}
+#partial:checked ~ .scene-window .flap-left {
+  transform: rotateY(-25deg);
+}
+#partial:checked ~ .scene-window .flap-left .paper-segment {
+  transform: rotateY(-12deg);
+}
+#partial:checked ~ .scene-window .flap-right {
+  transform: translateZ(0.8px) rotateY(32deg);
+}
+#partial:checked ~ .scene-window .flap-right .paper-segment {
+  transform: rotateY(11deg);
+}
+#partial:checked ~ .scene-window .segment-one {
+  background: linear-gradient(90deg, #b79d76, #c8b18d);
+}
+#partial:checked ~ .scene-window .segment-two {
+  background: linear-gradient(90deg, #c8b18d, #d1bd9d);
+}
+#partial:checked ~ .scene-window .segment-three {
+  background: linear-gradient(90deg, #d1bd9d, #c4ad88);
+}
+#partial:checked ~ .scene-window .segment-four {
+  background: linear-gradient(90deg, #c4ad88, #aa906b);
+}
+#partial:checked ~ .scene-window .segment-five {
+  background: linear-gradient(90deg, #aa906b, #927952);
+}
+#partial:checked ~ .scene-window .segment-six {
+  background: linear-gradient(90deg, #927952, #a88d65);
+}
+#partial:checked ~ .scene-window .flap-right .paper-segment {
+  background: linear-gradient(270deg, #b09973, #bca37c);
+}
+#partial:checked ~ .scene-window .fold-top {
+  transform: translateZ(2px) rotateX(124deg);
+  background: linear-gradient(#9e855e, #c2a67b);
+}
+#partial:checked ~ .scene-window .fold-bottom {
+  transform: translateZ(2px) rotateX(-114deg);
+}
+#partial:checked ~ .scene-window .flap-shadow {
+  display: block;
+}
+#closed:checked ~ .scene-window .wrapping,
+#open:checked ~ .scene-window .wrapping,
+#right:checked ~ .scene-window .wrapping,
+#spread:checked ~ .scene-window .wrapping {
+  display: none;
+}
+/* The closed jacket is usable underneath an interruptible decorative paper rig.
+   Animate transforms on the existing pieces; never flatten their 3D ancestors. */
+.study[data-unwrapping] #closed:checked ~ .scene-window .wrapping {
+  display: block;
+}
+.study[data-unwrapping] .paper-flap,
+.study[data-unwrapping] .paper-segment,
+.study[data-unwrapping] .paper-fold {
+  transition: none;
+}
+.study[data-unwrapping] .flap-shadow {
+  display: block;
+}
+.study[data-unwrapping="inspection"] .gift-band,
+.study[data-unwrapping="inspection"] .gift-tag {
+  visibility: hidden;
+}
+
+/* Reading is an immediate 1:1 view of the same leaf, never a scale-to-fit article. */
+/* At the settled reading pose, remove cancelling 180-degree face rotations.
+   The same leaf occupies the same open position, with reliable native scrolling. */
+#open:checked ~ .scene-window .front-leaf,
+#right:checked ~ .scene-window .front-leaf {
+  left: -100%;
+  right: auto;
+  width: 100%;
+  transform: none;
+}
+#open:checked ~ .scene-window .front-inner,
+#right:checked ~ .scene-window .front-inner,
+#open:checked ~ .scene-window .back-leaf,
+#right:checked ~ .scene-window .back-leaf,
+#open:checked ~ .scene-window .back-inner,
+#right:checked ~ .scene-window .back-inner {
+  transform: none;
+}
+#open:checked ~ .scene-window .back-outer,
+#right:checked ~ .scene-window .back-outer {
+  display: none;
+}
+#open:checked ~ .scene-window .front-outer,
+#right:checked ~ .scene-window .front-outer,
+#spread:checked ~ .scene-window .front-outer {
+  display: none;
+}
+#open:checked ~ .scene-window .object-position {
+  transform: translateX(var(--size));
+}
+#right:checked ~ .scene-window .object-position {
+  transform: none;
+}
+#open:checked ~ .scene-window .jacket,
+#right:checked ~ .scene-window .jacket {
+  transform: none;
+  transition: none;
+}
+#open:checked ~ .scene-window .inside-copy,
+#right:checked ~ .scene-window .inside-copy {
+  visibility: visible;
+  pointer-events: none;
+}
+#open:checked ~ .scene-window .left-copy,
+#right:checked ~ .scene-window .right-copy {
+  pointer-events: auto;
+}
+#open:checked ~ .scene-window .front-inner {
+  box-shadow:
+    inset -1px 0 0 #fff8e3,
+    inset -5px 0 5px #6751371f,
+    inset -18px 0 22px -13px #3b291c40,
+    -2px 3px 3px #30231614,
+    10px 18px 22px -12px #3023163d;
+}
+#spread:checked ~ .scene-window .front-leaf {
+  transform: translateZ(2px) rotateY(-158deg);
+}
+#spread:checked ~ .scene-window .object-position {
+  transform: translateX(calc(var(--size) * 0.24)) scale(0.52);
+}
+#spread:checked ~ .scene-window .jacket {
+  transform: rotateX(6deg) rotateY(-4deg);
+  transition: none;
+}
+#spread:checked ~ .scene-window .inside-copy {
+  visibility: visible;
+  pointer-events: none;
+  overflow: hidden;
+}
+#neutral:checked ~ .scene-window .cover-art,
+#neutral:checked ~ .scene-window .gift-band,
+#neutral:checked ~ .scene-window .gift-tag,
+#neutral:checked ~ .scene-window .paper-segment::before {
+  visibility: hidden;
+}
+
+/* During the fold, use the physical hinge instead of the equivalent flat reading
+   placement. Neither clipping nor opacity is applied to the preserve-3d chain. */
+.study[data-folding] :is(#open, #closed):checked ~ .scene-window .front-leaf {
+  left: 0;
+  right: 0;
+  width: auto;
+}
+.study[data-folding] :is(#open, #closed):checked ~ .scene-window .front-inner {
+  transform: rotateY(180deg);
+}
+.study[data-folding] :is(#open, #closed):checked ~ .scene-window .front-outer,
+.study[data-folding] :is(#open, #closed):checked ~ .scene-window .back-outer {
+  display: block;
+}
+.study[data-folding] .scene-window .jacket {
+  transition: none;
+}
+.study[data-folding] .inside-copy {
+  visibility: visible;
+  pointer-events: none;
+}
+.study[data-folding] .scroll-hint {
+  visibility: hidden;
+}
+
+.held-actions {
+  margin: 4px auto 24px;
+}
+.held-actions label:first-child {
+  color: #9b432e;
+}
+.comparisons {
+  max-width: 510px;
+  margin: 0 auto 24px;
+  border-top: 1px solid #d8d0c1;
+  padding-top: 10px;
+}
+.comparisons label {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 0;
+}
+.comparisons > label::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 1px solid #978b76;
+  margin-right: 10px;
+  border-radius: 2px;
+}
+.inspection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 8px;
+}
+.inspection-controls label {
+  color: #85664d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#neutral:checked ~ .comparisons [for="neutral"]::before {
+  content: "✓";
+  line-height: 15px;
+  text-align: center;
+  font-size: 12px;
+  color: #9b432e;
+}
+.comparisons p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #756e61;
+}
+.notes {
+  max-width: 510px;
+  margin: 0 auto;
+  border-top: 1px solid #d8d0c1;
+  padding-top: 8px;
+}
+.notes summary {
+  padding: 12px 0;
+  font-size: 13px;
+}
+.notes p {
+  font-size: 14px;
+  color: #686255;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding-top: 20px;
+  }
+  .intro {
+    padding: 0 8px;
+  }
+  .pose-options {
+    gap: 0 4px;
+  }
+  .scene-window {
+    --size: calc(100vw - 64px);
+  }
+  .stage {
+    height: calc(var(--size) + 66px);
+  }
+  .object-position {
+    top: 22px;
+  }
+  .inside-copy {
+    padding: 22px 20px;
+  }
+  .inside-copy h2 {
+    font-size: 29px;
+  }
+  .cover-print {
+    inset: 16px;
+  }
+  .cover-print strong {
+    font-size: 38px;
+  }
+  .gift-tag {
+    padding-top: 12px;
+    font-size: 30px;
+  }
+  .panel-controls {
+    gap: 0 8px;
+  }
+  .held-actions {
+    gap: 0 4px;
+  }
+}
+
+@media (max-height: 420px) and (min-width: 421px) {
+  .scene-window {
+    --size: 270px;
+  }
+  .intro {
+    margin-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

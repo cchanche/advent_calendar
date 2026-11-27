@@ -4,6 +4,15 @@
 
 **Status:** Research recommendation, not an approved rendering-stack change or implemented prototype.
 
+**Continuation (2026-11-26):** The [geometry-first study brief](3d-study-brief.md)
+records the local renderer prerequisite and owner choice to pause offline rendering.
+The owner subsequently stated Blender cannot be installed and suggested HTML/CSS.
+A standalone CSS comparison now includes live reading on the jacket faces and
+supplementary Chromium evidence; the
+[handoff](penpot.md#r3c2--reading-on-the-jacket-and-browser-captures) records the capture
+boards, remaining motion limits and pending Safari/owner review. The recommendation below remains research, not a
+replacement for the CSS technical plan or evidence that mesh rendering was completed.
+
 ## Conclusion
 
 For the owner's requested contrast—an ordinary, quiet interface surrounding a

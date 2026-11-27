@@ -14,6 +14,12 @@ below remain the recorded baseline, not approval of a replacement renderer.
 Reconcile the selected approach, maintenance/bundle impact and affected tasks at
 T001 before implementation. D1–D3 and all acceptance/release gates remain intact.
 
+**Study update (2026-11-26):** The owner cannot install Blender and suggested pure
+HTML/CSS. The [geometry-first brief](design/3d-study-brief.md) links a standalone
+CSS pose comparison with same-jacket HTML reading and supplementary Chromium evidence.
+Safari/device review and continuous opening/return choreography remain unresolved.
+This fits the baseline below but does not complete T020/T021 or approve physical feel.
+
 Setup resolved the feature through `.specify/feature.json`. Its JSON `BRANCH` value was
 `002-physical-record-opening`, a feature identifier; the verified Git branch is `main`.
 All work stays on that trunk.

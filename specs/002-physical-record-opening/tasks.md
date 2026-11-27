@@ -20,6 +20,12 @@ selected renderer with the baseline plan and update affected scene/material/moti
 tasks before implementation. This list does not pre-approve WebGL, a new dependency
 or an exception to the existing performance and device requirements.
 
+**Design-only follow-up (2026-11-26):** The [geometry-first brief](design/3d-study-brief.md)
+records the tooling blocker and owner's subsequent HTML/CSS direction. Its standalone
+R3.C2 pose/reading study now has supplementary Chromium evidence. It remains an
+input to later review, not T020's real-scene demonstration or T021 approval. All
+implementation/verification checkboxes remain as recorded.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - `[P]` identifies work that can share an execution wave with another task using different files once the stated prerequisites are complete. It does not bypass phase dependencies or the owner-review gate.

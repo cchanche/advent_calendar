@@ -1,0 +1,109 @@
+# CSS record material study — R3.C6
+
+**Proposal / standalone design artifact / 2026-11-26.** The owner cannot install
+Blender on this machine and suggested HTML/CSS. This is a geometry-first CSS
+comparison following the [active-feature study brief](../../specs/002-physical-record-opening/design/3d-study-brief.md),
+not the application's record-opening implementation or T020's live demonstration.
+
+## Open
+
+Open `index.html` directly in a browser. Keep `study.css`, `study.js` and
+`paper-grain.svg` beside it. A small local script drives the unwrap and fold; no installation,
+external font, remote artwork, application data or server is needed.
+If the owner already runs `vp dev`, the same artifact is at
+`/tools/record-material-study/`; the agent has not started a server.
+
+## Inspect
+
+1. Tap **Unwrap gift** once. The folds lift and the paper, band and tag travel fully
+   away in about 1.6 seconds, automatically leaving the same jacket closed.
+   Paper clears before the strongest lean, leaving the exposed cover visibly settling frontal.
+   **See cover now** skips the remaining motion. **Open sleeve** is usable during
+   removal too. With reduced motion, unwrapping is immediate.
+2. Take a moment with the cover, then choose **Open sleeve**. The front turns around
+   its spine, briefly shows both insides, and settles left at full size in about 0.9s.
+   **Read left now** or either panel action skips the fold immediately. Title, artist
+   and long sample credit remain live HTML on the jacket itself.
+3. Choose **View right inside** and scroll the writing on that paper face. Trivia,
+   the note and a deliberately unbroken synthetic string stay inside the same jacket.
+4. **See both halves** shows a small construction overview. Use the labelled left/right
+   actions to return to full-size reading. **Close sleeve** folds back to the same
+   unwrapped cover in about 0.78s. **See cover now** skips closing. Close/reopen
+   mid-fold to reverse from the current position; reopening always starts left.
+   Reduced motion opens/closes immediately.
+5. **Replay unwrapping** repeats the sequence; **Reset study** restores the wrapped
+   sample. These are lab controls, not product rewrapping behavior. Only the optional
+   **Inspect lifted paper (paused)** stops halfway; **Continue unwrapping** finishes
+   from that pose. **Inspect cover (still)** offers a static comparison.
+6. **Hide artwork and wrapping pattern** is the optional material comparison.
+   Printed artwork is on initially. Tilt is now part of the unwrap/fold, with no
+   dedicated control. Reading always faces you. Lighting is fixed upper-left,
+   with authored CSS shading.
+7. Review at 320 × 568, 375 × 667 (including 2× density), 568 × 320 and 667 × 375,
+   with visible Safari controls, rotation and reduced motion.
+
+CSS uses perspective, separate front/back faces, a spine, edge strips and nested
+paper segments. These are transformed surfaces, not a mesh renderer. The segmented
+paper is an approximation; shading is manually authored and cannot produce genuine
+self-shadowing. No photographic texture conceals those limitations.
+
+## R3.C6 — let the handling show
+
+The owner found C5's unwrap tilt obscured by the falling paper and could not perceive
+the open/close tilt. This pass changes the timing and scale as well as the angle:
+
+- Paper travels straight down in the jacket's tilted coordinate system, without
+  the former independent −9° roll. It clears at 66% of unwrapping (56% from paused
+  inspection), leaving the remaining motion to the exposed cover's settle.
+- The single handling lean reaches 8° pitch / −16° yaw / −2° roll, then returns
+  frontal. Its peak follows paper clearance rather than hiding behind the flaps.
+- Opening establishes the lean while the jacket is still at 94% scale and the
+  hinge is only 24° open. Closing returns through the same near-cover pose before
+  settling. A 6° / −12° / −1.5° lean carries through the small inside overview.
+- Durations remain 1.6s unwrap, 0.9s open and 0.78s close. Lighting stays fixed;
+  there is no dedicated tilt action, reflection sweep, idle motion or repeated rock.
+
+Opening during removal samples the current jacket tilt. Mid-fold reversal settles
+from the current pose directly, without starting a second handling arc. Skip,
+reset, reduced motion and interruption cleanup also clear the jacket motion.
+These are proposed material-motion values for live review, not approved behavior
+or broader physical-feel approval.
+
+## Deliberate study boundaries
+
+- Full-size reading is on each inside face. Opening/closing now demonstrate the spine
+  fold, with a brief two-inside cue on opening. The reduced overview is not a reading
+  view; immediate reading actions skip it. Panel selection still settles immediately;
+  animated panel travel remains to be developed.
+- Pose selection, the small local motion controller and native radio state are lab controls, not application state.
+  Reopening starts left. No swipe recognition, slot return, progress or permission
+  logic is included.
+- The continuous unwrap is proposed CSS-surface choreography, not a paper simulation.
+  The angular folds, paper rigidity and removal pacing still need owner review.
+  Skip, reset, another pose, viewport changes and lifecycle signals cancel decorative
+  work; obsolete completion callbacks cannot reopen or rewrap the sample. Fold
+  interruptions settle at the latest chosen open/closed destination. The 3D fold
+  hands back to equivalent flat leaf geometry for reliable native text scrolling.
+- Listen is visibly disabled for synthetic content. Product Listen and Put back
+  remain required; the lab does not pretend to exercise them.
+- Chromium evidence is supplementary. Safari rendering, visible browser controls,
+  intended-iPhone touch operation and physical feel still need owner/device review.
+
+## Recorded browser evidence
+
+[R3.C6 evidence](evidence/r3-c6/README.md) records the exposed-cover handling pass and
+its actual checks and captures. Review **Unwrap gift → Open sleeve → Close sleeve**
+at normal speed; use **Replay unwrapping** to repeat.
+
+[R3.C5 evidence](evidence/r3-c5/README.md) preserves the earlier, insufficiently
+visible handling pass. Passing matrix checks did not establish perceptible tilt.
+
+[R3.C4 evidence](evidence/r3-c4/README.md) records the earlier animated open/close, four-size
+touch journeys, reversal, scrolling, skip/reset, rotation, reduced motion and failure
+fallbacks. Six sequence captures pause actual fold frames; four reading captures
+show the target viewports. These are stills, not a normal-speed motion recording.
+[R3.C3 evidence](evidence/r3-c3/README.md) preserves the previous unwrap checks.
+[Earlier R3.C2 evidence](evidence/README.md) remains available as a historical baseline.
+
+See the [Penpot handoff](../../specs/002-physical-record-opening/design/penpot.md#r3c6--expose-the-cover-and-keep-handling-visible)
+for the continuation board and remaining review.
