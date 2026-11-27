@@ -1,4 +1,4 @@
-/* R3.C6: exposed-cover handling within unwrap/fold; standalone design only. */
+/* R3.C7: connected inside-panel travel over the accepted C6 handling baseline. */
 :root {
   color-scheme: light;
   font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
@@ -160,6 +160,7 @@ button:disabled {
 .when-unwrapping,
 .when-opening,
 .when-closing,
+.when-travelling,
 .when-closed,
 .when-left,
 .when-right,
@@ -217,6 +218,7 @@ button:disabled {
   display: none;
 }
 .study[data-folding="open"] .pose-controls .when-opening,
+.study[data-travelling] .pose-controls .when-travelling,
 .study[data-folding="closed"] .pose-controls .when-closing {
   display: inline-flex;
 }
@@ -227,6 +229,14 @@ button:disabled {
 .study[data-folding] .pose-caption .when-left,
 .study[data-folding] .pose-caption .when-closed,
 .study[data-folding] .held-actions .replay {
+  display: none !important;
+}
+.study[data-travelling="open"] .pose-caption .travelling-left,
+.study[data-travelling="right"] .pose-caption .travelling-right {
+  display: block;
+}
+.study[data-travelling] .pose-caption .when-left,
+.study[data-travelling] .pose-caption .when-right {
   display: none !important;
 }
 #open:checked ~ .scroll-hint,

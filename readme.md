@@ -74,7 +74,7 @@ and release gates remain pending.
 The owner reviews the [live record-material study](tools/record-material-study/README.md#current-handoff)
 directly. Open `tools/record-material-study/index.html` in a browser, or use
 `/tools/record-material-study/` on the owner's existing dev server. Its README is
-the current handoff for the owner-accepted R3.C6 baseline, repository evidence and remaining
+the current handoff for the owner-accepted R3.C6/R3.C7 baseline, repository evidence and remaining
 questions. The [geometry-first brief](specs/002-physical-record-opening/design/3d-study-brief.md)
 connects the exploration to feature requirements and acceptance gates.
 
@@ -87,8 +87,11 @@ integration or completion of the specified live owner-review and device gates.
 
 The owner accepted the existing material/reading/unwrap/fold/handling on 2026-11-27;
 keep paper exit and opening pacing. [Future study briefs](specs/002-physical-record-opening/design/study-follow-ups.md)
-cover animated panel travel, optional swipe and a separate pickup/return study for later
-sessions. Formal performance acceptance is retired; [current acceptance scope](specs/acceptance-scope.md)
+record completed S01 panel travel and later S02 optional swipe / S03 separate pickup/return.
+R3.C7's new motion and physical iPhone Safari study verification are owner-approved on
+2026-11-27; [approval attribution](tools/record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27)
+distinguishes owner confirmation from agent-run checks and unsupplied device measurements.
+Formal performance acceptance is retired; [current acceptance scope](specs/acceptance-scope.md)
 defines the confirmed phone/browser and remaining functional/device requirements.
 
 | Path                                                   | Responsibility                                                                                   |

@@ -37,12 +37,12 @@ retired, not completed. Device scope is confirmed A2275/iOS 27.2.1 bundled Safar
 These are design-study tasks, separately schedulable from the implementation phases.
 Full scope and review cases: [study-follow-ups.md](design/study-follow-ups.md).
 
-- [ ] S01 Implement animated labelled left/right panel travel in the existing material study, preserving the accepted R3.C6 baseline, connected jacket, scroll positions, interruption and immediate usable reading (FR-007–009/014–015).
+- [x] S01 Implement animated labelled left/right panel travel in the existing material study, preserving the accepted R3.C6 baseline, connected jacket, scroll positions, interruption and immediate usable reading (FR-007–009/014–015). R3.C7 implementation, supplementary checks and 2026-11-27 owner approval of new motion and physical iPhone Safari verification: [evidence](../../tools/record-material-study/evidence/r3-c7/README.md). Approval is owner-confirmed; detailed device measurements were not supplied.
 - [ ] S02 Add optional leftward/rightward swipe through the same panel commands after S01; preserve native vertical/ambiguous scrolling, controls, text selection, browser-edge navigation and reduced motion (FR-017).
 - [ ] S03 Create a separate synthetic pickup/return study with scrolled fixed slots, one visible object, wrapped/unwrapped holds, open-leaf gathering, current-slot return and interrupted/lost-geometry fallbacks (FR-004/009/014–015).
 
-The owner chooses the next study session. None starts in this documentation update;
-no study checkbox completes an implementation task or authorizes production integration.
+The owner authorized S01 on 2026-11-27; S02/S03 await later sessions.
+No study checkbox completes a production implementation task or authorizes production integration.
 
 **Production allocation of FR-017:** T012 and T037 cover tap/swipe equivalence,
 gesture/scroll arbitration, cancellation and latest-intent outcomes; T015/T019 implement

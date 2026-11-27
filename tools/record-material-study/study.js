@@ -5,6 +5,10 @@
   const poses = [...study.querySelectorAll('input[name="pose"]')];
   const wrapping = study.querySelector(".wrapping");
   const jacket = study.querySelector(".jacket");
+  const position = study.querySelector(".object-position");
+  const scene = study.querySelector(".scene-window");
+  const readingPanels = [...study.querySelectorAll(".inside-copy")];
+  const readNow = study.querySelector("[data-read]");
   const foldParts = [".object-position", ".jacket", ".front-leaf", ".back-leaf", ".back-inner"].map(
     (selector) => study.querySelector(selector),
   );
@@ -17,13 +21,57 @@
     window.clearTimeout(completionTimer);
     delete study.dataset.unwrapping;
     delete study.dataset.folding;
+    delete study.dataset.travelling;
     animations.forEach((animation) => animation.cancel());
     animations = [];
   }
 
   function selectPose(id) {
+    const source = poses.find((pose) => pose.checked).id;
     cancelMotion();
     document.getElementById(id).checked = true;
+    // These persistent scroll containers own visit-local offsets. No remount or
+    // copied article is needed on switching. A fresh opening starts both at top.
+    const inside = (pose) => ["open", "right", "spread"].includes(pose);
+    if (id === "wrapped" || (inside(id) && !inside(source))) {
+      readingPanels.forEach((panel) => (panel.scrollTop = 0));
+    }
+    readNow.textContent = id === "right" ? "Read right now" : "Read left now";
+  }
+
+  function viewPanel(destination) {
+    const source = poses.find((pose) => pose.checked).id;
+    // A panel action during opening or the construction overview is an immediate
+    // reading shortcut. Travel only crosses an already-open, full-size jacket.
+    const canTravel =
+      ["open", "right"].includes(source) &&
+      source !== destination &&
+      study.dataset.folding === undefined;
+    const initial = getComputedStyle(position).transform;
+    selectPose(destination); // Intent and all controls update before decoration.
+    if (!canTravel || motion.matches || typeof position.animate !== "function") return;
+
+    const final = getComputedStyle(position).transform;
+    study.dataset.travelling = destination;
+    const currentRun = run;
+    function finish() {
+      if (run === currentRun) selectPose(destination);
+    }
+    try {
+      // Translate the single flat spread: no scale, extra turn, tilt or copied face.
+      // Sampling above cancellation makes a rapid reversal start at the current pose.
+      const animation = position.animate([{ transform: initial }, { transform: final }], {
+        duration: 520,
+        easing: "cubic-bezier(.4, 0, .2, 1)",
+        fill: "both",
+      });
+      animations.push(animation);
+      animation.onfinish = finish;
+      animation.oncancel = finish;
+      completionTimer = window.setTimeout(finish, 720);
+    } catch {
+      finish();
+    }
   }
 
   function unwrap() {
@@ -240,27 +288,56 @@
   study.querySelector("[data-cover]").addEventListener("click", () => selectPose("closed"));
   study.querySelector("[data-open]").addEventListener("click", () => fold("open"));
   study.querySelector("[data-close]").addEventListener("click", () => fold("closed"));
-  study.querySelector("[data-read]").addEventListener("click", () => selectPose("open"));
+  readNow.addEventListener("click", () => selectPose(poses.find((pose) => pose.checked).id));
   study.querySelector("[data-reset]").addEventListener("click", () => selectPose("wrapped"));
   study.querySelector("[data-replay]").addEventListener("click", () => {
     selectPose("wrapped");
     unwrap();
   });
-  // Clicking the already selected left label must also skip an opening fold.
+  // Keep native labels as the no-script still-view fallback, but route scripted
+  // panel intent before the radio's default change (including repeated selection).
   study.querySelectorAll("label[for]").forEach((label) => {
     if (poses.some((pose) => pose.id === label.htmlFor)) {
-      label.addEventListener("click", cancelMotion);
+      label.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (label.closest(".panel-controls")) viewPanel(label.htmlFor);
+        else selectPose(label.htmlFor);
+      });
     }
   });
   poses.forEach((pose) => pose.addEventListener("change", cancelMotion));
-  // Geometry/lifecycle changes settle at the latest requested destination.
-  function settleMotion() {
-    if (study.dataset.unwrapping !== undefined || study.dataset.folding !== undefined) {
+  // Touch/scroll can take over immediately without waiting or claiming a gesture.
+  // In particular this is not swipe recognition; native vertical scroll stays native.
+  function settleTravel() {
+    if (study.dataset.travelling !== undefined) {
       selectPose(poses.find((pose) => pose.checked).id);
     }
   }
+  scene.addEventListener("pointerdown", settleTravel, { passive: true });
+  scene.addEventListener("wheel", settleTravel, { passive: true });
+  scene.addEventListener("pointercancel", settleTravel, { passive: true });
+  // Geometry/lifecycle changes settle at the latest requested destination.
+  function settleMotion() {
+    if (
+      study.dataset.unwrapping !== undefined ||
+      study.dataset.folding !== undefined ||
+      study.dataset.travelling !== undefined
+    ) {
+      selectPose(poses.find((pose) => pose.checked).id);
+    }
+    // Browser layout clamps these too; make the contract explicit for both faces,
+    // including the offscreen one, after orientation / visible-controls changes.
+    readingPanels.forEach((panel) => {
+      panel.scrollTop = Math.max(
+        0,
+        Math.min(panel.scrollTop, panel.scrollHeight - panel.clientHeight),
+      );
+    });
+  }
   motion.addEventListener("change", settleMotion);
   window.addEventListener("resize", settleMotion);
+  window.visualViewport?.addEventListener("resize", settleMotion);
   window.addEventListener("pagehide", settleMotion);
+  window.addEventListener("pageshow", settleMotion);
   document.addEventListener("visibilitychange", settleMotion);
 })();

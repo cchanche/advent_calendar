@@ -1,6 +1,7 @@
-# Accepted R3.C6 baseline and future studies
+# Accepted R3.C6/R3.C7 baseline and future studies
 
-**Owner decisions: 2026-11-27. Status: specified for later sessions; no runtime work begun.**
+**Owner decisions: 2026-11-27. Status: S01 implemented in study R3.C7; new motion and
+physical iPhone Safari verification owner-approved. S02/S03 remain later-session work.**
 Authority: [specification](../spec.md#session-2026-11-27), [current acceptance scope](../../acceptance-scope.md).
 Review surface: [record-material study](../../../tools/record-material-study/README.md#current-handoff).
 
@@ -22,12 +23,17 @@ then centering/enlarging the left face for reading. Keep the existing sequence a
 there is no separate pacing iteration scheduled. Existing angles/durations are accepted
 design-reference values, not new timing thresholds or a requirement to copy lab internals.
 
-This baseline does not mark T020/T021 complete: animated panel travel and pickup/return are
-not demonstrated yet, and the integrated real-scene/type coverage remains to be reviewed.
+R3.C7 adds owner-approved S01 panel travel and physical iPhone Safari study verification.
+This is direct owner confirmation; exact device measurements were not supplied and the agent
+did not operate the phone. See the [approval record](../../../tools/record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27).
+Preserve that panel-motion baseline when adding S02. T020/T021 remain incomplete: pickup/return,
+the integrated real scene and full type coverage remain to be reviewed.
 
 ## S01 — Animated inside-panel travel
 
-**Future iteration of the existing material study.** Trace: FR-007–009, FR-014–015;
+**Implemented and owner-approved in the R3.C7 study iteration, 2026-11-27.**
+[Decisions, actual checks and owner approval](../../../tools/record-material-study/evidence/r3-c7/README.md).
+Trace: FR-007–009, FR-014–015;
 US1.4–5, US3.3/5–6; QR-001/005; SC-001/003/004/006.
 
 - **View right inside** animates the view across the already-open jacket to the right;

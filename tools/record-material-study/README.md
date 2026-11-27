@@ -1,6 +1,7 @@
-# CSS record material study — R3.C6
+# CSS record material study — R3.C7
 
-**Standalone design artifact / R3.C6 baseline owner-accepted 2026-11-27.** The owner cannot install
+**Standalone design artifact / R3.C7 motion and physical iPhone Safari verification
+owner-approved 2026-11-27.** R3.C6's baseline remains accepted. The owner cannot install
 Blender on this machine and suggested HTML/CSS. This is a geometry-first CSS
 comparison following the [active-feature study brief](../../specs/002-physical-record-opening/design/3d-study-brief.md),
 not the application's record-opening implementation or T020's live demonstration.
@@ -8,7 +9,7 @@ not the application's record-opening implementation or T020's live demonstration
 ## Open
 
 Open `index.html` directly in a browser. Keep `study.css`, `study.js` and
-`paper-grain.svg` beside it. A small local script drives the unwrap and fold; no installation,
+`paper-grain.svg` beside it. A small local script drives unwrap, fold and panel travel; no installation,
 external font, remote artwork, application data or server is needed.
 If the owner already runs `vp dev`, the same artifact is at
 `/tools/record-material-study/`; the agent has not started a server.
@@ -24,12 +25,17 @@ If the owner already runs `vp dev`, the same artifact is at
    its spine, briefly shows both insides, and settles left at full size in about 0.9s.
    **Read left now** or either panel action skips the fold immediately. Title, artist
    and long sample credit remain live HTML on the jacket itself.
-3. Choose **View right inside** and scroll the writing on that paper face. Trivia,
-   the note and a deliberately unbroken synthetic string stay inside the same jacket.
+3. Scroll the left credit partway, then choose **View right inside**. The same open jacket
+   travels horizontally in about half a second. Scroll the right note, then **View left
+   inside**; each face keeps its scroll position. Trivia, the note and a deliberately
+   unbroken synthetic string stay inside the same jacket. **Read left/right now**, repeating
+   the selected panel action, or touching the reading area settles immediately. Try rapid
+   right/left reversal and **Close sleeve** during travel; the latest action wins.
 4. **See both halves** shows a small construction overview. Use the labelled left/right
    actions to return to full-size reading. **Close sleeve** folds back to the same
    unwrapped cover in about 0.78s. **See cover now** skips closing. Close/reopen
-   mid-fold to reverse from the current position; reopening always starts left.
+   mid-fold to reverse from the current position; reopening always starts left and resets
+   both panels' reading offsets.
    Reduced motion opens/closes immediately.
 5. **Replay unwrapping** repeats the sequence; **Reset study** restores the wrapped
    sample. These are lab controls, not product rewrapping behavior. Only the optional
@@ -46,6 +52,27 @@ CSS uses perspective, separate front/back faces, a spine, edge strips and nested
 paper segments. These are transformed surfaces, not a mesh renderer. The segmented
 paper is an approximation; shading is manually authored and cannot produce genuine
 self-shadowing. No photographic texture conceals those limitations.
+
+## R3.C7 — S01 animated inside-panel travel
+
+The full-size, already-open jacket translates as one connected spread; the hinge and
+reading scale stay fixed. The accepted study traverse is 520ms with eased departure and settle,
+without a new pull-back or handling arc. An opposite action samples the current transform
+before cancelling, so rapid reversals remain continuous. Selection and skip/close controls
+update immediately; no content or action waits for completion.
+
+Native per-face scroll containers retain offsets through switching, overview and interruptions.
+A fresh opening resets both; resize clamps both. Touching the reading area or using a wheel
+settles before ordinary reading input, with no gesture recognition or prevention of native
+scrolling. Reset, still views, close, rotation, viewport/lifecycle changes and reduced motion
+supersede travel. Missing/throwing animation setup, external cancellation and lost completion
+events settle at the current destination. Generation guards reject obsolete completions.
+
+Trace: S01; FR-007–009/014–015; US1.4–5, US3.3/5–6; QR-001/005; SC-001/003/004/006;
+[interaction contract §§3–4, 7, 9](../../specs/002-physical-record-opening/contracts/record-interaction.md).
+The owner approved S01's new motion and physical iPhone Safari verification on 2026-11-27;
+the accepted C6 unwrap/fold/handling choreography remains the baseline.
+[C7 evidence, approval attribution and remaining gates](evidence/r3-c7/README.md).
 
 ## R3.C6 — let the handling show
 
@@ -73,8 +100,8 @@ design baseline, with full integrated-journey approval still reserved for T021.
 
 - Full-size reading is on each inside face. Opening/closing now demonstrate the spine
   fold, with a brief two-inside cue on opening. The reduced overview is not a reading
-  view; immediate reading actions skip it. Panel selection still settles immediately;
-  animated panel travel remains to be developed.
+  view; immediate reading actions skip it. Labelled panel travel now crosses the flat open
+  jacket; a panel action during the opening fold or overview still settles immediately.
 - Pose selection, the small local motion controller and native radio state are lab controls, not application state.
   Reopening starts left. No swipe recognition, slot return, progress or permission
   logic is included.
@@ -86,10 +113,16 @@ design baseline, with full integrated-journey approval still reserved for T021.
   hands back to equivalent flat leaf geometry for reliable native text scrolling.
 - Listen is visibly disabled for synthetic content. Product Listen and Put back
   remain required; the lab does not pretend to exercise them.
-- Chromium evidence is supplementary. Actual rendering, visible browser controls and
-  touch operation on A2275 / iOS 27.2.1 bundled Safari still need device verification.
+- Chromium evidence is supplementary. S01's physical iPhone Safari verification is
+  owner-approved; detailed installed versions/viewports and per-scenario outcomes were not
+  supplied. New interactions and the production journey need their own verification.
 
 ## Recorded browser evidence
+
+[R3.C7 evidence](evidence/r3-c7/README.md) records the S01 checks and captures actually run
+for this revision. The checked-in browser driver uses local synthetic HTML and an existing
+Chromium executable. Subsequent owner approval of the new motion and physical iPhone Safari
+verification is recorded separately from agent-run checks.
 
 [R3.C6 evidence](evidence/r3-c6/README.md) records the exposed-cover handling pass and
 its actual checks and captures. Review **Unwrap gift → Open sleeve → Close sleeve**
@@ -112,11 +145,14 @@ surface and this README is the current continuation entry point. The owner revie
 the study directly. Routine iterations do not require or automatically perform
 Penpot connection, screenshot uploads, board creation, canvas audits or exports.
 
-- **Current checkpoint:** R3.C6, including the accumulated material/reading work,
-  complete one-tap unwrap, interruptible sleeve folds and integrated handling.
-  No dedicated tilt control; paper clears before peak lean, open/close show near-cover
-  handling, and rest/reading settle frontal/flat. Skip, reversal, cancellation,
-  reduced motion and fallbacks remain supported.
+- **Current checkpoint:** R3.C7, implementing authorized S01 over the accepted R3.C6
+  material/reading, one-tap unwrap, interruptible folds and integrated handling. Labelled
+  right/left travel translates the connected open spread, retains per-panel scrolling,
+  supports latest-intent reversal and close, and offers immediate reading skips. New panel
+  motion and physical iPhone Safari study verification are **owner-approved 2026-11-27**.
+- **S01 approval source:** direct owner confirmation following the R3.C7 handoff/review
+  sequence. The agent did not observe the phone; exact installed versions, measured viewports/
+  zoom and detailed scenario outcomes were not supplied. See the [approval record](evidence/r3-c7/README.md#owner-approval--2026-11-27).
 - **Owner decision, 2026-11-27:** accept the existing same-jacket reading, unwrap,
   interruptible folds, perceptible/natural integrated lean and settled poses, including
   skips/reversal/cancellation/reduced-motion/fallback behavior. This is explicit owner
@@ -124,12 +160,13 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
 - **Keep as-is:** segmented paper with straight-down lower-boundary exit, and opening's
   brief smaller two-inside view followed by full-size left reading (“pull-back”). The
   former independent paper roll stays removed. No material/pacing iteration is pending.
-- **Later-session work:** [S01 animated panel travel, S02 optional swipe and S03 separate
+- **Later-session work:** [S02 optional swipe and S03 separate
   pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md).
-  These briefs are specified, not implemented. The lab still does not exercise product
+  S01 is implemented here; S02/S03 remain specified, not implemented. The lab still does not exercise product
   listening, permission or progress behavior.
-- **Evidence:** [R3.C6](evidence/r3-c6/README.md) preserves the previous 116-check
-  Chromium run and captures. Keep future concise decisions, requirement references,
+- **Evidence:** [R3.C7](evidence/r3-c7/README.md) records this iteration's supplementary
+  Chromium checks, captures and repository gates. [R3.C6](evidence/r3-c6/README.md) preserves
+  the historical 116-check run and captures. Keep future concise decisions, requirement references,
   owner feedback and new checks alongside this study; distinguish recorded results
   from checks actually rerun. Earlier evidence remains historical, including its
   then-pending export notes; those do not create a new synchronization obligation.
@@ -142,6 +179,13 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   iPhone SE (2nd generation, A2275), iOS 27.2.1 bundled Safari, 375 × 667 / 667 × 375
   at 2× plus actual visible-controls viewports. Formal performance gates are retired.
   Production integration needs explicit authorization.
+
+**Next session:** implement S02 optional horizontal swipe through the accepted S01 panel
+command. Preserve native vertical/ambiguous scrolling, selection, controls, pinch and Safari
+edge navigation. Reconcile gesture tracking with the current pointerdown-to-settle shortcut;
+keep immediate reading available. Carry forward C7 approval without reopening its motion as
+a prerequisite. Review and verify the new swipe behavior separately on the intended phone,
+recording actual versions/viewports and outcomes when available.
 
 The [native archive](../../design/archive/README.md) and
 [historical Penpot record](../../specs/002-physical-record-opening/design/penpot.md)
