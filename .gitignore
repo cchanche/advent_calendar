@@ -8,6 +8,7 @@ coverage/
 # Generated/editor-local files.
 .DS_Store
 Thumbs.db
+*:Zone.Identifier
 *.tmp
 *.swp
 .idea/

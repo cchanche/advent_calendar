@@ -105,5 +105,38 @@ show the target viewports. These are stills, not a normal-speed motion recording
 [R3.C3 evidence](evidence/r3-c3/README.md) preserves the previous unwrap checks.
 [Earlier R3.C2 evidence](evidence/README.md) remains available as a historical baseline.
 
-See the [Penpot handoff](../../specs/002-physical-record-opening/design/penpot.md#r3c6--expose-the-cover-and-keep-handling-visible)
-for the continuation board and remaining review.
+## Current handoff
+
+**2026-11-27 — owner workflow decision.** This live study is the default design-review
+surface and this README is the current continuation entry point. The owner reviews
+the study directly. Routine iterations do not require or automatically perform
+Penpot connection, screenshot uploads, board creation, canvas audits or exports.
+
+- **Current checkpoint:** R3.C6, including the accumulated material/reading work,
+  complete one-tap unwrap, interruptible sleeve folds and integrated handling.
+  No dedicated tilt control; paper clears before peak lean, open/close show near-cover
+  handling, and rest/reading settle frontal/flat. Skip, reversal, cancellation,
+  reduced motion and fallbacks remain supported.
+- **Next owner review:** try **Unwrap gift → Open sleeve → Close sleeve** at normal
+  speed, then **Replay unwrapping**. Is the exposed-cover lean perceptible and natural?
+  Record the owner's response rather than inferring approval from stills or angles.
+- **Open design topics:** rigid/segmented paper and lower-boundary exit, opening
+  pull-back/pacing, animated panel travel, pickup/return and optional swipe. The lab
+  does not exercise product listening, permission or progress behavior.
+- **Evidence:** [R3.C6](evidence/r3-c6/README.md) preserves the previous 116-check
+  Chromium run and captures. Keep future concise decisions, requirement references,
+  owner feedback and new checks alongside this study; distinguish recorded results
+  from checks actually rerun. Earlier evidence remains historical, including its
+  then-pending export notes; those do not create a new synchronization obligation.
+- **Authority and gates:** resolve [the active selector](../../.specify/feature.json),
+  then follow the approved specification and constitution. The
+  [study brief](../../specs/002-physical-record-opening/design/3d-study-brief.md) maps
+  the exploration to them. T020's real-scene demonstration, T021/QR-005/SC-006 live
+  owner approval, intended-iPhone/Safari 15.8+ and performance acceptance remain
+  pending. Production integration needs explicit authorization.
+
+The [native archive](../../design/archive/README.md) and
+[historical Penpot record](../../specs/002-physical-record-opening/design/penpot.md)
+are optional references, especially for collection, return and fallback/error
+explorations beyond the study. They are not current design sources or synchronization
+targets; the supplied export's exact revision/board coverage is unverified.

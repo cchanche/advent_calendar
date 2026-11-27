@@ -1,12 +1,20 @@
 # Geometry-first record material study
 
-**Started:** 2026-11-24. **Updated:** 2026-11-26.
+**Started:** 2026-11-24. **Updated:** 2026-11-27 (review workflow).
 
 **Status:** Proposed design exploration. Offline mesh rendering is paused. The
 standalone R3.C6 HTML/CSS comparison now integrates visible handling tilt into
 one-tap unwrapping and sleeve opening/closing, with same-jacket reading and
 supplementary Chromium checks. Intended-iPhone Safari and
 owner physical-feel review remain pending.
+
+**Current review/handoff:** [Live-study README](../../../tools/record-material-study/README.md#current-handoff).
+The owner reviews the study directly. Routine Penpot synchronization was retired
+on 2026-11-27; keep concise decisions and evidence in the repository. The
+[native archive](../../../design/archive/README.md) is an optional historical
+reference, not a current source or synchronization target. The tool/canvas findings
+below preserve earlier results and then-pending work, not current connection or
+export requirements. The supplied export's exact coverage is unverified.
 
 ## Owner direction and Spec Kit authority
 
@@ -27,7 +35,7 @@ quickstart and tasks were present. Sources:
 - [Record interaction](../contracts/record-interaction.md), especially construction,
   two-panel readiness and motion; [navigation](../contracts/navigation.md), especially
   cancellation and return; [progress](../contracts/record-progress.md).
-- [Realism research](realism-research.md), [Penpot handoff](penpot.md), and
+- [Realism research](realism-research.md), [historical Penpot record](penpot.md), and
   [verification protocol](../quickstart.md).
 
 The [plan](../plan.md) retains CSS/native WAAPI and no new runtime dependency.
@@ -191,8 +199,10 @@ performance result. Before any integration, measure baseline/after impact agains
 1. Owner opens the revised standalone CSS study in Safari and compares readable
    jacket faces, flap silhouette, hinge and frontal cover. Record screenshots/outcomes
    at the four sizes, including touch, long text, rotation and visible Safari controls.
-2. The R3.C2a/b and R3.C3 continuation-board audits are complete. Save a native checkpoint
-   following the local Penpot README.
+2. Record owner feedback, requirement references and any new checks alongside the
+   live study; distinguish new results from the retained R3.C6 and earlier evidence.
+   Optional historical reference is available in the native archive; no canvas
+   synchronization or export is required.
 3. Decide whether CSS construction is convincing enough. If not, record its specific
    limits; revisiting mesh rendering needs an available renderer, not more texture.
 4. After separate authorization, carry same-jacket reading and left-first reset into

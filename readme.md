@@ -69,6 +69,22 @@ Owner decisions D1–D3 are resolved. Implementation requires explicit authoriza
 live owner design approval is required before broad integration, and verification
 and release gates remain pending.
 
+### Current design review and handoff
+
+The owner reviews the [live record-material study](tools/record-material-study/README.md#current-handoff)
+directly. Open `tools/record-material-study/index.html` in a browser, or use
+`/tools/record-material-study/` on the owner's existing dev server. Its README is
+the current handoff for R3.C6, normal-speed review, repository evidence and remaining
+questions. The [geometry-first brief](specs/002-physical-record-opening/design/3d-study-brief.md)
+connects the exploration to feature requirements and acceptance gates.
+
+As of 2026-11-27, routine design iterations use concise repository decisions and
+evidence, without Penpot connection, uploads, boards, audits or exports. The
+[native archive](design/archive/README.md) and
+[historical Penpot record](specs/002-physical-record-opening/design/penpot.md) remain
+optional references for earlier explorations. The standalone study is not production
+integration or completion of the specified live owner-review and device gates.
+
 | Path                                                   | Responsibility                                                                                   |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `src/content/edition.json`, `src/content/artwork/`     | Single active owner-maintained edition and optional local images                                 |

@@ -17,9 +17,11 @@ and [progress contract](contracts/record-progress.md) for expected behavior.
   an oldest-supported Safari environment available for release verification. Record their
   actual generations, viewports, iOS and Safari/WebKit versions separately.
 - The owner starts development/preview servers in a visible terminal when needed.
-- Later visual exploration uses the project-scoped Penpot workflow in
-  [tools/penpot/README.md](../../tools/penpot/README.md). Its boards can support review;
-  physical feel requires the live limited demonstration below.
+- Visual exploration uses the [live-study handoff](../../tools/record-material-study/README.md#current-handoff)
+  and concise repository decisions/evidence. Routine Penpot connection, uploads,
+  boards, audits and exports are retired; the [archive](../../design/archive/README.md)
+  is optional historical reference. Physical feel still requires the live limited
+  demonstration below; the standalone study does not complete that gate.
 
 ## 1. Setup and automated commands
 

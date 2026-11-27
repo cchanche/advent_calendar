@@ -20,11 +20,15 @@ selected renderer with the baseline plan and update affected scene/material/moti
 tasks before implementation. This list does not pre-approve WebGL, a new dependency
 or an exception to the existing performance and device requirements.
 
-**Design-only follow-up (2026-11-26):** The [geometry-first brief](design/3d-study-brief.md)
-records the tooling blocker and owner's subsequent HTML/CSS direction. Its standalone
-R3.C2 pose/reading study now has supplementary Chromium evidence. It remains an
-input to later review, not T020's real-scene demonstration or T021 approval. All
-implementation/verification checkboxes remain as recorded.
+**Design/workflow follow-up (2026-11-27):** The [geometry-first brief](design/3d-study-brief.md)
+records the tooling blocker and owner's subsequent HTML/CSS direction. The
+[live-study handoff](../../tools/record-material-study/README.md#current-handoff)
+is the default review entry point through R3.C6, with reading, unwrap/fold/handling
+and supplementary Chromium evidence. Routine Penpot synchronization is retired;
+keep concise repository decisions/evidence and use the
+[archive](../../design/archive/README.md) only as optional historical reference.
+The study remains input to later review, not T020's real-scene demonstration or
+T021 approval. All implementation/verification checkboxes remain as recorded.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -86,7 +90,7 @@ implementation/verification checkboxes remain as recorded.
 - [ ] T017 [US1] Implement the shared box, paper/cardboard materials, free-standing silhouette, hinge faces, readable panel layouts and unscaled touch controls in `src/styles/calendar.css` for T014–T016; provide ordinary vertical reading, persistent opposite-panel actions and the target portrait/landscape compositions under `specs/002-physical-record-opening/contracts/record-interaction.md`, keeping visual tuning subject to T021.
 - [ ] T018 [US1] Implement the bounded scene-motion adapter in `src/browser/useRecordSceneMotion.ts` using the `SceneGeometry` and motion ownership in `specs/002-physical-record-opening/data-model.md` section 7: capture source bounds/tilt/origin/perspective before scroll locking, separate travel/tilt/hinge transforms, cancellable basic WAAPI handles, current-slot return measurement and coherent missing-geometry settle; motion follows semantics and never grants permission or acknowledges progress.
 - [ ] T019 [US1] Compose `src/components/RecordScene.tsx` from the reducer, jacket, inside and motion boundaries for one visible object, controlled held/open/panel poses, atomic slot/scene ownership, immediate usable content/actions, book-like outward-cover hiding and brief two-panel cue; expose a controlled synthetic-demonstration seam before connecting application storage/routing.
-- [ ] T020 [US1] Add a limited dev-only live demonstration in `tools/record-scene-preview/index.html` and `tools/record-scene-preview/main.tsx`, reusing `tests/fixtures/record-opening.ts` and the real scene components to show a scrolled fixed-slot collection, each stable/moving state, all types and long content. Keep it outside the production entry graph and include it in the existing `tsconfig.json` checks as needed; use `tools/penpot/README.md` for any canvas exploration/handoff, and ask the owner to run the visible server.
+- [ ] T020 [US1] Add a limited dev-only live demonstration in `tools/record-scene-preview/index.html` and `tools/record-scene-preview/main.tsx`, reusing `tests/fixtures/record-opening.ts` and the real scene components to show a scrolled fixed-slot collection, each stable/moving state, all types and long content. Keep it outside the production entry graph and include it in the existing `tsconfig.json` checks as needed; use `tools/record-material-study/README.md` as the design handoff, record decisions/evidence in the repository, and ask the owner to run the visible server. The standalone study does not complete this task; Penpot synchronization is not required.
 - [ ] T021 [US1] Obtain and record the live owner review required by QR-005/SC-006 in `specs/002-physical-record-opening/implementation-evidence.md`: reviewed revision, all four viewports and the 2× target, normal-speed recordings, all supported types/custom label, five physical qualities, held pauses and immediately usable text/actions. Revise T014–T020 until the owner explicitly approves; this task blocks T022–T027 and all subsequent broad UI integration.
 
 ### Implementation for User Story 1 — Approved Integration
@@ -313,6 +317,6 @@ Use the task waves above for independent test files and component boundaries. Ag
 
 - Use `.nvmrc`, the existing npm lockfile and Vite+; do not introduce a second build/test toolchain.
 - Keep sensitive authored prose and destination URLs in their existing source. Use synthetic fixtures and safe scenario/date/status evidence.
-- Ask the owner to start development/preview servers in a visible terminal; follow the project Penpot workflow for any visual canvas work.
+- Ask the owner to start development/preview servers in a visible terminal when needed; use live-study-first review and concise repository evidence for design work.
 - Record unavailable owner/device/tooling evidence as blocked at its applicable gate. Do not equate a prepared checklist, DOM test or still image with a completed live review or physical Safari result.
 - Use current source geometry on return; use current date/content/candidate identity for authorization. Neither animation state nor saved unwrapped status alone can authorize a first opening.

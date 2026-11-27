@@ -1,4 +1,19 @@
-# Penpot exploration handoff
+# Historical Penpot exploration record
+
+**Retired from the routine workflow on 2026-11-27.** The owner reviews the
+[live study](../../../tools/record-material-study/README.md#current-handoff)
+directly; that README is the current design handoff. The records below preserve
+earlier decisions, board references, results and then-current next steps, not
+instructions to resume canvas synchronization. Connection, uploads, board creation,
+audits and exports are no longer routine requirements. In particular, historical
+"export pending" notes are not outstanding workflow tasks.
+
+The [owner-supplied native archive](../../../design/archive/README.md) preserves an
+editable historical reference. Its exact revision and board coverage are unverified;
+the past board inventory below does not certify its contents. Earlier collection,
+return and fallback/error explorations remain useful beyond the study's scope.
+The approved specification, constitution, live owner-review gate and device
+acceptance requirements remain authoritative.
 
 ## Status and source
 
@@ -27,7 +42,7 @@
 - UI contracts: [record interaction](../contracts/record-interaction.md) and
   [navigation/interruption](../contracts/navigation.md). Milestone boundaries
   follow [record progress](../contracts/record-progress.md).
-- Integration: [local Penpot workflow](../../../tools/penpot/README.md).
+- Former integration: [retired Penpot workflow / import guidance](../../../tools/penpot/README.md).
 - Existing visual reference: [calendar styles](../../../src/styles/calendar.css).
 - Local workspace: <http://localhost:9001>.
 - Connected file: `e6a56f4d-f331-80c7-8008-febdf45ae84a`.
@@ -40,14 +55,12 @@
   exposed no components, colors or typography assets. The continuation created
   33 top-level boards, including annotations and foundations, in undoable batches.
 
-### Reconnection reference
+### Former connection reference
 
-Open the intended design file in the local Penpot browser, focus its intended page,
-choose **File → MCP Server → Connect**, and keep the tab active. Then identify the
-connected file/page and inspect existing elements before editing. If connection
-still fails, follow the README's manual connection steps locally and use OpenCode
-`/reload` and `/mcps`. Keep authenticated URLs in the private file described there;
-never include them in this handoff or chat.
+The historical work used a connected browser page and project MCP entry. That
+routine integration and its command have been removed. Optional archive inspection
+uses the [native import guidance](../../../design/archive/README.md); private local
+connection data and the separately managed stack remain owner-managed.
 
 ## Compact state inventory and traceability
 

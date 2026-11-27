@@ -8,11 +8,14 @@ CSS-only rendering and proposes evaluating a WebGL2 object with HTML reading.
 The decisions below describe the original planning baseline; no new runtime
 dependency or rendering replacement has been approved or implemented.
 
-**Study continuation (2026-11-26):** See the [geometry-first study brief](design/3d-study-brief.md)
-for the unavailable mesh-renderer prerequisite, the owner's HTML/CSS direction,
-and the standalone R3.C2 CSS comparison. Same-jacket reading now has supplementary
-Chromium captures and touch-scroll evidence; Safari/device acceptance, continuous
-opening/panel choreography and owner physical-feel review remain pending.
+**Study/workflow continuation (2026-11-27):** See the [geometry-first study brief](design/3d-study-brief.md)
+for the unavailable mesh-renderer prerequisite and the owner's HTML/CSS direction.
+The [live-study handoff](../../tools/record-material-study/README.md#current-handoff)
+is now the default review entry point through R3.C6, with same-jacket reading,
+continuous unwrap, interruptible folds and integrated handling. Supplementary
+Chromium evidence is retained; panel travel, pickup/return, Safari/device acceptance
+and owner physical-feel review remain pending. Routine Penpot synchronization is
+retired; use concise repository decisions/evidence and optional historical archives.
 
 Authority: [clarified feature](spec.md), inherited calendar behavior, and constitution
 2.0.0. D1–D3 are approved behavior. The implementation choices below are planning
@@ -24,7 +27,7 @@ review. No production-runtime or physical-device verification is claimed.
 Three parallel research agents examined the existing source and synthetic test seams:
 progress migration/authorization; navigation/readable acknowledgements; and Safari motion/
 rendering. Additional planning review checked the pinned toolchain, inherited performance
-protocol, unchanged edition model and Penpot handoff workflow. No authored edition values
+protocol, unchanged edition model and the then-current Penpot handoff workflow. No authored edition values
 or listening destinations were needed.
 
 | Initial technical unknown / dependency         | Resolution                                                                                    |
@@ -255,8 +258,9 @@ scope and failure dependencies. A service worker is not part of this feature.
 
 ## R10 — Design review and measurable acceptance
 
-**Decision:** Use a limited synthetic live scene before broad integration, informed by
-the project-scoped Penpot workflow for visual exploration/handoff. Record owner review
+**Decision (workflow updated 2026-11-27):** Use a limited synthetic live scene before
+broad integration, informed by the live study and repository decisions/evidence.
+Penpot synchronization is not required. Record owner review
 of all five SC-006 qualities and each supported type. Preserve all constitution budgets
 and four viewport checks, plus intended-phone and oldest-Safari production evidence.
 Extend the inherited calibrated physical SC-005 protocol to feature SC-004: Open sleeve

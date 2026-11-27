@@ -14,11 +14,15 @@ below remain the recorded baseline, not approval of a replacement renderer.
 Reconcile the selected approach, maintenance/bundle impact and affected tasks at
 T001 before implementation. D1–D3 and all acceptance/release gates remain intact.
 
-**Study update (2026-11-26):** The owner cannot install Blender and suggested pure
-HTML/CSS. The [geometry-first brief](design/3d-study-brief.md) links a standalone
-CSS pose comparison with same-jacket HTML reading and supplementary Chromium evidence.
-Safari/device review and continuous opening/return choreography remain unresolved.
-This fits the baseline below but does not complete T020/T021 or approve physical feel.
+**Study/workflow update (2026-11-27):** The owner cannot install Blender and suggested
+HTML/CSS. The [live-study handoff](../../tools/record-material-study/README.md#current-handoff)
+is the default review surface through R3.C6: same-jacket HTML reading, continuous
+unwrap, interruptible open/close and integrated handling, with supplementary Chromium
+evidence. The [geometry-first brief](design/3d-study-brief.md) connects it to requirements.
+Panel travel, pickup/return, Safari/device review and owner physical-feel approval
+remain pending. This fits the baseline below but does not complete T020/T021.
+Routine Penpot synchronization is retired; retain concise repository decisions and
+evidence, with [archived designs](../../design/archive/README.md) as optional history.
 
 Setup resolved the feature through `.specify/feature.json`. Its JSON `BRANCH` value was
 `002-physical-record-opening`, a feature identifier; the verified Git branch is `main`.
@@ -117,8 +121,11 @@ specs/002-physical-record-opening/
 └── quickstart.md                   # Runnable validation and evidence guide
 ```
 
-The implementation task breakdown is recorded in [tasks.md](tasks.md). Later work can add
-`design/penpot.md` for selected visual references and `implementation-evidence.md` for measured results.
+The implementation task breakdown is recorded in [tasks.md](tasks.md). The
+[live-study README](../../tools/record-material-study/README.md#current-handoff)
+owns the current design handoff and links its evidence; [design/penpot.md](design/penpot.md)
+preserves historical explorations. Later implementation work can add
+`implementation-evidence.md` for measured results.
 
 ### Source Code (repository root)
 
@@ -228,9 +235,11 @@ Viewport/lifecycle changes rebase motion and retain the selected readable panel.
 
 1. Recheck constitution and contract consistency; establish a reproducible current production
    size/performance baseline. Evolve deterministic domain/progress and session contracts.
-2. Develop a limited synthetic live scene, using the project Penpot workflow for visual
-   exploration/handoff when needed. Cover the required poses, panels, long text, types and
-   viewports. Record owner QR-005/SC-006 approval of construction and physical handling.
+2. Develop a limited synthetic live scene, informed by the live study and concise
+   repository decisions/evidence. Cover the required poses, panels, long text, types and
+   viewports. Record owner QR-005/SC-006 approval of construction and physical handling;
+   the standalone study does not itself satisfy this gate. No Penpot synchronization
+   is required.
 3. Only after that approval, broadly integrate the selected presentation with calendar,
    storage, routing, lifecycle and content boundaries; retain meaningful regressions.
 4. Run the [validation guide](quickstart.md), including all automated gates, production

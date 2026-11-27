@@ -9,9 +9,15 @@ records the local renderer prerequisite and owner choice to pause offline render
 The owner subsequently stated Blender cannot be installed and suggested HTML/CSS.
 A standalone CSS comparison now includes live reading on the jacket faces and
 supplementary Chromium evidence; the
-[handoff](penpot.md#r3c2--reading-on-the-jacket-and-browser-captures) records the capture
+[historical handoff](penpot.md#r3c2--reading-on-the-jacket-and-browser-captures) records the capture
 boards, remaining motion limits and pending Safari/owner review. The recommendation below remains research, not a
 replacement for the CSS technical plan or evidence that mesh rendering was completed.
+
+**Review workflow (2026-11-27):** Continue from the
+[live-study handoff](../../../tools/record-material-study/README.md#current-handoff),
+now through R3.C6. The owner reviews it directly; routine Penpot synchronization
+is retired. Earlier canvas observations below remain research history, with the
+[native archive](../../../design/archive/README.md) available as optional reference.
 
 ## Conclusion
 

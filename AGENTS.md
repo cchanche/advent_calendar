@@ -27,9 +27,11 @@ The app is accessible on home Wi-Fi at `https://advent.home/`. GitHub Actions pr
 - Calendar features are intended for a later session. Confirm unspecified hosting and product decisions with the owner rather than inventing them.
 - Keep the site frontend-only and statically hosted. Do not add a service worker, offline caching, backend, or deployment infrastructure unless the owner changes the scope.
 
-## Penpot design workflow
+## Design review workflow
 
-- For visual design tasks, follow `tools/penpot/README.md` and use the project-scoped `penpot` MCP server. `/penpot.design` provides the Spec Kit-to-canvas workflow.
+- Review the live study first. Start at [tools/record-material-study/README.md](tools/record-material-study/README.md) for the current design handoff, review sequence, evidence and open questions; open its `index.html` directly or use the owner's existing dev server.
 - Resolve the active feature through `.specify/feature.json`; keep its requirements and the constitution authoritative. Distinguish proposed visual choices from approved behavior and preserve existing spec edits.
-- The owner manages the Penpot Docker Compose stack separately in `~/work/penpot`. The project's integration uses its built-in MCP service at `http://localhost:9001/mcp/stream`.
-- Follow the manual connection instructions in `tools/penpot/README.md`: save Penpot's copied MCP server URL in `tools/penpot/.local/mcp-url`, which OpenCode loads through its native `{file:...}` configuration substitution. Never read or print that private file or an authenticated MCP URL into agent context.
+- Keep concise decisions, requirement references, owner feedback and actual verification results in the repository alongside the study. Preserve earlier evidence and identify historical results as such. The live limited-demonstration owner gate and intended-iPhone/Safari acceptance requirements still apply; the standalone study does not complete them.
+- Routine design iterations do not require or automatically perform Penpot connection, screenshot uploads, board creation, canvas audits or exports. The owner reviews the live study directly. Production integration requires explicit authorization.
+- The [native design archive](design/archive/README.md) and the active feature's historical `design/penpot.md` are optional references for earlier explorations, including states not covered by the study. They are not current design sources or synchronization targets.
+- Leave private local connection data and the owner's separately managed Penpot stack/database alone. Never read or print `tools/penpot/.local/mcp-url` or an authenticated MCP URL into agent context.
