@@ -8,10 +8,10 @@
 
 **Created**: 2026-11-28
 
-**Status**: Specification ready for technical planning. The direction and preparation
-outcomes below are owner-selected; the prepared result, final photograph and tuning
-await live review. Feature documentation does not authorize asset preparation or
-runtime implementation.
+**Status**: Specification, technical planning and task generation complete.
+Asset preparation and runtime implementation await explicit authorization.
+The direction and preparation outcomes below are owner-selected; the prepared
+result, final photograph and tuning await live review.
 
 **Input**: Create a standalone-study feature from the 2026-11-28 macro-vinyl plan:
 an oversized photographic record on a stationary player, with its dotted platter

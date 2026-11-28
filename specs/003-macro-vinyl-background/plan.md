@@ -3,8 +3,9 @@
 **Branch**: `main` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
 
 **Input**: `specs/003-macro-vinyl-background/spec.md` and [preparation research](research.md).
-**Status**: technical planning complete through research and design; ready for
-`/speckit.tasks`. Asset/runtime work requires subsequent explicit authorization.
+**Status**: Technical planning and task generation complete. Delivery is tracked
+in [tasks.md](tasks.md), beginning with T001's explicit implementation authorization.
+All delivery tasks remain unchecked.
 
 The active selector resolves this directory while work stays on the single trunk.
 `setup-plan.sh --json` returned `003-macro-vinyl-background` in its `BRANCH` field;
@@ -111,7 +112,7 @@ specs/003-macro-vinyl-background/
 ├── contracts/
 │   ├── prepared-assets.md
 │   └── turntable-study.md
-└── tasks.md                    # Later /speckit.tasks output
+└── tasks.md                    # Generated sequential delivery tasks
 ```
 
 ### Source Code (repository root)
@@ -181,14 +182,14 @@ The planning command's research/design phases above are complete. Delivery phase
 below are the separate multi-session sequence required by QR-004. Generate tasks
 in order; planning does not authorize implementation.
 
-| Delivery phase                | Prerequisites                                                                                     | Durable outputs                                                                                           | Exit evidence / stop rule                                                                                                            |
-| ----------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 0 — Specify, plan, tasks      | Active feature and approved scope                                                                 | Existing spec/checklist, this design set, then phase-scoped tasks                                         | This command completes plan/design only. Task generation remains next.                                                               |
-| 1 — Calibrate and prepare     | Plan/tasks, explicit authorization, preparation tools; live baseline review before visual changes | Photo 1 first, then neutral rim; Photo 2/player copies; landmarks, recipe/masks and source-scale evidence | Untouched originals, repeatable full-detail exports and clean full-turn geometry/rim. Unresolved fidelity blocks dependent assembly. |
-| 2 — Static scene and live A/B | Phase 1 assets/calibration                                                                        | Fixed/moving layers, readiness/fallback, chooser, manual-angle lab and phone framing                      | Both candidates align across full turn; no glow/ghost rim or mat/spindle leaks; readable controls and useful lower-gutter exposure.  |
-| 3 — Scroll and continuity     | Phase 2 registered scene                                                                          | Anchored coupling, freeze/rebase, lifecycle/zoom/reduced-motion and current-pose image commits            | Input reversals/stops/bounds, held/final-return recovery, queued work and choice races pass targeted checks.                         |
-| 4 — Verify and review         | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, matching A/B evidence, live owner review and phone record  | V1–V8 outcomes attributed; seven owner qualities and source choice recorded. Missing owner/device results remain pending.            |
-| 5 — Feedback-led tuning       | Actual Phase 4 feedback                                                                           | Attributable source/crop/gain revisions and affected evidence                                             | Repeat affected checks; retain both sources until explicit retirement; record accepted tuning and remaining gates.                   |
+| Delivery phase                | Prerequisites                                                                                     | Durable outputs                                                                                           | Exit evidence / stop rule                                                                                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Specify, plan, tasks      | Active feature and approved scope                                                                 | Existing spec/checklist, this design set, then phase-scoped tasks                                         | Specification, planning and task generation complete; task-generation validation is recorded in tasks.md. Explicit authorization is required before asset/runtime work. |
+| 1 — Calibrate and prepare     | Plan/tasks, explicit authorization, preparation tools; live baseline review before visual changes | Photo 1 first, then neutral rim; Photo 2/player copies; landmarks, recipe/masks and source-scale evidence | Untouched originals, repeatable full-detail exports and clean full-turn geometry/rim. Unresolved fidelity blocks dependent assembly.                                    |
+| 2 — Static scene and live A/B | Phase 1 assets/calibration                                                                        | Fixed/moving layers, readiness/fallback, chooser, manual-angle lab and phone framing                      | Both candidates align across full turn; no glow/ghost rim or mat/spindle leaks; readable controls and useful lower-gutter exposure.                                     |
+| 3 — Scroll and continuity     | Phase 2 registered scene                                                                          | Anchored coupling, freeze/rebase, lifecycle/zoom/reduced-motion and current-pose image commits            | Input reversals/stops/bounds, held/final-return recovery, queued work and choice races pass targeted checks.                                                            |
+| 4 — Verify and review         | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, matching A/B evidence, live owner review and phone record  | V1–V8 outcomes attributed; seven owner qualities and source choice recorded. Missing owner/device results remain pending.                                               |
+| 5 — Feedback-led tuning       | Actual Phase 4 feedback                                                                           | Attributable source/crop/gain revisions and affected evidence                                             | Repeat affected checks; retain both sources until explicit retirement; record accepted tuning and remaining gates.                                                      |
 
 Track phase completion in the standard task breakdown, linking exact source,
 derivative/recipe/evidence paths and revisions, selected versus proposed decisions,
@@ -235,5 +236,8 @@ or application/toolchain replacement is planned.
   not performed. Constitution II and workflow §4 permit document validation here.
   Pillow and a supplied Chromium executable remain execution prerequisites.
 
-**Next step:** `/speckit.tasks`, following the sequential delivery phases and V1–V8
-coverage. Task generation and explicit authorization precede asset/runtime work.
+## Current next step
+
+Confirm explicit implementation authorization under T001 in [tasks.md](tasks.md).
+Once authorized, run `/speckit.implement` following the sequential delivery phases,
+their prerequisites and V1–V8 verification gates.
