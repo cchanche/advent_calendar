@@ -1,0 +1,427 @@
+# Feature Specification: Scroll-coupled photographic turntable background
+
+**Feature Branch**: `main` (existing trunk)
+
+**Feature Directory**: `specs/003-macro-vinyl-background`
+
+**Short Name**: `macro-vinyl-background`
+
+**Created**: 2026-11-28
+
+**Status**: Specification ready for technical planning. The direction and preparation
+outcomes below are owner-selected; the prepared result, final photograph and tuning
+await live review. Feature documentation does not authorize asset preparation or
+runtime implementation.
+
+**Input**: Create a standalone-study feature from the 2026-11-28 macro-vinyl plan:
+an oversized photographic record on a stationary player, with its dotted platter
+rim and mounted record rotating together from native scrolling. Prefer prepared
+Photo 1, remove its stand/exterior and correct measured geometry as needed, remove
+blue/red illumination from the moving rim, preserve original quality, and retain
+Photo 2 for live comparison. Inherit feature 002 behavior, remain on main, and
+deliver through sequential resumable phases tracked in the plan and tasks.
+
+### Purpose, authority and scope
+
+The sleeves should feel as though they float above one large record on a turntable.
+Small back-and-forth browsing movements turn that record and its dotted metallic
+rim under the visitor's hand while the player body stays still. This is a silent,
+decorative browsing surface, independent of the album being held or read.
+
+- **Review surface:** only [the pickup study](../../tools/record-pickup-study/README.md)
+  at `/tools/record-pickup-study/` and its direct local-file version. The ten reference
+  albums, dates and notes remain study fixtures.
+- **Inherited authority:** [feature 002](../002-physical-record-opening/spec.md),
+  its [interaction contract](../002-physical-record-opening/contracts/record-interaction.md)
+  and [S03 brief](../002-physical-record-opening/design/study-follow-ups.md) govern
+  opening, reading, pickup and return. This feature supersedes the proposed
+  record-shop backdrop for this study only. It does not replace feature 002 or
+  expand this study into the full calendar, saved progress or date authorization.
+- **Governance:** [constitution 3.0.0](../../.specify/memory/constitution.md) and
+  [current acceptance scope](../acceptance-scope.md) apply. Unqualified requirement
+  IDs below belong to feature 003; inherited IDs are prefixed `002`.
+- **Planning inputs:** [research.md](research.md) preserves the source inventory,
+  preparation brief, proposed techniques and tuning, dependencies and verification
+  considerations for subsequent planning. Future sessions need only repository
+  documents and the supplied local originals, not the external personal plan.
+- **Excluded:** production integration, new calendar or content-authoring behavior,
+  playback, scratch audio, haptics, arm travel, backend, service worker, offline
+  caching, installation and hosting/deployment changes. Production integration
+  needs explicit authorization; 002's live limited-demonstration and release gates
+  remain separate.
+
+### Selected outcomes and review boundaries
+
+The owner selected photographic macro vinyl, native-scroll coupling with immediate
+reversal, a fixed player with a rotating dotted rim/record, required rim-light
+removal, preferred Photo 1 preparation, retained Photo 2 comparison, original
+quality first, and sequential multi-session delivery on 2026-11-28.
+
+Photo 1 preference is not approval of its prepared appearance or retirement of
+Photo 2. The final source, framing, gain, exact preparation method and fidelity
+tradeoffs remain review choices. Numeric examples and technical proposals belong
+to research and later planning, not acceptance thresholds. An exposed record
+edge is permitted; the entire player need not fit on the phone. Full-source
+responsive framing is a proposal rather than a requirement to expose every part
+of the photograph. Formal performance budgets and timed acceptance remain retired.
+
+## User Scenarios & Testing _(mandatory)_
+
+### User Story 1 - Compare convincing prepared photographs (Priority: P1)
+
+As the owner, I want to compare both supplied records on the same turntable at the
+same browsing position, starting with preferred Photo 1, so I can choose based on
+their actual photographic quality and believable appearance.
+
+**Why this priority**: A clean, faithful composition is the foundation of the
+selected direction; motion cannot conceal preparation defects.
+
+**Independent Test**: Inspect both prepared compositions in portrait and landscape
+at the introduction and lower sleeves, including a full-turn inspection independent
+of scroll coupling. Switch candidates in place, then exercise delayed/failed and
+rapid selection. Compare source-scale preparation evidence with the originals.
+
+**Acceptance Scenarios**:
+
+1. **Given** the supplied originals, **When** Photo 1 is prepared for review,
+   **Then** its stand, tabletop and exterior are absent, its measured shape is
+   corrected where needed, and a full turn has a stable circular edge and spindle
+   without visible repair patterns, fringes, stretched lettering or orbital wobble.
+   Its label, grooves and worn photographic character remain recognizable, with
+   originals and a reproducible preparation record available.
+2. **Given** the supplied player, **When** its moving rim is reviewed through a
+   full turn, **Then** the baked-in red/blue patches and conspicuous residual bright
+   hotspots are absent, the metallic texture and dot spacing remain intact, and no
+   original coloured rim leaks through. Surrounding hardware stays stationary.
+3. **Given** a freshly opened study, **When** the owner views it in either target
+   orientation, **Then** prepared Photo 1 is selected, Photo 2 remains clearly
+   available, each fits the same mat and spindle, and the heading, dated sleeves
+   and essential actions remain readable. Exposed areas form a coherent player
+   scene with a dark fallback beyond its silhouette.
+4. **Given** either candidate at a scrolled position, **When** the owner selects
+   the other photograph, **Then** only the mounted record changes; the browse
+   position, current rotational displacement, rim/player pose, sleeve lift and
+   fixture state remain. The two real labels and any documented preparation or
+   initial-orientation differences remain available for a fair comparison.
+5. **Given** delayed, failed or overlapping photo requests, **When** the owner
+   switches rapidly or retries, **Then** labelled feedback identifies the pending
+   or failed choice, the current image or dark fallback remains useful, and an
+   older result never replaces the latest requested candidate. Switching does not
+   pick up a sleeve or block browsing.
+
+---
+
+### User Story 2 - Feel the record follow browsing (Priority: P1)
+
+As the visitor, I want small changes of scroll direction to turn the record and
+dotted rim together immediately, so browsing feels directly connected to the
+photographic surface beneath the sleeves.
+
+**Why this priority**: Direct, reversible movement distinguishes this experience
+from a static background or an independently spinning decoration.
+
+**Independent Test**: With an aligned composition, use ordinary scrolling for short
+forward/backward movements, a longer flick and stop, and top/bottom boundaries.
+Repeat behind lower sleeves and from bright and dark photographic poses, comparing
+the two photos with the same motion settings.
+
+**Acceptance Scenarios**:
+
+1. **Given** normal browsing at fixed viewport geometry, **When** the document
+   moves, **Then** the record and dotted rim turn by the same displacement about
+   the same spindle, while the chassis, parked arm and controls remain fixed.
+   Movement is perceptible in exposed areas behind the lower collection too.
+2. **Given** ongoing browsing, **When** actual document travel reverses,
+   **Then** rotation reverses on the next eligible displayed update without added
+   easing, deadband or lag. Returning to the same position within an uninterrupted
+   browsing segment restores the same rotational displacement.
+3. **Given** a flick followed by native momentum, **When** the document continues
+   and then stops, **Then** the record/rim follow that movement and hold their last
+   pose when it stops, without a separate coast, snap, spring or idle spin.
+4. **Given** either document boundary, **When** elastic overscroll occurs,
+   **Then** travel beyond the usable page range adds no rotation or rebound spin.
+   Ordinary vertical scrolling and deliberate sleeve pickup remain distinct.
+
+---
+
+### User Story 3 - Read and return without a background jump (Priority: P2)
+
+As the visitor, I want a calm background while handling and reading a jacket,
+with continuous browsing afterward, so the new decoration preserves the accepted
+physical-record experience through interruptions and motion preferences.
+
+**Why this priority**: The photographic direction must support the existing
+touch-first journey, including long reading and recovery.
+
+**Independent Test**: Pick up from a scrolled position, hold wrapped, unwrap, hold
+closed, open, read both panels, and return. Repeat with an already-unwrapped
+sample, lost/offscreen return geometry, changed wrapping mode, reduced motion,
+orientation changes, zoom, focus loss and actual phone background/resume.
+
+**Acceptance Scenarios**:
+
+1. **Given** browsing in motion, **When** pickup commits, **Then** the background
+   takes the latest eligible browsing pose and freezes throughout pickup, holds,
+   unwrapping, folding, reading, gathering and return. Neither inside-panel nor
+   held-container scrolling turns it, and the comparison chooser is hidden.
+2. **Given** a held jacket, **When** return completes normally or uses the
+   selected-divider recovery path, **Then** the frozen pose survives, and the next
+   browsing movement continues from the final page position without a catch-up
+   spin. Wrapping-mode changes preserve browsing position and background pose.
+3. **Given** reduced motion at entry or enabled mid-journey, **When** the visitor
+   browses and handles records, **Then** the background is a complete static
+   composition with all actions usable. Enabling reduced motion freezes the
+   current pose; disabling it follows only subsequent browsing without a reset.
+4. **Given** hidden/unfocused, restored, zoomed or reoriented browsing,
+   **When** normal interaction resumes, **Then** there is one usable scene with
+   preserved angular continuity, no elapsed-time or catch-up spin, and no stale
+   movement. Native zoom remains usable; toolbar changes do not visibly move the
+   spindle under the sleeves. Restored page positions appear settled on entry.
+5. **Given** long text, interrupted handling or missing decorative assets,
+   **When** the visitor completes the inherited jacket journey,
+   **Then** same-jacket identity, labelled reading actions, optional panel swipe,
+   outside-tap arbitration and current-slot recovery remain usable. Missing
+   background material leaves a dark scene rather than interrupting these actions.
+
+### Edge Cases
+
+- **Photo 1 geometry:** spindle centring alone may leave an elliptical photographed
+  record. Measure before choosing correction; any deeper crop must expose its
+  changed label/groove proportions in the comparison record.
+- **Photo 2 transparency:** preserve its opaque white label while excluding its
+  transparent exterior. A white fringe against the dark mat is a preparation defect.
+- **Visible edges and lighting:** inspect every sector, including repaired sectors,
+  for stand remnants, ghost rims/dots, seams, mat/logo leaks and duplicate spindle
+  appearance. Ordinary photographed reflections still rotate and require live judgment.
+- **Narrow gutters and dot aliasing:** motion visible at the introduction can disappear
+  behind lower sleeves; fast dot patterns can seem stationary or reversed. Review
+  slow reversals and normal-speed movement, not stills alone.
+- **Overlapping events:** a pending photo change may finish while scrolling, holding,
+  zoomed or reduced-motion. It must use the current common pose and latest selection,
+  without resuming suspended rotation or resetting the platter.
+- **Momentum versus touch:** touching the screen does not reverse the background
+  until actual document displacement reverses. Elastic movement beyond the page
+  boundary is not additional browsing travel.
+- **Changed geometry:** relocation to a selected divider, orientation, browser
+  controls and restored page position must not replay earlier scroll distance.
+- **All decoration unavailable:** the dark fallback and existing foreground journey
+  remain usable; choice failure offers retry or the other photograph.
+- **Interrupted delivery:** partial preparation or pending owner/device checks
+  remain incomplete in tasks and evidence, never recorded as passed gates.
+
+## Requirements _(mandatory)_
+
+### Functional Requirements
+
+- **FR-001 — Study boundary**: The feature MUST refine only the pickup study's
+  background and study-only comparison. It MUST remain silent, decorative,
+  independent of album selection, and imply neither playback nor a vinyl release
+  for the foreground discovery. Local-file and existing static-server use MUST work.
+- **FR-002 — Composition**: Both candidates MUST form an oversized photographic
+  record mounted on the supplied player's mat, with coherent proportions, a shared
+  spindle and a dark base beyond the finite player silhouette. Heading, foreground
+  sleeves and actions MUST remain readable in both target orientations. Rotation
+  cues MUST remain perceptible in exposed lower-collection areas. Start with the
+  current sleeve geometry; any later gutter redistribution requires owner agreement.
+- **FR-003 — Moving and stationary parts**: Only the mounted record and dotted
+  platter rim MUST share the browsing rotation. The body, parked arm, surrounding
+  controls and light housings MUST remain stationary during scroll. A viewport
+  refit may reposition the composition together. A full turn MUST show no seams,
+  duplicate dots/rims, uncovered mat logo, double spindle or apparent orbital wobble.
+- **FR-004 — Preferred Photo 1 preparation**: Photo 1 MUST have its stand, tabletop
+  and exterior removed before composition review. Its spindle, edge and groove/label
+  geometry MUST be assessed and corrected as needed for a stable circular rotation.
+  Preserve photographic wear, grooves and label character, avoiding stretched text,
+  obvious repeated repair texture and white fringes. Record the assessment, any
+  correction/repair or crop tradeoff, and source-scale before/after evidence.
+- **FR-005 — Neutral moving rim**: The moving rim MUST have its baked-in blue/red
+  illumination removed before live comparison. Preserve metallic texture, sharp
+  dots, spacing and tonal continuity, without conspicuous travelling hotspots or
+  repair patterns. Original coloured rim pixels MUST NOT leak at any angle.
+  Stationary indicator hardware is outside this removal requirement.
+- **FR-006 — Source quality and traceability**: All three owner-supplied originals
+  MUST remain intact. Necessary prepared versions MUST preserve original-resolution
+  detail for the first review and have named source relationships and reproducible
+  preparation records. Do not substitute authored vinyl, inherited photo blur or
+  aggressive resizing/compression. Photo 2's exterior transparency and opaque white
+  label MUST be retained. Quality/performance tuning follows the working visual
+  review and observed issues, without a new formal budget.
+- **FR-007 — Live choice**: Prepared **Photo 1 — red label** MUST be the initial
+  candidate; **Photo 2 — white label** MUST remain available until the owner
+  explicitly retires it. A clearly labelled study-only chooser MUST be usable at
+  the current browse position, show the selected state beyond colour alone, avoid
+  sleeve/date actions, and be hidden throughout holding/reading/return.
+- **FR-008 — Fair in-place comparison**: Switching MUST preserve document position,
+  common rotational displacement, rim/player pose, lift and collection/wrapping
+  state. Both photos MUST initially share mounted disc size, spindle, motion gain
+  and common/minimal tonal treatment for a given composition. Document necessary
+  source-specific alignment, crop, orientation and preparation differences. A choice
+  change MUST NOT reload the scene, reset the platter or trigger pickup.
+- **FR-009 — Choice readiness and failure**: A requested photo MUST appear only
+  when ready, at the current common pose, with a direct comparison rather than a
+  prolonged transition. Until then retain the current image or dark fallback with
+  stable, labelled loading/error feedback. Only the latest choice may replace the
+  displayed candidate; failure MUST leave retry/other-choice and browsing usable.
+- **FR-010 — Direct scroll coupling**: Rotation MUST follow actual native document
+  travel, including momentum, rather than an independent drag gesture. Record and
+  rim MUST receive the same displacement. Reversal MUST follow the next eligible
+  displayed update without added easing, filtering, deadband or velocity lag.
+  The same position within an uninterrupted browsing segment MUST restore the
+  same displacement. Exact gain and initial orientation are review settings.
+- **FR-011 — Stops and boundaries**: A stationary document MUST leave the pose
+  stationary. No autonomous spin, separate coast, spring or snap may follow it.
+  Elastic overscroll beyond the usable document range MUST add no rotation or
+  rebound. Background decoration MUST NOT intercept native scrolling or sleeve taps.
+- **FR-012 — Held freeze**: Immediately before pickup commits, apply the latest
+  eligible browsing pose, then freeze record and rim throughout pickup, wrapped
+  or closed hold, unwrap, fold, panel/held scrolling, gathering and return. Delayed
+  work MUST NOT move a frozen background.
+- **FR-013 — Continuous return**: On completed return, preserve the frozen angle
+  and continue from the final document position, including selected-divider
+  recovery. There MUST be no catch-up turn. Wrapping-mode controls MUST preserve
+  current browse position and background pose.
+- **FR-014 — Reduced motion**: Reduced motion at load MUST show a complete static
+  composition. Enabling it MUST freeze the current pose without resetting it;
+  disabling it MUST follow only subsequent browsing from that pose. All choices,
+  reading and actions MUST remain available.
+- **FR-015 — Lifecycle**: Hiding the page or losing focus MUST suspend decorative
+  movement at the displayed pose. Visibility/focus/page restoration MUST continue
+  from current document position without elapsed-time spin, stale movement or
+  replay of hidden travel. Initial restored scroll MUST appear settled, not animate
+  from an obsolete starting position.
+- **FR-016 — Viewport and zoom**: Toolbar/visual-area changes MUST preserve angular
+  continuity and avoid visible spindle drift. True orientation/size changes MUST
+  refit the registered composition together, preserve its angle and continue from
+  the resulting page position. Native pinch zoom and pan MUST remain usable;
+  decorative coupling MUST pause while zoomed and resume without a jump.
+- **FR-017 — Decorative fallback**: Unavailable or failed background material MUST
+  retain a dark base and usable collection, pickup, reading and return. Decoration
+  MUST NOT become a prerequisite for any foreground action or disclosure.
+- **FR-018 — Inherited experience**: Preserve native page scrolling, square
+  proportionate covers, near-divider sizing and date tabs, stable neighbors,
+  automatic lift, direct sleeve-tap pickup, same-jacket identity/source gap, light
+  veil and outside-tap arbitration, current-slot return/recovery, accepted
+  unwrap/fold/handling, left-first reading, labelled panel travel, optional swipe,
+  per-panel offsets and interruption rules. Study controls MUST remain distinct
+  from product milestones. Trace: 002 FR-001/002/004–010/014/015/017 and contract
+  §§1, 3, 4, 7, 9; calendar permissions and persistence remain inherited authority.
+
+### Experience, verification and delivery requirements
+
+- **QR-001 — Touch and acceptance**: Target iPhone SE (2nd generation, A2275),
+  iOS 27.2.1 and bundled Safari (27.2 release line): 375 × 667 and 667 × 375 CSS
+  pixels at 2×, plus actual visible-controls viewports. Controls MUST have clear
+  labels/states and ≥44 × 44 targets; essential actions MUST need neither hover,
+  a keyboard nor precision gestures. Check long text, ordinary vertical reading,
+  orientation, zoom and console warnings, with no ordinary horizontal overflow or
+  clipped/unreachable controls. Record actual installed OS/browser versions,
+  layout/visual viewports, density/zoom and real background/resume outcomes.
+- **QR-002 — Evidence**: Subsequent delivery MUST map these scenarios to meaningful
+  behavior checks and fresh visual/touch evidence. Inspect both photos at matching
+  positions in both orientations, source-scale preparation and full-turn boundaries,
+  and normal-speed reversals/handling. Stills establish composition, not motion
+  feel; desktop emulation is supplementary to the intended phone. Record actual
+  checks, failures and pending checks separately from historical results.
+- **QR-003 — Review and completion**: Live owner feedback MUST explicitly cover
+  recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel,
+  lower-gutter visibility, rotating reflections and pickup/return continuity.
+  Record final image selection or an explicitly pending decision. Direction
+  selection and automated checks MUST NOT imply visual or physical-phone approval,
+  completion of 002 T020/T021, or production-integration authorization.
+- **QR-004 — Resumable sequential delivery**: Delivery MUST proceed through
+  specification/planning → source calibration/preparation → static composition
+  and live comparison → scroll motion/continuity → integrated verification and
+  owner/device review → feedback-led tuning. Each phase MUST declare prerequisites,
+  durable outputs and exit evidence in the implementation plan and task breakdown.
+  Tasks MUST track completion and reference the applicable asset recipes and
+  verification evidence, keeping pending owner/device checks explicit. Work stays
+  on `main`; parallel execution is not required. Planning/task generation and
+  explicit implementation authorization precede asset/runtime work.
+
+### Key Entities _(include if feature involves data)_
+
+- **Source photograph**: One of two owner-supplied record candidates or the shared
+  player original; identified by local source, quality reference and preparation
+  history. Original and prepared version are distinct.
+- **Mounted scene**: Stationary player and dark surroundings with a record and dotted
+  rim sharing spindle, placement and rotational displacement; foreground jackets
+  remain the inherited objects.
+- **Comparison choice**: Photo 1 or Photo 2, its requested/displayed status and
+  readiness/failure feedback, plus documented source-specific presentation differences.
+- **Browsing pose**: The current record/rim orientation, related browsing position
+  and whether movement is active or suspended; it is not playback or saved progress.
+- **Verification evidence**: Dated records of prepared outputs, recipes, decisions,
+  actual checks and owner/device outcomes, referenced by the applicable tasks.
+
+## Success Criteria _(mandatory)_
+
+### Measurable Outcomes
+
+- **SC-001 — Prepared fidelity**: All three originals remain available unchanged.
+  Photo 1 and the neutral rim each have a reproducible preparation record and
+  before/after evidence. Across a full 360° review there are zero visible stand
+  remnants, white exterior fringes, coloured rim patches, conspicuous repair
+  hotspots, duplicate dots/spindles or orbital edge wobble; retained label/groove
+  character is presented for owner judgment. Covers and actions remain readable
+  with both candidates in both target orientations.
+- **SC-002 — Fair choice**: Both labelled options can be compared at the introduction
+  and lower collection in both orientations, initially selecting Photo 1. Every
+  switch preserves browse position, common displacement, rim pose and fixture
+  state. Rapid/delayed/failed selection checks produce zero stale replacements,
+  unintended pickups or stranded retry/other-choice actions.
+- **SC-003 — Hand coupling**: For both candidates in each target orientation, short
+  forward/reverse travel, a flick-and-stop and boundary checks show shared record/rim
+  displacement with zero scroll-driven chassis movement or autonomous spin. Every
+  ordinary reversal follows the next eligible displayed update; return to the same
+  browsing position restores displacement within the same segment. The owner can
+  identify direction changes behind lower sleeves during normal-speed review.
+- **SC-004 — Calm continuity**: Every held-state, reading-scroll, return/recovery,
+  reduced-motion, visibility/focus, restored-scroll, orientation and zoom scenario
+  preserves one usable scene with zero background catch-up turns or stale movement.
+  The foreground journey succeeds through wrapped and unwrapped samples and both
+  inside panels without waiting for decoration.
+- **SC-005 — Phone usability**: All critical study touch journeys complete in the
+  two target orientations and actual visible-controls viewports on the intended
+  phone, including long text and actual background/resume. There are zero clipped
+  essential controls, inaccessible passages or ordinary horizontal-scroll
+  requirements; every touch target is at least 44 × 44 CSS pixels. Record versions,
+  viewports, density/zoom, console findings and outcomes; unavailable checks remain pending.
+- **SC-006 — Explicit visual decision**: Live review records the owner's judgment
+  on all seven QR-003 qualities for both candidates, plus a confirmed source choice
+  or specific requested adjustments. Final visual acceptance requires the owner's
+  affirmative result; a pending decision remains explicitly incomplete. Observed
+  quality/loading/scroll concerns inform any subsequent tuning, without a timed gate.
+- **SC-007 — Resumability**: Every delivery phase has dependencies, outputs and exit
+  evidence defined in the plan and corresponding tasks. Completed tasks reference
+  their actual evidence; unfinished work and owner/device checks stay identifiable.
+  Source variants, preparation recipes and decisions can be located entirely from
+  repository documents and local assets. No phase is reported complete solely
+  because an earlier phase or historical verification passed.
+
+## Assumptions
+
+- **Audience and boundaries:** One intended visitor uses the confirmed phone; the
+  owner performs the study's A/B review. Other devices, mandatory keyboard/assistive
+  technology or formal accessibility-conformance campaigns are outside required
+  acceptance, as are installation and formal performance testing.
+- **Inherited baseline:** C6 material/reading/unwrap/fold/handling and C7 panel travel
+  are owner-accepted; C7 phone approval is owner-attributed without detailed supplied
+  measurements. C8 optional-swipe design is accepted, its phone verification pending.
+  S03 design/phone review and the complete 002 demonstration remain pending. These
+  statuses do not establish results for this background revision.
+- **Available inputs:** The owner-supplied `record_1.jpg`, `record_2.png` and
+  `at-lp120xusb_04.webp` are local inputs; provenance/licence has not been supplied
+  and must not be invented. Preparation and quality tradeoffs will be documented
+  against those originals.
+- **Open design tuning:** Measurement determines whether and how geometry needs
+  correction. Exact masks, repair/rectification method, crop, photographic orientation,
+  tonal framing and rotation gain are planning/review details, not unresolved product
+  behavior. Begin with existing centered sleeve geometry and compare both sources
+  before proposing a layout change.
+- **Lighting:** Removing coloured rim illumination does not physically relight a
+  single photograph. Other baked-in reflections rotate with the material; their
+  believability is an explicit owner-review question, especially for Photo 2.
+- **Dependencies and authorization:** Later planning and tasks must use the
+  preparation brief and phase definitions in [research.md](research.md). This
+  specification creates no image edits, runtime implementation or device evidence.
+  Explicit authorization is required before starting those later implementation phases.
