@@ -1,0 +1,13 @@
+{
+  "revision": "S03.2 / accepted V3 static photographic comparison",
+  "group": "static",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [{ "name": "V2: labelled photo chooser and registered layers exist", "passed": false }],
+  "viewports": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": { "heldHidden": true, "heldData": {}, "boxTop": 0, "jackets": 10, "shells": 0 },
+  "failureCategory": "Check failed",
+  "passed": false
+}

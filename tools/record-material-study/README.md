@@ -199,7 +199,7 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   former independent paper roll stays removed. No material/pacing iteration is pending.
 - **Study follow-ups:** [S02 optional swipe and S03 separate
   pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md).
-  S01/S02 designs are accepted; S02 phone verification remains pending. **S03.1 is now
+  S01/S02 designs are accepted; S02 phone verification remains pending. **S03.2 is now
   implemented in the [separate pickup/return study](../record-pickup-study/README.md)**,
   with owner design approval and physical Safari verification pending.
   The lab still does not exercise product
@@ -222,15 +222,19 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   Production integration needs explicit authorization.
 
 **Current review — 2026-11-28:** open **`/tools/record-pickup-study/`** on the existing
-server, or its local `index.html`. Follow [S03's review sequence](../record-pickup-study/README.md#open-and-review)
-for the **music-direction restyle**: ten actual reference album covers, bold staggered dates,
-floating sleeves and blurred record-shop photography instead of a drawn crate. Automatic
-lift, direct sleeve-tap pickup, outside-veil return, continuity, holds, gathering and
-interruptions stay. Use **Try gift wrapping** to exercise unwrap; initial review shows all covers.
-The owner reviewed the uncommitted S03.1 in VS Code's integrated browser and liked the light
-veil; requested refinements are implemented for renewed review, not yet approved.
-[Current music-direction evidence](../record-pickup-study/evidence/s03-music/README.md)
-records the new checks separately from the [direct-tap refinement evidence](../record-pickup-study/evidence/s03-review/README.md),
+server, or its local `index.html`. Follow [S03.2's review sequence](../record-pickup-study/README.md#open-and-review)
+for feature 003's **static photographic turntable comparison**. Choose Photo 1/Photo 2
+in place and use **Inspect full turn** for manual ±30°/±1° inspection. The V3 rim's
+documented repair tradeoffs are owner-accepted; photo/crop/framing and integrated
+design/phone review remain pending. The static T020 milestone is the current
+authorization ceiling; scroll coupling and continuity are later work.
+Ten actual reference covers, square floating sleeves, bold staggered dates, automatic
+lift, direct pickup/outside return and the accepted material journey remain. Use
+**Try gift wrapping** to exercise unwrap; initial review shows all covers.
+[Current preparation/static evidence](../record-pickup-study/evidence/s03-macro-vinyl/r1/README.md)
+preserves actual checks and pending gates separately from historical
+[music-direction evidence](../record-pickup-study/evidence/s03-music/README.md),
+[direct-tap refinement evidence](../record-pickup-study/evidence/s03-review/README.md),
 [initial S03 evidence](../record-pickup-study/evidence/s03/README.md)
 and historical C6–C8 results. This material study's controller/CSS
 now support independent instances shared with S03; all 149 material regressions were

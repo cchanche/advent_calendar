@@ -63,6 +63,12 @@ is an offline document; runtime must not fetch it from a local-file origin.
 
 ## 4. Quality and readiness
 
+**Owner decision, 2026-11-28:** the selected V3 row-donor rim is acceptable with
+its documented residual dot/tonal defects and extra polar resampling. Apply the
+[revision-specific acceptance](../spec.md#owner-visual-acceptance--2026-11-28)
+at the preparation exit; preserve the measured findings rather than changing them
+to defect-free results. The accepted derivative uses a new revision path.
+
 Photo 1: stand/tabletop/exterior removed; recognizable wear/grooves/label retained;
 no conspicuous repeated repair, white fringe, stretched text or orbital wobble.
 Photo 2: transparent exterior and opaque white label retained. Neutral rim: red/

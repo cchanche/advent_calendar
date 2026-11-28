@@ -28,15 +28,15 @@ editions (catalogue dates may describe reissues rather than original album relea
 | `bonobo-black-sands.jpg`           | Bonobo — Black Sands (2010)           | [Apple Music](https://music.apple.com/us/album/416292276)  |
 | `the-xx-xx.jpg`                    | The xx — xx (2009)                    | [Apple Music](https://music.apple.com/us/album/1850810462) |
 
-## Background
+## Historical record-shop background
 
 `record-cafe.jpg`: **Vinyl collection at a record store**, Mr Cup / Fabien Barral,
 [Unsplash source](https://unsplash.com/photos/o6GEPQXnqMY), also documented on
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vinyl_collection_at_a_record_store_%28Unsplash%29.jpg)
 as CC0 (published before Unsplash's 2017 licence change). Downloaded from the
 [Unsplash image CDN](https://images.unsplash.com/photo-1461360228754-6e81c478b882?w=1600&q=85&fit=crop)
-at 1600 × 1063. The study blurs and darkens this photograph as record-shop atmosphere
-behind the sharp records; it does not draw a crate. The initially considered café-interior
+at 1600 × 1063. S03.1 blurred and darkened this photograph as record-shop atmosphere;
+S03.2 replaces its active use with the prepared turntable below. The initially considered café-interior
 source could not be downloaded, so this is a record-store photograph, not a café claim.
 
 ## Typography
@@ -46,3 +46,134 @@ source could not be downloaded, so this is a record-store photograph, not a caf�
 [SIL Open Font License 1.1](OFL.txt). Used for the masthead and centered date numerals;
 the reading/body stack retains the first draft's system sans-serif. Font and images load
 locally, including when opening `index.html` directly. No third-party runtime requests.
+
+## Feature 003 preparation setup
+
+**Actual setup observations, 2026-11-28.** The owner authorized feature 003 through
+T020 only. The initial environment blocker was resolved using the owner's existing
+`uv`, explicitly authorized after the system-package installation was aborted. See the
+[task checkpoint](../../../specs/003-macro-vinyl-background/tasks.md#t002-blocked-checkpoint--2026-11-28).
+
+| Component            | Actual result                                                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Node                 | 24.22.3 selected with nvm, matching `.nvmrc`                                                                                     |
+| Vite+                | Standalone and local 1.6.0; existing dependencies resolve; no clean install needed                                               |
+| Python               | 3.12.3                                                                                                                           |
+| Pillow               | 13.0.0 installed in the isolated environment from `../requirements-preparation.txt`                                              |
+| Pin compatibility    | PyPI version metadata requires Python ≥3.11; CPython 3.12 Linux x86-64 wheel available                                           |
+| Environment manager  | Existing uv 0.11.31; offline authoring only, application tooling stays Vite+                                                     |
+| Isolated environment | `uv venv --allow-existing --python /usr/bin/python3.12` succeeded; isolated prefix verified                                      |
+| Browser              | Existing cached Google Chrome for Testing 159.0.8154.6 launched through `CHROME_BIN`; material baseline driver passed 149 checks |
+
+The initial `python3 -m venv` attempt failed because `ensurepip` was unavailable.
+`uv` completed that ignored environment without needing pip inside it. No system
+package or global default was changed. The requirements file remains the single
+authoring dependency pin; no second application package manager was introduced.
+
+From the repository root, the following setup commands passed:
+
+```bash
+uv venv --allow-existing --python /usr/bin/python3.12 tools/record-pickup-study/.venv
+uv pip install --python tools/record-pickup-study/.venv/bin/python \
+  --index-url https://pypi.org/simple --only-binary :all: \
+  -r tools/record-pickup-study/requirements-preparation.txt
+tools/record-pickup-study/.venv/bin/python -c \
+  'import sys, PIL; print(sys.version.split()[0], PIL.__version__)'
+```
+
+The browser candidate can be selected without changing global defaults:
+
+```bash
+export CHROME_BIN="$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+test -x "$CHROME_BIN" || exit 1
+"$CHROME_BIN" --version
+```
+
+Before subsequent project/driver commands, select and verify Node using the
+[repository preamble](../../../readme.md#development) in every new shell. T003 inspected
+the material study live first, then the pickup study: 149/149 and 123/123 checks passed
+with zero recorded console findings. [R1 baseline evidence](../evidence/s03-macro-vinyl/r1/README.md#t003--live-inherited-baseline)
+preserves those fresh runs and inspected captures. The owner resumed T005–T020 on
+2026-11-28; the existing baseline was reviewed without an unnecessary rerun.
+Use direct files or the owner's existing visible server; ask the owner to start
+`vp dev` if a server is needed.
+
+## Feature 003 source inventory — T005
+
+Freshly measured with the isolated Python/Pillow above. All three originals match
+Git `HEAD` byte-for-byte. [Preparation R1](turntable/preparation-r1.json) retains
+local integrity values, source relationships, alpha counts and profile handling.
+Creator/licence information was not supplied; no provenance is inferred.
+
+| Source                 | Role                                                 | Dimensions  | Bytes     | Alpha / profile                                                  |
+| ---------------------- | ---------------------------------------------------- | ----------- | --------- | ---------------------------------------------------------------- |
+| `record_1.jpg`         | Preferred red-label record                           | 3000 × 2318 | 742,281   | Opaque RGB; embedded ICC retained on export                      |
+| `record_2.png`         | White-label comparison                               | 1000 × 1000 | 393,418   | 291,477 transparent / 708,523 opaque; no partial alpha or ICC    |
+| `at-lp120xusb_04.webp` | Shared fixed player and prepared rim/hardware source | 2000 × 2000 | 1,028,988 | 1,708,320 transparent / 2,283,658 opaque / 8,022 partial; no ICC |
+
+Photo 2's opaque white label is source material, not exterior to key out. The player
+is a common scene source, not a third record candidate. T009's earlier fidelity stop
+was resolved by the owner's revision-specific acceptance of the V3 row-donor result.
+[Preparation exit and attribution](../evidence/s03-macro-vinyl/r1/README.md#owner-acceptance-and-preparation-exit)
+preserve the measured defects and completed T009–T011 checks. Original R1 and rejected
+alternatives remain historical evidence.
+
+## Selected preparation and framing
+
+The live **S03.2 static comparison** uses [preparation R2](turntable/preparation-r2.json)
+and scene `static-r1-v3-accepted` in `../turntable.js`:
+
+| Asset                              | Preparation and registration                                                                                                                                                                                                                                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `turntable/photo-1-r1.png`         | 2204 × 2204, projectively corrected from Photo 1; pivot (1102,1102), 1024px aperture. Retains 93.09% of corrected radius; loses outer lead-in/bevel, retains the four measured inter-track boundaries. Label/disc ratio 0.3592 versus 0.3344 before trim (+7.42%). No cloned repair in the selected image. |
+| `turntable/photo-2-source.png`     | Byte-identical 1000 × 1000 original; pivot (499,501), measured mean radius 474.78125px. Opaque white label and exterior alpha retained.                                                                                                                                                                    |
+| `turntable/player-source.webp`     | Byte-identical 2000 × 2000 player, fixed; shared source spindle (818,982).                                                                                                                                                                                                                                 |
+| `turntable/platter-neutral-r2.png` | 1300 × 1300 plane, pivot (650,650), 644px aperture, V3 projection and 12 row donors. Owner-accepted remaining tonal patches, shortened/doubled boundary dots and extra polar resampling.                                                                                                                   |
+| `turntable/hardware-r2.png`        | 2000 × 2000 transparent fixed patch containing the original spindle cap (802,965)–(835,1002).                                                                                                                                                                                                              |
+
+Both records mount to canonical radius **575**, with **0°** source orientation and
+unchanged source colours. One rotating group precedes the measured plane-to-player
+projection; the fixed body/cap receive only common placement. No inherited blur is
+applied. Photo 1 crop and final photo choice remain owner-review decisions.
+
+**Proposed live framing:** spindle at **80% width portrait / 79% landscape**, **52%
+stable height**; platter radius **79% width portrait / 50% landscape**. Centered
+square sleeves and their gutters are retained. These are review settings, not
+accepted thresholds. **Gain is zero at this static milestone**; manual ±30°/±1°
+inspection is available. Scroll coupling awaits the next authorized phase.
+See [live static evidence](../evidence/s03-macro-vinyl/r1/README.md#live-static-verification--t019)
+and the [review sequence](../README.md#open-and-review).
+
+## Reproduce preparation — T007
+
+After selecting/verifying Node with the repository preamble, use the existing
+isolated interpreter. The output must be new or empty; preserve previous runs:
+
+```bash
+PREP_OUTPUT="$(mktemp -d /tmp/opencode/003-preparation.XXXXXX)"
+tools/record-pickup-study/.venv/bin/python tools/record-pickup-study/prepare-turntable.py \
+  --recipe tools/record-pickup-study/assets/turntable/preparation-r2.json \
+  --output "$PREP_OUTPUT"
+```
+
+The tool validates the complete recipe, input integrity, finite/invertible geometry
+and destinations before exporting. It stages the complete output set and rechecks
+original integrity before publishing, returning concise nonzero error categories.
+`preparation-output.json` records output relationships and local checksums; no
+runtime fetch is needed. Photo 1 uses bicubic premultiplied-alpha sampling from the
+original; the selected rim adds the documented polar row-donor resampling. Lossless
+PNG retains source ICC when present. Source copies are byte-identical. T011's six
+interface tests pass and two real recipe runs reproduced all five exports plus
+manifests byte-for-byte. To rerun the synthetic interface checks:
+
+```bash
+tools/record-pickup-study/.venv/bin/python tools/record-pickup-study/verify-preparation.py
+```
+
+The current R2 recipe produces the **five selected exports** listed above. R1 still
+reproduces its two historical candidates. Successful export alone is not visual
+acceptance. Further diagnostic
+scripts and rejected alternatives are retained in the [T009 investigation](../evidence/s03-macro-vinyl/r1/player-fit-v2/README.md);
+the [V3 rail/tone/row-donor assessment](../evidence/s03-macro-vinyl/r1/player-retouch-v3/README.md)
+preserves the measured defects later accepted by the owner. The selected recipe
+reproduces that exact accepted result; earlier artifacts remain intact.

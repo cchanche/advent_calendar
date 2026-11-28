@@ -1,0 +1,608 @@
+{
+  "revision": "preparation-r2-v3-accepted",
+  "coordinateConvention": "Source pixels: origin top-left, x right, y down; angles clockwise from +x.",
+  "sources": [
+    {
+      "id": "photo-1",
+      "path": "record_1.jpg",
+      "role": "preferred-record",
+      "format": "JPEG",
+      "width": 3000,
+      "height": 2318,
+      "byteLength": 742281,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "05fb08aa28ad6a1cc21885a0f9b3488aab8d65118a7230e844761e0717ac3721"
+      },
+      "alphaSummary": {
+        "transparent": 0,
+        "opaque": 6954000,
+        "partial": 0,
+        "boundsExclusive": [0, 0, 3000, 2318]
+      },
+      "colourProfile": {
+        "embeddedICC": true,
+        "handling": "preserve embedded ICC on transformed output; source copies byte-identical"
+      },
+      "provenance": "Owner supplied; creator and licence not supplied."
+    },
+    {
+      "id": "photo-2",
+      "path": "record_2.png",
+      "role": "comparison-record",
+      "format": "PNG",
+      "width": 1000,
+      "height": 1000,
+      "byteLength": 393418,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "c8b63d314ced7c0ca076d2ce30ce98aabe2e657d947477ba149f5640efaed6d0"
+      },
+      "alphaSummary": {
+        "transparent": 291477,
+        "opaque": 708523,
+        "partial": 0,
+        "boundsExclusive": [25, 26, 975, 974]
+      },
+      "colourProfile": {
+        "embeddedICC": false,
+        "handling": "preserve embedded ICC on transformed output; source copies byte-identical"
+      },
+      "provenance": "Owner supplied; creator and licence not supplied."
+    },
+    {
+      "id": "player",
+      "path": "at-lp120xusb_04.webp",
+      "role": "stationary-player",
+      "format": "WEBP",
+      "width": 2000,
+      "height": 2000,
+      "byteLength": 1028988,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "9432408633565636ff4540ba6be0049a09a58ea9c52d68764d69b74b3a361519"
+      },
+      "alphaSummary": {
+        "transparent": 1708320,
+        "opaque": 2283658,
+        "partial": 8022,
+        "boundsExclusive": [143, 278, 1855, 1659]
+      },
+      "colourProfile": {
+        "embeddedICC": false,
+        "handling": "preserve embedded ICC on transformed output; source copies byte-identical"
+      },
+      "provenance": "Owner supplied; creator and licence not supplied."
+    }
+  ],
+  "preparations": [
+    {
+      "revision": "photo-1-r1",
+      "sourceId": "photo-1",
+      "purpose": "record",
+      "sourceLandmarks": "landmarks-r1.json#/photo-1",
+      "fit": {
+        "kind": "projective",
+        "direction": "output-to-source",
+        "matrix": [
+          0.9710832504553703, 0.014796110383616301, 407.803940868973, -0.017688551893226052,
+          0.9979576813762923, 74.29517461578651, -1.5261908449720497e-5, 1.1779147719857322e-5, 1.0
+        ],
+        "forwardMatrix": [
+          1.0191196824614708, -0.010213378522915723, -414.84221798414694, 0.016920550594150083,
+          0.9989071828263956, -81.11425078701768, 1.5354401628085375e-5, -1.1922150912917722e-5,
+          0.9907861704659435
+        ],
+        "comparison": {
+          "identity": {
+            "outerIndependent": {
+              "meanRadius": 1093.347,
+              "rms": 17.667,
+              "maxAbs": 30.404,
+              "minRadius": 1069.596,
+              "maxRadius": 1120.185
+            },
+            "labelIndependent": {
+              "meanRadius": 365.278,
+              "rms": 2.839,
+              "maxAbs": 5.278,
+              "minRadius": 360.0,
+              "maxRadius": 369.0
+            }
+          },
+          "affine": {
+            "outerIndependent": {
+              "meanRadius": 1098.656,
+              "rms": 16.429,
+              "maxAbs": 25.053,
+              "minRadius": 1074.947,
+              "maxRadius": 1123.172
+            },
+            "labelIndependent": {
+              "meanRadius": 367.123,
+              "rms": 2.982,
+              "maxAbs": 5.278,
+              "minRadius": 362.297,
+              "maxRadius": 372.401
+            }
+          },
+          "projective": {
+            "outerIndependent": {
+              "meanRadius": 1099.751,
+              "rms": 2.53,
+              "maxAbs": 7.599,
+              "minRadius": 1092.401,
+              "maxRadius": 1103.258
+            },
+            "labelIndependent": {
+              "meanRadius": 367.871,
+              "rms": 2.352,
+              "maxAbs": 4.769,
+              "minRadius": 363.752,
+              "maxRadius": 372.64
+            }
+          }
+        },
+        "independentGrooves": [
+          { "meanRadius": 553.611, "rms": 3.569, "maxAbs": 10.611 },
+          { "meanRadius": 675.806, "rms": 4.795, "maxAbs": 15.194 },
+          { "meanRadius": 804.861, "rms": 5.765, "maxAbs": 10.861 },
+          { "meanRadius": 930.25, "rms": 8.46, "maxAbs": 18.75 }
+        ],
+        "decision": "Spindle-preserving projective chosen: independent outer RMS 2.530px versus identity 17.667px and affine 16.429px. Label RMS 2.352px; no separate label stretch. The initial 1086px aperture/local-repair candidate was rejected at T008; the selected 1024px trim and its tradeoff are recorded in crop. No unique camera pose inferred. Full-turn fidelity exit remains pending."
+      },
+      "crop": {
+        "pivot": [1102, 1102],
+        "radius": 1024,
+        "measuredRadius": 1100,
+        "retainedRadiusFraction": 0.9309090909090909,
+        "edgeFeatherPx": 1,
+        "note": "Selected conservative trim after local repaired band remained visible at source scale. Retains 93.09% radius; outer lead-in/bevel removed. Label/disc radius ratio 0.3592 versus corrected full 0.3344 (7.42% relative increase). All four measured inter-track boundaries retained; outer lead-in grooves lost. Repair candidate and recipe retained in evidence."
+      },
+      "repairMasks": [],
+      "repairDonors": [],
+      "neutralization": null,
+      "export": {
+        "width": 2204,
+        "height": 2204,
+        "format": "PNG",
+        "mode": "RGBA",
+        "interpolation": "bicubic, one combined geometric resample",
+        "colourProfile": "preserve source ICC",
+        "python": "3.12.3",
+        "pillow": "13.0.0",
+        "compressLevel": 6
+      },
+      "outputs": [
+        {
+          "path": "photo-1-r1.png",
+          "width": 2204,
+          "height": 2204,
+          "pivot": [1102, 1102],
+          "radius": 1024,
+          "purpose": "record"
+        }
+      ],
+      "evidence": [
+        "../../evidence/s03-macro-vinyl/r1/calibration-v4/photo-1-landmarks.png",
+        "../../evidence/s03-macro-vinyl/r1/calibration-v4/photo-1-label-before.png",
+        "../../evidence/s03-macro-vinyl/r1/calibration-v4/photo-1-label-after.png",
+        "../../evidence/s03-macro-vinyl/r1/photo-1/repair-candidate.png",
+        "../../evidence/s03-macro-vinyl/r1/photo-1/trim-comparison.png"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "revision": "platter-neutral-r2-v3",
+      "sourceId": "player",
+      "purpose": "neutral-platter",
+      "sourceLandmarks": "../../evidence/s03-macro-vinyl/r1/player-retouch-v3/fit.json",
+      "fit": {
+        "kind": "projective",
+        "direction": "output-to-source",
+        "matrix": [
+          0.961931799151384, -0.006670092206995087, 185.85377409241357, -0.014720723001242043,
+          0.9670904653733661, 349.4828382421704, -1.4067543940165792e-5, -7.046084786058498e-6, 1.0
+        ],
+        "forwardMatrix": [
+          1.0225860256332937, 0.005653764745507888, -192.0273659481228, 0.0103406413066275,
+          1.0173055239106898, -357.45266906911866, 1.4458134883584578e-5, 7.247555558785174e-6,
+          0.9810561461065008
+        ],
+        "independentResidual": { "rms": 0.176746432180715, "maxAbs": 0.44660614941301446 },
+        "decision": "Local angular-median rail centroid within previous plane radii 635..644; all even rays fit, all odd rays withheld; no rejection. Prior fit supplies search window only."
+      },
+      "crop": { "pivot": [650, 650], "radius": 644, "edgeFeatherPx": 1 },
+      "repairMasks": [],
+      "repairDonors": [],
+      "neutralization": {
+        "kind": "rim-polar-rows",
+        "innerRadius": 574,
+        "polarWidth": 4050,
+        "polarInner": 565,
+        "polarHeight": 95,
+        "rows": [
+          {
+            "sector": "blue",
+            "radii": [574, 588],
+            "shiftPixels": 179,
+            "correlation": 0.9611466484578802,
+            "gain": 0.7797702430272725,
+            "offset": 1.7934607711476929
+          },
+          {
+            "sector": "blue",
+            "radii": [588, 599],
+            "shiftPixels": -224,
+            "correlation": 0.9781926774670616,
+            "gain": 1.2191931249758114,
+            "offset": 0.576617987425351
+          },
+          {
+            "sector": "blue",
+            "radii": [599, 610],
+            "shiftPixels": -182,
+            "correlation": 0.9875925129629174,
+            "gain": 1.1424235649423116,
+            "offset": 6.387620429776952
+          },
+          {
+            "sector": "blue",
+            "radii": [610, 620],
+            "shiftPixels": -242,
+            "correlation": 0.952472288923891,
+            "gain": 1.1963803401263289,
+            "offset": 6.896618679636752
+          },
+          {
+            "sector": "blue",
+            "radii": [620, 634],
+            "shiftPixels": -503,
+            "correlation": 0.9466137565823141,
+            "gain": 1.020527540675759,
+            "offset": 2.734939479215825
+          },
+          {
+            "sector": "blue",
+            "radii": [634, 645],
+            "shiftPixels": -201,
+            "correlation": 0.9831313046525884,
+            "gain": 1.2758421643064795,
+            "offset": -2.6179995616261635
+          },
+          {
+            "sector": "red",
+            "radii": [574, 588],
+            "shiftPixels": 213,
+            "correlation": 0.8399712459830059,
+            "gain": 0.7502200045153667,
+            "offset": -6.984199560214961
+          },
+          {
+            "sector": "red",
+            "radii": [588, 599],
+            "shiftPixels": 225,
+            "correlation": 0.9048174019524732,
+            "gain": 0.6365809141987449,
+            "offset": -2.9014069058584653
+          },
+          {
+            "sector": "red",
+            "radii": [599, 610],
+            "shiftPixels": -305,
+            "correlation": 0.9094223237159076,
+            "gain": 0.6592450261836139,
+            "offset": -5.301696064028732
+          },
+          {
+            "sector": "red",
+            "radii": [610, 620],
+            "shiftPixels": 245,
+            "correlation": 0.9230852641554915,
+            "gain": 0.7679674337300667,
+            "offset": -2.1419980790177107
+          },
+          {
+            "sector": "red",
+            "radii": [620, 634],
+            "shiftPixels": 433,
+            "correlation": 0.9131940269383654,
+            "gain": 0.6266831096941148,
+            "offset": -7.5658252906057015
+          },
+          {
+            "sector": "red",
+            "radii": [634, 645],
+            "shiftPixels": 305,
+            "correlation": 0.9497706118055591,
+            "gain": 0.6555756112167781,
+            "offset": 15.05370802570448
+          }
+        ],
+        "note": "Exact V3 photographic row-donor method; owner-accepted defects and extra resampling."
+      },
+      "export": {
+        "width": 1300,
+        "height": 1300,
+        "format": "PNG",
+        "mode": "RGBA",
+        "interpolation": "V3 bicubic plane, bilinear source polar sample and bilinear polar round trip",
+        "colourProfile": "source has no ICC; no inferred profile",
+        "python": "3.12.3",
+        "pillow": "13.0.0",
+        "compressLevel": 6
+      },
+      "outputs": [
+        {
+          "path": "platter-neutral-r2.png",
+          "width": 1300,
+          "height": 1300,
+          "pivot": [650, 650],
+          "radius": 644,
+          "purpose": "neutral-platter"
+        }
+      ],
+      "evidence": [
+        "../../evidence/s03-macro-vinyl/r1/README.md#owner-acceptance-and-preparation-exit",
+        "../../evidence/s03-macro-vinyl/r1/player-retouch-v3/README.md"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "revision": "photo-2-source",
+      "sourceId": "photo-2",
+      "purpose": "record",
+      "fit": { "kind": "copy" },
+      "registration": {
+        "pivot": [499, 501],
+        "radius": 474.78125,
+        "orientationDegrees": 0,
+        "method": "Visible spindle aperture centre at source scale, uncertainty 1px; 72 alpha-boundary rays at quarter-pixel radial steps.",
+        "rms": 1.2289459547605104,
+        "maxAbs": 2.53125,
+        "alphaBounds": [25, 26, 975, 974],
+        "labelCentreOpaque": true,
+        "rays": [
+          { "angle": 0, "radius": 475.5 },
+          { "angle": 5, "radius": 475.25 },
+          { "angle": 10, "radius": 475.5 },
+          { "angle": 15, "radius": 474.5 },
+          { "angle": 20, "radius": 475.0 },
+          { "angle": 25, "radius": 475.0 },
+          { "angle": 30, "radius": 475.0 },
+          { "angle": 35, "radius": 474.25 },
+          { "angle": 40, "radius": 474.5 },
+          { "angle": 45, "radius": 474.25 },
+          { "angle": 50, "radius": 473.5 },
+          { "angle": 55, "radius": 473.25 },
+          { "angle": 60, "radius": 474.0 },
+          { "angle": 65, "radius": 473.75 },
+          { "angle": 70, "radius": 473.0 },
+          { "angle": 75, "radius": 473.5 },
+          { "angle": 80, "radius": 473.5 },
+          { "angle": 85, "radius": 473.25 },
+          { "angle": 90, "radius": 472.25 },
+          { "angle": 95, "radius": 473.25 },
+          { "angle": 100, "radius": 473.5 },
+          { "angle": 105, "radius": 473.25 },
+          { "angle": 110, "radius": 473.0 },
+          { "angle": 115, "radius": 472.75 },
+          { "angle": 120, "radius": 473.0 },
+          { "angle": 125, "radius": 473.0 },
+          { "angle": 130, "radius": 473.0 },
+          { "angle": 135, "radius": 473.0 },
+          { "angle": 140, "radius": 473.5 },
+          { "angle": 145, "radius": 473.25 },
+          { "angle": 150, "radius": 474.0 },
+          { "angle": 155, "radius": 473.75 },
+          { "angle": 160, "radius": 474.0 },
+          { "angle": 165, "radius": 474.5 },
+          { "angle": 170, "radius": 474.5 },
+          { "angle": 175, "radius": 474.25 },
+          { "angle": 180, "radius": 474.25 },
+          { "angle": 185, "radius": 474.25 },
+          { "angle": 190, "radius": 474.5 },
+          { "angle": 195, "radius": 474.5 },
+          { "angle": 200, "radius": 475.0 },
+          { "angle": 205, "radius": 475.0 },
+          { "angle": 210, "radius": 474.75 },
+          { "angle": 215, "radius": 475.25 },
+          { "angle": 220, "radius": 475.25 },
+          { "angle": 225, "radius": 475.75 },
+          { "angle": 230, "radius": 475.25 },
+          { "angle": 235, "radius": 475.25 },
+          { "angle": 240, "radius": 475.0 },
+          { "angle": 245, "radius": 476.0 },
+          { "angle": 250, "radius": 476.0 },
+          { "angle": 255, "radius": 475.5 },
+          { "angle": 260, "radius": 475.5 },
+          { "angle": 265, "radius": 476.25 },
+          { "angle": 270, "radius": 475.5 },
+          { "angle": 275, "radius": 476.25 },
+          { "angle": 280, "radius": 476.5 },
+          { "angle": 285, "radius": 476.5 },
+          { "angle": 290, "radius": 476.0 },
+          { "angle": 295, "radius": 476.75 },
+          { "angle": 300, "radius": 477.25 },
+          { "angle": 305, "radius": 476.75 },
+          { "angle": 310, "radius": 476.75 },
+          { "angle": 315, "radius": 475.75 },
+          { "angle": 320, "radius": 476.75 },
+          { "angle": 325, "radius": 476.5 },
+          { "angle": 330, "radius": 476.25 },
+          { "angle": 335, "radius": 476.0 },
+          { "angle": 340, "radius": 476.0 },
+          { "angle": 345, "radius": 475.5 },
+          { "angle": 350, "radius": 475.5 },
+          { "angle": 355, "radius": 476.25 }
+        ],
+        "decision": "Uniform mount at measured aperture; preserve white label and all existing pixels. No correction or crop."
+      },
+      "export": {
+        "width": 1000,
+        "height": 1000,
+        "format": "PNG",
+        "interpolation": "none; byte-identical source copy"
+      },
+      "outputs": [{ "path": "photo-2-source.png", "width": 1000, "height": 1000 }],
+      "reviewStatus": "reviewed",
+      "evidence": [
+        "../../evidence/s03-macro-vinyl/r1/README.md#owner-acceptance-and-preparation-exit"
+      ]
+    },
+    {
+      "revision": "player-source",
+      "sourceId": "player",
+      "purpose": "fixed-player",
+      "fit": { "kind": "copy" },
+      "registration": { "pivot": [818, 982], "coordinates": "unmodified player source" },
+      "export": {
+        "width": 2000,
+        "height": 2000,
+        "format": "WEBP",
+        "interpolation": "none; byte-identical source copy"
+      },
+      "outputs": [{ "path": "player-source.webp", "width": 2000, "height": 2000 }],
+      "reviewStatus": "reviewed",
+      "evidence": [
+        "../../evidence/s03-macro-vinyl/r1/README.md#owner-acceptance-and-preparation-exit"
+      ]
+    },
+    {
+      "revision": "hardware-r2",
+      "sourceId": "player",
+      "purpose": "fixed-occluder",
+      "fit": {
+        "kind": "identity",
+        "direction": "output-to-source",
+        "matrix": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      "crop": { "pivot": [1000, 1000], "radius": 1000, "edgeFeatherPx": 0 },
+      "occluder": [[802, 965, 835, 1002]],
+      "registration": {
+        "pivot": [818, 982],
+        "note": "Single original-pixel spindle cap in fixed player coordinates; covers both photographed apertures."
+      },
+      "export": {
+        "width": 2000,
+        "height": 2000,
+        "format": "PNG",
+        "mode": "RGBA",
+        "interpolation": "identity source pixels"
+      },
+      "outputs": [{ "path": "hardware-r2.png", "width": 2000, "height": 2000 }],
+      "reviewStatus": "reviewed",
+      "evidence": [
+        "../../evidence/s03-macro-vinyl/r1/README.md#owner-acceptance-and-preparation-exit"
+      ]
+    }
+  ],
+  "reviewStatus": "reviewed",
+  "evidence": ["../../evidence/s03-macro-vinyl/r1/README.md#owner-acceptance-and-preparation-exit"],
+  "ownerAcceptance": {
+    "date": "2026-11-28",
+    "decision": "Use the best existing attempt; acceptable with later edits if visually bothersome.",
+    "selected": "V3 row-donor full-turn comparison",
+    "knownTradeoffs": "Residual tonal differences and shortened/doubled boundary dots; extra polar resampling.",
+    "scope": "Prepared visual candidate; static study through T020. Phone and integrated motion review pending."
+  },
+  "scene": {
+    "playerExtent": [2000, 2000],
+    "playerPivot": [818, 982],
+    "platterPlane": {
+      "extent": [1300, 1300],
+      "pivot": [650, 650],
+      "radius": 644,
+      "projection": [
+        0.961931799151384, -0.006670092206995087, 185.85377409241357, -0.014720723001242043,
+        0.9670904653733661, 349.4828382421704, -1.4067543940165792e-5, -7.046084786058498e-6, 1.0
+      ]
+    },
+    "recordMount": { "radius": 575 },
+    "photo2": {
+      "pivot": [499, 501],
+      "radius": 474.78125,
+      "orientationDegrees": 0,
+      "method": "Visible spindle aperture centre at source scale, uncertainty 1px; 72 alpha-boundary rays at quarter-pixel radial steps.",
+      "rms": 1.2289459547605104,
+      "maxAbs": 2.53125,
+      "alphaBounds": [25, 26, 975, 974],
+      "labelCentreOpaque": true,
+      "rays": [
+        { "angle": 0, "radius": 475.5 },
+        { "angle": 5, "radius": 475.25 },
+        { "angle": 10, "radius": 475.5 },
+        { "angle": 15, "radius": 474.5 },
+        { "angle": 20, "radius": 475.0 },
+        { "angle": 25, "radius": 475.0 },
+        { "angle": 30, "radius": 475.0 },
+        { "angle": 35, "radius": 474.25 },
+        { "angle": 40, "radius": 474.5 },
+        { "angle": 45, "radius": 474.25 },
+        { "angle": 50, "radius": 473.5 },
+        { "angle": 55, "radius": 473.25 },
+        { "angle": 60, "radius": 474.0 },
+        { "angle": 65, "radius": 473.75 },
+        { "angle": 70, "radius": 473.0 },
+        { "angle": 75, "radius": 473.5 },
+        { "angle": 80, "radius": 473.5 },
+        { "angle": 85, "radius": 473.25 },
+        { "angle": 90, "radius": 472.25 },
+        { "angle": 95, "radius": 473.25 },
+        { "angle": 100, "radius": 473.5 },
+        { "angle": 105, "radius": 473.25 },
+        { "angle": 110, "radius": 473.0 },
+        { "angle": 115, "radius": 472.75 },
+        { "angle": 120, "radius": 473.0 },
+        { "angle": 125, "radius": 473.0 },
+        { "angle": 130, "radius": 473.0 },
+        { "angle": 135, "radius": 473.0 },
+        { "angle": 140, "radius": 473.5 },
+        { "angle": 145, "radius": 473.25 },
+        { "angle": 150, "radius": 474.0 },
+        { "angle": 155, "radius": 473.75 },
+        { "angle": 160, "radius": 474.0 },
+        { "angle": 165, "radius": 474.5 },
+        { "angle": 170, "radius": 474.5 },
+        { "angle": 175, "radius": 474.25 },
+        { "angle": 180, "radius": 474.25 },
+        { "angle": 185, "radius": 474.25 },
+        { "angle": 190, "radius": 474.5 },
+        { "angle": 195, "radius": 474.5 },
+        { "angle": 200, "radius": 475.0 },
+        { "angle": 205, "radius": 475.0 },
+        { "angle": 210, "radius": 474.75 },
+        { "angle": 215, "radius": 475.25 },
+        { "angle": 220, "radius": 475.25 },
+        { "angle": 225, "radius": 475.75 },
+        { "angle": 230, "radius": 475.25 },
+        { "angle": 235, "radius": 475.25 },
+        { "angle": 240, "radius": 475.0 },
+        { "angle": 245, "radius": 476.0 },
+        { "angle": 250, "radius": 476.0 },
+        { "angle": 255, "radius": 475.5 },
+        { "angle": 260, "radius": 475.5 },
+        { "angle": 265, "radius": 476.25 },
+        { "angle": 270, "radius": 475.5 },
+        { "angle": 275, "radius": 476.25 },
+        { "angle": 280, "radius": 476.5 },
+        { "angle": 285, "radius": 476.5 },
+        { "angle": 290, "radius": 476.0 },
+        { "angle": 295, "radius": 476.75 },
+        { "angle": 300, "radius": 477.25 },
+        { "angle": 305, "radius": 476.75 },
+        { "angle": 310, "radius": 476.75 },
+        { "angle": 315, "radius": 475.75 },
+        { "angle": 320, "radius": 476.75 },
+        { "angle": 325, "radius": 476.5 },
+        { "angle": 330, "radius": 476.25 },
+        { "angle": 335, "radius": 476.0 },
+        { "angle": 340, "radius": 476.0 },
+        { "angle": 345, "radius": 475.5 },
+        { "angle": 350, "radius": 475.5 },
+        { "angle": 355, "radius": 476.25 }
+      ],
+      "decision": "Uniform mount at measured aperture; preserve white label and all existing pixels. No correction or crop."
+    }
+  }
+}

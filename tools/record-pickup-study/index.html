@@ -4,14 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>December listening club — S03 record study</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
     <link rel="stylesheet" href="../record-material-study/study.css" />
     <link rel="stylesheet" href="./study.css" />
     <script src="../record-material-study/study.js" defer></script>
     <script src="./albums.js" defer></script>
+    <script src="./turntable.js" defer></script>
     <script src="./study.js" defer></script>
   </head>
   <body>
-    <div class="listening-room" aria-hidden="true"></div>
+    <div class="listening-room" data-turntable aria-hidden="true">
+      <div class="turntable-player-space" data-turntable-assembly hidden>
+        <img data-turntable-player class="turntable-fixed" alt="" width="2000" height="2000" />
+        <div class="turntable-projection" data-turntable-projection>
+          <div class="turntable-moving" data-turntable-moving>
+            <img data-turntable-rim alt="" width="1300" height="1300" />
+            <img data-turntable-record alt="" />
+          </div>
+        </div>
+        <img data-turntable-hardware class="turntable-fixed" alt="" width="2000" height="2000" />
+      </div>
+    </div>
     <header class="intro">
       <div class="masthead">
         <span class="club-mark" aria-hidden="true">◎</span><span>DECEMBER / LISTENING CLUB</span
@@ -21,6 +34,36 @@
       <p>Ten records to get lost in. Take your pick.</p>
       <button type="button" data-wrap-mode aria-pressed="false">Try gift wrapping</button>
     </header>
+    <aside
+      class="turntable-controls"
+      data-turntable-controls
+      aria-label="Background photograph comparison"
+    >
+      <div class="photo-choices" role="group" aria-label="Record photograph">
+        <button type="button" data-photo="photo-1" aria-pressed="true">Photo 1 · red label</button>
+        <button type="button" data-photo="photo-2" aria-pressed="false">
+          Photo 2 · white label
+        </button>
+      </div>
+      <p class="photo-status" data-photo-status role="status">
+        Background unavailable · study controls need JavaScript.
+      </p>
+      <div class="photo-retries">
+        <button type="button" data-photo-retry hidden>Retry photo</button>
+        <button type="button" data-background-retry hidden>Retry background</button>
+      </div>
+      <details class="turntable-inspection" data-inspection>
+        <summary data-inspect-toggle>Inspect full turn</summary>
+        <div class="angle-controls" role="group" aria-label="Manual background angle">
+          <button type="button" data-angle="-30">−30°</button>
+          <button type="button" data-angle="-1">−1°</button>
+          <output data-angle-readout aria-label="Current angle">0°</output>
+          <button type="button" data-angle="1">+1°</button>
+          <button type="button" data-angle="30">+30°</button>
+        </div>
+        <button type="button" data-inspection-exit>Finish inspection</button>
+      </details>
+    </aside>
     <main class="collection">
       <div class="box-shell">
         <div class="box-scroll" aria-label="Dated album collection">
@@ -36,8 +79,9 @@
         </p>
         <button type="button" data-reset-box>Lab reset · restore wrapping</button>
         <p>
-          S03 design approval and physical Safari verification pending. No listening or saved
-          progress.
+          S03.2 static photo comparison. Scroll coupling comes in the next phase. The V3 rim is
+          owner-accepted; integrated design approval and physical Safari verification are pending.
+          No listening or saved progress.
         </p>
         <a href="../record-material-study/">Accepted material study</a>
         <a href="./assets/README.md">Artwork, photograph &amp; font credits</a>

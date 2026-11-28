@@ -8,10 +8,10 @@
 
 **Created**: 2026-11-28
 
-**Status**: Specification, technical planning and task generation complete.
-Asset preparation and runtime implementation await explicit authorization.
-The direction and preparation outcomes below are owner-selected; the prepared
-result, final photograph and tuning await live review.
+**Status**: Static preparation/comparison and T020 handoff complete.
+Authorization ends at T020. The selected V3 rim is owner-accepted with
+the revision-specific tradeoffs below; final photo/crop/framing, later scroll motion
+and integrated owner/phone acceptance remain pending. See [tasks.md](tasks.md).
 
 **Input**: Create a standalone-study feature from the 2026-11-28 macro-vinyl plan:
 an oversized photographic record on a stationary player, with its dotted platter
@@ -210,6 +210,20 @@ orientation changes, zoom, focus loss and actual phone background/resume.
   remain incomplete in tasks and evidence, never recorded as passed gates.
 
 ## Requirements _(mandatory)_
+
+### Owner visual acceptance — 2026-11-28
+
+The owner explicitly accepts the best existing rim attempt and requests that work
+continue, with further visual edits only if it bothers them in later use. The selected
+candidate is the **V3 row-donor result** shown in the supplied full-turn comparison,
+with V3's measured projection. Its remaining tonal differences, shortened/doubled
+boundary dots and polar-resampling tradeoff are accepted for this revision under
+FR-003/005/006 and SC-001. This decision supersedes the T009 fidelity stop for these
+documented defects; it does not claim they were technically eliminated. Preserve
+the original sources, exact reproducible recipe and earlier rejected evidence.
+Other registration/readiness checks still apply. Implementation continues through
+the previously authorized T020 static-comparison milestone; later motion, physical
+phone review and production integration keep their existing scope and gates.
 
 ### Functional Requirements
 

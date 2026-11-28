@@ -1,0 +1,82 @@
+{
+  "revision": "S03.2 / accepted V3 static photographic comparison",
+  "group": "static",
+  "mode": "existing static server",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    { "name": "V2: labelled photo chooser and registered layers exist", "passed": true },
+    {
+      "name": "V2: complete initial Photo 1 scene, local assets and pointer-transparent decoration",
+      "passed": true
+    },
+    { "name": "V2 375x667 intro: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 375x667 intro: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667 intro: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667 lower: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 375x667 lower: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667 lower: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667: expanded inspection fits short viewport", "passed": true },
+    {
+      "name": "V2 375x667: full turn retains one common group and stationary player",
+      "passed": true
+    },
+    { "name": "V2 375x667: fine reverse inspection", "passed": true },
+    {
+      "name": "V2 375x667: pickup closes inspection and removes all background hit targets",
+      "passed": true
+    },
+    { "name": "V2 375x667: final return restores chooser", "passed": true },
+    { "name": "V2 667x375 intro: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 667x375 intro: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375 intro: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375 lower: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 667x375 lower: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375 lower: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375: expanded inspection fits short viewport", "passed": true },
+    {
+      "name": "V2 667x375: full turn retains one common group and stationary player",
+      "passed": true
+    },
+    { "name": "V2 667x375: fine reverse inspection", "passed": true },
+    {
+      "name": "V2 667x375: pickup closes inspection and removes all background hit targets",
+      "passed": true
+    },
+    { "name": "V2 667x375: final return restores chooser", "passed": true },
+    {
+      "name": "V3: pending B retains A with showing/loading text and reserved feedback",
+      "passed": true
+    },
+    { "name": "V3: A/B/A ignores stale success", "passed": true },
+    { "name": "V3: A/B/A ignores stale error", "passed": true },
+    { "name": "V3: candidate failure retains complete A and offers retry", "passed": true },
+    {
+      "name": "V3: ready replacement during hold uses current pose without exposing controls",
+      "passed": true
+    },
+    { "name": "V3: invalid calibration falls back locally with usable foreground", "passed": true },
+    { "name": "V3: pending shared layer cannot reveal an incomplete assembly", "passed": true },
+    { "name": "V3: failed shared material has dark fallback and explicit retry", "passed": true },
+    { "name": "V3: shared retry assembles all ready layers", "passed": true },
+    { "name": "V3: native load fallback works without decode()", "passed": true },
+    { "name": "V3: ready shared layers await first candidate before revealing", "passed": true },
+    {
+      "name": "V3: initial candidate failure preserves fallback and another choice",
+      "passed": true
+    },
+    { "name": "V3: alternate candidate recovers initial failure", "passed": true },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    {
+      "name": "V3: throwing initialization leaves dark fallback and ten usable jackets",
+      "passed": true
+    },
+    { "name": "V3: failed decoration still hides controls during pickup", "passed": true },
+    { "name": "V3: failed decoration retains readable jacket actions", "passed": true },
+    { "name": "V3: failed decoration permits return and recovery controls", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "passed": true
+}

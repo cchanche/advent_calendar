@@ -1,0 +1,18 @@
+[
+  {
+    "sector": "blue",
+    "angles": [54, 71],
+    "channel": 2,
+    "referenceQuantiles": { "left": [29, 205], "right": [56, 244] },
+    "sourceWhiteRange": [136, 246],
+    "sourceBlackRange": [21, 58]
+  },
+  {
+    "sector": "red",
+    "angles": [134, 154],
+    "channel": 0,
+    "referenceQuantiles": { "left": [22, 160], "right": [23, 172] },
+    "sourceWhiteRange": [122, 241],
+    "sourceBlackRange": [14, 62]
+  }
+]

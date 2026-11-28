@@ -4,8 +4,9 @@
 
 **Input**: `specs/003-macro-vinyl-background/spec.md` and [preparation research](research.md).
 **Status**: Technical planning and task generation complete. Delivery is tracked
-in [tasks.md](tasks.md), beginning with T001's explicit implementation authorization.
-All delivery tasks remain unchecked.
+in [tasks.md](tasks.md): T001–T020 and the static handoff are complete.
+Authorization ends at T020; later motion/review phases await owner authorization.
+The preparation/tool availability observations below describe the planning checkpoint.
 
 The active selector resolves this directory while work stays on the single trunk.
 `setup-plan.sh --json` returned `003-macro-vinyl-background` in its `BRANCH` field;
@@ -238,6 +239,6 @@ or application/toolchain replacement is planned.
 
 ## Current next step
 
-Confirm explicit implementation authorization under T001 in [tasks.md](tasks.md).
-Once authorized, run `/speckit.implement` following the sequential delivery phases,
-their prerequisites and V1–V8 verification gates.
+Review the [static-comparison handoff](../../tools/record-pickup-study/README.md)
+and its linked preparation/browser evidence. Resume at T021 only with owner
+authorization, following sequential motion/continuity phases and V4–V8 gates.

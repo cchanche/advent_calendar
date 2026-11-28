@@ -1,0 +1,18 @@
+{
+  "revision": "preparation-r1",
+  "python": "3.12.3",
+  "pillow": "13.0.0",
+  "outputs": [
+    {
+      "path": "photo-1-r1.png",
+      "sourceId": "photo-1",
+      "revision": "photo-1-r1",
+      "width": 2204,
+      "height": 2204,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "bb8675d865b0c7a572711d46b880e65fbd64d65bb3d39f7adba0136a0d186c84"
+      }
+    }
+  ]
+}

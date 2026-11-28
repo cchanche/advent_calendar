@@ -13,5 +13,17 @@ Thumbs.db
 *.swp
 .idea/
 
+# Isolated offline image preparation and Python-generated files.
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Preserve the shared tracked editor configuration; ignore new machine-local files.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
 # Keep this machine's tool permissions out of shared project history.
 .claude/settings.local.json

@@ -1,0 +1,270 @@
+{
+  "revision": "preparation-r1",
+  "coordinateConvention": "Source pixels: origin top-left, x right, y down; angles clockwise from +x.",
+  "sources": [
+    {
+      "id": "photo-1",
+      "path": "record_1.jpg",
+      "role": "preferred-record",
+      "format": "JPEG",
+      "width": 3000,
+      "height": 2318,
+      "byteLength": 742281,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "05fb08aa28ad6a1cc21885a0f9b3488aab8d65118a7230e844761e0717ac3721"
+      },
+      "alphaSummary": {
+        "transparent": 0,
+        "opaque": 6954000,
+        "partial": 0,
+        "boundsExclusive": [0, 0, 3000, 2318]
+      },
+      "colourProfile": {
+        "embeddedICC": true,
+        "handling": "preserve embedded ICC on transformed output; source copies byte-identical"
+      },
+      "provenance": "Owner supplied; creator and licence not supplied."
+    },
+    {
+      "id": "photo-2",
+      "path": "record_2.png",
+      "role": "comparison-record",
+      "format": "PNG",
+      "width": 1000,
+      "height": 1000,
+      "byteLength": 393418,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "c8b63d314ced7c0ca076d2ce30ce98aabe2e657d947477ba149f5640efaed6d0"
+      },
+      "alphaSummary": {
+        "transparent": 291477,
+        "opaque": 708523,
+        "partial": 0,
+        "boundsExclusive": [25, 26, 975, 974]
+      },
+      "colourProfile": {
+        "embeddedICC": false,
+        "handling": "preserve embedded ICC on transformed output; source copies byte-identical"
+      },
+      "provenance": "Owner supplied; creator and licence not supplied."
+    },
+    {
+      "id": "player",
+      "path": "at-lp120xusb_04.webp",
+      "role": "stationary-player",
+      "format": "WEBP",
+      "width": 2000,
+      "height": 2000,
+      "byteLength": 1028988,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "9432408633565636ff4540ba6be0049a09a58ea9c52d68764d69b74b3a361519"
+      },
+      "alphaSummary": {
+        "transparent": 1708320,
+        "opaque": 2283658,
+        "partial": 8022,
+        "boundsExclusive": [143, 278, 1855, 1659]
+      },
+      "colourProfile": {
+        "embeddedICC": false,
+        "handling": "preserve embedded ICC on transformed output; source copies byte-identical"
+      },
+      "provenance": "Owner supplied; creator and licence not supplied."
+    }
+  ],
+  "preparations": [
+    {
+      "revision": "photo-1-r1",
+      "sourceId": "photo-1",
+      "purpose": "record",
+      "sourceLandmarks": "landmarks-r1.json#/photo-1",
+      "fit": {
+        "kind": "projective",
+        "direction": "output-to-source",
+        "matrix": [
+          0.9710832504553703, 0.014796110383616301, 407.803940868973, -0.017688551893226052,
+          0.9979576813762923, 74.29517461578651, -1.5261908449720497e-5, 1.1779147719857322e-5, 1.0
+        ],
+        "forwardMatrix": [
+          1.0191196824614708, -0.010213378522915723, -414.84221798414694, 0.016920550594150083,
+          0.9989071828263956, -81.11425078701768, 1.5354401628085375e-5, -1.1922150912917722e-5,
+          0.9907861704659435
+        ],
+        "comparison": {
+          "identity": {
+            "outerIndependent": {
+              "meanRadius": 1093.347,
+              "rms": 17.667,
+              "maxAbs": 30.404,
+              "minRadius": 1069.596,
+              "maxRadius": 1120.185
+            },
+            "labelIndependent": {
+              "meanRadius": 365.278,
+              "rms": 2.839,
+              "maxAbs": 5.278,
+              "minRadius": 360.0,
+              "maxRadius": 369.0
+            }
+          },
+          "affine": {
+            "outerIndependent": {
+              "meanRadius": 1098.656,
+              "rms": 16.429,
+              "maxAbs": 25.053,
+              "minRadius": 1074.947,
+              "maxRadius": 1123.172
+            },
+            "labelIndependent": {
+              "meanRadius": 367.123,
+              "rms": 2.982,
+              "maxAbs": 5.278,
+              "minRadius": 362.297,
+              "maxRadius": 372.401
+            }
+          },
+          "projective": {
+            "outerIndependent": {
+              "meanRadius": 1099.751,
+              "rms": 2.53,
+              "maxAbs": 7.599,
+              "minRadius": 1092.401,
+              "maxRadius": 1103.258
+            },
+            "labelIndependent": {
+              "meanRadius": 367.871,
+              "rms": 2.352,
+              "maxAbs": 4.769,
+              "minRadius": 363.752,
+              "maxRadius": 372.64
+            }
+          }
+        },
+        "independentGrooves": [
+          { "meanRadius": 553.611, "rms": 3.569, "maxAbs": 10.611 },
+          { "meanRadius": 675.806, "rms": 4.795, "maxAbs": 15.194 },
+          { "meanRadius": 804.861, "rms": 5.765, "maxAbs": 10.861 },
+          { "meanRadius": 930.25, "rms": 8.46, "maxAbs": 18.75 }
+        ],
+        "decision": "Spindle-preserving projective chosen: independent outer RMS 2.530px versus identity 17.667px and affine 16.429px. Label RMS 2.352px; no separate label stretch. The initial 1086px aperture/local-repair candidate was rejected at T008; the selected 1024px trim and its tradeoff are recorded in crop. No unique camera pose inferred. Full-turn fidelity exit remains pending."
+      },
+      "crop": {
+        "pivot": [1102, 1102],
+        "radius": 1024,
+        "measuredRadius": 1100,
+        "retainedRadiusFraction": 0.9309090909090909,
+        "edgeFeatherPx": 1,
+        "note": "Selected conservative trim after local repaired band remained visible at source scale. Retains 93.09% radius; outer lead-in/bevel removed. Label/disc radius ratio 0.3592 versus corrected full 0.3344 (7.42% relative increase). All four measured inter-track boundaries retained; outer lead-in grooves lost. Repair candidate and recipe retained in evidence."
+      },
+      "repairMasks": [],
+      "repairDonors": [],
+      "neutralization": null,
+      "export": {
+        "width": 2204,
+        "height": 2204,
+        "format": "PNG",
+        "mode": "RGBA",
+        "interpolation": "bicubic, one combined geometric resample",
+        "colourProfile": "preserve source ICC",
+        "python": "3.12.3",
+        "pillow": "13.0.0",
+        "compressLevel": 6
+      },
+      "outputs": [
+        {
+          "path": "photo-1-r1.png",
+          "width": 2204,
+          "height": 2204,
+          "pivot": [1102, 1102],
+          "radius": 1024,
+          "purpose": "record"
+        }
+      ],
+      "evidence": [
+        "../../evidence/s03-macro-vinyl/r1/calibration-v4/photo-1-landmarks.png",
+        "../../evidence/s03-macro-vinyl/r1/calibration-v4/photo-1-label-before.png",
+        "../../evidence/s03-macro-vinyl/r1/calibration-v4/photo-1-label-after.png",
+        "../../evidence/s03-macro-vinyl/r1/photo-1/repair-candidate.png",
+        "../../evidence/s03-macro-vinyl/r1/photo-1/trim-comparison.png"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "revision": "platter-neutral-r1",
+      "sourceId": "player",
+      "purpose": "neutral-platter",
+      "sourceLandmarks": "landmarks-r1.json#/player",
+      "fit": {
+        "kind": "projective",
+        "direction": "output-to-source",
+        "matrix": [
+          0.9610577797950436, -0.009292689102498067, 187.75803766159964, -0.013595538661096241,
+          0.9668158907949663, 348.48751728993165, -1.3844744054069491e-5, -7.962014246185724e-6, 1.0
+        ],
+        "forwardMatrix": [
+          1.0230792963021758, 0.008227930487539604, -194.95869211394358, 0.009254671942209717,
+          1.0168186657328289, -356.08625139836556, 1.4237956834168797e-5, 8.209838294047004e-6,
+          0.9802912901048958
+        ],
+        "independentResidual": { "meanRadius": 639.9459, "rms": 2.7303, "maxAbs": 11.5063 },
+        "matResidual": { "meanRadius": 584.3926, "rms": 1.9853, "maxAbs": 4.8427 },
+        "decision": "Canonical circular plane before rotation; inverse projection returns it to fixed player coordinates. Outer rail plus 4px opaque boundary covers original rail; verify full-turn leakage."
+      },
+      "crop": { "pivot": [650, 650], "radius": 644, "edgeFeatherPx": 1 },
+      "repairMasks": [
+        {
+          "kind": "annular-sector",
+          "angles": [60.9, 64.4],
+          "radii": [571, 591],
+          "featherPx": 2,
+          "purpose": "Clipped blue inner-rail hotspot: original nearby rail texture only."
+        }
+      ],
+      "repairDonors": [
+        { "kind": "rotated-source", "angleOffset": -8, "sourceSectorDegrees": [52.9, 56.4] }
+      ],
+      "neutralization": {
+        "kind": "rim-channel-recovery",
+        "innerRadius": 574,
+        "sectors": [
+          { "angles": [55, 70], "gain": 1, "featherDegrees": 3 },
+          { "angles": [135, 153], "gain": 1.85, "featherDegrees": 3 }
+        ],
+        "note": "Recover neutral texture from least-illuminated RGB channel in source-masked blue/red sectors, then local gain; preserve dot positions. Donor candidate rejected for dot seams and bright tonal block. Verify residual clipped hotspot."
+      },
+      "export": {
+        "width": 1300,
+        "height": 1300,
+        "format": "PNG",
+        "mode": "RGBA",
+        "interpolation": "bicubic premultiplied, source sample per output pixel",
+        "colourProfile": "source has no ICC; no inferred profile",
+        "python": "3.12.3",
+        "pillow": "13.0.0",
+        "compressLevel": 6
+      },
+      "outputs": [
+        {
+          "path": "platter-neutral-r1.png",
+          "width": 1300,
+          "height": 1300,
+          "pivot": [650, 650],
+          "radius": 644,
+          "purpose": "neutral-platter"
+        }
+      ],
+      "evidence": [
+        "../../evidence/s03-macro-vinyl/r1/player-local/after-red-source-scale.png",
+        "../../evidence/s03-macro-vinyl/r1/player-local/after-blue-source-scale.png",
+        "../../evidence/s03-macro-vinyl/r1/player-fit-v2/README.md",
+        "../../evidence/s03-macro-vinyl/r1/player-fit-v2/full-turn-source-scale.png"
+      ],
+      "reviewStatus": "needs-revision"
+    }
+  ],
+  "reviewStatus": "needs-revision",
+  "evidence": ["../../evidence/s03-macro-vinyl/r1/README.md#t009--rim-fidelity-blocker"]
+}

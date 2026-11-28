@@ -1,15 +1,16 @@
-# S03.1 — December listening club
+# S03.2 — Static photographic turntable comparison
 
-**Standalone design study · 2026-11-28 · from `dcf4e3f` on `main`.**
-**Current direction: music first, ten real album covers, floating dated sleeves.** The
-owner rejected the overly papery/craft-like look, plain date labels, drawn crate and soft
-synthetic covers. This pass takes the first draft's cream/charcoal/red palette, bold typography
-and staggered tabs into a quieter photographic record-shop setting. Sharp local album art
-replaces “Winter Study”; the dates and reading-note fixtures remain study-only.
-The light veil, automatic lift, direct pickup/outside return and accepted motion stay.
-**Latest refinement:** dated sleeves visibly surround the covers, browsing jackets are square
-without vertical compression, and the larger **DEC** is optically centered beside the numeral.
-**This restyle, S03 design approval and physical Safari verification remain pending.**
+**Standalone design study · 2026-11-28 · feature 003 through T020 on `main`.**
+Prepared **Photo 1 · red label** starts on the registered player; **Photo 2 · white
+label** remains available for in-place comparison. **Inspect full turn** turns the
+record and dotted rim together using manual steps. This milestone is static: native
+scroll coupling and its interruption/rebase behavior await T021–T034 authorization.
+
+The owner accepted the selected V3 rim's documented dot/tonal/resampling tradeoffs.
+Final photograph, Photo 1 crop, live framing, integrated S03 design and physical Safari
+review remain pending. Ten real reference covers, centered square dated sleeves,
+bold staggered tabs, automatic lift, light veil and accepted pickup/reading/return
+remain the foreground. Dates and reading notes are study fixtures.
 
 ## Open and review
 
@@ -17,42 +18,64 @@ Open `index.html` directly, keeping this directory beside `record-material-study
 On the owner's existing visible `vp dev` server, open **`/tools/record-pickup-study/`**.
 No server or dependency installation is needed for direct local HTML.
 
-1. Reload: all **ten actual album covers** are visible. Browse **05–14 DEC**: Air, Portishead,
-   Massive Attack, Daft Punk, Radiohead, Khruangbin, Sade, Miles Davis, Bonobo and The xx.
-   Review the centered bold date numerals, staggered tabs, floating stack and blurred
-   record-shop photograph. The nearby sleeve lifts automatically as the page scrolls.
-2. **Tap any album once** → inspect its full cover against the light veil → **Open sleeve**
+1. Reload: **Photo 1 · red label** appears after all required layers are ready. Compare
+   **Photo 2 · white label** at the introduction and behind dates **11–14**, without
+   changing page position, automatic lift or wrapping state. Feedback identifies the
+   displayed and any loading/unavailable photo; **Retry photo** or **Retry background**
+   recovers a failed request. The previous complete scene or dark fallback remains.
+2. Open **Inspect full turn**. Use **+30°** twelve times for a revolution and **−30°**
+   to return; **±1°** permits boundary inspection. Compare both photos at the same
+   angle and page position. The player body, arm and spindle cap stay fixed. Choose
+   **Finish inspection** to retain the selected pose; scrolling still leaves it static.
+   Compare the [source-scale preparation and crop tradeoffs](assets/README.md#selected-preparation-and-framing)
+   and [T019 captures/results](evidence/s03-macro-vinyl/r1/README.md#live-static-verification--t019).
+   Repeat at **375 × 667 / 667 × 375**, **2×**, with visible browser controls.
+3. Browse **05–14 DEC**: all ten actual reference covers start unwrapped. The nearby
+   sleeve lifts automatically. Review the centered date numerals, staggered tabs,
+   square covers and exposed photographic cues behind lower sleeves.
+4. **Tap any album once** → inspect its full cover against the light veil → **Open sleeve**
    → switch panels and scroll → **tap outside** to gather and return. The inside uses its
    real album/artist/year, with explicitly identified sample reading prose.
-3. At the top, choose **Try gift wrapping** for the alternating wrapped/unwrapped lab.
+   Photo/inspection controls disappear throughout pickup, reading and return, then
+   reappear after the jacket is back. Pickup closes manual inspection at its current pose.
+5. At the top, choose **Try gift wrapping** for the alternating wrapped/unwrapped lab.
    **Tap 07's record once** to pick it up. Watch the same wrapped jacket leave its measured
    slot with a source gap and stable neighbors, then settle against the light veil. Pause.
    **Tap the veil outside the jacket** (including the top hint area) to put it back, still wrapped.
-4. Tap 07 again → **Unwrap gift** to reveal Mezzanine. Pause at the closed cover → **tap outside**.
+6. Tap 07 again → **Unwrap gift** to reveal Mezzanine. Pause at the closed cover → **tap outside**.
    Tap 07 once more: the cover stays unwrapped throughout this page visit. Tapping the cover
    itself does not put it back; use **Open sleeve** to read.
-5. **Open sleeve → View right inside → View left inside**. Scroll each face partway;
+7. **Open sleeve → View right inside → View left inside**. Scroll each face partway;
    optional swipes use the accepted panel travel and retain offsets. From **left inside**,
    **tap outside** and watch the leaves gather before the return. Repeat from **right**.
-6. Tap **06 or 08** (unwrapped in gift mode), including a sleeve that is not automatically
+8. Tap **06 or 08** (unwrapped in gift mode), including a sleeve that is not automatically
    lifted, and the lower **13/14** slots. Tap outside during pickup, paper removal, opening,
    closing and panel travel. **Tap outside again** during return to settle immediately;
    late panel input must not reopen the departing record. Reading/scrolling/swiping and
    dragging across the veil must not accidentally put it back.
-7. Rotate during pickup/reading/return. Under **Return geometry lab**, try **Lab · scroll
+9. Rotate during pickup/reading/return. Under **Return geometry lab**, try **Lab · scroll
    source out of view** and **Lab · lose next return geometry**, then return: a short
    settle/fade finds the selected divider, rather than old coordinates or the box start.
-8. Repeat with visible browser controls, reduced motion, long text and actual
-   background/resume. **Lab reset · restore wrapping** explicitly restores the initial
-   alternating wrapped/unwrapped samples; **Show all album covers** or reload returns to
-   cover-review mode. These are explicit study controls, not product rewrapping/progress behavior.
+10. Repeat with visible browser controls, reduced motion, long text and actual
+    background/resume. **Lab reset · restore wrapping** explicitly restores the initial
+    alternating wrapped/unwrapped samples; **Show all album covers** or reload returns to
+    cover-review mode. These are explicit study controls, not product rewrapping/progress behavior.
 
 ## Design decisions and requirement trace
 
+- **Feature 003 static scene:** preparation R2 / scene `static-r1-v3-accepted` uses
+  one measured plane projection and shared player-space placement. Both candidates
+  mount at radius 575 with zero orientation offset; only the record image changes on
+  choice. Detached readiness and latest-request ownership reject stale successes/errors.
+  Shared-layer failure keeps the complete assembly hidden. Source-specific crop,
+  original quality, accepted rim defects and proposed framing are documented in the
+  [asset record](assets/README.md#selected-preparation-and-framing). Trace: 003
+  FR-001–009/017–018, QR-002–004; scroll-motion requirements remain later work.
 - Ten study dates, **05–14 December**, show actual album covers initially. Gift mode restores
   alternating wrapped/unwrapped samples. Stable 184px slot pitch, overlapping square jackets
   with an 18px nominal inset inside their dividers and staggered date-only tabs establish context. The literal crate,
-  grain backdrop and front lip are removed; a local blurred record-store photo supplies atmosphere.
+  grain backdrop and front lip are removed. The registered photographic player replaces
+  the historical blurred record-store backdrop, whose asset and credits are retained.
   Native **page scrolling** browses a viewport-filling collection; no nested scroller. A sleeve near the upper third
   of the viewport gets a 12px lift, with no click-selected outline or action row.
   The final fullscreen browsing requirement is recorded in FR-001 and the interaction contract.
@@ -98,7 +121,9 @@ No server or dependency installation is needed for direct local HTML.
 
 ## Evidence and remaining review
 
-[Current proportions/date refinement and verification](evidence/s03-proportions/README.md).
+[Current preparation/static comparison evidence](evidence/s03-macro-vinyl/r1/README.md)
+records T001–T020, selected V3 acceptance, V1–V3 outcomes and final validation.
+[Previous proportions/date refinement and verification](evidence/s03-proportions/README.md).
 [Previous music-direction checks and captures](evidence/s03-music/README.md) preserve the
 123-check run before the browsing compression and sleeve sizing corrections.
 [Previous direct-tap refinement evidence](evidence/s03-review/README.md) preserves the
@@ -113,10 +138,15 @@ Primary authority: [active feature](../../.specify/feature.json),
 
 Owner review questions:
 
-1. Does extraction/return feel like the **same sleeve**, with a clear source gap and calm
+1. Which record photograph is preferable at matching intro/lower positions and angles?
+   Are Photo 1's documented trim, the accepted V3 rim repairs, label exposure and
+   proposed framing satisfactory? Compare the source-scale evidence too. Final source
+   choice remains pending; native reversal and rotating-reflection feel need the later
+   scroll-coupled revision.
+2. Does extraction/return feel like the **same sleeve**, with a clear source gap and calm
    neighbors, at different box scroll positions in both orientations?
-2. Does **gather then return** feel coherent from either panel and during interruption?
-3. Does the floating album collection feel music-first rather than craft-like? Are the date
+3. Does **gather then return** feel coherent from either panel and during interruption?
+4. Does the floating album collection feel music-first rather than craft-like? Are the date
    typography, photographic atmosphere and unfiltered actual covers right? Are automatic lift,
    near-divider jacket sizing and direct sleeve/outside taps natural?
    Is the short-fade/divider-location fallback understandable, with return comfortable when
@@ -129,6 +159,8 @@ have not been supplied for S03. Chromium checks are supplementary.
 S01 design and phone approval remain [owner-attributed](../record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27),
 with detailed measurements unsupplied. S02 design is owner-approved; its physical Safari
 check remains [pending](../record-material-study/evidence/r3-c8/README.md#owner-approval--2026-11-28).
-T020/T021 and production tasks remain incomplete. Production integration requires separate
+Feature **002** T020/T021 and production tasks remain incomplete. Feature **003** stops
+at its separate T020 static-comparison handoff; T021 onward awaits authorization.
+Production integration requires separate
 authorization. No product listening or saved-progress acceptance is claimed. Formal
 performance benchmarks and calibrated timing gates remain retired.

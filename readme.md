@@ -78,16 +78,17 @@ the current handoff for R3.C8's optional swipe over the owner-accepted R3.C6/R3.
 questions. The [geometry-first brief](specs/002-physical-record-opening/design/3d-study-brief.md)
 connects the exploration to feature requirements and acceptance gates.
 
-**Current review: [S03.1 pickup/return study](tools/record-pickup-study/README.md)**.
+**Current review: [S03.2 static turntable comparison](tools/record-pickup-study/README.md)**.
 Open `tools/record-pickup-study/index.html` directly or `/tools/record-pickup-study/`
-on the owner's existing server. The current music-direction pass uses **ten real reference
-album covers**, floating dated sleeves, bold staggered date tabs and a blurred record-shop
-photograph, retiring the drawn crate. It keeps automatic browsing lift, direct sleeve-tap
-pickup, outside-veil return, shared unwrap/fold/reading and viewport-filling page scrolling.
-Dates/notes remain study fixtures; these albums are not production selections. Owner
-design approval and physical Safari verification are pending;
-[current evidence](tools/record-pickup-study/evidence/s03-music/README.md)
-is recorded separately from historical results.
+on the owner's existing server. Feature 003 replaces the blurred record-shop backdrop
+with a registered player and **Photo 1 / Photo 2** choice plus **Inspect full turn**
+manual steps. The selected V3 rim has owner acceptance with documented repair
+tradeoffs. Final photo/crop/framing and physical Safari review remain pending;
+native-scroll coupling awaits authorization for T021 onward. The ten reference album
+covers, floating dated sleeves, automatic lift, direct pickup/outside return and
+accepted unwrap/fold/reading remain study fixtures. Follow the
+[current evidence and static review](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md)
+for feature 003's T020 handoff; feature 002's complete-journey gates remain separate.
 
 As of 2026-11-27, routine design iterations use concise repository decisions and
 evidence, without Penpot connection, uploads, boards, audits or exports. The

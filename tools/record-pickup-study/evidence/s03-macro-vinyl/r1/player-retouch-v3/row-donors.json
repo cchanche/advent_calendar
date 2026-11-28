@@ -1,0 +1,98 @@
+[
+  {
+    "sector": "blue",
+    "radii": [574, 588],
+    "shiftPixels": 179,
+    "correlation": 0.9611466484578802,
+    "gain": 0.7797702430272725,
+    "offset": 1.7934607711476929
+  },
+  {
+    "sector": "blue",
+    "radii": [588, 599],
+    "shiftPixels": -224,
+    "correlation": 0.9781926774670616,
+    "gain": 1.2191931249758114,
+    "offset": 0.576617987425351
+  },
+  {
+    "sector": "blue",
+    "radii": [599, 610],
+    "shiftPixels": -182,
+    "correlation": 0.9875925129629174,
+    "gain": 1.1424235649423116,
+    "offset": 6.387620429776952
+  },
+  {
+    "sector": "blue",
+    "radii": [610, 620],
+    "shiftPixels": -242,
+    "correlation": 0.952472288923891,
+    "gain": 1.1963803401263289,
+    "offset": 6.896618679636752
+  },
+  {
+    "sector": "blue",
+    "radii": [620, 634],
+    "shiftPixels": -503,
+    "correlation": 0.9466137565823141,
+    "gain": 1.020527540675759,
+    "offset": 2.734939479215825
+  },
+  {
+    "sector": "blue",
+    "radii": [634, 645],
+    "shiftPixels": -201,
+    "correlation": 0.9831313046525884,
+    "gain": 1.2758421643064795,
+    "offset": -2.6179995616261635
+  },
+  {
+    "sector": "red",
+    "radii": [574, 588],
+    "shiftPixels": 213,
+    "correlation": 0.8399712459830059,
+    "gain": 0.7502200045153667,
+    "offset": -6.984199560214961
+  },
+  {
+    "sector": "red",
+    "radii": [588, 599],
+    "shiftPixels": 225,
+    "correlation": 0.9048174019524732,
+    "gain": 0.6365809141987449,
+    "offset": -2.9014069058584653
+  },
+  {
+    "sector": "red",
+    "radii": [599, 610],
+    "shiftPixels": -305,
+    "correlation": 0.9094223237159076,
+    "gain": 0.6592450261836139,
+    "offset": -5.301696064028732
+  },
+  {
+    "sector": "red",
+    "radii": [610, 620],
+    "shiftPixels": 245,
+    "correlation": 0.9230852641554915,
+    "gain": 0.7679674337300667,
+    "offset": -2.1419980790177107
+  },
+  {
+    "sector": "red",
+    "radii": [620, 634],
+    "shiftPixels": 433,
+    "correlation": 0.9131940269383654,
+    "gain": 0.6266831096941148,
+    "offset": -7.5658252906057015
+  },
+  {
+    "sector": "red",
+    "radii": [634, 645],
+    "shiftPixels": 305,
+    "correlation": 0.9497706118055591,
+    "gain": 0.6555756112167781,
+    "offset": 15.05370802570448
+  }
+]

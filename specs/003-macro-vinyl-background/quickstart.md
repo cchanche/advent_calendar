@@ -1,8 +1,11 @@
 # Quickstart: validate the photographic turntable study
 
-**Status:** validation guide, 2026-11-28. The macro feature is planned, not implemented.
-Run scenarios after their [delivery phase](plan.md#sequential-delivery-plan-for-task-generation)
-exists. Current local HTML still shows the inherited café baseline.
+**Status:** static-comparison milestone complete, 2026-11-28. T001–T020 and the
+current handoff are complete. Preparation R2 uses the owner-accepted V3 rim,
+and the live study supports static A/B/manual inspection. Run scenarios only after
+their [delivery phase](plan.md#sequential-delivery-plan-for-task-generation) exists;
+scroll coupling/continuity (T021 onward) awaits later authorization. See
+[current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md).
 
 Use the [UI contract](contracts/turntable-study.md), [asset contract](contracts/prepared-assets.md)
 and [data model](data-model.md) for detailed state/registration rules. This guide
@@ -27,15 +30,14 @@ defines observable runs and evidence, not implementation code.
    Current pin: **24.22.3**. If dependencies need a clean install, use `vp pm ci`.
    Retain the owner's Node manager and global defaults.
 
-3. For preparation, provision an isolated Python environment with the planned
-   `tools/record-pickup-study/requirements-preparation.txt` once created. Selected
-   Pillow pin: 13.0.0; record actual interpreter/library versions. Run the future
-   preparation script with its documented recipe/output arguments and validate
-   unchanged originals. Reproducible invocation belongs in the asset README.
-   Pillow is currently unavailable; no image-preparation pass is claimed.
+3. Preparation uses isolated Python 3.12.3 / Pillow 13.0.0, provisioned with the owner's
+   existing uv. Follow the [asset setup and reproduction](../../tools/record-pickup-study/assets/README.md#feature-003-preparation-setup)
+   with `requirements-preparation.txt`, explicit R2 recipe and fresh output. Verify
+   original integrity; retain prior R1/diagnostic evidence.
 4. For supplementary browser checks, supply an existing Chromium binary through
-   `CHROME_BIN`. None was found on this shell's PATH. An unavailable browser blocks
-   browser results; it is not a passed gate. Do not start a hidden dev server.
+   `CHROME_BIN`; the asset setup identifies the existing cached Chrome for Testing
+   159.0.8154.6 used for current evidence. An unavailable browser blocks that check.
+   Do not start a hidden dev server.
 5. Required phone: iPhone SE 2nd generation A2275, selected iOS 27.2.1 and bundled
    Safari 27.2 release line. Record actual installed OS/build and identifiable
    Safari/WebKit version, not an inferred UA version.
@@ -72,8 +74,7 @@ node --check tools/record-pickup-study/turntable.js
 node --check tools/record-pickup-study/study.js
 ```
 
-The first syntax command applies after that planned file exists. Production
-TypeScript configuration does not type-check study classic scripts.
+Production TypeScript configuration does not type-check study classic scripts.
 
 Use a fresh output directory for the pickup driver; its default points at historical
 proportions evidence and must not be overwritten. After exporting `CHROME_BIN` to
@@ -82,12 +83,15 @@ an existing executable:
 ```bash
 test -x "$CHROME_BIN" || exit 1
 STUDY_OUTPUT="$(mktemp -d /tmp/opencode/turntable-checks.XXXXXX)" \
+  STUDY_GROUP=static \
   node tools/record-pickup-study/verify-pickup.mjs
 ```
 
-The driver must first be extended with new feature scenarios; its current version
-only covers inherited behavior. Retain pickup/reading/return regression and add
-input-driven scroll plus controllable readiness/frame cases. If shared material
+`STUDY_GROUP=static` runs implemented V2/V3 choice, manual-turn, readiness/failure
+and held-control scenarios. Use `inherited` for pickup/reading/return regressions
+or `all` for both. Each run needs a fresh `STUDY_OUTPUT`. To check the owner's
+already-running server, also set `STUDY_URL` to its study URL; omitted means direct
+file. V4–V6 motion/race coverage awaits its implementation phase. If shared material
 runtime changes are justified, use a fresh `STUDY_OUTPUT` for
 `tools/record-material-study/verify-panel-travel.mjs` too. Repeat passing checks only
 after a subsequent change, failure or unresolved concern.

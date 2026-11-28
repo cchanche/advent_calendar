@@ -7,7 +7,7 @@
   font-display: swap;
 }
 :root {
-  background: #222521;
+  background: #171717;
   color: #292a23;
   --club-red: #a93724;
   --club-cream: #faf6e9;
@@ -20,31 +20,114 @@ body {
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: #222521;
+  background: #171717;
   pointer-events: none;
 }
-.listening-room::before {
-  content: "";
+.turntable-player-space {
   position: absolute;
-  inset: -20px;
-  background: url("./assets/record-cafe.jpg") center / cover;
-  filter: blur(8px) saturate(0.55);
-  opacity: 0.58;
+  width: 2000px;
+  height: 2000px;
+  transform-origin: 0 0;
 }
-.listening-room::after {
-  content: "";
+.turntable-fixed,
+.turntable-projection,
+.turntable-moving,
+.turntable-moving img {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #171e20a3, #20272152 45%, #131a19c7);
+  left: 0;
+  top: 0;
+  max-width: none;
+}
+.turntable-fixed {
+  width: 2000px;
+  height: 2000px;
+}
+.turntable-projection,
+.turntable-moving {
+  width: 1300px;
+  height: 1300px;
+}
+.turntable-projection {
+  transform-origin: 0 0;
+}
+.turntable-moving {
+  transform-origin: 650px 650px;
+}
+.turntable-moving [data-turntable-rim] {
+  width: 1300px;
+  height: 1300px;
+}
+.turntable-controls {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  max-width: 512px;
+  margin: 0 auto;
+  padding: 6px 12px;
+  color: var(--club-cream);
+  background: #171717f5;
+  border-block: 1px solid #faf6e938;
+  font-size: 12px;
+}
+.photo-choices,
+.angle-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.turntable-controls button,
+.turntable-controls summary {
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  font-size: 12px;
+  padding: 8px;
+  cursor: pointer;
+}
+.photo-choices button {
+  flex: 1;
+  border: 1px solid #faf6e940;
+  border-radius: 4px;
+}
+.photo-choices [aria-pressed="true"] {
+  background: var(--club-cream);
+  color: #171717;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.photo-status {
+  margin: 4px 0 0;
+  min-height: 34px;
+  font-size: 11px;
+  line-height: 16px;
+  color: #e3e1d7;
+}
+.photo-retries {
+  display: flex;
+  gap: 8px;
+}
+.turntable-inspection summary {
+  width: fit-content;
+}
+.angle-controls output {
+  flex: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.angle-controls button {
+  border: 1px solid #faf6e940;
+  border-radius: 4px;
 }
 html {
   overflow-anchor: none;
+  scroll-padding-top: 150px;
 }
 .intro {
   max-width: 512px;
   margin: auto;
   padding: 18px 24px 0;
   color: var(--club-cream);
+  background: linear-gradient(90deg, #171717eb, #171717a8 80%, #17171766);
 }
 .masthead {
   display: flex;
@@ -95,6 +178,15 @@ html {
 }
 [hidden] {
   display: none !important;
+}
+.turntable-controls[hidden] {
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+body[data-holding] .turntable-controls {
+  visibility: hidden;
+  pointer-events: none;
 }
 .collection {
   width: 100%;
@@ -487,6 +579,30 @@ body[data-holding] .lab-notes {
   font-family: "Courier New", monospace;
 }
 @media (max-height: 420px) {
+  .turntable-controls {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: minmax(270px, 1fr) minmax(240px, 1fr);
+    column-gap: 12px;
+  }
+  .turntable-controls[hidden] {
+    display: grid !important;
+  }
+  .photo-choices,
+  .photo-status,
+  .photo-retries {
+    grid-column: 1;
+  }
+  .turntable-inspection {
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+  .turntable-inspection[open] summary {
+    display: none;
+  }
+  html {
+    scroll-padding-top: 110px;
+  }
   .intro {
     padding-top: 16px;
   }

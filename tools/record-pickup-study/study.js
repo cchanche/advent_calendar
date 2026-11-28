@@ -21,6 +21,18 @@
   let loseGeometry = false;
   let gatherObserver;
   let browseFrame;
+  let background = {
+    hold(value) {
+      document.querySelector("[data-turntable-controls]").hidden = value;
+    },
+  };
+  try {
+    background = window.createTurntableStudy?.() ?? background;
+  } catch {
+    // Decoration is fail-isolated; the jacket stays usable if initialization fails.
+    document.querySelector("[data-turntable-assembly]").hidden = true;
+    document.querySelector("[data-photo-status]").textContent = "Background unavailable.";
+  }
 
   function viewport() {
     const view = window.visualViewport;
@@ -182,6 +194,7 @@
     }
     invalidate();
     const source = slotGeometry(record); // Sample before ownership/layout changes.
+    background?.hold(true);
     active = record;
     phase = "pickup";
     active.slot.dataset.away = "";
@@ -220,6 +233,7 @@
     delete document.body.dataset.holding;
     delete held.dataset.route;
     delete held.dataset.returning;
+    background?.hold(false);
     scheduleBrowse();
   }
 

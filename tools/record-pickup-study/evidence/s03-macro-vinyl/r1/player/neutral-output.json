@@ -1,0 +1,29 @@
+{
+  "revision": "preparation-r1",
+  "python": "3.12.3",
+  "pillow": "13.0.0",
+  "outputs": [
+    {
+      "path": "photo-1-r1.png",
+      "sourceId": "photo-1",
+      "revision": "photo-1-r1",
+      "width": 2204,
+      "height": 2204,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "a9738cfcb2ba4515d64071b7f3a1c03fbb2833b2d0e707f3fe098cae6019c6b7"
+      }
+    },
+    {
+      "path": "platter-neutral-r1.png",
+      "sourceId": "player",
+      "revision": "platter-neutral-r1",
+      "width": 1300,
+      "height": 1300,
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "3e5eb78741a3e64f390ac4ce7e6ff427ab893f757662ae59b9c860a232c1d7b8"
+      }
+    }
+  ]
+}
