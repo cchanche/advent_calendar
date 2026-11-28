@@ -1,0 +1,239 @@
+# Implementation Plan: Scroll-coupled photographic turntable background
+
+**Branch**: `main` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
+
+**Input**: `specs/003-macro-vinyl-background/spec.md` and [preparation research](research.md).
+**Status**: technical planning complete through research and design; ready for
+`/speckit.tasks`. Asset/runtime work requires subsequent explicit authorization.
+
+The active selector resolves this directory while work stays on the single trunk.
+`setup-plan.sh --json` returned `003-macro-vinyl-background` in its `BRANCH` field;
+that is the feature identifier, not the actual Git branch. Git was verified as `main`.
+
+## Summary
+
+Replace the pickup study's café backdrop with a registered photographic player,
+prepared Photo 1 by default and retained Photo 2 comparison. The neutral dotted rim
+and mounted record share one native-scroll-driven rotation, while the player stays
+fixed. Prepare source-quality derivatives first, validate static full-turn alignment,
+then add immediate scroll reversal and explicit freeze/rebase boundaries around
+handling, lifecycle, viewport changes and reduced motion.
+
+Use the existing direct-file HTML/CSS/classic-JavaScript study, a small local
+background controller, native image readiness and a reproducible offline preparation
+recipe. Preserve inherited C6–C8/S03 jacket identity, scrolling, reading and return.
+Research decisions and alternatives are in [research.md](research.md); the
+[data model](data-model.md), [UI contract](contracts/turntable-study.md) and
+[asset contract](contracts/prepared-assets.md) define state and interface boundaries.
+
+## Technical Context
+
+**Language/Version**: existing HTML/CSS and browser JavaScript classic scripts for
+the standalone study; Node **24.22.3** selected with nvm for repository tooling.
+Production remains React/strict TypeScript. Offline preparation uses Python 3 with
+Pillow **13.0.0**, isolated and version-recorded when provisioned.
+
+**Primary Dependencies**: existing shared record-material controller/CSS, native
+DOM/CSS transforms, requestAnimationFrame, HTMLImageElement readiness, matchMedia,
+VisualViewport and browser lifecycle events. No new browser runtime package.
+Existing repository checks use pinned **Vite+ 1.6.0**, Tailwind 3.4 and the npm lockfile.
+Pillow is an authoring-only dependency for transforms/masks/exports.
+
+**Storage**: local original/derivative files, recipes and evidence; in-memory
+comparison and pose state only. No persisted photo choice or angle and no calendar
+data-model change.
+
+**Testing**: existing Node-built-in CDP pickup driver extended for new observable
+behavior; controlled readiness/frame seams for races; source-scale/full-turn visual
+review; owner-operated intended-phone Safari checks. Repository `vp fmt --check`,
+`vp check`, `vp test run`, `vp build` after runtime changes. Documentation-only
+planning uses formatting, links, requirement consistency and whitespace validation.
+
+**Target Platform**: direct local HTML and the existing static-server study URL;
+iPhone SE 2nd generation A2275, iOS 27.2.1 bundled Safari 27.2 release line.
+375 × 667 and 667 × 375 CSS pixels at 2×, plus measured visible-controls viewports.
+
+**Project Type**: standalone frontend design study in the existing static web repository.
+
+**Performance Goals**: input-driven reversal on the next eligible display update,
+no autonomous movement and no content/action dependence on decoration. Original
+quality first; investigate observed costs after visual review. Formal budgets,
+benchmarks, calibrated timings and Lighthouse/trace campaigns remain retired.
+
+**Constraints**: native scrolling/zoom, ≥44 × 44 labelled controls, readable long
+text, source fidelity and untouched originals, local-file compatibility, owner
+review, explicit implementation authorization and sequential phase/task evidence.
+No backend, service worker, playback, haptics or production integration.
+
+**Scale/Scope**: one study, ten inherited fixture jackets, two candidate record
+photographs, one shared player and one intended visitor/owner review surface.
+
+**Execution prerequisites**: Python exists but Pillow is absent; Chromium/Chrome
+was not found on PATH. Provision an isolated preparation environment and supply an
+existing browser via `CHROME_BIN` before their respective execution phases. Exact
+measured geometry and final framing/gain are planned delivery outputs. No unresolved
+technical clarification remains.
+
+## Constitution Check
+
+Authority: [constitution 3.0.0](../../.specify/memory/constitution.md) and
+[current acceptance scope](../acceptance-scope.md). Planning compliance is distinct
+from passing future implementation or release gates.
+
+| Gate                                  | Before research                                                                                        | After design                                                                                                                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I — maintainable boundaries and reuse | PASS: study-only scope; preserve shared material controller and production strict-TypeScript baseline. | PASS: separate background/choice owner, explicit pickup hooks, static assets; no speculative framework. Pillow has an offline-only maintenance purpose.                                                       |
+| I — validation and recovery           | PASS: photo failures must not block the jacket.                                                        | PASS: finite calibration checks, image readiness/generations, shared-layer readiness and dark fallback specified.                                                                                             |
+| II — behavior-focused verification    | PASS: scroll/async/lifecycle behavior requires meaningful regressions.                                 | PASS: quickstart V1–V8 cover new boundaries; preparation uses visual evidence. No formula-mirroring tests or unrelated calendar behavior added.                                                               |
+| III — touch/readability and UI states | PASS: confirmed phone, both orientations, long text and ≥44px controls required.                       | PASS: selected/loading/error/retry/fallback and held/reduced/zoom states defined; visible-controls, native pinch and actual resume checks retained.                                                           |
+| Static stack and bounded scope        | PASS: frontend-only local/static study.                                                                | PASS: classic scripts preserve direct-file use; no production integration, persistence, installation or infrastructure dependency. Study JS is not misreported as strict-TypeScript-covered application code. |
+| Workflow and evidence                 | PASS: sequential preparation precedes composition and motion.                                          | PASS: phases declare prerequisites, outputs and exit evidence; owner/device results remain pending; document-only checks are appropriate now.                                                                 |
+| Retired principle IV                  | PASS: no formal performance gate.                                                                      | PASS: functional responsiveness retained without reinstating budgets.                                                                                                                                         |
+
+**Result:** initial and post-design planning gates PASS; no constitution exception
+is needed. Re-evaluate before implementation and at change/release review. Missing
+preparation/browser tooling blocks execution of that check, not this documentation
+design. Live baseline inspection must occur before a visual implementation pass;
+this session reviewed source and documented baseline only.
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/003-macro-vinyl-background/
+├── spec.md
+├── checklists/requirements.md
+├── plan.md
+├── research.md
+├── data-model.md
+├── quickstart.md
+├── contracts/
+│   ├── prepared-assets.md
+│   └── turntable-study.md
+└── tasks.md                    # Later /speckit.tasks output
+```
+
+### Source Code (repository root)
+
+```text
+record_1.jpg                    # Existing original; preserve
+record_2.png                    # Existing original; preserve
+at-lp120xusb_04.webp             # Existing original; preserve
+tools/
+├── record-pickup-study/
+│   ├── index.html              # Registered layers and comparison lab
+│   ├── study.css               # Layer fit, chooser and fallback styles
+│   ├── study.js                # Pickup/return/recovery integration
+│   ├── turntable.js            # Planned classic-script pose/choice owner
+│   ├── verify-pickup.mjs       # Existing driver; extend targeted scenarios
+│   ├── prepare-turntable.py    # Planned offline preparation entry point
+│   ├── requirements-preparation.txt # Planned authoring-only pin
+│   ├── assets/
+│   │   ├── README.md           # Existing credits plus derivative mapping
+│   │   └── turntable/          # Planned revisioned outputs and recipe
+│   ├── evidence/
+│   │   └── s03-macro-vinyl/    # Planned fresh per-revision evidence
+│   └── README.md               # Update current review when it exists
+└── record-material-study/      # Shared accepted controller/CSS
+```
+
+These are planned runtime/asset paths, not files generated by this command.
+`src/`, production edition content and calendar persistence are outside the change.
+
+**Structure Decision**: retain the standalone study and one small local controller.
+`turntable.js` loads before `study.js` in the existing deferred classic-script order.
+Its initialization failure leaves a dark base and foreground controller usable.
+Recipes are offline records; runtime configuration uses validated static local paths
+without a `file://` JSON fetch.
+
+## Phase 0 — Research completed
+
+Research covered measurement/repair, transparent exports, decoding, registration,
+direct-file architecture and native scroll/viewport/lifecycle semantics. One read-only
+research agent inspected study integration points and harness capabilities; findings
+were checked against the specification. [research.md](research.md) records decisions,
+rationale, alternatives and references.
+
+Key findings: `browse()` has active/unchanged-nearest early returns;
+`completeReturn()` runs `locate()` before clearing the held object; `recover()` may
+complete return before viewport recalculation; `resetSamples()` already avoids
+scroll-to-top; blur has no matching focus listener. These require explicit boundary
+hooks rather than animation attached only to slot selection.
+
+## Phase 1 — Design and contracts completed
+
+- [data-model.md](data-model.md): source/derivative registration, requested versus
+  displayed choice, common pose, suspension reasons and evidence transitions.
+- [contracts/prepared-assets.md](contracts/prepared-assets.md): source integrity,
+  measured coordinates, reproducible export and full-turn fidelity gates.
+- [contracts/turntable-study.md](contracts/turntable-study.md): controls, loading/
+  failure, continuous pose and integration ordering.
+- [quickstart.md](quickstart.md): prerequisites/commands and observable scenarios,
+  including explicit pending phone/owner outcomes.
+
+The external interface is the study UI and locally prepared assets; there are no
+HTTP service endpoints. Post-design constitution review is recorded above.
+
+## Sequential delivery plan for task generation
+
+The planning command's research/design phases above are complete. Delivery phases
+below are the separate multi-session sequence required by QR-004. Generate tasks
+in order; planning does not authorize implementation.
+
+| Delivery phase                | Prerequisites                                                                                     | Durable outputs                                                                                           | Exit evidence / stop rule                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 0 — Specify, plan, tasks      | Active feature and approved scope                                                                 | Existing spec/checklist, this design set, then phase-scoped tasks                                         | This command completes plan/design only. Task generation remains next.                                                               |
+| 1 — Calibrate and prepare     | Plan/tasks, explicit authorization, preparation tools; live baseline review before visual changes | Photo 1 first, then neutral rim; Photo 2/player copies; landmarks, recipe/masks and source-scale evidence | Untouched originals, repeatable full-detail exports and clean full-turn geometry/rim. Unresolved fidelity blocks dependent assembly. |
+| 2 — Static scene and live A/B | Phase 1 assets/calibration                                                                        | Fixed/moving layers, readiness/fallback, chooser, manual-angle lab and phone framing                      | Both candidates align across full turn; no glow/ghost rim or mat/spindle leaks; readable controls and useful lower-gutter exposure.  |
+| 3 — Scroll and continuity     | Phase 2 registered scene                                                                          | Anchored coupling, freeze/rebase, lifecycle/zoom/reduced-motion and current-pose image commits            | Input reversals/stops/bounds, held/final-return recovery, queued work and choice races pass targeted checks.                         |
+| 4 — Verify and review         | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, matching A/B evidence, live owner review and phone record  | V1–V8 outcomes attributed; seven owner qualities and source choice recorded. Missing owner/device results remain pending.            |
+| 5 — Feedback-led tuning       | Actual Phase 4 feedback                                                                           | Attributable source/crop/gain revisions and affected evidence                                             | Repeat affected checks; retain both sources until explicit retirement; record accepted tuning and remaining gates.                   |
+
+Track phase completion in the standard task breakdown, linking exact source,
+derivative/recipe/evidence paths and revisions, selected versus proposed decisions,
+actual checks and blockers. Preserve existing evidence and owner files. Update
+current-review links only when a new live revision exists. Pending source/phone
+review remains explicit. The owner's revised workflow requires no custom continuation
+document or additional per-session report.
+
+## Acceptance and verification mapping
+
+| Requirement group      | Design / validation                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| FR-001–006; SC-001     | Asset contract; V1 preparation and V2 static/full-turn comparison.                                            |
+| FR-007–009; SC-002     | Choice model/UI contract; V2 in-place A/B and V3 delayed/failure/race cases.                                  |
+| FR-010–011; SC-003     | Common pose; V4 input-driven reversal, momentum, stops and bounds for both photos/orientations.               |
+| FR-012–013; SC-004     | Pickup flush, held suspension and final-return/reset rebasing; V5 geometry recovery.                          |
+| FR-014–016; SC-004     | Suspension/stable fit; V6 reduced motion, focus/visibility/restoration, toolbar, orientation and native zoom. |
+| FR-017–018; SC-004–005 | Dark fallback/inherited contract; V3 shared failures and V5/V7 foreground journey.                            |
+| QR-001–003; SC-005–006 | V7 actual intended-phone touch/long-text/console record and V8 live owner judgment.                           |
+| QR-004; SC-007         | Sequential phase exits and task completion linked to recipes/evidence.                                        |
+
+## Complexity Tracking
+
+No constitution violations or exceptions. One local controller and offline recipe
+serve current ownership/reproducibility requirements. No general rendering framework
+or application/toolchain replacement is planned.
+
+## Planning validation — 2026-11-28
+
+- Completed research and design artifacts: this plan, research, data model, two
+  contracts and quickstart. No blocking technical clarification remains.
+- Pinned Node **24.22.3** selected. Scoped `vp fmt --check` passed on all six
+  artifacts after formatting; **32 local links/anchors** resolved and
+  `git diff --check` passed. Plan coverage includes all **18 FR**, **4 QR** and
+  **7 SC** identifiers. Initial and post-design constitution checks pass.
+- Reconciled the owner's concurrent workflow revision: source-plan observations
+  remain in research; standard plan/tasks and study evidence track delivery. The
+  removed custom continuation document was not recreated. Specification/checklist
+  edits and the three existing image inputs were preserved.
+- `.specify/extensions.yml` was absent at both pre-plan and mandatory post-plan
+  checks; no hooks were registered or dispatched. Git remains on `main`.
+- This was documentation-only planning. Image preparation, live baseline/browser
+  scenarios, application test/build gates and physical-phone/owner acceptance were
+  not performed. Constitution II and workflow §4 permit document validation here.
+  Pillow and a supplied Chromium executable remain execution prerequisites.
+
+**Next step:** `/speckit.tasks`, following the sequential delivery phases and V1–V8
+coverage. Task generation and explicit authorization precede asset/runtime work.

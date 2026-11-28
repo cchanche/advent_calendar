@@ -1,0 +1,276 @@
+# Quickstart: validate the photographic turntable study
+
+**Status:** validation guide, 2026-11-28. The macro feature is planned, not implemented.
+Run scenarios after their [delivery phase](plan.md#sequential-delivery-plan-for-task-generation)
+exists. Current local HTML still shows the inherited café baseline.
+
+Use the [UI contract](contracts/turntable-study.md), [asset contract](contracts/prepared-assets.md)
+and [data model](data-model.md) for detailed state/registration rules. This guide
+defines observable runs and evidence, not implementation code.
+
+## Prerequisites and setup
+
+1. Stay on `main`; read the plan, research, generated tasks when available,
+   constitution and current acceptance scope. Confirm implementation authorization
+   before asset/runtime work. Preserve originals and prior evidence.
+2. Use the existing npm lockfile and standalone global `vp`. In every new shell,
+   from the repository root:
+
+   ```bash
+   export NVM_DIR="$HOME/.nvm"
+   . "$NVM_DIR/nvm.sh"
+   nvm use "$(cat .nvmrc)" || exit 1
+   node --version
+   test "$(node --version)" = "v$(cat .nvmrc)" || exit 1
+   ```
+
+   Current pin: **24.22.3**. If dependencies need a clean install, use `vp pm ci`.
+   Retain the owner's Node manager and global defaults.
+
+3. For preparation, provision an isolated Python environment with the planned
+   `tools/record-pickup-study/requirements-preparation.txt` once created. Selected
+   Pillow pin: 13.0.0; record actual interpreter/library versions. Run the future
+   preparation script with its documented recipe/output arguments and validate
+   unchanged originals. Reproducible invocation belongs in the asset README.
+   Pillow is currently unavailable; no image-preparation pass is claimed.
+4. For supplementary browser checks, supply an existing Chromium binary through
+   `CHROME_BIN`. None was found on this shell's PATH. An unavailable browser blocks
+   browser results; it is not a passed gate. Do not start a hidden dev server.
+5. Required phone: iPhone SE 2nd generation A2275, selected iOS 27.2.1 and bundled
+   Safari 27.2 release line. Record actual installed OS/build and identifiable
+   Safari/WebKit version, not an inferred UA version.
+
+## Open the study and inspect the baseline
+
+Open `tools/record-pickup-study/index.html` directly, keeping sibling material-study
+files and relative assets in place. Alternatively open `/tools/record-pickup-study/`
+on the owner's existing visible server. If a server is needed, ask the owner to run
+`vp dev` in their terminal. Inspect the live baseline before visual implementation.
+The agent has no implicit access to the owner's browser tab/console.
+
+After implementation, repeat initial load and A/B behavior in direct-file and
+existing static-server modes. Both must load local resources without module/fetch
+origin failures. The study remains a separate review surface; `vp build` verifies
+the application but does not prove this standalone study is deployed in `dist/`.
+
+## Automated and supplementary commands
+
+After implementing a coherent runtime revision, run repository gates once:
+
+```bash
+vp fmt --check
+vp check
+vp test run
+vp build
+git diff --check
+```
+
+For classic scripts changed by this feature, also run:
+
+```bash
+node --check tools/record-pickup-study/turntable.js
+node --check tools/record-pickup-study/study.js
+```
+
+The first syntax command applies after that planned file exists. Production
+TypeScript configuration does not type-check study classic scripts.
+
+Use a fresh output directory for the pickup driver; its default points at historical
+proportions evidence and must not be overwritten. After exporting `CHROME_BIN` to
+an existing executable:
+
+```bash
+test -x "$CHROME_BIN" || exit 1
+STUDY_OUTPUT="$(mktemp -d /tmp/opencode/turntable-checks.XXXXXX)" \
+  node tools/record-pickup-study/verify-pickup.mjs
+```
+
+The driver must first be extended with new feature scenarios; its current version
+only covers inherited behavior. Retain pickup/reading/return regression and add
+input-driven scroll plus controllable readiness/frame cases. If shared material
+runtime changes are justified, use a fresh `STUDY_OUTPUT` for
+`tools/record-material-study/verify-panel-travel.mjs` too. Repeat passing checks only
+after a subsequent change, failure or unresolved concern.
+
+Expected: successful exits, no skipped failing checks, report naming the actual
+revision/candidates and current console outcomes. Store reviewed evidence under a
+fresh revision within `tools/record-pickup-study/evidence/s03-macro-vinyl/` and link
+it from the tasks. Historical check/test counts are not fresh results or targets.
+
+## Validation scenarios
+
+### V1 — Source integrity and full-detail preparation
+
+Trace: FR-004–006, SC-001; delivery phase 1.
+
+- Reproduce derivatives from the recipe into a fresh directory. Verify all originals
+  remain unchanged and outputs name their source/revision.
+- Inspect Photo 1 source-scale edge, spindle, grooves and label before/after. Confirm
+  exterior/stand removal, documented correction residuals, retained wear and no
+  stretched lettering/repeated repair. Compare crop tradeoffs explicitly if used.
+- Inspect rim colour **and luminance**, every repaired sector, dot spacing and
+  metallic detail. Confirm Photo 2 retains exterior alpha and its opaque white label.
+- Record dimensions, export/resampling, tool versions and evidence paths. Missing
+  tools, unmeasured geometry or unsatisfactory repair blocks this exit.
+
+Expected: reproducible original-detail assets ready for registered composition;
+source integrity alone does not prove fidelity.
+
+### V2 — Static composition, full turn and in-place choice
+
+Trace: FR-001–009, SC-001–002; delivery phase 2.
+
+At **375 × 667** and **667 × 375**, density **2×**, ordinary zoom:
+
+1. Start Photo 1, compare Photo 2 at matching introduction and lower-collection
+   positions. Check heading/date/action contrast, square sleeves and useful exposed
+   vinyl/rim cues without changing collection alignment.
+2. Switch in place. Confirm scroll, lifted sleeve, fixture/wrapping state, common
+   angle, rim and player stay unchanged; only ready record pixels change.
+3. Use **Inspect full turn** and labelled steps across a full revolution for each
+   photo at equal angles. Inspect repaired sectors at source scale too. Look for
+   wobble, stand/fringe remnants, ghost dots, coloured leaks, mat/logo holes, double
+   spindle and moving fixed hardware.
+4. Check both real labels and recorded alignment/crop/orientation differences. The
+   finite player blends into a dark base; no blur conceals defects.
+5. Exit inspection and pick up. Chooser/lab and their hit targets disappear;
+   inherited actions/outside return remain reachable.
+
+Expected: stable registered scene and fair comparison. Manual-angle steps establish
+geometry, not native-scroll feel. Capture matching photo/pose/view evidence.
+
+### V3 — Delayed, failed and overlapping requests
+
+Trace: FR-007–009/017, SC-002/004; delivery phases 2–3.
+
+Use controlled readiness in the driver to release successes/failures in a known
+order without arbitrary network sleeps. A missing local-image fixture can exercise
+failure; restore/reload a clean fixture afterward.
+
+- Initial Photo 1 delayed/fails: dark fallback, clear status, Photo 2/retry and all
+  foreground actions remain usable.
+- A displayed, B pending, then A selected: resolve B last; A remains displayed.
+- A pending, B requested, A resolves first: only B may commit. Old failure cannot
+  overwrite current status; retry creates a new owner.
+- Resolve while scrolled, held, reduced-motion and zoomed: current pose survives;
+  no request-time angle, resume, fixture reset or pickup occurs.
+- Fail each required shared layer, then all decoration: dark scene and complete
+  pickup/unwrap/read/return remain usable; raw coloured rim never leaks.
+- Retry recovered sources: a complete scene returns without page reposition.
+
+Expected: zero stale replacements or stranded actions. Reserved feedback clearly
+distinguishes showing from requested choice.
+
+### V4 — Native browsing, reversals and boundaries
+
+Trace: FR-003/010–011, SC-003; delivery phase 3.
+
+For both photos/orientations, use actual touch/scroll input. Scripted positioning
+can arrange fixtures but does not prove hand coupling.
+
+- Short forward/back movement within the same lifted sleeve updates both moving
+  layers; next eligible display update follows reversed document travel.
+- Returning to the same position within a segment restores common displacement.
+  Do not lock an artistic gain in the assertion.
+- Flick, follow native momentum and stop: no separate coast/snap/idle motion.
+  Touch without reversed travel does not reverse the record.
+- Top/bottom overscroll and rebound add no rotation beyond clamped travel. Real
+  elastic bounce remains a physical Safari check when desktop cannot reproduce it.
+- Repeat behind lower sleeves and bright/dark poses. Fixed chassis/arm/control
+  reference points stay still; cues remain visible at normal speed.
+
+Expected: direct shared displacement. Stills alone cannot pass reversal feel or
+dot/reflection aliasing judgment.
+
+### V5 — Freeze, inherited handling and current-slot recovery
+
+Trace: FR-012–013/018, SC-004; delivery phase 3.
+
+1. Browse lower, arrange a pending browse frame, then pick up. Latest eligible pose
+   applies before freeze; old queued work cannot move it.
+2. Wrapped hold → explicit unwrap → closed hold → open left → right/left labelled
+   travel and optional swipe. Scroll long text in both panels/held container.
+   Background remains fixed throughout.
+3. Return from both panels and during interrupted motion; repeat outside return to
+   settle. One jacket returns to its current slot without stale work or duplication.
+4. Use **Lab · scroll source out of view** and **Lab · lose next return geometry**.
+   After selected-divider recovery, frozen angle survives; subsequent browse follows
+   only new travel.
+5. Repeat already-unwrapped and all wrapping-mode/reset actions. Preserve browse
+   position, photo and angle. Reset while held first finishes inherited current-slot
+   return; no jump to collection start is introduced.
+
+Expected: accepted one-jacket/veil/reading behavior, complete text, retained per-panel
+offsets and zero held rotation/catch-up. Touch arbitration remains intact.
+
+### V6 — Preferences, lifecycle, restoration and viewport
+
+Trace: FR-014–016, SC-004; delivery phases 3–4.
+
+- Reduced motion at entry: complete static scene/choices. Enable mid-scroll/hold:
+  freeze displayed pose. Disable: future travel only.
+- Queue work then blur/hide/pagehide; restore focus/visibility/pageshow in varied
+  order while also held/reduced/zoomed. A single event cannot clear other reasons;
+  stale frames and elapsed time produce no turn.
+- Reload at restored lower position; navigate away/back for bfcache where available.
+  Entry settles without replay from zero.
+- Show/hide Safari controls: record actual viewports and confirm stable spindle fit.
+  Rotate browsing/holding/returning: registered refit preserves angle and rebases at
+  final position without catch-up.
+- Native pinch zoom/pan/return to ordinary zoom remains usable; coupling pauses,
+  actions/text remain reachable and resumed travel has no jump.
+- Change layout/range while suspended and finish an image request: final-position
+  and ownership guarantees still hold.
+
+Expected: one usable scene and continuous pose. Synthetic desktop lifecycle/zoom is
+supplementary; actual phone background/resume must be recorded separately.
+
+### V7 — Intended-phone usability and console record
+
+Trace: QR-001–002, SC-005; delivery phase 4.
+
+On **A2275 / iOS 27.2.1 / bundled Safari**, repeat critical V2–V6 journeys in both
+orientations, visible controls, long/unbroken text, ordinary/pinch zoom, reduced
+motion and real app background/resume. Verify ≥44 × 44 labelled control/return
+targets, no ordinary horizontal overflow, hidden passages or clipped essential
+actions. Inspect console through available owner tooling; unavailable console
+access is recorded, not assumed clean.
+
+Record actual OS/build, identifiable browser/engine version, layout/visual viewport,
+density, display/page zoom, visible controls, scenario and outcome. Desktop target
+dimensions at 2× are supplementary. Reduced-height proxies are not measured phone
+viewports. Unavailable physical checks remain pending.
+
+### V8 — Owner decision and phase completion
+
+Trace: QR-003–004, SC-006–007; delivery phases 4–5.
+
+Review both photos live at normal speed and matching positions. Attribute judgments
+on **recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel,
+lower-gutter visibility, rotating reflections, and pickup/return continuity**.
+Record affirmative acceptance, specific adjustments or pending review, plus final
+photo choice or pending choice. Retain Photo 2 until explicit retirement.
+
+Standard tasks link exact variants/recipes/evidence, actual automated/phone outcomes
+and pending gates. The plan defines phase dependencies; study evidence distinguishes
+proposed/accepted settings. Tune from observed feedback, then repeat affected checks.
+No custom per-session continuation report is required. These outcomes do not pass
+feature 002's demonstration/release gates or authorize production integration.
+
+## Planning-session validation
+
+For this documentation-only command, after the Node preamble:
+
+```bash
+vp fmt --check specs/003-macro-vinyl-background/plan.md \
+  specs/003-macro-vinyl-background/research.md \
+  specs/003-macro-vinyl-background/data-model.md \
+  specs/003-macro-vinyl-background/contracts \
+  specs/003-macro-vinyl-background/quickstart.md
+git diff --check
+```
+
+Also validate relative links/anchors, resolved template markers, requirement/phase
+coverage and constitution consistency. Application tests/build and V1–V8 execution
+are not evidence produced by planning. Record actual document-check results in the
+plan's validation section.

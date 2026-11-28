@@ -1,0 +1,130 @@
+# Contract: turntable comparison and browsing
+
+**Status:** Phase 1 UI/integration contract, 2026-11-28.
+Authority: [feature 003](../spec.md); inherited jacket behavior follows the
+[feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).
+This interface is local/static study UI, not playback, calendar state or a web API.
+
+## 1. Entry, controls and feedback
+
+Entry selects **Photo 1 — red label**. **Photo 2 — white label** remains available
+until explicit owner retirement. A browsing-only chooser stays reachable at the
+introduction and lower collection, with ≥44 × 44 labelled targets and a selected
+indicator plus text beyond colour. Reserve control/feedback space so loading/error
+does not shift the collection. Keep centred slot geometry and existing near-divider
+square covers. Verify controls do not cover dates, sleeves or essential actions in
+short landscape viewports; any gutter redistribution needs owner agreement.
+
+| State                         | Visible result                                                           | Allowed actions                                                |
+| ----------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| Initial loading               | Dark scene, “Loading Photo 1 — red label”; collection usable             | Choose either photo, browse, pick up                           |
+| Ready                         | Complete registered scene, explicit displayed choice                     | Choose either photo, browse, inspect full turn, pick up        |
+| Loading another choice        | Retain displayed photo; identify both showing and loading choice         | Either choice, browse/pickup                                   |
+| Candidate error               | Retain displayed photo/dark fallback; identify failed choice             | **Retry photo**, either choice, all foreground actions         |
+| Required shared-layer failure | Dark base, concise “Background unavailable”                              | **Retry background**, photo choices and all foreground actions |
+| Pickup through return         | Frozen background; chooser/lab hidden with no active hit targets         | All inherited jacket/reading/outside-return actions            |
+| Reduced motion or native zoom | Static complete scene/current fallback; chooser available while browsing | All choices and foreground actions; native zoom/pan            |
+
+No decorative request disables a sleeve, blocks disclosure or substitutes an album.
+No backend, remote listening request, audio or persistence results from this UI.
+Decoration is pointer-transparent, uses empty image alt text and is hidden from
+accessibility output; controls remain separate labelled elements.
+
+## 2. Fair comparison and request ownership
+
+A choice changes only the mounted record after successful readiness. Keep scroll
+position, common angle, rim/player pose, automatic lift, wrapping and collection
+state. Both photos share spindle/diameter, current gain and common initial tonal
+treatment. Document all necessary source-specific preparation/orientation differences.
+
+Each detached load/decode has a request generation. Only the latest requested
+choice can commit. A/B/A must invalidate B even when A is already displayed; an
+older success/error cannot replace text or image. Loading/failure retains the last
+complete image. Ready replacement is direct, at the current transform, without a
+long crossfade. A ready completion while held/reduced/zoomed may change material
+but cannot change angle, remove suspension or expose hidden controls.
+
+## 3. Shared rotation and normal browsing
+
+The record and dotted rim share exactly one common displacement about the calibrated
+spindle. Body, arm, controls, lamps and fixed occluders do not rotate with scroll.
+Real document travel, including native momentum, drives rotation; touching without
+reversed travel does not reverse it. Use fractional native position clamped to the
+actual document range. Same position restores displacement within one uninterrupted
+segment. Elastic overscroll beyond either boundary adds no turn or rebound.
+
+The next eligible scheduled display update uses the latest actual position. No
+easing, velocity filtering, deadband, autonomous spin/coast, spring or snap is added.
+Stop scheduling when there is no event/work. Artistic gain and source orientation
+are review settings, not hardcoded acceptance thresholds. Inspect visible cues
+behind lower sleeves as well as at the introduction.
+
+## 4. Foreground integration ordering
+
+The planned background controller exposes narrow operations for initialization,
+eligible browse update, pickup flush/freeze, suspend/rebase/resume, fit and choice.
+Names may follow surrounding code; the observable ordering below is contractual.
+The inherited controller remains the owner of jacket routes, wrapping and geometry.
+
+| Integration boundary                                              | Required ordering                                                                                                                                                                         |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `browse()` / `scheduleBrowse()`                                   | Update eligible background before unchanged-nearest early return. Recheck held/lifecycle eligibility when the queued frame runs.                                                          |
+| New `pickup(record)`                                              | Flush latest eligible clamped position before assigning active/mutating layout, then suspend; repeated pickup must not flush held travel.                                                 |
+| Wrapped/closed hold, unwrap/fold/panel/held scroll, gather/return | Keep held reason and frozen angle throughout; no delayed callback moves it.                                                                                                               |
+| `completeReturn()` / `locate()`                                   | Finish inherited current-slot placement and any relocation; settle viewport/layout, then rebase frozen angle at final scroll before eligible browsing.                                    |
+| `resetSamples()`                                                  | Preserve existing no-scroll-to-top behavior and current pose/choice. If held, complete return first; suspend reset transaction, preserve final browsing position and rebase after layout. |
+| `recover()`                                                       | Suspend decoration first; let existing route/material/viewport recovery finish; rebase last. A visibility notification is not permission to resume every reason.                          |
+
+The same jacket is reparented and returned, with a measured source gap and stable
+neighbors. Preserve the light veil, outside-tap discrimination, square covers,
+accepted unwrap/fold pacing, left-first reading, labelled panel travel, optional
+swipe and per-panel offsets. No shared material-runtime rewrite is expected; if
+required later, justify it and run affected material regressions.
+
+## 5. Lifecycle, reduced motion and viewport
+
+- Entry reduced motion is static. Enabling it freezes displayed angle; disabling it
+  rebases and follows only future travel. Choices remain usable.
+- Hidden/pagehide/blur suspends at the displayed pose and cancels stale writes.
+  Visibility/focus/pageshow removes only its own reason after current foreground
+  recovery. Add the missing focus path; never integrate hidden elapsed time.
+- Initial restored scroll and bfcache restoration appear settled. Rebase after
+  relevant load/pageshow/layout settlement without replaying an old scroll anchor.
+- Toolbar-only visual-area changes preserve material fit, angle and spindle position.
+  True orientation/stable-size changes refit all layers together, keep angle and
+  rebase after page/foreground recovery. Geometry-induced range changes are not
+  scroll displacement. Do not continually derive gain from dynamic viewport height.
+- Native pinch zoom and pan remain usable. Detect scale with rounding tolerance,
+  suspend during zoom, and rebase after ordinary scale/layout returns. No scroll
+  prevention, counter-zoom transform or viewport-meta zoom restriction is introduced.
+- Concurrent reasons compose: focus return while reduced/held/zoomed stays frozen.
+  Photo readiness and old frames cannot override suspension or recovered geometry.
+
+## 6. Static full-turn inspection
+
+An optional expandable **Inspect full turn** lab provides labelled coarse/fine
+angle steps, an angle readout and **Resume scroll coupling**. It is off at entry
+and hidden during handling. Entering pauses coupling; steps rotate record/rim
+together while player stays fixed. Photo changes retain inspection angle and page
+position. Exiting rebases at that pose; pickup exits inspection then freezes through
+handling. No slider/precision gesture is required and no idle spin is introduced.
+
+This lab permits complete repaired-sector/boundary review even if page length and
+gain do not span a full turn. Its explicit steps are review controls, not evidence
+of native-scroll reversal or a new product milestone.
+
+## 7. Validation obligations
+
+[Quickstart](../quickstart.md) maps runnable scenarios V1–V8 to requirements.
+Use both candidates and both target orientations, intro/lower positions, bright/dark
+poses, failure/race cases and actual current-slot return. Screenshots establish
+composition; normal-speed review establishes reversal/reflective feel. Record actual
+layout/visual viewports, density/zoom, installed phone/browser versions and console
+findings. Physical background/resume and Safari behavior remain phone checks.
+
+Owner feedback covers recognizable vinyl, fidelity, neutral/clean edges, reversal
+feel, lower-gutter visibility, rotating reflections and pickup/return continuity,
+plus final source choice or requested adjustments. Pending review is not acceptance.
+Feature 002's complete demonstration/release and production authorization remain
+separate. Standard task completion links recipes and study evidence with actual
+outcomes and pending checks; no custom per-session report is required.
