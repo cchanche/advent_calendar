@@ -1,6 +1,6 @@
 # CSS record material study — R3.C8
 
-**Standalone design artifact / S02 swipe implemented; owner review and physical Safari
+**Standalone design artifact / S02 swipe owner-approved 2026-11-28; physical Safari
 verification pending.** R3.C6's baseline and R3.C7's S01 motion/phone verification remain
 owner-accepted (2026-11-27). The owner cannot install
 Blender on this machine and suggested HTML/CSS. This is a geometry-first CSS
@@ -81,7 +81,8 @@ No delayed gesture callback is scheduled.
 Trace: S02 / FR-017; FR-007–009/014–015; US3.9; QR-001; SC-003/005;
 [interaction contract §§4, 7, 9](../../specs/002-physical-record-opening/contracts/record-interaction.md).
 [C8 decisions, actual verification and phone review sequence](evidence/r3-c8/README.md).
-**Owner approval and physical Safari verification of S02 remain pending.**
+**S02 design owner-approved 2026-11-28; physical Safari verification remains pending.**
+See [approval attribution](evidence/r3-c8/README.md#owner-approval--2026-11-28).
 
 ## R3.C7 — S01 animated inside-panel travel (accepted baseline)
 
@@ -180,8 +181,10 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
 
 - **Current checkpoint:** R3.C8, implementing authorized S02 over accepted R3.C6/R3.C7.
   Optional horizontal swipe selects the same panel command; taps, per-panel scrolling,
-  latest-intent reversal, close and immediate reading skips remain available. **New swipe
-  owner approval and physical Safari verification are pending.**
+  latest-intent reversal, close and immediate reading skips remain available. **S02 design
+  owner-approved 2026-11-28; physical Safari verification remains pending.** The owner
+  confirmed the result looks good and selected S03 for the next session. No new phone
+  check or device measurements were supplied; see [approval attribution](evidence/r3-c8/README.md#owner-approval--2026-11-28).
 - **S01 approval source:** direct owner confirmation following the R3.C7 handoff/review
   sequence. The agent did not observe the phone; exact installed versions, measured viewports/
   zoom and detailed scenario outcomes were not supplied. See the [approval record](evidence/r3-c7/README.md#owner-approval--2026-11-27).
@@ -194,7 +197,7 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   former independent paper roll stays removed. No material/pacing iteration is pending.
 - **Study follow-ups:** [S02 optional swipe and S03 separate
   pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md).
-  S01 is accepted; S02 is implemented awaiting review; S03 remains later-session work.
+  S01/S02 designs are accepted; S02 phone verification remains pending. S03 is next-session work.
   The lab still does not exercise product
   listening, permission or progress behavior.
 - **Evidence:** [R3.C8](evidence/r3-c8/README.md) records this iteration's supplementary
@@ -214,12 +217,12 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   at 2× plus actual visible-controls viewports. Formal performance gates are retired.
   Production integration needs explicit authorization.
 
-**Next review:** follow [the exact C8 sequence](evidence/r3-c8/README.md#owner-review-sequence)
-on the intended phone. Are sideways release and the 48px/2:1 thresholds comfortable? Does
-ordinary scrolling/selection/pinch/edge navigation stay native? Is the settle-first contact
-during travel predictable? Record installed versions, actual viewports/zoom, console and
-background/resume outcomes when available. C7 approval does not approve S02. S03 remains
-separately authorized later-session work.
+**Next session:** implement [S03's separate pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md#s03--separate-pickup-and-return-study),
+using the accepted R3.C6–C8 baseline. Review measured slot-to-held continuity, wrapped and
+unwrapped returns, open-leaf gathering and interruptions. Keep S02's pending physical
+verification separate; use [the C8 phone sequence](evidence/r3-c8/README.md#owner-review-sequence)
+when recording actual versions/viewports, console and background/resume outcomes. S02's
+accepted design does not need another review before beginning S03.
 
 The [native archive](../../design/archive/README.md) and
 [historical Penpot record](../../specs/002-physical-record-opening/design/penpot.md)

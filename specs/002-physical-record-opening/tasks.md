@@ -38,10 +38,11 @@ These are design-study tasks, separately schedulable from the implementation pha
 Full scope and review cases: [study-follow-ups.md](design/study-follow-ups.md).
 
 - [x] S01 Implement animated labelled left/right panel travel in the existing material study, preserving the accepted R3.C6 baseline, connected jacket, scroll positions, interruption and immediate usable reading (FR-007–009/014–015). R3.C7 implementation, supplementary checks and 2026-11-27 owner approval of new motion and physical iPhone Safari verification: [evidence](../../tools/record-material-study/evidence/r3-c7/README.md). Approval is owner-confirmed; detailed device measurements were not supplied.
-- [ ] S02 Add optional leftward/rightward swipe through the same panel commands after S01; preserve native vertical/ambiguous scrolling, controls, text selection, browser-edge navigation and reduced motion (FR-017). Implemented in R3.C8 with supplementary checks; owner approval and physical Safari verification of the new swipe behavior remain pending: [evidence](../../tools/record-material-study/evidence/r3-c8/README.md).
+- [ ] S02 Add optional leftward/rightward swipe through the same panel commands after S01; preserve native vertical/ambiguous scrolling, controls, text selection, browser-edge navigation and reduced motion (FR-017). Implemented in R3.C8 with supplementary checks; design owner-approved 2026-11-28. Physical Safari verification remains pending, keeping this checkbox open: [evidence](../../tools/record-material-study/evidence/r3-c8/README.md).
 - [ ] S03 Create a separate synthetic pickup/return study with scrolled fixed slots, one visible object, wrapped/unwrapped holds, open-leaf gathering, current-slot return and interrupted/lost-geometry fallbacks (FR-004/009/014–015).
 
-The owner authorized S01 and subsequently S02 on 2026-11-27; S03 awaits a later session.
+The owner authorized S01 and subsequently S02 on 2026-11-27; on 2026-11-28 the owner accepted
+S02's design and selected S03 for the next session.
 No study checkbox completes a production implementation task or authorizes production integration.
 
 **Production allocation of FR-017:** T012 and T037 cover tap/swipe equivalence,

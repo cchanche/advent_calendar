@@ -1,10 +1,23 @@
 # R3.C8 — S02 optional horizontal panel swipe
 
 **2026-11-27 · standalone study iteration from `3d46f75` on `main`.** S02 was explicitly
-authorized. **New swipe owner approval and physical Safari verification remain pending.**
+authorized. **S02 design owner-approved 2026-11-28; physical Safari verification pending.**
 R3.C6's material/unwrap/fold/handling and R3.C7's S01 panel travel stay accepted. C7 phone
 approval remains [attributed to owner confirmation](../r3-c7/README.md#owner-approval--2026-11-27);
 exact device measurements were not supplied. That approval does not extend to S02.
+
+## Owner approval — 2026-11-28
+
+The owner confirmed that everything looks good for S02 and requested a new-session handoff
+to proceed with S03. This accepts R3.C8's swipe design at implementation commit `4706ad6`;
+carry it forward as the study baseline without reopening its design review as a prerequisite.
+Source: direct owner confirmation, not approval inferred from automated checks.
+
+The owner did not explicitly confirm a physical Safari check for S02 or supply device
+versions/viewports and scenario outcomes. Its phone verification remains pending. S03 is
+the selected next study; neither this approval nor S03 completes T020/T021 or authorizes
+production integration. This approval update changes documentation/display copy only;
+the browser and repository results below remain the implementation-session evidence.
 
 ## Decisions and requirement trace
 
@@ -121,16 +134,15 @@ On **iPhone SE (2nd generation, A2275), iOS 27.2.1 / bundled Safari**:
 6. Repeat in landscape and portrait with visible Safari controls, then with **Reduce Motion**:
    both swipes and labelled actions should select immediately without spatial travel.
 
-**Questions pending:** Are 48px/2:1 recognition and release-to-switch comfortable without
-accidental switches during reading? Does conservative rejection of slanted swipes feel
-reasonable? Is settle-first during travel predictable? Do selection, pinch and both Safari
-edge routes retain native behavior?
+**Design review closed by owner confirmation on 2026-11-28.** The submitted questions
+concerned threshold comfort, conservative slanted-swipe rejection and settle-first handling.
+Physical confirmation of scrolling, selection, pinch and Safari edge behavior remains pending.
 
 **Device record pending:** installed iOS/build, identifiable Safari/WebKit version, actual
 layout/visual viewports in both orientations with controls visible, density/page/display zoom,
-scenario outcomes and console warnings, actual background/resume, owner approval of C8.
+scenario outcomes and console warnings, and actual background/resume.
 No device values/outcomes are inferred from the target or C7 confirmation.
 
-S02 approval/phone gate remains open. S03 is later-session work. Production integration,
+S02's phone gate remains open; design approval is recorded above. S03 is the next session's work. Production integration,
 T020/T021 and production tasks remain incomplete. Formal benchmarks/timing gates are retired;
 historical reports and approvals remain preserved.

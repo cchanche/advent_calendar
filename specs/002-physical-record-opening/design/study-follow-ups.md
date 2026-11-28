@@ -1,8 +1,8 @@
-# Accepted R3.C6/R3.C7 baseline and future studies
+# Accepted R3.C6–R3.C8 baseline and future studies
 
 **Owner decisions: 2026-11-27. Status: S01 implemented in study R3.C7; new motion and
-physical iPhone Safari verification owner-approved. S02 implemented in R3.C8, with owner
-review and physical Safari verification pending. S03 remains later-session work.**
+physical iPhone Safari verification owner-approved. S02 implemented in R3.C8 and design
+owner-approved 2026-11-28; physical Safari verification pending. S03 is the selected next study.**
 Authority: [specification](../spec.md#session-2026-11-27), [current acceptance scope](../../acceptance-scope.md).
 Review surface: [record-material study](../../../tools/record-material-study/README.md#current-handoff).
 
@@ -27,7 +27,9 @@ design-reference values, not new timing thresholds or a requirement to copy lab 
 R3.C7 adds owner-approved S01 panel travel and physical iPhone Safari study verification.
 This is direct owner confirmation; exact device measurements were not supplied and the agent
 did not operate the phone. See the [approval record](../../../tools/record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27).
-Preserve that panel-motion baseline when adding S02. T020/T021 remain incomplete: pickup/return,
+R3.C8's S02 design was subsequently owner-approved on 2026-11-28; its physical Safari check
+was not explicitly confirmed. See [C8 approval](../../../tools/record-material-study/evidence/r3-c8/README.md#owner-approval--2026-11-28).
+Preserve that accepted baseline when implementing S03. T020/T021 remain incomplete: pickup/return,
 the integrated real scene and full type coverage remain to be reviewed.
 
 ## S01 — Animated inside-panel travel
@@ -58,8 +60,8 @@ orientations. Record owner feedback and actual checks separately. No benchmark c
 
 ## S02 — Optional horizontal swipe between inside panels
 
-**Implemented in authorized R3.C8 study iteration; owner approval and new physical Safari
-verification pending.** [Decisions, thresholds and actual checks](../../../tools/record-material-study/evidence/r3-c8/README.md).
+**Implemented in R3.C8; design owner-approved 2026-11-28. Physical Safari verification
+pending.** [Decisions, thresholds, approval and actual checks](../../../tools/record-material-study/evidence/r3-c8/README.md).
 Trace: FR-017, FR-007–009/014–015;
 US3.9; QR-001; SC-003/005. Required to implement, optional for the visitor to use.
 
@@ -82,7 +84,7 @@ tradeoff on the intended Safari device before release; emulation is supplementar
 
 ## S03 — Separate pickup and return study
 
-**New standalone study for a later session**, suggested location
+**Selected for the next session by the owner on 2026-11-28**, suggested location
 `tools/record-pickup-study/`. Create it only when that session is authorized. Trace:
 FR-001–006/009/014–015; US1.1–3/6, US3.5–6; QR-005; SC-001/006.
 

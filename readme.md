@@ -87,8 +87,8 @@ integration or completion of the specified live owner-review and device gates.
 
 The owner accepted the existing material/reading/unwrap/fold/handling on 2026-11-27;
 keep paper exit and opening pacing. [Future study briefs](specs/002-physical-record-opening/design/study-follow-ups.md)
-record accepted S01 panel travel, implemented S02 optional swipe awaiting owner/phone review,
-and later S03 separate pickup/return.
+record accepted S01 panel travel, S02 optional swipe design owner-approved on 2026-11-28
+(physical Safari verification pending), and S03 separate pickup/return selected for the next session.
 R3.C7's new motion and physical iPhone Safari study verification are owner-approved on
 2026-11-27; [approval attribution](tools/record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27)
 distinguishes owner confirmation from agent-run checks and unsupplied device measurements.
