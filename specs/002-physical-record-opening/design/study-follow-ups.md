@@ -1,7 +1,8 @@
 # Accepted R3.C6/R3.C7 baseline and future studies
 
 **Owner decisions: 2026-11-27. Status: S01 implemented in study R3.C7; new motion and
-physical iPhone Safari verification owner-approved. S02/S03 remain later-session work.**
+physical iPhone Safari verification owner-approved. S02 implemented in R3.C8, with owner
+review and physical Safari verification pending. S03 remains later-session work.**
 Authority: [specification](../spec.md#session-2026-11-27), [current acceptance scope](../../acceptance-scope.md).
 Review surface: [record-material study](../../../tools/record-material-study/README.md#current-handoff).
 
@@ -57,7 +58,9 @@ orientations. Record owner feedback and actual checks separately. No benchmark c
 
 ## S02 — Optional horizontal swipe between inside panels
 
-**Future interaction addition, preferably after S01.** Trace: FR-017, FR-007–009/014–015;
+**Implemented in authorized R3.C8 study iteration; owner approval and new physical Safari
+verification pending.** [Decisions, thresholds and actual checks](../../../tools/record-material-study/evidence/r3-c8/README.md).
+Trace: FR-017, FR-007–009/014–015;
 US3.9; QR-001; SC-003/005. Required to implement, optional for the visitor to use.
 
 - Swipe left within the reading region to go from left inside to right inside; swipe

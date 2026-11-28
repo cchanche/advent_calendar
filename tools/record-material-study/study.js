@@ -15,8 +15,15 @@
   let animations = [];
   let run = 0;
   let completionTimer;
+  let swipe;
+  let settlingTouch = false;
+
+  function cancelSwipe() {
+    swipe = undefined;
+  }
 
   function cancelMotion() {
+    cancelSwipe();
     run += 1;
     window.clearTimeout(completionTimer);
     delete study.dataset.unwrapping;
@@ -306,18 +313,154 @@
     }
   });
   poses.forEach((pose) => pose.addEventListener("change", cancelMotion));
-  // Touch/scroll can take over immediately without waiting or claiming a gesture.
-  // In particular this is not swipe recognition; native vertical scroll stays native.
+  // S01's immediate reading shortcut wins over S02 for the whole settling contact.
   function settleTravel() {
     if (study.dataset.travelling !== undefined) {
       selectPose(poses.find((pose) => pose.checked).id);
     }
   }
-  scene.addEventListener("pointerdown", settleTravel, { passive: true });
-  scene.addEventListener("wheel", settleTravel, { passive: true });
+  scene.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.pointerType === "touch") {
+        settlingTouch = study.dataset.travelling !== undefined;
+      }
+      settleTravel();
+    },
+    { passive: true },
+  );
+  scene.addEventListener(
+    "wheel",
+    () => {
+      cancelSwipe();
+      settleTravel();
+    },
+    { passive: true },
+  );
   scene.addEventListener("pointercancel", settleTravel, { passive: true });
+
+  // Observe native Touch Events, never capture/prevent them or restrict touch-action.
+  // With touch-action:auto a browser may cancel its Pointer Events stream to pan;
+  // Touch Events continue. Actual touchcancel, scrolling, selection and pinch win.
+  // The candidate contains input evidence only, never a second panel/motion state.
+  const swipeSlop = 12;
+  const swipeDistance = 48;
+  const swipeRatio = 2;
+  const browserEdge = 28;
+  const controls =
+    'a, button, input, select, textarea, label, summary, [role="button"], [role="link"], [draggable="true"]';
+  const hasSelection = () => window.getSelection()?.isCollapsed === false;
+  const zoomed = () => Math.abs((window.visualViewport?.scale ?? 1) - 1) > 0.01;
+
+  function startSwipe(event) {
+    cancelSwipe();
+    // Also cover a Touch Events-only browser's reading shortcut.
+    if (scene.contains(event.target) && study.dataset.travelling !== undefined) {
+      settlingTouch = true;
+      settleTravel();
+    }
+    if (
+      event.touches.length !== 1 ||
+      settlingTouch ||
+      event.defaultPrevented ||
+      hasSelection() ||
+      zoomed()
+    )
+      return;
+    const source = poses.find((pose) => pose.checked).id;
+    if (!["open", "right"].includes(source) || study.dataset.folding !== undefined) return;
+    const target = event.target;
+    if (!(target instanceof Element) || target.closest(controls) || target.isContentEditable)
+      return;
+    const panel = target.closest(".inside-copy");
+    if (panel !== study.querySelector(source === "open" ? ".left-copy" : ".right-copy")) return;
+    const touch = event.touches[0];
+    const width = window.visualViewport?.width ?? window.innerWidth;
+    if (touch.clientX <= browserEdge || touch.clientX >= width - browserEdge) return;
+    swipe = {
+      id: touch.identifier,
+      source,
+      panel,
+      x: touch.clientX,
+      y: touch.clientY,
+      top: panel.scrollTop,
+      pageX: window.scrollX,
+      pageY: window.scrollY,
+      farthest: 0,
+    };
+  }
+
+  function swipeDistanceAt(touch) {
+    if (!swipe) return 0;
+    const dx = touch.clientX - swipe.x;
+    const dy = Math.abs(touch.clientY - swipe.y);
+    const distance = dx * (swipe.source === "open" ? -1 : 1);
+    const moved = Math.max(Math.abs(dx), dy) >= swipeSlop;
+    if (
+      hasSelection() ||
+      zoomed() ||
+      swipe.panel.scrollTop !== swipe.top ||
+      window.scrollX !== swipe.pageX ||
+      window.scrollY !== swipe.pageY ||
+      (moved && (distance <= 0 || Math.abs(dx) < dy * swipeRatio)) ||
+      swipe.farthest - distance > swipeSlop
+    ) {
+      cancelSwipe();
+      return 0;
+    }
+    swipe.farthest = Math.max(swipe.farthest, distance);
+    return distance;
+  }
+
+  document.addEventListener("touchstart", startSwipe, { passive: true });
+  document.addEventListener(
+    "touchmove",
+    (event) => {
+      if (!swipe) return;
+      const touch = [...event.touches].find((item) => item.identifier === swipe.id);
+      if (event.touches.length !== 1 || !touch || event.defaultPrevented) cancelSwipe();
+      else swipeDistanceAt(touch);
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchend",
+    (event) => {
+      settlingTouch = false;
+      if (!swipe) return;
+      const touch = [...event.changedTouches].find((item) => item.identifier === swipe.id);
+      const destination = swipe.source === "open" ? "right" : "open";
+      const commit =
+        event.touches.length === 0 &&
+        !event.defaultPrevented &&
+        touch &&
+        swipeDistanceAt(touch) >= swipeDistance;
+      cancelSwipe();
+      if (commit) viewPanel(destination);
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchcancel",
+    () => {
+      settlingTouch = false;
+      cancelSwipe();
+      settleTravel();
+    },
+    { passive: true },
+  );
+  document.addEventListener("selectionchange", () => {
+    if (hasSelection()) cancelSwipe();
+  });
+  document.addEventListener("selectstart", cancelSwipe);
+  document.addEventListener("contextmenu", cancelSwipe);
+  document.addEventListener("dragstart", cancelSwipe);
+  document.addEventListener("scroll", cancelSwipe, { capture: true, passive: true });
+  window.visualViewport?.addEventListener("scroll", cancelSwipe, { passive: true });
+
   // Geometry/lifecycle changes settle at the latest requested destination.
   function settleMotion() {
+    cancelSwipe();
     if (
       study.dataset.unwrapping !== undefined ||
       study.dataset.folding !== undefined ||
@@ -336,6 +479,8 @@
   }
   motion.addEventListener("change", settleMotion);
   window.addEventListener("resize", settleMotion);
+  window.addEventListener("orientationchange", settleMotion);
+  window.addEventListener("blur", settleMotion);
   window.visualViewport?.addEventListener("resize", settleMotion);
   window.addEventListener("pagehide", settleMotion);
   window.addEventListener("pageshow", settleMotion);

@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 if (!process.env.CHROME_BIN) throw new Error("Set CHROME_BIN to an existing Chromium executable.");
 const directory = fileURLToPath(new URL(".", import.meta.url));
-const output = join(directory, "evidence/r3-c7");
+const output = join(directory, "evidence/r3-c8");
 await mkdir(output, { recursive: true });
 const profile = await mkdtemp("/tmp/opencode/record-panel-chrome-");
 const browser = spawn(
@@ -58,7 +58,7 @@ function send(method, params = {}, sessionId) {
 }
 
 const report = {
-  revision: "R3.C7",
+  revision: "R3.C8",
   environment: "Supplementary headless Chromium; local synthetic HTML",
   checks: [],
   viewports: [],
@@ -141,6 +141,35 @@ try {
   const settled = () =>
     waitFor(
       `study.dataset.unwrapping === undefined && study.dataset.folding === undefined && study.dataset.travelling === undefined`,
+    );
+  const readingPoint = async () => {
+    await evaluate(`(pose()==='right'?right:left).scrollIntoView({block:'center'})`);
+    await painted();
+    return evaluate(`(() => {
+      const r=(pose()==='right'?right:left).getBoundingClientRect();
+      return {x:Math.max(90,Math.min(innerWidth-90,r.x+r.width/2)),y:Math.max(40,Math.min(innerHeight-40,r.y+r.height/2))};
+    })()`);
+  };
+  const touchPath = async (deltas, { cancel = false, point } = {}) => {
+    point ??= await readingPoint();
+    await command("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+    for (const [dx, dy] of deltas) {
+      await command("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: point.x + dx, y: point.y + dy }],
+      });
+      await painted();
+    }
+    await command("Input.dispatchTouchEvent", {
+      type: cancel ? "touchCancel" : "touchEnd",
+      touchPoints: [],
+    });
+    await painted();
+  };
+  const swipeTo = (direction, options) =>
+    touchPath(
+      Array.from({ length: 6 }, (_, i) => [direction * (i + 1) * 12, 0]),
+      options,
     );
   const pauseTravel = (fraction = 0.45) =>
     evaluate(`(() => {
@@ -227,6 +256,18 @@ try {
       `${label}: both offsets retained`,
       `left.scrollTop===savedLeft && right.scrollTop===savedRight && pose()==='open' && connected()`,
     );
+    await swipeTo(-1);
+    await settled();
+    await check(
+      `${label}: native-input swipe left uses right destination and retained offsets`,
+      `pose()==='right' && connected() && clean() && left.scrollTop===savedLeft && right.scrollTop===savedRight`,
+    );
+    await swipeTo(1);
+    await settled();
+    await check(
+      `${label}: native-input swipe right returns left with retained offsets`,
+      `pose()==='open' && connected() && clean() && left.scrollTop===savedLeft && right.scrollTop===savedRight`,
+    );
     await tap('.panel-controls [for="right"]');
     await tap("[data-read]");
     await check(
@@ -255,6 +296,375 @@ try {
       `pose()==='open' && left.scrollTop===0 && right.scrollTop===0`,
     );
   }
+
+  // S02: browser-dispatched touch input exercises default scrolling/cancellation.
+  await viewport(375, 667);
+  await painted();
+  await click('.panel-controls [for="open"]');
+  await settled();
+  /** @type {Array<[string, number[][], {cancel?: boolean}]>} */
+  const nonSwitchingGestures = [
+    [
+      "short",
+      [
+        [-8, 0],
+        [-20, 1],
+        [-35, 1],
+      ],
+      {},
+    ],
+    [
+      "diagonal",
+      [
+        [-12, -10],
+        [-28, -24],
+        [-60, -52],
+      ],
+      {},
+    ],
+    [
+      "vertical then horizontal",
+      [
+        [0, -16],
+        [-30, -20],
+        [-70, -20],
+      ],
+      {},
+    ],
+    [
+      "outward at left boundary",
+      [
+        [20, 0],
+        [50, 0],
+        [75, 0],
+      ],
+      {},
+    ],
+    [
+      "direction reversal",
+      [
+        [-20, 0],
+        [-70, 0],
+        [-40, 0],
+      ],
+      {},
+    ],
+    [
+      "cancelled",
+      [
+        [-20, 0],
+        [-60, 0],
+      ],
+      { cancel: true },
+    ],
+  ];
+  for (const [name, deltas, options] of nonSwitchingGestures) {
+    await evaluate(`window.beforeGestureTop=left.scrollTop`);
+    await touchPath(deltas, options);
+    await settled();
+    await check(`${name}: no panel switch`, `pose()==='open' && clean()`);
+    if (name === "diagonal") {
+      await check(
+        "Diagonal input still scrolls the native reading container",
+        `left.scrollTop>beforeGestureTop`,
+      );
+    }
+  }
+  await touchPath(Array.from({ length: 70 }, (_, i) => [-(i + 1), 0]));
+  await settled();
+  await check("Slow deliberate swipe has no minimum flick speed", `pose()==='right' && clean()`);
+  await swipeTo(-1);
+  await check("Outward at right boundary does not wrap", `pose()==='right' && clean()`);
+  await swipeTo(1);
+  await settled();
+
+  const pinchPoint = await readingPoint();
+  await command("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [
+      { x: pinchPoint.x - 30, y: pinchPoint.y, id: 1 },
+      { x: pinchPoint.x + 30, y: pinchPoint.y, id: 2 },
+    ],
+  });
+  for (let spread = 40; spread <= 100; spread += 10) {
+    await command("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [
+        { x: pinchPoint.x - spread, y: pinchPoint.y, id: 1 },
+        { x: pinchPoint.x + spread, y: pinchPoint.y, id: 2 },
+      ],
+    });
+    await painted();
+  }
+  await command("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await painted();
+  await check(
+    "Browser-dispatched pinch remains native and never switches",
+    `pose()==='open' && clean() && visualViewport.scale>1`,
+  );
+  await command("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+  await painted();
+
+  // Explicit DOM TouchEvents test race/threshold contracts, not native Safari input.
+  await evaluate(`
+    window.inputUnclaimed=true;
+    window.beginSwipe=(options={}) => {
+      const target=options.target ?? (pose()==='right'?right:left);
+      const r=target.getBoundingClientRect();
+      window.contact={target,x:options.x??r.x+r.width/2,y:r.y+r.height/2};
+      target.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch',pointerId:1}));
+      emitTouch('touchstart',0,0);
+    };
+    window.emitTouch=(type,dx,dy,extra=false) => {
+      const {target,x,y}=contact;
+      const touch=new Touch({identifier:1,target,clientX:x+dx,clientY:y+dy});
+      const touches=type==='touchend'||type==='touchcancel'?[]:[touch];
+      if(extra) touches.push(new Touch({identifier:2,target:document.body,clientX:x+40,clientY:y}));
+      const event=new TouchEvent(type,{bubbles:true,cancelable:true,touches,targetTouches:touches,changedTouches:[touch]});
+      target.dispatchEvent(event);
+      inputUnclaimed &&= !event.defaultPrevented;
+    };
+    window.finishSwipe=(dx=-72,dy=0) => { emitTouch('touchmove',dx,dy); emitTouch('touchend',dx,dy); };
+  `);
+  await readingPoint();
+  await evaluate(`beginSwipe(); emitTouch('touchmove',-47,0); emitTouch('touchend',-47,0)`);
+  await check("Below 48px never commits", `pose()==='open' && clean()`);
+  await evaluate(`beginSwipe(); finishSwipe(-48,20)`);
+  await check(
+    "48px with modest drift commits same S01 animation",
+    `pose()==='right' && study.dataset.travelling==='right' && position.getAnimations()[0].effect.getTiming().duration===520 && connected()`,
+  );
+  await settled();
+  await evaluate(`beginSwipe(); finishSwipe(48,25)`);
+  await check("Less than 2:1 horizontal intent stays native", `pose()==='right' && clean()`);
+  await evaluate(`beginSwipe(); finishSwipe(48,20)`);
+  await settled();
+  await check("Rightward threshold returns left", `pose()==='open' && clean()`);
+
+  // Touching travel is exclusively S01 settle; only a new contact can reverse it.
+  await click('.panel-controls [for="right"]');
+  await pauseTravel();
+  await evaluate(`window.staleSwipeFinish=position.getAnimations()[0].onfinish; beginSwipe();`);
+  await check(
+    "Pointerdown settles latest committed panel immediately",
+    `pose()==='right' && clean()`,
+  );
+  await evaluate(`finishSwipe(72); staleSwipeFinish()`);
+  await check(
+    "Settling contact cannot also switch or replay completion",
+    `pose()==='right' && clean()`,
+  );
+  await evaluate(`beginSwipe(); finishSwipe(72)`);
+  await check(
+    "Fresh contact can reverse through panel command",
+    `pose()==='open' && study.dataset.travelling==='open'`,
+  );
+  await click('.panel-controls [for="right"]');
+  await settled();
+  await check("Tap supersedes swipe travel", `pose()==='right' && clean()`);
+  await evaluate(`beginSwipe(); finishSwipe(72)`);
+  await click("[data-close]");
+  await settled();
+  await check("Close supersedes swipe travel", `pose()==='closed' && clean()`);
+  await click("[data-open]");
+  await click("[data-read]");
+
+  for (const [name, interrupt, destination] of [
+    [
+      "repeat selected panel",
+      `document.querySelector('.panel-controls [for="open"]').click()`,
+      "open",
+    ],
+    [
+      "close then reopen",
+      `document.querySelector('[data-close]').click(); document.querySelector('[data-open]').click()`,
+      "open",
+    ],
+    [
+      "reset then read again",
+      `document.querySelector('[data-reset]').click(); document.querySelector('.panel-controls [for="open"]').click()`,
+      "open",
+    ],
+    ["tap", `document.querySelector('.panel-controls [for="right"]').click()`, "right"],
+    ["close", `document.querySelector('[data-close]').click()`, "closed"],
+    ["reset", `document.querySelector('[data-reset]').click()`, "wrapped"],
+    ["still pose", `document.querySelector('label[for="closed"]').click()`, "closed"],
+    ["overview", `document.querySelector('label[for="spread"]').click()`, "spread"],
+    ["orientation", `dispatchEvent(new Event('orientationchange'))`, "open"],
+    ["resize", `dispatchEvent(new Event('resize'))`, "open"],
+    ["visual viewport", `visualViewport.dispatchEvent(new Event('resize'))`, "open"],
+    ["pagehide", `dispatchEvent(new Event('pagehide'))`, "open"],
+    ["pageshow", `dispatchEvent(new Event('pageshow'))`, "open"],
+    ["visibility", `document.dispatchEvent(new Event('visibilitychange'))`, "open"],
+    ["blur", `dispatchEvent(new Event('blur'))`, "open"],
+    ["touch cancellation", `emitTouch('touchcancel',-60,0)`, "open"],
+    ["scroll", `left.scrollTop+=20; left.dispatchEvent(new Event('scroll'))`, "open"],
+    ["wheel", `left.dispatchEvent(new WheelEvent('wheel',{bubbles:true}))`, "open"],
+    ["selection start", `left.dispatchEvent(new Event('selectstart',{bubbles:true}))`, "open"],
+    ["context menu", `left.dispatchEvent(new Event('contextmenu',{bubbles:true}))`, "open"],
+    ["second finger", `emitTouch('touchstart',-60,0,true)`, "open"],
+  ]) {
+    await click('.panel-controls [for="open"]');
+    await click('.panel-controls [for="open"]');
+    await readingPoint();
+    await evaluate(`beginSwipe(); emitTouch('touchmove',-60,0); ${interrupt}; finishSwipe();`);
+    await settled();
+    await check(
+      `${name}: abandons candidate before delayed release`,
+      `pose()===${JSON.stringify(destination)} && clean()`,
+    );
+  }
+  await evaluate(`
+    var selectionRange=document.createRange(); selectionRange.selectNodeContents(left.querySelector('h2'));
+    getSelection().removeAllRanges(); getSelection().addRange(selectionRange); beginSwipe(); finishSwipe();
+  `);
+  await check(
+    "Existing text selection stays selected without switching",
+    `pose()==='open' && !getSelection().isCollapsed`,
+  );
+  await evaluate(`getSelection().removeAllRanges(); beginSwipe();
+    var selectionRange=document.createRange(); selectionRange.selectNodeContents(left.querySelector('h2')); getSelection().addRange(selectionRange);
+    finishSwipe();`);
+  await check(
+    "Selection made during candidate wins",
+    `pose()==='open' && !getSelection().isCollapsed`,
+  );
+  await evaluate(`getSelection().removeAllRanges()`);
+  await evaluate(`beginSwipe();
+    var selectionRange=document.createRange(); selectionRange.selectNodeContents(left.querySelector('h2')); getSelection().addRange(selectionRange);`);
+  await painted();
+  await evaluate(`getSelection().removeAllRanges(); finishSwipe()`);
+  await check(
+    "Selection cleared before release still invalidates old candidate",
+    `pose()==='open' && clean()`,
+  );
+  for (const x of [20, 355]) {
+    await evaluate(`beginSwipe({x:${x}}); finishSwipe()`);
+    await check(`Viewport edge ${x}: no panel intent`, `pose()==='open' && clean()`);
+  }
+  // Temporary synthetic controls exercise nested targets without changing study content.
+  for (const tag of ["a", "button", "input", "select", "textarea", "label", "summary", "div"]) {
+    await evaluate(`
+      window.probe=document.createElement(${JSON.stringify(tag)});
+      probe.textContent='Synthetic control';
+      if(probe.tagName==='A') probe.href='#synthetic';
+      if(probe.tagName==='DIV') probe.contentEditable='true';
+      left.append(probe); beginSwipe({target:probe}); finishSwipe();
+    `);
+    await check(`${tag}: reading control is not a swipe surface`, `pose()==='open' && clean()`);
+    await evaluate(`probe.remove()`);
+  }
+  await evaluate(
+    `beginSwipe({target:document.querySelector('.panel-controls label')}); finishSwipe()`,
+  );
+  await check("Labelled control gesture does not become swipe", `pose()==='open' && clean()`);
+  await evaluate(`window.controlClicks=0; window.probe=document.createElement('button');
+    probe.id='synthetic-control'; probe.textContent='Synthetic action'; probe.onclick=()=>controlClicks++; left.append(probe);`);
+  await tap("#synthetic-control");
+  await check(
+    "Native button tap within reading content retains its action",
+    `controlClicks===1 && pose()==='open' && clean()`,
+  );
+  await evaluate(`probe.remove()`);
+  await evaluate(`window.probe=document.createElement('a'); probe.id='synthetic-link';
+    probe.href='#synthetic-local-link'; probe.textContent='Synthetic local link'; left.append(probe);`);
+  await tap("#synthetic-link");
+  await check(
+    "Native link tap within reading content retains navigation",
+    `location.hash==='#synthetic-local-link' && pose()==='open' && clean()`,
+  );
+  await evaluate(`probe.remove(); history.replaceState(null,'',location.pathname)`);
+  await tap('.panel-controls [for="right"]');
+  await settled();
+  await tap('.panel-controls [for="open"]');
+  await settled();
+  await check("Labelled native taps remain sufficient", `pose()==='open' && clean()`);
+  await evaluate(`left.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'mouse',clientX:220}));
+    left.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'mouse',clientX:120}));`);
+  await check("Mouse text drag is not panel input", `pose()==='open' && clean()`);
+  await command("Emulation.setPageScaleFactor", { pageScaleFactor: 1.5 });
+  await painted();
+  await evaluate(`beginSwipe(); finishSwipe()`);
+  await check(
+    "Zoomed reading does not interpret native pan as swipe",
+    `pose()==='open' && clean() && visualViewport.scale>1`,
+  );
+  await command("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+  await painted();
+  await check(
+    "Touch handling remains unclaimed with native touch-action and text selection",
+    `inputUnclaimed &&
+    [left,right,document.querySelector('.scene-window'),document.body].every(e=>getComputedStyle(e).touchAction==='auto' && getComputedStyle(e).userSelect!=='none')`,
+  );
+
+  await evaluate(`beginSwipe(); emitTouch('touchmove',-60,0)`);
+  await viewport(667, 375);
+  await painted();
+  await evaluate(`finishSwipe()`);
+  await check(
+    "Actual emulated rotation invalidates unreleased swipe",
+    `pose()==='open' && clean()`,
+  );
+  await evaluate(`beginSwipe(); emitTouch('touchmove',-60,0)`);
+  await command("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  await painted();
+  await evaluate(`finishSwipe()`);
+  await check(
+    "Motion preference change invalidates unreleased swipe",
+    `pose()==='open' && clean()`,
+  );
+  await swipeTo(-1);
+  await check(
+    "Reduced motion swipe right is immediate and readable",
+    `pose()==='right' && clean() && connected()`,
+  );
+  await swipeTo(1);
+  await check(
+    "Reduced motion swipe left is immediate and readable",
+    `pose()==='open' && clean() && connected()`,
+  );
+  await command("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
+  });
+  await painted();
+  await evaluate(
+    `window.swipeAnimate=position.animate; position.animate=undefined; beginSwipe(); finishSwipe()`,
+  );
+  await check(
+    "Swipe missing-animation fallback settles right",
+    `pose()==='right' && clean() && connected()`,
+  );
+  await evaluate(
+    `position.animate=()=>{throw new Error('Synthetic setup failure')}; beginSwipe(); finishSwipe(72)`,
+  );
+  await check(
+    "Swipe throwing-animation fallback settles left",
+    `pose()==='open' && clean() && connected()`,
+  );
+  await evaluate(
+    `position.animate=swipeAnimate; beginSwipe(); finishSwipe(); position.getAnimations()[0].cancel()`,
+  );
+  await settled();
+  await check(
+    "Swipe animation cancellation settles committed right",
+    `pose()==='right' && clean()`,
+  );
+  await evaluate(`beginSwipe(); finishSwipe(72); position.getAnimations()[0].onfinish=null`);
+  await settled();
+  await check("Swipe dropped completion settles committed left", `pose()==='open' && clean()`);
+  await click("[data-close]");
+  await click("[data-cover]");
+  await click("[data-open]");
+  await evaluate(`beginSwipe(); finishSwipe()`);
+  await settled();
+  await check(
+    "Opening contact cannot advance automatically to right",
+    `pose()==='open' && clean()`,
+  );
+  await click('.panel-controls [for="open"]');
+  await settled();
 
   await viewport(375, 667);
   // Paused-frame inspection must not race the real-time recovery timer while CDP
