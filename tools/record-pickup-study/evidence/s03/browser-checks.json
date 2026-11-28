@@ -1,0 +1,157 @@
+{
+  "revision": "S03.1",
+  "environment": "Supplementary Chromium, local synthetic HTML; not physical Safari",
+  "checks": [
+    { "name": "Native touch browsing scrolls the fixed-slot box", "passed": true },
+    {
+      "name": "375x667: modest single in-slot lift, fixed neighbors and box height",
+      "passed": true
+    },
+    { "name": "375x667: one same jacket and recognizable gap during pickup", "passed": true },
+    { "name": "375x667: wrapped hold, targets and reachable fixed return", "passed": true },
+    { "name": "375x667: wrapped return to same scrolled slot", "passed": true },
+    { "name": "375x667: accepted left-first fold and connected reading", "passed": true },
+    { "name": "375x667: native vertical reading", "passed": true },
+    { "name": "375x667: both retained offsets and full-size travel", "passed": true },
+    { "name": "375x667: long/unbroken text contained and final passage reachable", "passed": true },
+    { "name": "375x667: right return gathers leaves with reachable skip", "passed": true },
+    { "name": "375x667: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "375x667: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "375x667: left return and one usable box", "passed": true },
+    { "name": "375x667: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "667x375: modest single in-slot lift, fixed neighbors and box height",
+      "passed": true
+    },
+    { "name": "667x375: one same jacket and recognizable gap during pickup", "passed": true },
+    { "name": "667x375: wrapped hold, targets and reachable fixed return", "passed": true },
+    { "name": "667x375: wrapped return to same scrolled slot", "passed": true },
+    { "name": "667x375: accepted left-first fold and connected reading", "passed": true },
+    { "name": "667x375: native vertical reading", "passed": true },
+    { "name": "667x375: both retained offsets and full-size travel", "passed": true },
+    { "name": "667x375: long/unbroken text contained and final passage reachable", "passed": true },
+    { "name": "667x375: right return gathers leaves with reachable skip", "passed": true },
+    { "name": "667x375: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "667x375: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "667x375: left return and one usable box", "passed": true },
+    { "name": "667x375: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "375x540: modest single in-slot lift, fixed neighbors and box height",
+      "passed": true
+    },
+    { "name": "375x540: one same jacket and recognizable gap during pickup", "passed": true },
+    { "name": "375x540: wrapped hold, targets and reachable fixed return", "passed": true },
+    { "name": "375x540: wrapped return to same scrolled slot", "passed": true },
+    { "name": "375x540: accepted left-first fold and connected reading", "passed": true },
+    { "name": "375x540: native vertical reading", "passed": true },
+    { "name": "375x540: both retained offsets and full-size travel", "passed": true },
+    { "name": "375x540: long/unbroken text contained and final passage reachable", "passed": true },
+    { "name": "375x540: right return gathers leaves with reachable skip", "passed": true },
+    { "name": "375x540: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "375x540: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "375x540: left return and one usable box", "passed": true },
+    { "name": "375x540: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "667x280: modest single in-slot lift, fixed neighbors and box height",
+      "passed": true
+    },
+    { "name": "667x280: one same jacket and recognizable gap during pickup", "passed": true },
+    { "name": "667x280: wrapped hold, targets and reachable fixed return", "passed": true },
+    { "name": "667x280: wrapped return to same scrolled slot", "passed": true },
+    { "name": "667x280: accepted left-first fold and connected reading", "passed": true },
+    { "name": "667x280: native vertical reading", "passed": true },
+    { "name": "667x280: both retained offsets and full-size travel", "passed": true },
+    { "name": "667x280: long/unbroken text contained and final passage reachable", "passed": true },
+    { "name": "667x280: right return gathers leaves with reachable skip", "passed": true },
+    { "name": "667x280: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "667x280: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "667x280: left return and one usable box", "passed": true },
+    { "name": "667x280: seeded already-unwrapped sample", "passed": true },
+    { "name": "Held wrapped never advances during ten seconds without input", "passed": true },
+    { "name": "Held closed never advances during ten seconds without input", "passed": true },
+    {
+      "name": "Measured pickup frame zero matches position, proportions and orientation",
+      "passed": true
+    },
+    { "name": "Return during pickup starts at sampled instantaneous geometry", "passed": true },
+    {
+      "name": "Return endpoint matches the current dated-slot center and proportions",
+      "passed": true
+    },
+    { "name": "Obsolete pickup callback cannot reopen after return", "passed": true },
+    { "name": "Return during unwrapping retains earned cover", "passed": true },
+    { "name": "Return visibly gathers during opening", "passed": true },
+    { "name": "Return supersedes opening; late labelled inputs cannot reopen", "passed": true },
+    { "name": "Return visibly gathers during closing", "passed": true },
+    { "name": "Return supersedes closing; late labelled inputs cannot reopen", "passed": true },
+    { "name": "Return visibly gathers during panel", "passed": true },
+    { "name": "Return supersedes panel; late labelled inputs cannot reopen", "passed": true },
+    { "name": "Rotation retains selected panel and scroll", "passed": true },
+    { "name": "Rotated return reaches current slot geometry", "passed": true },
+    {
+      "name": "Unreleased swipe is invalidated by return; delayed release cannot reopen",
+      "passed": true
+    },
+    { "name": "Accepted optional swipe works within the separate held scene", "passed": true },
+    { "name": "Rotation during pickup settles one frontal held jacket", "passed": true },
+    { "name": "Rotation during return restores selected divider", "passed": true },
+    {
+      "name": "Scrolled-away source fallback locates selected divider, not collection start",
+      "passed": true
+    },
+    { "name": "Explicit lost-geometry lab uses short fade", "passed": true },
+    { "name": "Synthetic pagehide settles selected reading", "passed": true },
+    { "name": "Synthetic pagehide completes pending return", "passed": true },
+    { "name": "Synthetic pageshow settles selected reading", "passed": true },
+    { "name": "Synthetic pageshow completes pending return", "passed": true },
+    { "name": "Synthetic blur settles selected reading", "passed": true },
+    { "name": "Synthetic blur completes pending return", "passed": true },
+    { "name": "Synthetic visibilitychange settles selected reading", "passed": true },
+    { "name": "Synthetic visibilitychange completes pending return", "passed": true },
+    { "name": "Preference change during pickup settles wrapped", "passed": true },
+    { "name": "Reduced motion retains all explicit readable states", "passed": true },
+    { "name": "Reduced-motion return completes synchronously", "passed": true },
+    { "name": "missing pickup animation recovers to one held scene", "passed": true },
+    { "name": "missing return animation recovers to one box", "passed": true },
+    { "name": "throwing pickup animation recovers to one held scene", "passed": true },
+    { "name": "throwing return animation recovers to one box", "passed": true },
+    { "name": "cancel pickup animation recovers to one held scene", "passed": true },
+    { "name": "cancel return animation recovers to one box", "passed": true },
+    { "name": "dropped pickup animation recovers to one held scene", "passed": true },
+    { "name": "dropped return animation recovers to one box", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 540],
+      "visual": [375, 540],
+      "scale": 1,
+      "density": 2,
+      "kind": "reduced-height proxy, not Safari controls"
+    },
+    {
+      "layout": [667, 280],
+      "visual": [667, 280],
+      "scale": 1,
+      "density": 2,
+      "kind": "reduced-height proxy, not Safari controls"
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "passed": true
+}

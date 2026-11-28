@@ -17,10 +17,16 @@ root and trailing-slash subdirectory static deployment without server route rewr
 
 ## Live action versus route restoration
 
-Live **Pick up record** is a guarded session command: recheck current capability, then enter
+Live **Pick up record**, invoked by one direct eligible-sleeve tap (owner revision
+2026-11-28), is a guarded session command: recheck current capability, then enter
 the date route with a held-wrapped or held-closed destination. It must not call the old
 pickup-immediately-reveals path. The live command context applies only to that action;
 do not save it in history for later replay.
+
+“Inspection” below is safe browsing/date location, not a prerequisite click-selected UI.
+Browsing lifts a nearby sleeve automatically without changing the fragment. **Put back**
+uses an outside-veil tap per the interaction contract; these input changes do not alter
+the route restoration, permission or history rules below.
 
 Cold links, reload and Back/Forward derive their presentation from current content/date
 and restored progress, not from a prior animation or pending candidate:

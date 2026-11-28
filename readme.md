@@ -78,6 +78,17 @@ the current handoff for R3.C8's optional swipe over the owner-accepted R3.C6/R3.
 questions. The [geometry-first brief](specs/002-physical-record-opening/design/3d-study-brief.md)
 connects the exploration to feature requirements and acceptance gates.
 
+**Current review: [S03.1 pickup/return study](tools/record-pickup-study/README.md)**.
+Open `tools/record-pickup-study/index.html` directly or `/tools/record-pickup-study/`
+on the owner's existing server. The current music-direction pass uses **ten real reference
+album covers**, floating dated sleeves, bold staggered date tabs and a blurred record-shop
+photograph, retiring the drawn crate. It keeps automatic browsing lift, direct sleeve-tap
+pickup, outside-veil return, shared unwrap/fold/reading and viewport-filling page scrolling.
+Dates/notes remain study fixtures; these albums are not production selections. Owner
+design approval and physical Safari verification are pending;
+[current evidence](tools/record-pickup-study/evidence/s03-music/README.md)
+is recorded separately from historical results.
+
 As of 2026-11-27, routine design iterations use concise repository decisions and
 evidence, without Penpot connection, uploads, boards, audits or exports. The
 [native archive](design/archive/README.md) and
@@ -88,7 +99,7 @@ integration or completion of the specified live owner-review and device gates.
 The owner accepted the existing material/reading/unwrap/fold/handling on 2026-11-27;
 keep paper exit and opening pacing. [Future study briefs](specs/002-physical-record-opening/design/study-follow-ups.md)
 record accepted S01 panel travel, S02 optional swipe design owner-approved on 2026-11-28
-(physical Safari verification pending), and S03 separate pickup/return selected for the next session.
+(physical Safari verification pending), and S03 pickup/return refinements ready for renewed review.
 R3.C7's new motion and physical iPhone Safari study verification are owner-approved on
 2026-11-27; [approval attribution](tools/record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27)
 distinguishes owner confirmation from agent-run checks and unsupplied device measurements.

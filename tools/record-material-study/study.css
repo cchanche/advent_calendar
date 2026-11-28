@@ -169,17 +169,17 @@ button:disabled {
 .scroll-hint {
   display: none;
 }
-#wrapped:checked ~ .pose-caption .when-wrapped,
-#partial:checked ~ .pose-caption .when-partial,
-#closed:checked ~ .pose-caption .when-closed,
-#open:checked ~ .pose-caption .when-left,
-#right:checked ~ .pose-caption .when-right,
-#spread:checked ~ .pose-caption .when-spread {
+:is(#wrapped, [data-pose="wrapped"]):checked ~ .pose-caption .when-wrapped,
+:is(#partial, [data-pose="partial"]):checked ~ .pose-caption .when-partial,
+:is(#closed, [data-pose="closed"]):checked ~ .pose-caption .when-closed,
+:is(#open, [data-pose="open"]):checked ~ .pose-caption .when-left,
+:is(#right, [data-pose="right"]):checked ~ .pose-caption .when-right,
+:is(#spread, [data-pose="spread"]):checked ~ .pose-caption .when-spread {
   display: block;
 }
-#open:checked ~ .panel-controls,
-#right:checked ~ .panel-controls,
-#spread:checked ~ .panel-controls {
+:is(#open, [data-pose="open"]):checked ~ .panel-controls,
+:is(#right, [data-pose="right"]):checked ~ .panel-controls,
+:is(#spread, [data-pose="spread"]):checked ~ .panel-controls {
   visibility: visible;
 }
 /* Keep the jacket anchored while opening/closing controls change. */
@@ -187,18 +187,18 @@ button:disabled {
   visibility: hidden;
   min-height: 44px;
 }
-#wrapped:checked ~ .held-actions .when-wrapped,
-#partial:checked ~ .held-actions .when-partial,
-#closed:checked ~ .held-actions .when-closed,
-#wrapped:checked ~ .pose-controls .when-wrapped,
-#partial:checked ~ .pose-controls .when-partial,
-#closed:checked ~ .pose-controls .when-closed,
-#open:checked ~ .pose-controls .when-reading,
-#right:checked ~ .pose-controls .when-reading,
-#spread:checked ~ .pose-controls .when-reading,
-#open:checked ~ .held-actions .when-reading,
-#right:checked ~ .held-actions .when-reading,
-#spread:checked ~ .held-actions .when-reading {
+:is(#wrapped, [data-pose="wrapped"]):checked ~ .held-actions .when-wrapped,
+:is(#partial, [data-pose="partial"]):checked ~ .held-actions .when-partial,
+:is(#closed, [data-pose="closed"]):checked ~ .held-actions .when-closed,
+:is(#wrapped, [data-pose="wrapped"]):checked ~ .pose-controls .when-wrapped,
+:is(#partial, [data-pose="partial"]):checked ~ .pose-controls .when-partial,
+:is(#closed, [data-pose="closed"]):checked ~ .pose-controls .when-closed,
+:is(#open, [data-pose="open"]):checked ~ .pose-controls .when-reading,
+:is(#right, [data-pose="right"]):checked ~ .pose-controls .when-reading,
+:is(#spread, [data-pose="spread"]):checked ~ .pose-controls .when-reading,
+:is(#open, [data-pose="open"]):checked ~ .held-actions .when-reading,
+:is(#right, [data-pose="right"]):checked ~ .held-actions .when-reading,
+:is(#spread, [data-pose="spread"]):checked ~ .held-actions .when-reading {
   display: inline-flex;
 }
 .pose-controls .pose-options {
@@ -213,8 +213,8 @@ button:disabled {
 .study[data-unwrapping] .pose-caption .when-unwrapping {
   display: block;
 }
-.study[data-unwrapping] #closed:checked ~ .pose-caption .when-closed,
-.study[data-unwrapping] #closed:checked ~ .held-actions .replay {
+.study[data-unwrapping] :is(#closed, [data-pose="closed"]):checked ~ .pose-caption .when-closed,
+.study[data-unwrapping] :is(#closed, [data-pose="closed"]):checked ~ .held-actions .replay {
   display: none;
 }
 .study[data-folding="open"] .pose-controls .when-opening,
@@ -239,8 +239,8 @@ button:disabled {
 .study[data-travelling] .pose-caption .when-right {
   display: none !important;
 }
-#open:checked ~ .scroll-hint,
-#right:checked ~ .scroll-hint {
+:is(#open, [data-pose="open"]):checked ~ .scroll-hint,
+:is(#right, [data-pose="right"]):checked ~ .scroll-hint {
   display: block;
 }
 .scroll-hint {
@@ -553,10 +553,10 @@ button:disabled {
     inset 1px 1px 1px #dfc9a080,
     inset -1px -1px #8e775526;
 }
-#wrapped:checked ~ .scene-window .wrapped-face {
+:is(#wrapped, [data-pose="wrapped"]):checked ~ .scene-window .wrapped-face {
   display: block;
 }
-#wrapped:checked ~ .scene-window .paper-flap {
+:is(#wrapped, [data-pose="wrapped"]):checked ~ .scene-window .paper-flap {
   display: none;
 }
 #neutral:checked ~ .scene-window .wrapped-face {
@@ -677,7 +677,7 @@ button:disabled {
     -1px 0 0 #dfc699b3,
     -3px 1px 3px #49331d26;
 }
-#wrapped:checked ~ .scene-window .front-outer .cover-art {
+:is(#wrapped, [data-pose="wrapped"]):checked ~ .scene-window .front-outer .cover-art {
   visibility: hidden;
 }
 .paper-fold {
@@ -829,15 +829,15 @@ button:disabled {
 #partial:checked ~ .scene-window .flap-shadow {
   display: block;
 }
-#closed:checked ~ .scene-window .wrapping,
-#open:checked ~ .scene-window .wrapping,
-#right:checked ~ .scene-window .wrapping,
-#spread:checked ~ .scene-window .wrapping {
+:is(#closed, [data-pose="closed"]):checked ~ .scene-window .wrapping,
+:is(#open, [data-pose="open"]):checked ~ .scene-window .wrapping,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .wrapping,
+:is(#spread, [data-pose="spread"]):checked ~ .scene-window .wrapping {
   display: none;
 }
 /* The closed jacket is usable underneath an interruptible decorative paper rig.
    Animate transforms on the existing pieces; never flatten their 3D ancestors. */
-.study[data-unwrapping] #closed:checked ~ .scene-window .wrapping {
+.study[data-unwrapping] :is(#closed, [data-pose="closed"]):checked ~ .scene-window .wrapping {
   display: block;
 }
 .study[data-unwrapping] .paper-flap,
@@ -856,51 +856,51 @@ button:disabled {
 /* Reading is an immediate 1:1 view of the same leaf, never a scale-to-fit article. */
 /* At the settled reading pose, remove cancelling 180-degree face rotations.
    The same leaf occupies the same open position, with reliable native scrolling. */
-#open:checked ~ .scene-window .front-leaf,
-#right:checked ~ .scene-window .front-leaf {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .front-leaf,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .front-leaf {
   left: -100%;
   right: auto;
   width: 100%;
   transform: none;
 }
-#open:checked ~ .scene-window .front-inner,
-#right:checked ~ .scene-window .front-inner,
-#open:checked ~ .scene-window .back-leaf,
-#right:checked ~ .scene-window .back-leaf,
-#open:checked ~ .scene-window .back-inner,
-#right:checked ~ .scene-window .back-inner {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .front-inner,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .front-inner,
+:is(#open, [data-pose="open"]):checked ~ .scene-window .back-leaf,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .back-leaf,
+:is(#open, [data-pose="open"]):checked ~ .scene-window .back-inner,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .back-inner {
   transform: none;
 }
-#open:checked ~ .scene-window .back-outer,
-#right:checked ~ .scene-window .back-outer {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .back-outer,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .back-outer {
   display: none;
 }
-#open:checked ~ .scene-window .front-outer,
-#right:checked ~ .scene-window .front-outer,
-#spread:checked ~ .scene-window .front-outer {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .front-outer,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .front-outer,
+:is(#spread, [data-pose="spread"]):checked ~ .scene-window .front-outer {
   display: none;
 }
-#open:checked ~ .scene-window .object-position {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .object-position {
   transform: translateX(var(--size));
 }
-#right:checked ~ .scene-window .object-position {
+:is(#right, [data-pose="right"]):checked ~ .scene-window .object-position {
   transform: none;
 }
-#open:checked ~ .scene-window .jacket,
-#right:checked ~ .scene-window .jacket {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .jacket,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .jacket {
   transform: none;
   transition: none;
 }
-#open:checked ~ .scene-window .inside-copy,
-#right:checked ~ .scene-window .inside-copy {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .inside-copy,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .inside-copy {
   visibility: visible;
   pointer-events: none;
 }
-#open:checked ~ .scene-window .left-copy,
-#right:checked ~ .scene-window .right-copy {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .left-copy,
+:is(#right, [data-pose="right"]):checked ~ .scene-window .right-copy {
   pointer-events: auto;
 }
-#open:checked ~ .scene-window .front-inner {
+:is(#open, [data-pose="open"]):checked ~ .scene-window .front-inner {
   box-shadow:
     inset -1px 0 0 #fff8e3,
     inset -5px 0 5px #6751371f,
@@ -908,17 +908,17 @@ button:disabled {
     -2px 3px 3px #30231614,
     10px 18px 22px -12px #3023163d;
 }
-#spread:checked ~ .scene-window .front-leaf {
+:is(#spread, [data-pose="spread"]):checked ~ .scene-window .front-leaf {
   transform: translateZ(2px) rotateY(-158deg);
 }
-#spread:checked ~ .scene-window .object-position {
+:is(#spread, [data-pose="spread"]):checked ~ .scene-window .object-position {
   transform: translateX(calc(var(--size) * 0.24)) scale(0.52);
 }
-#spread:checked ~ .scene-window .jacket {
+:is(#spread, [data-pose="spread"]):checked ~ .scene-window .jacket {
   transform: rotateX(6deg) rotateY(-4deg);
   transition: none;
 }
-#spread:checked ~ .scene-window .inside-copy {
+:is(#spread, [data-pose="spread"]):checked ~ .scene-window .inside-copy {
   visibility: visible;
   pointer-events: none;
   overflow: hidden;
@@ -932,16 +932,28 @@ button:disabled {
 
 /* During the fold, use the physical hinge instead of the equivalent flat reading
    placement. Neither clipping nor opacity is applied to the preserve-3d chain. */
-.study[data-folding] :is(#open, #closed):checked ~ .scene-window .front-leaf {
+.study[data-folding]
+  :is(#open, #closed, [data-pose="open"], [data-pose="closed"]):checked
+  ~ .scene-window
+  .front-leaf {
   left: 0;
   right: 0;
   width: auto;
 }
-.study[data-folding] :is(#open, #closed):checked ~ .scene-window .front-inner {
+.study[data-folding]
+  :is(#open, #closed, [data-pose="open"], [data-pose="closed"]):checked
+  ~ .scene-window
+  .front-inner {
   transform: rotateY(180deg);
 }
-.study[data-folding] :is(#open, #closed):checked ~ .scene-window .front-outer,
-.study[data-folding] :is(#open, #closed):checked ~ .scene-window .back-outer {
+.study[data-folding]
+  :is(#open, #closed, [data-pose="open"], [data-pose="closed"]):checked
+  ~ .scene-window
+  .front-outer,
+.study[data-folding]
+  :is(#open, #closed, [data-pose="open"], [data-pose="closed"]):checked
+  ~ .scene-window
+  .back-outer {
   display: block;
 }
 .study[data-folding] .scene-window .jacket {

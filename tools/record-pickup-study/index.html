@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>December listening club — S03 record study</title>
+    <link rel="stylesheet" href="../record-material-study/study.css" />
+    <link rel="stylesheet" href="./study.css" />
+    <script src="../record-material-study/study.js" defer></script>
+    <script src="./albums.js" defer></script>
+    <script src="./study.js" defer></script>
+  </head>
+  <body>
+    <div class="listening-room" aria-hidden="true"></div>
+    <header class="intro">
+      <div class="masthead">
+        <span class="club-mark" aria-hidden="true">◎</span><span>DECEMBER / LISTENING CLUB</span
+        ><span class="study-mark">S03</span>
+      </div>
+      <h1>A little music. <br />Every day.</h1>
+      <p>Ten records to get lost in. Take your pick.</p>
+      <button type="button" data-wrap-mode aria-pressed="false">Try gift wrapping</button>
+    </header>
+    <main class="collection">
+      <div class="box-shell">
+        <div class="box-scroll" aria-label="Dated album collection">
+          <div class="slot-list"></div>
+          <p class="box-floor">TEN RECORDS. NO RUSH.</p>
+        </div>
+      </div>
+      <details class="lab-notes">
+        <summary>Lab controls &amp; review notes</summary>
+        <p>
+          Real albums, study dates. Cover review starts unwrapped; Try gift wrapping restores
+          alternating wrapped/unwrapped samples. Unwrapping lasts for this page visit.
+        </p>
+        <button type="button" data-reset-box>Lab reset · restore wrapping</button>
+        <p>
+          S03 design approval and physical Safari verification pending. No listening or saved
+          progress.
+        </p>
+        <a href="../record-material-study/">Accepted material study</a>
+        <a href="./assets/README.md">Artwork, photograph &amp; font credits</a>
+      </details>
+    </main>
+
+    <section class="held" hidden aria-label="Held record">
+      <div
+        class="return-veil"
+        data-return
+        role="button"
+        tabindex="0"
+        aria-label="Put back record — tap outside the jacket"
+      ></div>
+      <header class="held-heading">
+        <p data-held-status role="status"></p>
+        <p class="return-hint">Tap outside to put back</p>
+      </header>
+      <div class="held-scroll">
+        <div class="held-mount"></div>
+        <details class="held-lab">
+          <summary>Return geometry lab</summary>
+          <button type="button" data-shift-box>Lab · scroll source out of view</button>
+          <button type="button" data-lose-geometry>Lab · lose next return geometry</button>
+          <p>These controls exercise divider-location and short-fade recovery.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- The accepted C6–C8 jacket, mounted once per synthetic date, never cloned on pickup. -->
+    <template id="record-template">
+      <div class="study" data-managed>
+        <input class="state-input" type="radio" name="pose" data-pose="wrapped" checked />
+        <input class="state-input" type="radio" name="pose" data-pose="partial" />
+        <input class="state-input" type="radio" name="pose" data-pose="closed" />
+        <input class="state-input" type="radio" name="pose" data-pose="open" />
+        <input class="state-input" type="radio" name="pose" data-pose="right" />
+        <input class="state-input" type="radio" name="pose" data-pose="spread" />
+        <fieldset class="pose-controls">
+          <legend>In your hands</legend>
+          <div class="pose-options">
+            <button class="when-wrapped" type="button" data-unwrap>Unwrap gift</button>
+            <button class="when-unwrapping when-closing" type="button" data-cover>
+              See cover now
+            </button>
+            <button class="when-closed" type="button" data-open>Open sleeve</button>
+            <button class="when-reading" type="button" data-close>Close sleeve</button>
+            <button class="when-opening when-travelling" type="button" data-read>
+              Read left now
+            </button>
+          </div>
+        </fieldset>
+        <div class="pose-caption" aria-label="Current view">
+          <p class="when-wrapped">Wrapped · hold until you choose</p>
+          <p class="when-closed">Unwrapped · sleeve closed</p>
+          <p class="when-unwrapping">Unwrapping · paper comes all the way off</p>
+          <p class="when-opening">Opening sleeve · left inside</p>
+          <p class="when-closing">Gathering the leaves · same cover</p>
+          <p class="when-travelling travelling-left">Moving to left inside · read now to skip</p>
+          <p class="when-travelling travelling-right">Moving to right inside · read now to skip</p>
+          <p class="when-left">Sleeve opened · left inside</p>
+          <p class="when-right">Sleeve opened · right inside</p>
+          <p class="when-spread">Both halves · choose an inside to read</p>
+        </div>
+        <div class="panel-controls" role="group" aria-label="Read an inside panel">
+          <label data-panel="open">View left inside</label>
+          <label data-panel="right">View right inside</label>
+        </div>
+        <div class="scene-window">
+          <div class="stage">
+            <div class="object-position">
+              <div class="jacket">
+                <div class="back-leaf">
+                  <div class="face back-inner">
+                    <article
+                      class="inside-copy right-copy"
+                      aria-label="Right inside: trivia and note"
+                      tabindex="0"
+                    >
+                      <p class="eyebrow"><span data-date></span> / Right inside</p>
+                      <h2>On the record.</h2>
+                      <h3>About this selection</h3>
+                      <p>
+                        <span data-album-title></span> by <span data-album-artist></span>.
+                        Originally released in <span data-album-year></span>.
+                      </p>
+                      <p>
+                        A real album chosen as a visual reference for this study. The note below is
+                        sample reading copy, not an account of the recording or the artist's words.
+                      </p>
+                      <h3>A note for you</h3>
+                      <p>
+                        A small gift for a long evening. Put a little time aside, let the first
+                        track find its pace, and see where it takes you. There is no hurry to turn
+                        the page.
+                      </p>
+                      <p>
+                        The long-text check continues here. A title, credit or message should have
+                        room to breathe, even on a small phone. The sleeve stays in your hands; only
+                        the writing moves beneath your finger.
+                      </p>
+                      <p class="sample-credit">
+                        Synthetic copy · wrapping check:
+                        AnEntirelySyntheticUnbrokenWinterListeningRoomReferenceForSmallScreenWrapping.
+                      </p>
+                      <p class="end-mark">End of the note · <span data-date></span></p>
+                    </article>
+                  </div>
+                  <div class="face back-outer" aria-hidden="true"></div>
+                  <div class="edge back-edge" aria-hidden="true"></div>
+                  <div class="hinge-shadow" aria-hidden="true"></div>
+                </div>
+                <div class="spine" aria-hidden="true"></div>
+                <div class="front-leaf">
+                  <div class="face front-outer" aria-hidden="true">
+                    <div class="cover-art">
+                      <span class="cover-fallback">DECEMBER<br />LISTENING CLUB</span>
+                      <img class="album-cover" width="1200" height="1200" alt="" decoding="async" />
+                    </div>
+                    <div class="flap-shadow shadow-left"></div>
+                    <div class="flap-shadow shadow-right"></div>
+                  </div>
+                  <div class="face front-inner">
+                    <article
+                      class="inside-copy left-copy"
+                      aria-label="Left inside: title and artist"
+                      tabindex="0"
+                    >
+                      <p class="eyebrow">
+                        <span data-date></span> / Album · <span data-album-year></span>
+                      </p>
+                      <h2 data-album-title></h2>
+                      <p class="subtitle">From the listening club.</p>
+                      <div class="printed-line" aria-hidden="true"></div>
+                      <p class="credit" data-album-artist></p>
+                      <p>Cover reference · study selection</p>
+                      <p class="reading-hint">There is a story and a note on the right inside.</p>
+                      <p class="sample-credit">
+                        The album and artist above identify the actual artwork. This deliberately
+                        long study passage stays at its natural reading size, even with a longer
+                        album title, a multi-artist credit or a small landscape viewport. Keep
+                        scrolling: every line belongs on the same inside face.
+                      </p>
+                      <p class="end-mark">Left inside · <span data-date></span></p>
+                    </article>
+                  </div>
+                  <div class="edge front-edge" aria-hidden="true"></div>
+                  <div class="edge top-edge" aria-hidden="true"></div>
+                </div>
+                <div class="wrapping" aria-hidden="true">
+                  <div class="wrapped-face"></div>
+                  <div class="paper-underlay"></div>
+                  <div class="paper-wall wall-left"></div>
+                  <div class="paper-wall wall-right"></div>
+                  <div class="paper-wall wall-top"></div>
+                  <div class="paper-wall wall-bottom"></div>
+                  <div class="paper-flap flap-left">
+                    <div class="paper-segment segment-one">
+                      <div class="paper-segment segment-two">
+                        <div class="paper-segment segment-three">
+                          <div class="paper-segment segment-four">
+                            <div class="paper-segment segment-five">
+                              <div class="paper-segment segment-six"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="paper-flap flap-right">
+                    <div class="paper-segment segment-one">
+                      <div class="paper-segment segment-two">
+                        <div class="paper-segment segment-three">
+                          <div class="paper-segment segment-four">
+                            <div class="paper-segment segment-five">
+                              <div class="paper-segment segment-six"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="paper-fold fold-top"></div>
+                  <div class="paper-fold fold-bottom"></div>
+                  <div class="gift-band"></div>
+                  <div class="gift-tag"><span data-date></span><small>DECEMBER</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="scroll-hint">Scroll the writing · tap panel labels or swipe sideways</p>
+        <div class="held-actions">
+          <button class="when-reading" type="button" disabled>Listen · sample only</button
+          ><label class="when-reading" data-panel="spread">See both halves</label>
+        </div>
+      </div>
+    </template>
+    <noscript><p>Enable JavaScript for this standalone motion study.</p></noscript>
+  </body>
+</html>

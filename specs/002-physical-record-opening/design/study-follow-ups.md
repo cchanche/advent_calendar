@@ -2,7 +2,8 @@
 
 **Owner decisions: 2026-11-27. Status: S01 implemented in study R3.C7; new motion and
 physical iPhone Safari verification owner-approved. S02 implemented in R3.C8 and design
-owner-approved 2026-11-28; physical Safari verification pending. S03 is the selected next study.**
+owner-approved 2026-11-28; physical Safari verification pending. S03.1 is implemented as a
+separate study; owner design approval and physical Safari verification pending.**
 Authority: [specification](../spec.md#session-2026-11-27), [current acceptance scope](../../acceptance-scope.md).
 Review surface: [record-material study](../../../tools/record-material-study/README.md#current-handoff).
 
@@ -84,20 +85,30 @@ tradeoff on the intended Safari device before release; emulation is supplementar
 
 ## S03 — Separate pickup and return study
 
-**Selected for the next session by the owner on 2026-11-28**, suggested location
-`tools/record-pickup-study/`. Create it only when that session is authorized. Trace:
+**Authorized and implemented as standalone S03.1 on 2026-11-28** at
+[`tools/record-pickup-study/`](../../../tools/record-pickup-study/README.md).
+[Decisions, current verification and remaining owner review](../../../tools/record-pickup-study/evidence/s03-music/README.md).
+Owner design approval and physical Safari verification remain pending. Trace:
 FR-001–006/009/014–015; US1.1–3/6, US3.5–6; QR-005; SC-001/006.
 
-- Use a small synthetic, vertically scrollable record box with stable dated slots,
-  neighboring sleeves, dividers and recognizable box context. This is a geometry/motion
-  study; a full calendar, real content, storage and date authorization are not needed.
-- First tap lifts one sleeve modestly in its existing slot; a separate **Pick up record**
-  moves that same object from measured on-screen position/scale/orientation toward a
+- Use a small viewport-filling collection with native page scrolling and stable study dates,
+  neighboring sleeves and dividers. The music-direction revision uses ten real reference album
+  covers, documented locally with sources, while notes and dates remain study fixtures.
+  A full calendar, production content, storage and date authorization are not needed.
+- **Owner revision, 2026-11-28:** browsing automatically lifts a nearby sleeve modestly,
+  without click-selected outlines. A single sleeve tap picks up directly, with no dedicated
+  button or prerequisite inspection. Date-only labels sit on divider tabs; jackets nearly
+  fill the dividers rather than fitting the synthetic title. The final product box is the
+  fullscreen browsing experience, not an embedded scrollable section.
+- Direct pickup moves that same object from measured on-screen position/scale/orientation toward a
   frontal held pose. Leave a recognizable gap, not a second visible jacket. Neighbors
   and collection scroll position stay stable; no full-cover-height action row appears.
 - Include wrapped and already-unwrapped samples. Pickup preserves wrapping; each held
   state persists until input. Reuse the accepted jacket treatment where practical.
-- **Put back** works from wrapped hold, unwrapped hold and either open inside face,
+- **Put back** is a tap outside the jacket on the surrounding light veil, with a visible
+  hint and ample reachable target rather than a dedicated button. Preserve the owner-liked
+  veil hiding the box after pickup. Jacket/control taps and non-tap gestures must not return.
+  It works from wrapped hold, unwrapped hold and either open inside face,
   including during pickup/folding/panel travel. Gather open leaves, then return the same
   object to its current dated slot. Keep earned unwrapping; do not spontaneously rewrap.
 - Remeasure after scrolling/orientation/viewport changes. When a continuous route is
@@ -105,6 +116,18 @@ FR-001–006/009/014–015; US1.1–3/6, US3.5–6; QR-005; SC-001/006.
   than teleporting to stale coordinates or jumping to the collection start.
 - Repeated input, cancellation, background/resume and reduced motion leave one usable
   scene. Stale completion cannot duplicate/reopen the object. Put back supersedes motion.
+
+The owner reviewed the uncommitted S03.1 in the VS Code integrated browser and requested
+these refinements; this is not full S03 approval or physical Safari verification. See the
+[review refinement evidence](../../../tools/record-pickup-study/evidence/s03-review/README.md).
+
+**Subsequent music-direction steering, 2026-11-28:** the owner found the presentation too
+papery/craft-like, the left-aligned date labels undesigned, the drawn box odd and the synthetic
+covers soft. Replace the current study's Winter Study artwork with ten actual album covers;
+draw on the first draft's music-oriented typography/palette. Stop drawing a literal box.
+Floating dated sleeves over a blurred record café or similar music-space photograph are an
+authorized exploration. Keep the accepted construction/motion and direct-tap interactions.
+The specific restyle is pending review: [music-direction evidence](../../../tools/record-pickup-study/evidence/s03-music/README.md).
 
 **Review:** normal-speed continuity in both orientations, multiple scrolled slot positions,
 wrapped/unwrapped return, open-leaf gathering, interrupted pickup/return, rotation and lost

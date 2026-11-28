@@ -1,8 +1,11 @@
 // Standalone synthetic study only: pose state is neither permission nor saved progress.
-(() => {
-  const study = document.querySelector(".study");
+// Shared with the separate S03 lab. Each instance owns its existing jacket DOM.
+window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const poses = [...study.querySelectorAll('input[name="pose"]')];
+  const poseId = (pose) => pose.dataset.pose ?? pose.id;
+  const currentPose = () => poseId(poses.find((pose) => pose.checked));
+  const poseInput = (id) => poses.find((pose) => poseId(pose) === id);
   const wrapping = study.querySelector(".wrapping");
   const jacket = study.querySelector(".jacket");
   const position = study.querySelector(".object-position");
@@ -34,9 +37,9 @@
   }
 
   function selectPose(id) {
-    const source = poses.find((pose) => pose.checked).id;
+    const source = currentPose();
     cancelMotion();
-    document.getElementById(id).checked = true;
+    poseInput(id).checked = true;
     // These persistent scroll containers own visit-local offsets. No remount or
     // copied article is needed on switching. A fresh opening starts both at top.
     const inside = (pose) => ["open", "right", "spread"].includes(pose);
@@ -47,7 +50,7 @@
   }
 
   function viewPanel(destination) {
-    const source = poses.find((pose) => pose.checked).id;
+    const source = currentPose();
     // A panel action during opening or the construction overview is an immediate
     // reading shortcut. Travel only crosses an already-open, full-size jacket.
     const canTravel =
@@ -87,7 +90,7 @@
       selectPose("closed");
       return;
     }
-    const fromInspection = document.getElementById("partial").checked;
+    const fromInspection = poseInput("partial").checked;
     const initialJacket = getComputedStyle(jacket).transform;
     const initialTransforms = new Map(
       [...wrapping.querySelectorAll("*"), wrapping].map((piece) => [
@@ -96,6 +99,7 @@
       ]),
     );
     selectPose("closed");
+    onUnwrap(); // Study-visit state only; never a product progress acknowledgement.
     if (motion.matches || typeof wrapping.animate !== "function") return;
 
     study.dataset.unwrapping = fromInspection ? "inspection" : "";
@@ -189,9 +193,9 @@
     }
   }
 
-  function fold(destination) {
-    const source = poses.find((pose) => pose.checked).id;
-    if (source === destination) {
+  function fold(destination, continueFold = false) {
+    const source = currentPose();
+    if (source === destination && !(continueFold && study.dataset.folding !== undefined)) {
       selectPose(destination);
       return;
     }
@@ -295,9 +299,9 @@
   study.querySelector("[data-cover]").addEventListener("click", () => selectPose("closed"));
   study.querySelector("[data-open]").addEventListener("click", () => fold("open"));
   study.querySelector("[data-close]").addEventListener("click", () => fold("closed"));
-  readNow.addEventListener("click", () => selectPose(poses.find((pose) => pose.checked).id));
-  study.querySelector("[data-reset]").addEventListener("click", () => selectPose("wrapped"));
-  study.querySelector("[data-replay]").addEventListener("click", () => {
+  readNow.addEventListener("click", () => selectPose(currentPose()));
+  study.querySelector("[data-reset]")?.addEventListener("click", () => selectPose("wrapped"));
+  study.querySelector("[data-replay]")?.addEventListener("click", () => {
     selectPose("wrapped");
     unwrap();
   });
@@ -307,8 +311,9 @@
     if (poses.some((pose) => pose.id === label.htmlFor)) {
       label.addEventListener("click", (event) => {
         event.preventDefault();
-        if (label.closest(".panel-controls")) viewPanel(label.htmlFor);
-        else selectPose(label.htmlFor);
+        const destination = poseId(poses.find((pose) => pose.id === label.htmlFor));
+        if (label.closest(".panel-controls")) viewPanel(destination);
+        else selectPose(destination);
       });
     }
   });
@@ -316,7 +321,7 @@
   // S01's immediate reading shortcut wins over S02 for the whole settling contact.
   function settleTravel() {
     if (study.dataset.travelling !== undefined) {
-      selectPose(poses.find((pose) => pose.checked).id);
+      selectPose(currentPose());
     }
   }
   scene.addEventListener(
@@ -367,7 +372,7 @@
       zoomed()
     )
       return;
-    const source = poses.find((pose) => pose.checked).id;
+    const source = currentPose();
     if (!["open", "right"].includes(source) || study.dataset.folding !== undefined) return;
     const target = event.target;
     if (!(target instanceof Element) || target.closest(controls) || target.isContentEditable)
@@ -466,7 +471,7 @@
       study.dataset.folding !== undefined ||
       study.dataset.travelling !== undefined
     ) {
-      selectPose(poses.find((pose) => pose.checked).id);
+      selectPose(currentPose());
     }
     // Browser layout clamps these too; make the contract explicit for both faces,
     // including the offscreen one, after orientation / visible-controls changes.
@@ -485,4 +490,15 @@
   window.addEventListener("pagehide", settleMotion);
   window.addEventListener("pageshow", settleMotion);
   document.addEventListener("visibilitychange", settleMotion);
-})();
+  return {
+    selectPose,
+    fold,
+    gather: () => fold("closed", true),
+    settleMotion,
+    cancelSwipe,
+    currentPose,
+  };
+};
+
+const materialStudy = document.querySelector(".study:not([data-managed])");
+if (materialStudy) window.createRecordMaterialStudy(materialStudy);

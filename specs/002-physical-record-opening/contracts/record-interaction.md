@@ -6,26 +6,34 @@ types use the same construction; this is a gift metaphor, not a vinyl-release cl
 
 ## 1. Stable visitor states and actions
 
-| State                              | Visible content / labelled actions                                                               | Successful action result                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Collection                         | 24 chronological dividers, edition/year/schedule, Help; safe wrapping/covers and distinct labels | Tap inspects one sleeve only                                                                |
-| Inspected eligible                 | Modest lift in fixed slot; Pick up record and Put back                                           | Pickup extracts same object to held-wrapped or held-closed; Put back settles inspection     |
-| Inspected future never-unwrapped   | Restrained/lower wrapped response; opening date/midnight, return                                 | No pickup; no difference for supplied versus empty                                          |
-| Inspected unavailable              | Restrained/lower response; unavailable, applicable opened/unwrapped label, Try again, return     | Same-date retry; no pickup or artwork                                                       |
-| Held-wrapped                       | Christmas gift concealing cover/details; Unwrap gift, Put back                                   | Explicit unwrap prepares usable closed cover/fallback; return stays wrapped if U not earned |
-| Held-closed                        | Square current cover/fallback, Open sleeve, Put back                                             | Explicit eligible open starts left; return retains unwrapped state                          |
-| Held-closed before release, U only | Cover remains; Open sleeve disabled with opening date/midnight; Put back                         | Return usable; no first inside disclosure                                                   |
-| Inside left                        | Full title/creator/type; View right inside, Listen, Close sleeve, Put back                       | Switch to right, listen explicitly, close to cover, or return                               |
-| Inside right                       | All trivia/notes; View left inside, Listen, Close sleeve, Put back                               | Switch to left, listen explicitly, close to cover, or return                                |
+| State                              | Visible content / labelled actions                                                                                                     | Successful action result                                                                                      |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Collection                         | Viewport-filling box, 24 chronological date tabs, edition/year/schedule, Help; safe wrapping/covers and distinct availability feedback | Native page scroll browses and automatically lifts a nearby sleeve; one eligible sleeve tap picks up directly |
+| Automatically inspected eligible   | Modest lift in fixed slot, no click-selected outline or separate pickup control                                                        | Sleeve tap extracts the same object to held-wrapped or held-closed; further browsing settles the prior lift   |
+| Inspected future never-unwrapped   | Restrained/lower wrapped response; opening date/midnight, return                                                                       | No pickup; no difference for supplied versus empty                                                            |
+| Inspected unavailable              | Restrained/lower response; unavailable, applicable opened/unwrapped label, Try again, return                                           | Same-date retry; no pickup or artwork                                                                         |
+| Held-wrapped                       | Christmas gift concealing cover/details; Unwrap gift, Put back                                                                         | Explicit unwrap prepares usable closed cover/fallback; return stays wrapped if U not earned                   |
+| Held-closed                        | Square current cover/fallback, Open sleeve, Put back                                                                                   | Explicit eligible open starts left; return retains unwrapped state                                            |
+| Held-closed before release, U only | Cover remains; Open sleeve disabled with opening date/midnight; Put back                                                               | Return usable; no first inside disclosure                                                                     |
+| Inside left                        | Full title/creator/type; View right inside, Listen, Close sleeve, Put back                                                             | Switch to right, listen explicitly, close to cover, or return                                                 |
+| Inside right                       | All trivia/notes; View left inside, Listen, Close sleeve, Put back                                                                     | Switch to left, listen explicitly, close to cover, or return                                                  |
 
 Held states persist indefinitely without input. Tests observe at least ten seconds; this
 is not a time limit. Unwrapping never opens automatically; left never advances automatically
 to right. Reopening after Close sleeve always starts left. Actions must remain reachable
 while scrolling, including on short landscape screens.
 
-One inspected sleeve at a time: tap another to settle the prior one, or tap selected/Put
-back to settle it. Inspection adds no route/progress and no full-cover-height row. Previously
-unwrapped supplied covers are permitted; never-unwrapped covers/details are not.
+One automatically lifted sleeve at a time, driven by browsing position rather than a
+prerequisite tap. Any visible eligible sleeve can be picked up with one tap, lifted or not.
+Inspection adds no route/progress and no full-cover-height row. Previously unwrapped supplied
+covers are permitted; never-unwrapped covers/details are not.
+
+**Put back** names the return command throughout this contract, not a dedicated button.
+Tap the surrounding light veil to invoke it; show “Tap outside to put back” and preserve
+an ample ≥44 × 44 area even with visible browser controls, while scrolling and during motion.
+A repeated outside tap can settle return immediately. Jacket/control taps, text selection,
+scrolling, pinch and drags do not invoke return. This owner decision (2026-11-28) supersedes
+the earlier two-step inspection and dedicated pickup/return controls.
 
 ## 2. Permission and disclosure
 
@@ -52,9 +60,15 @@ not an access-control or secrecy claim.
 
 ## 3. Physical identity and construction
 
-All slots share a coherent plane/scale with overlap, dated dividers and recognizable box
-floor/sides/front lip. Native vertical browsing has subtle visible-sleeve motion and settles;
-locked/unavailable response is restrained. Neighbors remain fixed through inspection/pickup.
+The collection fills the browsing viewport; vertical browsing uses the page, not a nested scrollable
+section. All slots share a coherent plane/scale with overlap, dated dividers and recognizable
+source relationships. The owner's 2026-11-28 music-direction revision retires literal illustrated
+box floor/sides/front lip; floating sleeves over a subdued music-space photograph are permitted.
+Jackets nearly fill their dividers, independent of cover typography. Date-only labels occupy
+deliberately designed tabs; availability feedback is distinct and
+does not repeat wrapping state on those tabs. Native vertical browsing automatically lifts
+a nearby sleeve modestly and settles the prior one; locked/unavailable response is restrained.
+Neighbors remain fixed through inspection/pickup. Scrolling never invokes pickup.
 
 Pickup starts at the actual on-screen proportions/orientation/position, moves toward the
 visitor and settles frontal. Source slot remains a gap with divider/context, not a second

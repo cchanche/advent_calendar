@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 if (!process.env.CHROME_BIN) throw new Error("Set CHROME_BIN to an existing Chromium executable.");
 const directory = fileURLToPath(new URL(".", import.meta.url));
-const output = join(directory, "evidence/r3-c8");
+const output = process.env.STUDY_OUTPUT ?? join(directory, "evidence/r3-c8");
 await mkdir(output, { recursive: true });
 const profile = await mkdtemp("/tmp/opencode/record-panel-chrome-");
 const browser = spawn(

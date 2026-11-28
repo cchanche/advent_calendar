@@ -152,6 +152,8 @@ design baseline, with full integrated-journey approval still reserved for T021.
 
 [R3.C8 evidence](evidence/r3-c8/README.md) records this revision's swipe checks, S01 regressions
 and captures. The checked-in browser driver writes C8 evidence, preserving earlier reports.
+For a regression rerun, set `STUDY_OUTPUT=/tmp/opencode/another-run` to preserve the C8
+record too; the driver accepts this override as of the S03 review-refinement session.
 
 [R3.C7 evidence](evidence/r3-c7/README.md) preserves the historical S01 checks and captures.
 The browser driver uses local synthetic HTML and an existing
@@ -197,7 +199,9 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   former independent paper roll stays removed. No material/pacing iteration is pending.
 - **Study follow-ups:** [S02 optional swipe and S03 separate
   pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md).
-  S01/S02 designs are accepted; S02 phone verification remains pending. S03 is next-session work.
+  S01/S02 designs are accepted; S02 phone verification remains pending. **S03.1 is now
+  implemented in the [separate pickup/return study](../record-pickup-study/README.md)**,
+  with owner design approval and physical Safari verification pending.
   The lab still does not exercise product
   listening, permission or progress behavior.
 - **Evidence:** [R3.C8](evidence/r3-c8/README.md) records this iteration's supplementary
@@ -217,9 +221,22 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   at 2× plus actual visible-controls viewports. Formal performance gates are retired.
   Production integration needs explicit authorization.
 
-**Next session:** implement [S03's separate pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md#s03--separate-pickup-and-return-study),
-using the accepted R3.C6–C8 baseline. Review measured slot-to-held continuity, wrapped and
-unwrapped returns, open-leaf gathering and interruptions. Keep S02's pending physical
+**Current review — 2026-11-28:** open **`/tools/record-pickup-study/`** on the existing
+server, or its local `index.html`. Follow [S03's review sequence](../record-pickup-study/README.md#open-and-review)
+for the **music-direction restyle**: ten actual reference album covers, bold staggered dates,
+floating sleeves and blurred record-shop photography instead of a drawn crate. Automatic
+lift, direct sleeve-tap pickup, outside-veil return, continuity, holds, gathering and
+interruptions stay. Use **Try gift wrapping** to exercise unwrap; initial review shows all covers.
+The owner reviewed the uncommitted S03.1 in VS Code's integrated browser and liked the light
+veil; requested refinements are implemented for renewed review, not yet approved.
+[Current music-direction evidence](../record-pickup-study/evidence/s03-music/README.md)
+records the new checks separately from the [direct-tap refinement evidence](../record-pickup-study/evidence/s03-review/README.md),
+[initial S03 evidence](../record-pickup-study/evidence/s03/README.md)
+and historical C6–C8 results. This material study's controller/CSS
+now support independent instances shared with S03; all 149 material regressions were
+rerun successfully in the earlier direct-tap refinement session too. This material study
+retains its accepted synthetic motion-reference artwork; the current S03 design uses the
+real album selection. Keep S02's pending physical
 verification separate; use [the C8 phone sequence](evidence/r3-c8/README.md#owner-review-sequence)
 when recording actual versions/viewports, console and background/resume outcomes. S02's
 accepted design does not need another review before beginning S03.
