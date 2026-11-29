@@ -8,8 +8,11 @@
 
 **Created**: 2026-11-28
 
-**Status**: T001–T035 complete; current background design review closed by the owner
-on 2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted`, selected
+**Status — 2026-11-29**: Feature 003 complete by explicit **OWNER WAIVER** of the
+remaining T036/SC-005/QR-001 phone-record requirement. Phase 4 acceptance is closed
+by waiver; phase 5 is complete. No further feature-003 phone follow-up is required.
+See [current disposition](#owner-waiver-and-feature-completion--2026-11-29).
+Current background design review is closed. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted`, selected
 Photo 1 and the accepted settings/tradeoffs below. The current quiet/swipe UI,
 collection presentation and full standalone inherited-journey designs are owner-accepted.
 T035 integrated verification and repository gates pass for their recorded revision.
@@ -19,20 +22,23 @@ qualities; **T037 is complete** with [joined live-review and affected verificati
 **T036 is checked as OWNER-REPORTED EXECUTION PASS:** the owner confirms full V7 on
 the intended iPhone SE, with details unrecorded. [Phone report and evidence gaps](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
 Installed versions, measured viewports/density/zoom, console findings and tested
-revision remain unsupplied; complete SC-005/QR-001 evidence and phase/release closure
-remain pending. **T038–T040 are complete:** no tuning needed, applicable evidence
+revision remain unrecorded; the remaining record requirement is waived, not technically
+verified. **T038–T040 are complete:** no tuning needed, applicable evidence
 reused and phase exits reconciled in [tasks.md](tasks.md#t038t040-continuation--2026-11-29)
 and the [requirement/phase-exit matrix](phase-exit-review.md).
 [Completion and current outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
 The explicitly authorized pickup-interruption repair preserves the accepted design.
 The [earlier phone-unavailable disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29)
 is historical; the later owner report above supersedes its execution status.
-Current requirements follow the dated supersessions below. The dedicated implementation request authorized narrow
+Current requirements follow the dated supersessions below. Earlier delivery/acceptance
+checkpoints retain their historical results; their pending feature-003 phone/task
+statements are superseded by the current waiver and completion disposition.
+The dedicated implementation request authorized narrow
 staged-handling implementation/checks, then a stop for owner review. S03.4 `staged-r1`
 implements that sequence with supplementary browser evidence and is now owner-accepted
 as reviewed. Exact values remain study settings, not separately approved thresholds.
 The later narrow quiet-UI cleanup and affected checks were separately authorized;
-phone evidence completeness remains pending despite the owner-reported execution pass.
+the subsequent phone-record waiver preserves the owner-reported execution pass.
 The separately delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI is now
 owner-accepted as reviewed: "the simplified ui is good enough". No further UI adjustment
 is requested. [Scoped acceptance and next review](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
@@ -75,7 +81,7 @@ decorative browsing surface, independent of the album being held or read.
   clarification reconciled in both features. This feature supersedes the proposed
   record-shop backdrop for this study only. It does not replace feature 002 or
   expand this study into the full calendar, saved progress or date authorization.
-- **Governance:** [constitution 3.0.0](../../.specify/memory/constitution.md) and
+- **Governance:** [constitution 3.1.0](../../.specify/memory/constitution.md) and
   [current acceptance scope](../acceptance-scope.md) apply. Unqualified requirement
   IDs below belong to feature 003; inherited IDs are prefixed `002`.
 - **Planning inputs:** [research.md](research.md) preserves the source inventory,
@@ -307,7 +313,7 @@ Reopen background design only for a new owner concern.
 Attribution remains the owner-reported VS Code integrated-browser iPhone SE
 emulation, 375 × 667, DPR 2, scale 100%. At that checkpoint, this scoped design closure left inherited
 pickup/unwrap/reading/outside-return review, QR-003/SC-006's complete integrated
-seven-quality review and physical Safari acceptance pending. T035–T040 remain
+seven-quality review and physical Safari acceptance pending. T035–T040 remained
 unchecked; functional requirements and verification obligations continue to apply.
 The requested update authorizes documentation and study status copy only.
 [Attributed closure and follow-ups](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29).
@@ -376,7 +382,7 @@ S03.4's existing controls were live at intake; the owner subsequently
 followed by a stop for review. Input `tap-r1` now implements the requested behavior
 with [affected evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
 Owner review was pending at delivery; the subsequent combined UI acceptance below
-supersedes that status. Phone acceptance remains pending. Trace: FR-018; 002 FR-005/007/011/014/015, US1.3–4 and interaction
+supersedes that status. Phone acceptance was still pending at that checkpoint. Trace: FR-018; 002 FR-005/007/011/014/015, US1.3–4 and interaction
 §§1/3/9. [Attributed feedback and follow-ups](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-intake--2026-11-29).
 
 ### Outside return replaces close-and-hold — 2026-11-29
@@ -392,8 +398,9 @@ checks; owner review was pending at delivery. [Delivery and attribution](../../t
 **Subsequent simplified UI acceptance, 2026-11-29:** "the simplified ui is good enough"
 accepts delivered S03.4 `tap-r1`, `close-r1` and `skip-r1` as reviewed, with no further
 UI adjustment requested. [Attribution and next scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
-Broader integrated seven-quality review, 002 T020/T021, S02 physical Safari and intended-phone
-acceptance remain pending; no new environment, measurements or verification is inferred.
+At that checkpoint, broader integrated seven-quality review, 002 T020/T021, S02 physical
+Safari and intended-phone acceptance remained pending; no new environment, measurements
+or verification is inferred from that acceptance.
 
 **Subsequent quiet-UI direction, 2026-11-29:** remove transient pickup banners and
 redundant held-view open/current-side/object-action/backdrop-return/gesture explanations,
@@ -437,10 +444,9 @@ including the full inherited journey, with no adjustment requested. Background a
 handling remain accepted and closed. [Attributed acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 
 No new environment, device measurements or check outcomes were supplied; this is not
-an itemized seven-quality judgment. T035–T040, feature 002 T020/T021 and S02 physical
-Safari remain pending. This decision authorizes no later execution, tests, implementation,
-phone verification, integration or Git mutations. Await explicit next execution scope
-or a new owner concern.
+an itemized seven-quality judgment. At that checkpoint, T035–T040, feature 002 T020/T021
+and S02 physical Safari remained pending. This decision alone authorized no later
+execution, tests, implementation, phone verification, integration or Git mutations.
 
 ### Photo 1-only scope and review clarification — 2026-11-29
 
@@ -475,7 +481,7 @@ of the changed runtime; that joined evidence now completes T037 in the linked re
 The later [intended-phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
 records T036's owner-reported full V7 execution pass with required metadata still
 unsupplied. The [T038–T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29)
-retains those evidence dependencies separately from task bookkeeping.
+retains those evidence gaps; the later waiver below closes their feature-003 acceptance dependency.
 Feature 002's integration/release gates remain separate.
 
 ### Intended-phone execution report — 2026-11-29
@@ -486,10 +492,29 @@ reading/touch, zoom, reduced motion, rotation and actual background/resume.
 **T036 is checked as OWNER-REPORTED EXECUTION PASS.** The [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
 retains the attribution and missing installed OS/build/browser versions, measured
 layout/visual viewports and density/zoom, console findings and tested revision.
-This supersedes earlier phone-unavailable execution summaries; it neither supplies
-those measurements nor waives SC-005/QR-001 evidence. Phase/release closure remains
-pending. T038 confirms no tuning needed; [task reconciliation](tasks.md#t038t040-continuation--2026-11-29)
-preserves the missing record and separate acceptance gates.
+This report superseded earlier phone-unavailable execution summaries without supplying
+those measurements or itself waiving evidence. The subsequent owner waiver below
+closes the remaining feature-003 record requirement. T038 confirms no tuning needed.
+
+### Owner waiver and feature completion — 2026-11-29
+
+The owner explicitly requests skipping the remaining phone-record work and marking
+the feature done without further evidence. **Feature 003 is complete by OWNER WAIVER
+of the remaining T036/SC-005/QR-001 phone-record requirement.** This durably retires
+that requirement for feature 003, with no expiry or deferred phone follow-up.
+The [feature-003 standalone-study phone-record exception](../../.specify/memory/constitution.md#feature-003-standalone-study-phone-record-exception)
+in constitution **3.1.0**, amended 2026-11-29, records this durable scoped retirement.
+The prior owner-reported full V7 execution pass stands; missing versions, measured viewports/density/zoom,
+console findings and tested revision remain unrecorded. This is an acceptance waiver,
+not new technical verification or a fabricated pass for missing data.
+
+Phase 4 acceptance is closed by waiver; phase 5 and T038–T040 are complete, with
+T038's no-tuning decision preserved. No further phone follow-up is required for
+feature 003. The [canonical phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+and [phase-exit review](phase-exit-review.md) retain the attribution and disposition.
+Earlier checklists and pending-status checkpoints are historical where superseded
+by this decision. Feature 002/T020/T021, S02, production integration and release gates
+remain separate and unchanged; this waiver does not authorize production shipment.
 
 ### Functional Requirements
 
@@ -634,6 +659,9 @@ above; integrated handling and physical-phone acceptance remain separate.
   orientation, zoom and console warnings, with no ordinary horizontal overflow or
   clipped/unreachable controls. Record actual installed OS/browser versions,
   layout/visual viewports, density/zoom and real background/resume outcomes.
+  **Current disposition:** the remaining feature-003 phone-record requirement is
+  [owner-waived on 2026-11-29](#owner-waiver-and-feature-completion--2026-11-29);
+  existing owner-reported outcomes stand and missing data remain unrecorded.
 - **QR-002 — Evidence**: Subsequent delivery MUST map these scenarios to meaningful
   behavior checks and fresh visual/touch evidence. Inspect Photo 1 at introduction
   and lower-collection positions in both orientations, source-scale preparation and full-turn boundaries,
@@ -712,7 +740,10 @@ above; integrated handling and physical-phone acceptance remain separate.
   phone, including long text and actual background/resume. There are zero clipped
   essential controls, inaccessible passages or ordinary horizontal-scroll
   requirements; every touch target is at least 44 × 44 CSS pixels. Record versions,
-  viewports, density/zoom, console findings and outcomes; unavailable checks remain pending.
+  viewports, density/zoom, console findings and outcomes. **Current disposition:**
+  full V7 retains its owner-reported execution pass; the remaining feature-003
+  record requirement is [owner-waived](#owner-waiver-and-feature-completion--2026-11-29),
+  closing acceptance without further phone follow-up or invented measurements.
 - **SC-006 — Explicit visual decision**: The integrated record retains attributable
   normal-speed Photo 1 live review and affirmative owner acceptance, supplied by the
   existing decisions and clarification of earlier motion observations. Existing
@@ -741,8 +772,9 @@ above; integrated handling and physical-phone acceptance remain separate.
   measurements. C8 optional-swipe design is accepted, its phone verification pending.
   The current standalone quiet/swipe UI, collection and full inherited-journey designs
   are now accepted; T035/T037 are complete and T036 has the owner-reported full V7
-  execution pass above. Complete phone evidence and the complete 002 demonstration
-  remain pending. Design acceptance does not establish new verification results.
+  execution pass above. The remaining feature-003 phone record is owner-waived;
+  the complete 002 demonstration remains pending. Neither design acceptance nor
+  the waiver establishes new verification results.
 - **Available inputs:** The owner-supplied `record_1.jpg`, `record_2.png` and
   `at-lp120xusb_04.webp` identify the original uploads. After authorized root cleanup,
   their exact bytes are preserved under the [canonical study asset paths](../../tools/record-pickup-study/assets/README.md#original-upload-cleanup--2026-11-29).

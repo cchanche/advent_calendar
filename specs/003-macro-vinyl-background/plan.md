@@ -3,8 +3,10 @@
 **Branch**: `main` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
 
 **Input**: `specs/003-macro-vinyl-background/spec.md` and [preparation research](research.md).
-**Status**: T001–T035 complete; background design review closed by the owner on
-2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted` and the
+**Status — 2026-11-29**: Feature 003 complete by explicit **OWNER WAIVER** of the
+remaining T036/SC-005/QR-001 phone-record requirement. Phase 4 acceptance is closed
+by waiver; phase 5 is complete. No further feature-003 phone follow-up is required.
+Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted` and the
 accepted settings/tradeoffs in the [specification](spec.md#background-design-review-closure--2026-11-29).
 T035 integrated verification and repository gates pass for their recorded revision.
 The owner authorizes [Photo 1-only scope](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29),
@@ -17,9 +19,10 @@ which joins existing seven-quality acceptance and the clarified Photo 1-only mot
 observations with affected runtime verification. No new general approval is needed.
 The [phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
 records full V7 with details unrecorded: installed versions, measured viewports/density/zoom,
-console findings and tested revision remain unsupplied. Complete SC-005/QR-001 evidence
-and phase/release closure remain pending, independently of the completed T038–T040
-documentation tasks. [Requirement and phase-exit reconciliation](phase-exit-review.md).
+console findings and tested revision remain unrecorded. The [owner waiver](spec.md#owner-waiver-and-feature-completion--2026-11-29)
+closes the remaining record requirement without new technical verification.
+Feature 002/T020/T021, S02, production integration and release gates remain unchanged.
+[Requirement and phase-exit reconciliation](phase-exit-review.md).
 [Current completion and next step](#current-next-step).
 The dedicated
 request authorized narrow staged-handling implementation/checks, then live review.
@@ -33,7 +36,9 @@ collection presentation and full standalone inherited-journey designs, with no a
 requested. [Three-area design acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 That design acceptance supplied no phone result; the later owner-reported V7 pass
 and its evidence gaps are recorded above.
-The preparation/tool availability observations below describe the planning checkpoint.
+The preparation/tool availability observations and earlier pending-task/phone
+statements below describe historical checkpoints, superseded for feature 003 by
+the current completion disposition. Earlier results retain their attribution.
 
 The active selector resolves this directory while work stays on the single trunk.
 `setup-plan.sh --json` returned `003-macro-vinyl-background` in its `BRANCH` field;
@@ -116,8 +121,12 @@ technical clarification remains.
 
 ## Constitution Check
 
-Authority: [constitution 3.0.0](../../.specify/memory/constitution.md) and
-[current acceptance scope](../acceptance-scope.md). Planning compliance is distinct
+Historical planning-check authority: constitution **3.0.0**. See the
+[constitution 3.1.0](../../.specify/memory/constitution.md) and [current acceptance scope](../acceptance-scope.md)
+for current governance. The table below retains its original planning attribution;
+feature-003 completion follows the dated scoped waiver above and the
+[durable phone-record exception](../../.specify/memory/constitution.md#feature-003-standalone-study-phone-record-exception)
+adopted 2026-11-29. Planning compliance is distinct
 from passing future implementation or release gates.
 
 | Gate                                  | Before research                                                                                        | After design                                                                                                                                                                                                  |
@@ -289,9 +298,10 @@ extraction before veil; gather before return positioning; approach before insert
 wrapped/unwrapped identity and relative neighbors; interruption at every new phase,
 repeated outside taps and stale callbacks; reduced motion, changed/lost geometry and
 final-position freeze/rebase. Use both orientations and visible-controls proxies;
-later authorized V7 records actual phone viewports and background/resume. V8/T037
-still needs the integrated owner judgment. T001–T034 keep their historical completion;
-T035–T040 stay pending, with no new phase or implementation authorization inferred.
+the original V7 plan required actual phone viewports and background/resume. At that
+checkpoint, V8/T037 still needed integrated owner judgment and T035–T040 remained
+pending. T001–T034 keep their historical completion; later decisions above supersede
+that checkpoint's outstanding work.
 
 Trace: 003 FR-012/013/018, SC-004/006; 002 FR-001/004/009/014/015,
 [interaction §§3/7](../002-physical-record-opening/contracts/record-interaction.md),
@@ -370,6 +380,10 @@ in order; planning does not authorize implementation.
 | 4 — Verify and review            | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, Photo 1 evidence, attributed owner review and phone record      | V1–V8 outcomes attributed; seven owner qualities and sole-source choice recorded. Missing runtime/device results remain pending.                                                  |
 | 5 — Feedback-led tuning          | Actual Phase 4 feedback                                                                           | Attributable revisions or explicit no-tuning decision, affected evidence or applicable reuse, reconciled links | Repeat affected checks only for changes; retain Photo 2 retirement/history and unresolved acceptance gates. No-change task completion does not close incomplete Phase 4 evidence. |
 
+**Dated exit override — 2026-11-29:** the owner's explicit waiver closes phase 4's
+remaining T036/SC-005/QR-001 phone-record requirement. The original exit rules above
+remain historical for that waived requirement; phase 5 is complete with no tuning.
+
 The 2026-11-29 Photo 1-only authorization supersedes current both-candidate exits
 and FR-007's former retention-until-retirement condition. Earlier completed A/B
 phases and their evidence remain historically attributed, not rewritten or rerun
@@ -379,14 +393,15 @@ joined to T037; it changes no accepted handling or collection design.
 Track phase completion in the standard task breakdown, linking exact source,
 derivative/recipe/evidence paths and revisions, selected versus proposed decisions,
 actual checks and blockers. Preserve existing evidence and owner files. Update
-current-review links only when a new live revision exists. Pending source/phone
-review remains explicit. The owner's revised workflow requires no custom continuation
+current-review links only when a new live revision exists. Missing evidence and
+explicit waivers remain identifiable. The owner's revised workflow requires no custom continuation
 document or additional per-session report.
 
-**Current exit disposition:** phases 0–3 retain completion. Phase 4's T036 execution
-is owner-reported passed, but required phone evidence is incomplete. Phase 5's
-no-tuning/reuse/reconciliation outputs are complete; final acceptance remains open
-through phase 4. [Task/evidence matrix and separate gates](phase-exit-review.md).
+**Current exit disposition — 2026-11-29:** feature 003 is complete. Phases 0–3 retain
+completion; phase 4 acceptance is closed by **OWNER WAIVER** of the remaining phone
+record. The prior T036 owner-reported full V7 pass stands with missing data unrecorded.
+Phase 5's no-tuning/reuse/reconciliation outputs are complete. No feature-003 phone
+follow-up remains. [Task/evidence matrix and separate gates](phase-exit-review.md).
 
 ## Acceptance and verification mapping
 
@@ -403,7 +418,9 @@ through phase 4. [Task/evidence matrix and separate gates](phase-exit-review.md)
 
 ## Complexity Tracking
 
-No constitution violations or exceptions. One local controller and offline recipe
+The original planning review recorded no constitution violations or exceptions.
+The current feature-003 phone-record retirement is the scoped constitution 3.1.0
+exception linked above. One local controller and offline recipe
 serve current ownership/reproducibility requirements. No general rendering framework
 or application/toolchain replacement is planned.
 
@@ -428,7 +445,11 @@ or application/toolchain replacement is planned.
 
 ## Current next step
 
-The owner now chooses to skip nothing and proceed task by task with subagents.
+**Feature 003 is complete, 2026-11-29.** The explicit owner waiver supersedes the
+earlier skip-nothing instruction and missing-phone-record follow-up. No further
+feature-003 phone work is required; separate feature-002/S02/production/release
+gates retain their scope. [Waiver](spec.md#owner-waiver-and-feature-completion--2026-11-29)
+and [phase-exit disposition](phase-exit-review.md).
 **T035 is complete:** integrated direct-file and existing-server checks each pass
 561/561, and final repository gates pass with one existing strict-check warning.
 [Completion and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
@@ -436,8 +457,8 @@ The owner now chooses to skip nothing and proceed task by task with subagents.
 the intended iPhone SE, including both orientations, reading/touch, zoom, reduced
 motion, rotation and actual background/resume, with details unrecorded. [Phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
 Installed OS/build/browser versions, measured layout/visual viewports and density/zoom,
-console findings and tested revision remain unsupplied. Complete SC-005/QR-001 evidence
-and phase/release closure remain pending; no requirement is waived.
+console findings and tested revision remain unrecorded. The remaining
+T036/SC-005/QR-001 record requirement is owner-waived; no new device result is inferred.
 T037's formal integrated review reconciliation is complete independently after T035.
 [Formal review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
 The owner confirmed the earlier live short reversals, lower-sleeve rotation and
@@ -448,9 +469,8 @@ assets and historical comparison/selection evidence. Existing acceptance maps to
 all seven qualities; no new general design approval or phone result is implied.
 T037 is complete with this attribution and passing affected direct/server and
 repository checks joined. T038 confirms no tuning needed; completed [T039/T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29)
-uses applicable evidence and retains unresolved phase exits. Next recover missing
-phone-record facts where available, with targeted measurement/console follow-up
-only where necessary. Existing requirements and acceptance are preserved.
+uses applicable evidence. Phase 4 acceptance is now closed by waiver and phase 5
+is complete; the missing record is retained as unrecorded without further follow-up.
 Historically, the landscape reading-to-next-pickup trace identified a held-scroller
 reset event settling positioning before extraction/centering. The owner's
 “Repair and verify (Recommended)” selection authorized the completed narrow repair
@@ -481,9 +501,9 @@ were supplied by that design acceptance. At that checkpoint, T036–T040, featur
 T020/T021 and S02 physical Safari remained pending.
 Acceptance authorizes no later execution, tests, implementation, phone verification,
 integration or Git mutations.
-The current verified `main` checkpoint is `a12a680ff07e0172b89672ed61c5a1340ce1d0e2`.
+The recorded `main` checkpoint was `a12a680ff07e0172b89672ed61c5a1340ce1d0e2`.
 The phone-report commit authorization is consumed; current authorization covers
-T038–T040 documentation, with no further Git mutation. T035 runtime evidence remains attributed
+documentation-only waiver reconciliation, with no further Git mutation. T035 runtime evidence remains attributed
 to `828ef2ad2088af3640b6b0d1e452957d51cb8e8d` plus the then-uncommitted repair and
 verification-driver changes, not a fresh run at this checkpoint. T035 used the
 existing owner-run server; its lifecycle remains owner-controlled.

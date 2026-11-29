@@ -19,7 +19,7 @@ Make discovering music feel like taking a Christmas-wrapped record from a box, u
 - The [original calendar specification](../001-music-advent-calendar/spec.md), including its clarifications, governs inherited behavior. Its approved [record-box addendum](../001-music-advent-calendar/record-box-ui.md#experience-and-acceptance) is the presentation baseline.
 - The [historical interaction draft](../001-music-advent-calendar/record-object-spec.md) is source material from which this canonical specification was developed. Future requirements edits and owner clarifications belong here. The source draft is not a parallel authority, and its proposals remain unapproved unless explicitly resolved here.
 - The [historical draft plan](../001-music-advent-calendar/record-object-plan.md) is supporting context for later planning only. Its architecture, sequencing, navigation-state mapping, and implementation suggestions are not approved by creating this specification. This feature's canonical implementation plan and task breakdown are [plan.md](plan.md) and [tasks.md](tasks.md). Their existence does not grant implementation approval or satisfy the live design-review and release gates.
-- [Constitution 3.0.0](../../.specify/memory/constitution.md) and [current acceptance scope](../acceptance-scope.md) govern quality, verification and touch-first acceptance. The owner retired formal performance gates and selected the exact device on 2026-11-27.
+- [Current constitution](../../.specify/memory/constitution.md) and [current acceptance scope](../acceptance-scope.md) govern quality, verification and touch-first acceptance. The owner retired formal performance gates and selected the exact device on 2026-11-27; constitution 3.1.0 adds only the scoped feature 003 closure exception.
 
 Recorded owner clarifications resolve D1–D3 below. This specification supersedes only the presentation behavior and explicitly approved semantic changes identified here; inherited calendar behavior remains authoritative elsewhere. Planning, live design review, and delivery verification must satisfy the stated requirements before implementation acceptance or release.
 
@@ -239,11 +239,14 @@ integration or Git authorization. Historical delivery checkpoints retain their a
 
 **Later continuation:** feature 003's [formal T037 review and Photo 1-only scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
 map the accepted standalone qualities and explicitly retire Photo 2's live option.
-T036 now has an [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete; this does not complete
-feature 002's real-component T020/T021, separate S02 Safari or production/release gates.
-Feature 003's [T038–T040 reconciliation](../003-macro-vinyl-background/tasks.md#t038t040-continuation--2026-11-29)
-records no tuning and evidence reuse while retaining those separate gates and missing
-phone metadata; it changes none of this feature's requirements.
+T036 preserves the actual [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
+**2026-11-29 OWNER WAIVER:** remaining feature 003 T036 / QR-001 / SC-005 phone
+evidence is durably waived; feature 003 acceptance is COMPLETE and phases 4/5 are closed.
+Unknown facts stay unrecorded, with no further feature 003 phone follow-up.
+[Current closure](../003-macro-vinyl-background/tasks.md#owner-waiver-and-current-continuation--2026-11-29)
+retains no tuning and evidence reuse. Feature 002's real-component T020/T021, separate
+S02 Safari and production/release gates retain their scope; this changes none of
+this feature's requirements or task checkboxes.
 
 ## User Scenarios & Testing _(mandatory)_
 

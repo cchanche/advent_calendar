@@ -1,49 +1,55 @@
 # Feature 003 — Task and phase-exit reconciliation
 
-**2026-11-29 · Reconciliation record.** T038's no-tuning decision and T039's
-evidence-reuse assessment are complete. T040's shared reconciliation is joined;
-document validation is recorded in R2. **Complete feature/device acceptance remains
-pending**; task completion does not assert that every phase-exit or release
-requirement has passed. [Current R2 continuation][continuation].
+**2026-11-29 · Feature 003 acceptance CLOSED.** The owner explicitly waived the
+remaining feature 003 phone evidence/documentation requirement. Delivery phase 4
+acceptance is closed by the recorded owner-reported full V7 pass plus that waiver;
+phase 5 outputs and acceptance are complete. T038's no-tuning decision, T039's
+evidence-reuse assessment and T040's shared reconciliation remain complete.
+Previously recorded document validation is in R2. This acceptance decision does
+not establish unrecorded technical facts or production release acceptance.
+[Current R2 continuation][continuation].
 
 Authority: [specification](spec.md), [plan delivery phases](plan.md#sequential-delivery-plan-for-task-generation),
 [task definitions and dependencies](tasks.md#phase-6-polish--cross-cutting-concerns),
-[constitution 3.0.0](../../.specify/memory/constitution.md) and
+[constitution](../../.specify/memory/constitution.md) and
 [current acceptance scope](../acceptance-scope.md). The latest
 [R2 phone handoff][handoff] supersedes historical unavailable-phone passages.
 The canonical [phone record][phone] and [owner-review record][owner] retain their
-distinct execution, evidence and acceptance attribution.
+distinct execution, evidence and acceptance attribution. The explicit 2026-11-29
+waiver supersedes the earlier incomplete-record acceptance blocker only for
+feature 003's residual phone evidence/documentation.
 
 ## Task disposition
 
-| Task      | Recorded disposition                                                                          | Completion boundary                                                                                                                                                                                                             |
-| --------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| T001–T035 | Retain checked, with their original revision/evidence attribution.                            | Historical preparation/A/B work and final T035 checks are not new runs on the recovery checkout.                                                                                                                                |
-| T036      | Retain checked: **OWNER-REPORTED FULL V7 EXECUTION PASS; required record incomplete**.        | The owner confirms intended-phone execution, both orientations, reading/touch, zoom, reduced motion, rotation and actual background/resume. SC-005/QR-001 evidence remains open.                                                |
-| T037      | Retain checked: **complete**.                                                                 | Existing affirmative seven-quality acceptance, clarified normal-speed Photo 1 review and affected retirement checks are joined in the formal record.                                                                            |
-| T038      | **Complete — NO TUNING NEEDED.** [Feedback disposition][feedback].                            | Confirmed T036/T037 feedback requests no source/crop/framing/gain/quality change. Accepted preparation/settings remain; no recipe or runtime revision was created. Missing phone metadata remains an evidence follow-up.        |
-| T039      | **Complete — APPLICABLE EVIDENCE REUSED; NO T038 RUNTIME CHANGE.** [Reuse assessment][reuse]. | Preparation, T035, material and Photo 1-retirement evidence retain their covered unchanged scope and original revisions. Reuse supplies no missing phone facts; final document validation belongs to the joined reconciliation. |
-| T040      | **Complete — shared reconciliation joined.** [R2 validation record][continuation].            | Task/evidence links, this matrix and current handoffs retain all pending gates; document validation is recorded separately from reused runtime results.                                                                         |
+| Task      | Recorded disposition                                                                                        | Completion boundary                                                                                                                                                                                                                                  |
+| --------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T001–T035 | Retain checked, with their original revision/evidence attribution.                                          | Historical preparation/A/B work and final T035 checks are not new runs on the recovery checkout.                                                                                                                                                     |
+| T036      | Retain checked: **OWNER-REPORTED FULL V7 EXECUTION PASS; residual evidence requirement waived 2026-11-29**. | The owner confirms intended-phone execution, both orientations, reading/touch, zoom, reduced motion, rotation and actual background/resume. Missing SC-005/QR-001 phone documentation is waived for feature 003 acceptance; facts remain unrecorded. |
+| T037      | Retain checked: **complete**.                                                                               | Existing affirmative seven-quality acceptance, clarified normal-speed Photo 1 review and affected retirement checks are joined in the formal record.                                                                                                 |
+| T038      | **Complete — NO TUNING NEEDED.** [Feedback disposition][feedback].                                          | Confirmed T036/T037 feedback requests no source/crop/framing/gain/quality change. Accepted preparation/settings remain; no recipe or runtime revision was created. The owner waived the residual phone-evidence follow-up.                           |
+| T039      | **Complete — APPLICABLE EVIDENCE REUSED; NO T038 RUNTIME CHANGE.** [Reuse assessment][reuse].               | Preparation, T035, material and Photo 1-retirement evidence retain their covered unchanged scope and original revisions. Reuse supplies no missing phone facts; final document validation belongs to the joined reconciliation.                      |
+| T040      | **Complete — shared reconciliation joined.** [R2 validation record][continuation].                          | Task/evidence links, this matrix and current handoffs distinguish feature 003 owner acceptance from separate pending gates; document validation is recorded separately from reused runtime results.                                                  |
 
 T038's explicit no-change option and T039's explicit reuse option require no new
-runtime, browser or phone campaign. Actual phase 4 feedback now exists; its missing
-device-record details do not prevent feedback assessment or documentation work.
-T040 implements QR-004/SC-007 by making that unresolved evidence discoverable.
+runtime, browser or phone campaign. Actual phase 4 feedback exists; the remaining
+device-record requirement is now explicitly waived for feature 003 acceptance.
+T040 implements QR-004/SC-007 by preserving evidence attribution, the waiver and
+the separate gates below.
 
 ## Requirement and evidence matrix
 
-| Requirements                                                                 | Tasks / evidence                                                                                                                                                                                                  | Reconciled outcome and remaining boundary                                                                                                                                                                     |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-001; standalone/local-file boundary                                       | T012–T020, T035; [T035 integrated record][integrated], [Photo 1 retirement][retirement]                                                                                                                           | Recorded direct-file/server checks cover the study. No product or production acceptance follows.                                                                                                              |
-| FR-002–006; SC-001; [prepared-assets contract](contracts/prepared-assets.md) | T005–T011, T014–T020, T035/T037–T039; [R1 preparation/static index][r1], [selected recipe](../../tools/record-pickup-study/assets/turntable/preparation-r2.json), [asset pointers][assets], [owner record][owner] | Preserve original/prepared assets and accepted Photo 1 trim/V3 rim tradeoffs. The revision-specific owner acceptance qualifies strict fidelity wording; do not describe the documented defects as eliminated. |
-| FR-007–009; SC-002; study contract §§1–2                                     | T012–T020, T026/T032–T033, T035/T037/T039; [retirement][retirement]                                                                                                                                               | Photo 1 is sole live source; affected readiness/retry/fallback/continuity checks pass as recorded. Photo 2 assets and historical A/B evidence remain preserved, with no renewed live-comparison obligation.   |
-| FR-010–011; SC-003; study contract §3                                        | T021–T025, T035–T039; [integrated checks][integrated], [owner review][owner], [phone report][phone]                                                                                                               | Scroll/reversal/bounds checks and attributed Photo 1 normal-speed review are recorded. Phone execution is owner-reported; its missing record is still required.                                               |
-| FR-012–013; SC-004; study contract §4                                        | T026/T028–T029/T032–T035, T036/T039; [post-repair evidence][integrated]                                                                                                                                           | Freeze before owned movement and final-position rebase have integrated post-repair evidence. Pre-repair settled captures cannot prove the repaired transition.                                                |
-| FR-014–016; SC-004; study contract §5                                        | T027/T030–T035, T036/T039; [integrated checks][integrated], [phone report][phone]                                                                                                                                 | Supplementary lifecycle/zoom/reduced-motion checks and owner-reported full V7 pass coexist. Nominal desktop sizes and reduced-height proxies are not measured phone viewports.                                |
-| FR-017–018; SC-004–005; inherited interaction contract                       | T026–T036/T039; [integrated checks][integrated], [retirement][retirement], [owner review][owner]                                                                                                                  | Standalone fallback, staged handling and current quiet/swipe journey have checks and design acceptance. Product permissions, progress, routing, persistence and working Listen remain separate.               |
-| QR-001–002; SC-005; study contract §7 / V7                                   | T035–T036/T039; [phone record][phone]                                                                                                                                                                             | **Execution pass; evidence incomplete.** Required missing fields below prevent complete device/feature acceptance. Recorded browser console passes are supplementary, not phone console findings.             |
-| QR-003; SC-006; V8                                                           | T037; [formal seven-quality review][owner]                                                                                                                                                                        | **Complete.** Preserve overall-versus-itemized attribution and sole-source decision. No repeat general design approval is needed.                                                                             |
-| QR-004; SC-007                                                               | T038–T040; this matrix, [tasks](tasks.md), [R2][r2]                                                                                                                                                               | Reconciliation is complete with explicit blocked exits, attributable links and document validation recorded in R2. Checked tasks do not establish complete feature/release acceptance.                        |
+| Requirements                                                                 | Tasks / evidence                                                                                                                                                                                                  | Reconciled outcome and remaining boundary                                                                                                                                                                                                    |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-001; standalone/local-file boundary                                       | T012–T020, T035; [T035 integrated record][integrated], [Photo 1 retirement][retirement]                                                                                                                           | Recorded direct-file/server checks cover the study. No product or production acceptance follows.                                                                                                                                             |
+| FR-002–006; SC-001; [prepared-assets contract](contracts/prepared-assets.md) | T005–T011, T014–T020, T035/T037–T039; [R1 preparation/static index][r1], [selected recipe](../../tools/record-pickup-study/assets/turntable/preparation-r2.json), [asset pointers][assets], [owner record][owner] | Preserve original/prepared assets and accepted Photo 1 trim/V3 rim tradeoffs. The revision-specific owner acceptance qualifies strict fidelity wording; do not describe the documented defects as eliminated.                                |
+| FR-007–009; SC-002; study contract §§1–2                                     | T012–T020, T026/T032–T033, T035/T037/T039; [retirement][retirement]                                                                                                                                               | Photo 1 is sole live source; affected readiness/retry/fallback/continuity checks pass as recorded. Photo 2 assets and historical A/B evidence remain preserved, with no renewed live-comparison obligation.                                  |
+| FR-010–011; SC-003; study contract §3                                        | T021–T025, T035–T039; [integrated checks][integrated], [owner review][owner], [phone report][phone]                                                                                                               | Scroll/reversal/bounds checks and attributed Photo 1 normal-speed review are recorded. Phone execution is owner-reported; remaining phone documentation is waived for feature 003 acceptance.                                                |
+| FR-012–013; SC-004; study contract §4                                        | T026/T028–T029/T032–T035, T036/T039; [post-repair evidence][integrated]                                                                                                                                           | Freeze before owned movement and final-position rebase have integrated post-repair evidence. Pre-repair settled captures cannot prove the repaired transition.                                                                               |
+| FR-014–016; SC-004; study contract §5                                        | T027/T030–T035, T036/T039; [integrated checks][integrated], [phone report][phone]                                                                                                                                 | Supplementary lifecycle/zoom/reduced-motion checks and owner-reported full V7 pass coexist. Nominal desktop sizes and reduced-height proxies are not measured phone viewports.                                                               |
+| FR-017–018; SC-004–005; inherited interaction contract                       | T026–T036/T039; [integrated checks][integrated], [retirement][retirement], [owner review][owner]                                                                                                                  | Standalone fallback, staged handling and current quiet/swipe journey have checks and design acceptance. Product permissions, progress, routing, persistence and working Listen remain separate.                                              |
+| QR-001–002; SC-005; study contract §7 / V7                                   | T035–T036/T039; [phone record][phone]                                                                                                                                                                             | **Owner-reported full V7 pass; residual phone evidence/documentation waived 2026-11-29.** Feature 003 acceptance is closed; missing fields remain unrecorded. Recorded browser console passes are supplementary, not phone console findings. |
+| QR-003; SC-006; V8                                                           | T037; [formal seven-quality review][owner]                                                                                                                                                                        | **Complete.** Preserve overall-versus-itemized attribution and sole-source decision. No repeat general design approval is needed.                                                                                                            |
+| QR-004; SC-007                                                               | T038–T040; this matrix, [tasks](tasks.md), [R2][r2]                                                                                                                                                               | Reconciliation is complete with attributable links, explicit owner waiver and document validation recorded in R2. Feature 003 acceptance is closed; separate release and integration gates remain.                                           |
 
 Contract references above resolve to [turntable-study.md](contracts/turntable-study.md).
 Recorded evidence is reused here; this review performs no browser, application-test
@@ -54,37 +60,39 @@ or device execution.
 These are the plan's **delivery phases 0–5**, not the task document's story-section
 numbering.
 
-| Delivery phase / tasks                | Exit disposition                                                                                                                                                                                                                     |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0 — Specify, plan, tasks              | Retain documented planning/task-generation completion.                                                                                                                                                                               |
-| 1 — Calibrate and prepare / T001–T011 | Retain completion with original recipes, preparation evidence and the explicitly accepted V3 tradeoffs.                                                                                                                              |
-| 2 — Static scene/review / T012–T020   | Retain historical two-source completion. Later Photo 1-only retirement supersedes current live A/B scope and has its own affected evidence.                                                                                          |
-| 3 — Scroll and continuity / T021–T034 | Retain recorded completion; later staged/UI/owned-scroll changes have their separately attributed checks and acceptance.                                                                                                             |
-| 4 — Verify and review / T035–T037     | **Acceptance exit OPEN — required phone record incomplete.** T035 and T037 are complete; T036's actual owner-reported execution pass remains checked. Missing metadata/console/revision attribution prevents claiming the full exit. |
-| 5 — Feedback-led tuning / T038–T040   | **No-tuning/reuse/reconciliation outputs complete; final acceptance exit OPEN through phase 4.** The incomplete phone record continues to block overall acceptance.                                                                  |
+| Delivery phase / tasks                | Exit disposition                                                                                                                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Specify, plan, tasks              | Retain documented planning/task-generation completion.                                                                                                                                                           |
+| 1 — Calibrate and prepare / T001–T011 | Retain completion with original recipes, preparation evidence and the explicitly accepted V3 tradeoffs.                                                                                                          |
+| 2 — Static scene/review / T012–T020   | Retain historical two-source completion. Later Photo 1-only retirement supersedes current live A/B scope and has its own affected evidence.                                                                      |
+| 3 — Scroll and continuity / T021–T034 | Retain recorded completion; later staged/UI/owned-scroll changes have their separately attributed checks and acceptance.                                                                                         |
+| 4 — Verify and review / T035–T037     | **Acceptance exit CLOSED — recorded owner-reported full V7 pass plus explicit owner waiver, 2026-11-29.** T035 and T037 remain complete; residual phone documentation is waived without inferring missing facts. |
+| 5 — Feedback-led tuning / T038–T040   | **Outputs and acceptance COMPLETE.** No-tuning/reuse/reconciliation outputs are complete; the owner waiver closes the remaining phase 4 dependency and feature 003 acceptance.                                   |
 
-## Exact outstanding phone evidence
+## Owner waiver and unrecorded phone facts — 2026-11-29
 
-Recover facts from the actual run where available; keep the grouped full-V7 pass.
-Do not substitute selected target values, the current checkout or emulation results
-for measurements/attribution.
+The owner explicitly directed that the remaining feature 003 phone
+evidence/documentation be skipped and acceptance marked done, with no further
+phone-evidence requests. This waives the residual acceptance requirement; it does
+not convert missing facts into technical verification. The actual owner-reported
+full V7 pass is retained. The earlier open-exit disposition is historical and
+superseded by this narrow waiver.
+
+The following remain unrecorded, with no feature 003 follow-up required:
 
 - Actual installed iOS version/build and identifiable Safari/WebKit version.
 - Actual layout and visual viewports in both orientations, including visible Safari
   controls; actual density, display/page zoom and ordinary/pinch scale.
 - Console access/inspection status and findings. Neither a clean console nor
   unavailable access has been established.
-- Tested revision and exact run date; 2026-11-29 is the statement date, not an
-  independently established execution date. Relate any later measurements to the
-  revision/date actually measured.
-- Scenario detail beyond the confirmed grouped result, if available. Preserve that
-  aggregate attribution instead of inventing itemized observations. Any subsequently
-  identified unperformed check needs its own outcome.
+- Tested revision and exact run date; 2026-11-29 is the statement/waiver date, not an
+  independently established execution date.
+- Scenario detail beyond the confirmed grouped result; aggregate attribution is
+  preserved without inventing itemized observations.
 
-**Next actionable device scope:** complete the canonical phone record from retained
-facts, then obtain only missing measurements/console inspection or specifically
-identified unperformed checks. No blanket rerun or repeat actual background/resume
-pass is requested solely because the existing outcome is owner-reported.
+Selected target values, the current checkout and emulation results do not supply
+these facts. No new browser/device execution is asserted. This is closure of
+feature 003 owner acceptance only; the separate gates below retain their scope.
 
 ## Inherited and separate gates
 
@@ -105,19 +113,22 @@ offline caching and deployment work are outside this reconciliation.
 Current spec, plan, contracts, data model, quickstart, tasks, R1/R2 indexes,
 project/study READMEs, asset handoffs and feature 002 cross-references have been
 updated. Historical evidence and decisions are preserved. Consumed commit
-authority is recorded at recovery checkpoint
-`a12a680ff07e0172b89672ed61c5a1340ce1d0e2`; it does not identify the phone-tested or
+authority is recorded at the current recovery checkpoint
+`3fffe10f0250e51c7cc68eaebd35265a58c69743`; it does not identify the phone-tested or
 historical browser-tested revision. [T038][feedback], [T039][reuse] and this matrix
-join the [current continuation][continuation] without waiving requirements.
+join the [current continuation][continuation]. The 2026-11-29 owner waiver changes
+only the residual feature 003 phone evidence/documentation acceptance requirement;
+historical execution, measurements and validation results retain their original
+attribution.
 
 **Document validation:** see the [joined R2 record][continuation] for actual results.
 Scoped formatting, content/link and constitution-consistency validation is appropriate
 under constitution II/workflow §4 for this documentation-only reconciliation.
 
-[continuation]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29
+[continuation]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29
 [feedback]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t038-feedback.md
 [reuse]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t039-verification-reuse.md
-[handoff]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-phone-pass-and-commit-handoff--2026-11-29
+[handoff]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29
 [phone]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md
 [owner]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md
 [r1]: ../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md

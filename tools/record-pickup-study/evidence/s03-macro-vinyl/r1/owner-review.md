@@ -99,7 +99,8 @@ The later full V7 phone pass is attributed separately in [phone.md](phone.md).
   artistic verdict or device pass.
 - **T036:** [owner-reported full V7 pass](phone.md), including the confirmed
   background/resume sequence. Actual installed OS/Safari, measured viewports/zoom
-  and console details remain unrecorded; complete device evidence stays open.
+  and console details remain unrecorded; the owner permanently waived that remaining
+  documentation requirement on 2026-11-29, closing feature 003 acceptance.
 - Feature 002's real-scene gates, separate S02 Safari verification, production
   integration and release retain their separate scope and pending dispositions.
 

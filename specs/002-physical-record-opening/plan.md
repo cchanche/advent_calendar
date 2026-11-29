@@ -249,9 +249,13 @@ and outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README
 do not complete this feature's real-scene or production-integration tasks.
 T035 is now [complete](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
 feature 003's [T037 review record and Photo 1-only scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
-are complete. T036 has an [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete.
-Feature 003's [T038–T040 reconciliation](../003-macro-vinyl-background/tasks.md#t038t040-continuation--2026-11-29)
-records no tuning and evidence reuse; real-component T020/T021 and broad integration remain pending.
+are complete. T036 preserves the actual [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
+**2026-11-29 OWNER WAIVER:** remaining feature 003 T036 / QR-001 / SC-005 phone
+evidence is durably waived; its acceptance is COMPLETE and phases 4/5 are closed.
+Unknown facts remain unrecorded, with no further feature 003 phone follow-up.
+[Current closure](../003-macro-vinyl-background/tasks.md#owner-waiver-and-current-continuation--2026-11-29)
+retains no tuning/evidence reuse; feature 002 real-component T020/T021, separate S02
+Safari and production/release gates remain pending, with all feature 002 checkboxes unchanged.
 
 ### External interfaces
 

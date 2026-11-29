@@ -1,13 +1,14 @@
-# T039 — verification reuse and remaining evidence
+# T039 — verification reuse and owner-waiver closure
 
 **2026-11-29 · evidence reuse assessment resolved.** The coordinator has joined and
 checked T038's explicit [no-tuning-needed decision][feedback], satisfying the feedback
 prerequisite. T039's verification is supported by evidence reuse; joined document
 validation is recorded in the [current R2 handoff](README.md#t038t040-documentation-continuation--2026-11-29).
 [T039's task text][tasks] expressly requires existing
-passing results instead of a manufactured rerun when T038 changes nothing. Missing
-phone records still prevent complete SC-005/QR-001 evidence and dependent phase/release
-closure; completing this affected-verification task does not close those gates.
+passing results instead of a manufactured rerun when T038 changes nothing. The
+**2026-11-29 OWNER WAIVER** closes remaining feature 003 T036 / QR-001 / SC-005 phone
+evidence and phases 4/5; feature 003 acceptance is **COMPLETE**. The actual owner-reported
+full V7 pass and unknown facts retain their attribution. [Current continuation](README.md#owner-waiver-and-current-continuation--2026-11-29).
 
 ## Applicability and provenance
 
@@ -43,14 +44,14 @@ driver changes beyond that recorded baseline.
 | V2–V6 / SC-002–004: current Photo 1 scene and inherited journey | [Photo1-r1][photo1] passes **429/429 direct-file and 429/429 existing-server**, **48 captures per mode**: static 41, motion/continuity/entry 119, staged 145, inherited 124. Both modes record zero browser console findings and Photo 2 requests; **15 geometry comparisons per mode show 0px shift**, including combined loading/error/retry states. This covers the smaller sole-source controls layout and repaired retry footprint. |
 | Deeper inherited handling/input and shared material             | [T035][t035] retains **561/561 per mode**, zero console findings and 87 unique captures per mode, including owned-scroll, swipe/quiet/input and full inherited regressions. Its pre-repair 48-capture paired matrix supports only unchanged composition/settled poses. Photo 2 comparisons remain historical. The unchanged material study's **149/149** remains historical reuse, not a fresh run.                                      |
 | Required runtime gates                                          | Photo1-r1 records passing format/check, **329 tests in 14 files**, build, **13 syntax checks** and whitespace after the final browser groups. The existing `marker-fonts.js:91` `no-floating-promises` warning remains recorded. Those are prior runtime-gate outcomes; this documentation change needs its own document validation.                                                                                                     |
-| V7 / SC-005 / QR-001                                            | [Canonical phone record][phone]: **owner-reported full intended-phone V7 execution pass**, including both orientations, reading/touch, zoom, reduced motion, rotation and actual background/resume. Required metadata and console evidence remain incomplete; Chromium measurements cannot fill them.                                                                                                                                    |
+| V7 / SC-005 / QR-001                                            | [Canonical phone record][phone]: **owner-reported full intended-phone V7 execution pass**, including both orientations, reading/touch, zoom, reduced motion, rotation and actual background/resume. Remaining evidence is waived by the owner on 2026-11-29; unknown metadata/console facts remain unrecorded, not supplied by Chromium.                                                                                                 |
 | V8 / SC-006                                                     | [T037 owner-review record][owner] joins accepted Photo 1 design, confirmed earlier normal-speed live review, seven-quality attribution and passing retirement checks. T037 is complete; there is no requested new source comparison, general reapproval or tuning.                                                                                                                                                                       |
 
 Photo 1 is the sole live source. Photo 2 originals, prepared assets and historical
 evidence remain preserved. Browser assertion totals are coverage records, not unique
 requirement counts or physical-Safari results.
 
-## Joined validation and remaining work
+## Joined validation and current closure
 
 1. **Documented dependency and validation scope:** [T038's no-tuning decision][feedback]
    is joined and checked; the feedback prerequisite and evidence reuse assessment are
@@ -59,26 +60,21 @@ requirement counts or physical-Safari results.
    [documentation-only quality gate][constitution] and [quickstart reuse rule][quickstart].
    The no-tuning outcome triggers no application,
    browser, preparation or material rerun.
-2. **Complete the phone record:** obtain actual installed iOS/build and identifiable
-   Safari/WebKit version, layout/visual viewports in both orientations with visible
-   controls, density/display/page zoom and ordinary/pinch scale, console access and
-   findings, and exact tested revision/run date where recoverable. Preserve the
-   confirmed grouped V7 pass; detailed observations remain unsupplied. Neither the
-   selected target versions nor this checkout proves what was tested.
-3. **Targeted new checks only where facts cannot be recovered:** missing measurements
-   or an unperformed console inspection may need phone follow-up. Any scenario later
-   established as unperformed needs its own result. If revision recovery establishes
-   that the phone predates an affected runtime change, check that affected path on
-   the current phone build. Do not infer this mismatch or require a blanket V7 rerun
-   merely because the owner reported the pass.
-4. **Later changes or findings:** actual requested tuning requires affected V1–V8,
+2. **Owner waiver — 2026-11-29:** remaining feature 003 T036 / QR-001 / SC-005 phone
+   evidence is waived. The full V7 execution pass remains owner-reported; missing
+   installed versions, viewports/zoom, console details and tested-revision facts remain
+   unrecorded. Feature 003 acceptance and phases 4/5 are closed without a new runtime
+   or phone run. Prior recovery and targeted-check instructions are superseded;
+   there is no further feature 003 phone-evidence follow-up.
+3. **Later independently authorized changes or findings:** actual requested tuning requires affected V1–V8,
    inherited and runtime gates, plus renewed owner/phone outcomes where affected.
    Shared-material changes trigger its regression; a documentation-only no-tuning
    outcome does not. Requested-but-unverified tuning must remain incomplete.
 
-T040/phase-exit reconciliation must retain the phone evidence gap. Separate S02
+T040/phase-exit reconciliation records the waiver without inventing missing facts. Separate S02
 material-phone verification, feature 002 real-scene T020/T021, production integration
-and production-device/release acceptance retain their existing dispositions.
+and production-device/release acceptance retain their existing dispositions. Next work
+is separately authorized feature 002 work.
 
 **Work performed here:** concise tracked-summary/contract review and read-only Git
 structural checks. No application/browser/phone execution or raw JSON-log inspection;

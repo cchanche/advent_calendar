@@ -121,6 +121,33 @@ remain mandatory. See [current acceptance scope](../../specs/acceptance-scope.md
    and any approved exceptions. Required failing checks MUST be resolved before merge or
    release unless Governance permits and records a time-limited exception.
 
+## Feature 003 standalone-study phone-record exception
+
+**Owner-approved amendment — 2026-11-29.** For the existing feature 003 standalone
+study closure only, the outstanding T036/V7 phone-documentation requirement is
+permanently retired. Phases 4–5 are accepted by explicit owner waiver. The existing
+owner-reported execution pass stands; missing versions, layout/visual viewports,
+density/zoom, console findings and tested revision remain unrecorded. No further
+evidence collection is required for that closure, and no missing technical check
+is declared passed.
+
+**Rule and scope:** this named exception qualifies Principle III's actual-viewport
+and UI-evidence obligations and Workflow §§3–4 solely for the outstanding study
+record: feature 003 QR-001–002, SC-005, V7, study contract §7 and QR-004/SC-007's
+phase 4–5 dependencies. It is a durable requirement retirement, not a time-limited
+exception under Governance.
+
+**Rationale and impact:** the owner explicitly requested closing the study without
+further phone documentation to move on. Acceptance retains incomplete device
+documentation rather than creating verification evidence. Other feature
+requirements, feature 002, S02, functional responsiveness, implementation authority
+and all production/release requirements remain unchanged.
+
+**Migration:** align the [acceptance scope](../../specs/acceptance-scope.md), current
+feature 003 requirements/status and canonical phone/phase-exit records with this
+waiver. Preserve prior evidence, unrecorded facts and historical constitution
+references; distinguish accepted study closure from technical verification.
+
 ## Governance
 
 This constitution is the authoritative project governance document. Specifications, plans,
@@ -147,4 +174,4 @@ maintainer approval, expiry date, and remediation task. An expired exception MUS
 affected gate. Permanent departures require a constitution amendment rather than repeated
 exceptions.
 
-**Version**: 3.0.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-27
+**Version**: 3.1.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-29

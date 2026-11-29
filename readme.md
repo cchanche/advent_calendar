@@ -79,19 +79,20 @@ questions. The [geometry-first brief](specs/002-physical-record-opening/design/3
 connects the exploration to feature requirements and acceptance gates.
 
 **Current review: [S03.4 staged pickup and reverse return](tools/record-pickup-study/README.md)**.
-The owner now chooses to skip nothing and proceed task by task with subagents:
-**feature 003 T035 integrated verification/evidence reconciliation is complete**.
+**Feature 003 acceptance is COMPLETE — 2026-11-29.** The owner durably waives the
+remaining T036 / QR-001 / SC-005 phone evidence requirement; phases 4/5 are closed.
+**T035 integrated verification/evidence reconciliation is complete**.
 [Completion and outcomes](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
 T036 is now an [owner-reported full V7 phone pass](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md),
-with required installed-version, viewport/zoom and console details unrecorded.
+with unknown installed-version, viewport/zoom and console facts left unrecorded.
 T037's [formal review record](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
 maps existing acceptance and confirmed Photo 1 normal-speed review. The owner now
 explicitly retires Photo 2's live option; delivery/checks pass and **T037 is complete**.
 [Current scope](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
-[T038–T040 are complete](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29):
-no tuning needed, evidence reuse and phase-exit reconciliation. Next recover
-missing phone-record facts or obtain targeted measurements/console evidence as needed.
-Complete phone evidence, real-scene integration and release acceptance remain pending.
+[T038–T040 are complete](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29):
+no tuning needed, evidence reuse and phase-exit reconciliation. No further feature 003
+phone follow-up is required. Next: separately authorized feature 002 work; its
+real-scene, separate S02 and production/release gates retain their status.
 Open `tools/record-pickup-study/index.html` directly or `/tools/record-pickup-study/`
 on the owner's existing server. Feature 003 replaces the blurred record-shop backdrop
 with a registered player and selected **Photo 1** plus **Inspect full turn**
@@ -111,13 +112,13 @@ centering/veil, gather-first reverse return and compact browsing. [Latest accept
 and handoff](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
 The current quiet/swipe UI, collection and full standalone inherited journey are
 design-accepted; [T037's formal record](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
-maps that acceptance. Full V7 has an owner-reported pass; required phone metadata and
-console evidence remain incomplete. The ten reference album
+maps that acceptance. Full V7 has an owner-reported pass; remaining feature 003 phone
+evidence is waived, with unknown facts unrecorded. The ten reference album
 covers, floating dated sleeves, automatic lift, direct pickup/outside return and
 accepted unwrap/fold/reading remain study fixtures. Follow the
 [current evidence and review](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
 for feature 003's completed T034 scope, narrow S03.4 delivery and attributed decisions.
-T038–T040 reconcile tasks separately from unresolved device/phase gates; T037 is
+T038–T040 reconcile completed tasks and the owner-waiver phase closure; T037 is
 complete in the linked formal record. T035 is complete as recorded above. Feature 002's
 real-scene complete-journey gates remain separate.
 
@@ -125,7 +126,7 @@ real-scene complete-journey gates remain separate.
 held-record taps to unwrap, then open the revealed closed cover, with no dedicated
 unwrap/open buttons. [Delivery and verification](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
 Its delivery-time pending review is superseded by the combined UI acceptance below;
-accepted background/staged handling and broader phone/integration gates retain their status.
+accepted background/staged handling and separate feature 002/S02/production gates retain their status.
 The later `close-r1` also removes Close sleeve: outside tap gathers and returns,
 with no separate close-and-hold action. [Follow-up delivery and verification](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#close-sleeve-removal-delivery--2026-11-29).
 Latest **`skip-r1`** removes pickup-only animation interruption buttons (See cover
@@ -136,7 +137,7 @@ delivered `tap-r1` / `close-r1` / `skip-r1` as reviewed, with no further UI adju
 requested. [Scoped acceptance and next review](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 That earlier checkpoint's remaining design review is superseded by the three-area
 acceptance below. Later T035/T037 and owner-reported T036 outcomes are recorded above;
-complete phone evidence and separate integration/release gates remain pending.
+the later owner waiver closes feature 003 acceptance, while separate integration/release gates remain pending.
 
 **Latest `quiet-r1` presentation cleanup:** the owner subsequently requests removal
 of transient pickup banners and redundant held-view state/side/gesture/return explanations.
@@ -162,8 +163,9 @@ by **“Accept all three designs”**, accepts the current standalone quiet/swip
 collection presentation and full inherited journey as reviewed. No adjustment is
 requested and no environment/device outcome was supplied. [Attribution and remaining scope](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 That acceptance alone authorized no task execution, implementation, phone work,
-integration or Git mutation. The owner's later instruction now authorizes task-by-task
-execution with no skipped requirements, beginning with [T035 evidence reconciliation/integrated checks](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
+integration or Git mutation. The subsequent historical task-by-task instruction began
+with [T035 evidence reconciliation/integrated checks](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29);
+the current owner waiver supersedes its remaining feature 003 phone-evidence obligation.
 
 As of 2026-11-27, routine design iterations use concise repository decisions and
 evidence, without Penpot connection, uploads, boards, audits or exports. The
@@ -177,8 +179,8 @@ keep paper exit and opening pacing. [Future study briefs](specs/002-physical-rec
 record accepted S01 panel travel, S02 optional swipe design owner-approved on 2026-11-28
 (physical Safari verification pending), and S03.4's current quiet/swipe UI, collection
 and full standalone journey accepted as reviewed. T035/T037 integrated records are
-complete; T036's owner-reported full V7 pass retains missing device metadata/console
-evidence. S02's separate physical Safari gate remains pending.
+complete; T036's owner-reported full V7 pass is preserved and its remaining feature 003
+evidence requirement is waived. S02's separate physical Safari gate remains pending.
 R3.C7's new motion and physical iPhone Safari study verification are owner-approved on
 2026-11-27; [approval attribution](tools/record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27)
 distinguishes owner confirmation from agent-run checks and unsupplied device measurements.

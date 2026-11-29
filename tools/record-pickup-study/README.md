@@ -1,20 +1,20 @@
 # S03.4 — Staged handling and direct record taps
 
 **Standalone design study · 2026-11-29 · S03.4 handling `staged-r1` owner-accepted as reviewed.**
-Feature 003 T001–T035 and [T037](evidence/s03-macro-vinyl/r1/owner-review.md) are complete.
-T036 is an [owner-reported full V7 pass](evidence/s03-macro-vinyl/r1/phone.md),
-with required metadata/console details unrecorded. [T038–T040 are complete](evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29):
-no tuning needed, evidence reuse and phase-exit reconciliation. Complete device
-evidence and phase/release acceptance remain open.
-**Current execution:** the owner chooses to skip nothing and proceed task by task
-with subagents. T035 integrated verification/evidence reconciliation is complete.
+**Feature 003 acceptance COMPLETE — 2026-11-29; T001–T040 complete.** The owner durably
+waives remaining T036 / QR-001 / SC-005 phone evidence, closing phases 4/5. T036 preserves
+the actual [owner-reported full V7 pass](evidence/s03-macro-vinyl/r1/phone.md);
+unknown metadata/console facts remain unrecorded. [T038–T040 are complete](evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29):
+no tuning needed, evidence reuse and phase-exit reconciliation. No further feature 003
+phone follow-up is required. Next: separately authorized feature 002 work.
+**Completed execution:** T035 integrated verification/evidence reconciliation is complete.
 [Completion and results](evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-The owner confirms the full phone journey passed; complete device evidence remains
-open. T037's [formal review record](evidence/s03-macro-vinyl/r1/owner-review.md)
+The owner confirms the full phone journey passed; remaining feature 003 evidence is
+waived. T037's [formal review record](evidence/s03-macro-vinyl/r1/owner-review.md)
 maps existing acceptance and the owner's Photo 1 normal-speed review clarification.
 **Photo 2 is retired from live use**; narrow removal and affected checks pass,
 completing T037's joined record. [Current scope](evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
-The physical execution result is owner-attributed; required device evidence remains incomplete.
+The physical execution result remains owner-attributed; the waiver supplies no unknown facts.
 **Latest owner acceptance:** the current quiet/swipe UI, collection presentation and
 full standalone inherited journey are accepted as reviewed, with no adjustment requested.
 [Exact feedback, clarified choice and remaining gates](evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
@@ -24,8 +24,8 @@ record and dotted rim together using manual steps. Ordinary native page scrollin
 now turns them together, with immediate reversal and a held pose when scrolling
 stops. The registered turntable retains its accepted **25%-larger** framing.
 Pickup/reading/return, reduced motion, focus/visibility, restoration and zoom preserve
-the angle and resume only future browsing. Complete phone evidence and phase/release
-acceptance remain pending.
+the angle and resume only future browsing. Separate feature 002/S02 and production/
+release gates retain their status.
 
 **Current decision:** the owner considers the background covered and closes its
 design review with no further adjustment requested. Preserve unfiltered scene
@@ -59,7 +59,7 @@ positioning and source-scale release with continuous next-holder occlusion.
 [Implementation, actual checks and limitations](evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
 [Scoped acceptance and fresh-session next scope](evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
 T035 integrated verification and T037 review are complete; T036 has the owner-reported
-full V7 pass with required metadata still missing. Do not reopen accepted designs without a new concern.
+full V7 pass with remaining evidence waived. Do not reopen accepted designs without a new concern.
 
 **Pre-quiet controls — `tap-r1` / `close-r1` / `skip-r1`, owner-accepted as reviewed:** tap/click
 the held wrapped record to unwrap it, then make a separate fresh tap/click on its
@@ -111,8 +111,8 @@ The owner accepted the current closer framing on 2026-11-29: “the framing feel
 The owner subsequently approved **Photo 1 as the final source choice**;
 [source selection and fresh-session handoff](evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29).
 The documented Photo 1 trim remains part of the accepted background presentation.
-The full current standalone inherited journey is design-accepted; complete phone
-evidence and phase/release acceptance remain pending. Ten real reference covers, centered square dated sleeves,
+The full current standalone inherited journey is design-accepted; feature 003 acceptance
+is complete under the scoped owner waiver. Ten real reference covers, centered square dated sleeves,
 bold staggered tabs, automatic lift, light veil and accepted pickup/reading/return
 remain the foreground. Dates and reading notes are study fixtures.
 
@@ -140,7 +140,8 @@ No server or dependency installation is needed for direct local HTML.
 The steps below document the accepted Photo 1 scene and full standalone journey;
 their design questions are closed unless the owner raises a new concern. Current
 continuation records T038's no-tuning decision, T039 evidence reuse and T040 reconciliation.
-T036 phone execution is owner-confirmed; its required metadata/console record remains incomplete.
+T036 phone execution is owner-confirmed and remaining evidence waived. This retained
+walkthrough creates no further feature 003 phone follow-up.
 
 1. Reload: **Photo 1 · red label** appears after all required layers are ready. Inspect
    the introduction and behind dates **11–14**. Feedback identifies the
@@ -197,8 +198,8 @@ T036 phone execution is owner-confirmed; its required metadata/console record re
     natively, return to ordinary scale, rotate and switch away/back: expect one usable
     scene, no catch-up spin and a preserved angle. Toolbar-only visual-area changes
     should leave the spindle in place. Full V7 passed by owner report; measured
-    phone details remain unrecorded.
-    Repeat with visible browser controls, reduced motion, long text and actual
+    phone details remain unrecorded and further feature 003 evidence is waived.
+    The original review procedure included visible browser controls, reduced motion, long text and actual
     background/resume. **Lab reset · restore wrapping** explicitly restores the initial
     alternating wrapped/unwrapped samples; **Show all album covers** or reload returns to
     cover-review mode. These are explicit study controls, not product rewrapping/progress behavior.
@@ -315,7 +316,7 @@ run and captures with two-step controls; those describe the superseded presentat
 Primary authority: [active feature](../../.specify/feature.json),
 [S03 brief](../../specs/002-physical-record-opening/design/study-follow-ups.md#s03--separate-pickup-and-return-study),
 [interaction contract](../../specs/002-physical-record-opening/contracts/record-interaction.md),
-[constitution 3.0.0](../../.specify/memory/constitution.md),
+[constitution 3.1.0](../../.specify/memory/constitution.md),
 [current acceptance scope](../../specs/acceptance-scope.md). Trace also QR-005 / SC-001/006.
 
 Accepted designs and remaining verification scope:
@@ -329,12 +330,13 @@ Earlier palette/Photo 2 realism concerns and the rejected blur trial remain hist
 S03.4's staged handling and earlier simplified UI remain accepted. The owner now also
 accepts the current quiet/swipe UI, collection presentation and full standalone inherited
 journey, with no adjustment requested. No environment, screenshot, itemized scenario or
-phone outcome accompanied that acceptance. The owner subsequently authorizes task-by-task
-execution with no skipped requirements, beginning with [T035 evidence reconciliation/integrated checks](evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
+phone outcome accompanied that acceptance. The owner subsequently authorized task-by-task
+execution, beginning with [T035 evidence reconciliation/integrated checks](evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29);
+the later owner waiver retires its remaining feature 003 phone-evidence obligation.
 Do not ask to reapprove these areas. Separate separator/font
 integration still needs authorization. The [completed T038 feedback disposition](evidence/s03-macro-vinyl/r2/t038-feedback.md)
 records no visual tuning needed from available feedback; T036's execution now
-passes by owner report, while missing device metadata remains an evidence gate.
+passes by owner report, with remaining feature 003 evidence waived and unknown facts unrecorded.
 
 Target: iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. Actual installed
 versions, layout/visual viewports, density/zoom and console details remain unrecorded.
@@ -350,12 +352,12 @@ has advanced from its separate T020 static milestone through T034 and the narrow
 authorized blur trial/removal; the owner has now closed background design review.
 All three current standalone design areas are owner-accepted. The [formal T037
 record](evidence/s03-macro-vinyl/r1/owner-review.md) maps all seven qualities and the
-confirmed Photo 1-only live review. [T038–T040 reconciliation](evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29)
-retains the device/phase gates separately from task completion. Historical document
+confirmed Photo 1-only live review. [Current owner-waiver closure](evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29)
+completes feature 003 acceptance and closes phases 4/5. Historical document
 validations retain their own attribution.
 T035's authorized pickup repair and integrated/repository checks pass; T036's
-owner-reported full V7 pass is recorded, with required device metadata/console
-evidence still incomplete.
+owner-reported full V7 pass is recorded, with remaining evidence waived and unknown
+device metadata/console facts left unrecorded.
 Production integration requires separate
 authorization. No product listening or saved-progress acceptance is claimed. Formal
 performance benchmarks and calibrated timing gates remain retired.

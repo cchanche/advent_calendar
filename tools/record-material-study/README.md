@@ -176,20 +176,19 @@ show the target viewports. These are stills, not a normal-speed motion recording
 
 ## Current handoff
 
-**2026-11-29 — current execution:** the owner chooses to skip nothing and proceed
-task by task with subagents. Feature 003 T035 integrated verification/evidence
-reconciliation is complete in the pickup study. [Completion
+**2026-11-29 — feature 003 acceptance COMPLETE:** the owner durably waives remaining
+T036 / QR-001 / SC-005 phone evidence, closing phases 4/5. T035 integrated verification/
+evidence reconciliation is complete in the pickup study. [Completion
 and results](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
 T036 is now an [owner-reported full V7 phone pass](../record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md),
-with required metadata/console evidence incomplete. T037's [formal review record](../record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
+with unknown metadata/console facts left unrecorded. T037's [formal review record](../record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
 maps existing acceptance and confirmed Photo 1 normal-speed review. The owner
 explicitly retires Photo 2's live option; its assets/history remain preserved.
 [Passing retirement checks and T037 completion](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
-[T038–T040 are complete](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29):
-no tuning needed, attributed evidence reuse and phase-exit reconciliation, retaining
-incomplete device evidence and open phase/release acceptance.
-Next recover missing phone-record facts or take targeted measurements/console evidence
-where necessary; retain the owner's full V7 execution pass without a blanket rerun.
+[T038–T040 are complete](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29):
+no tuning needed, attributed evidence reuse and phase-exit reconciliation. Preserve
+the actual owner-reported full V7 execution pass; no further feature 003 phone follow-up
+is required. Next: separately authorized feature 002 work.
 Reuse this material study's recorded regression while its shared runtime remains
 unchanged; its separate S02 phone verification and feature 002's real-scene gates
 remain pending. The earlier dated workflow and acceptance records below are preserved.
@@ -222,7 +221,7 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   [separate pickup/return study](../record-pickup-study/README.md). Its current quiet/swipe
   UI, collection and full standalone inherited journey are now also design-accepted;
   T035/T037 integrated verification/review are complete, and T036 has an owner-reported
-  full V7 pass with required device metadata/console evidence incomplete.
+  full V7 pass with remaining feature 003 evidence durably waived on 2026-11-29.
   [Latest three-area acceptance](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
   The lab still does not exercise product
   listening, permission or progress behavior.
@@ -234,7 +233,7 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   from checks actually rerun. Earlier evidence remains historical, including its
   then-pending export notes; those do not create a new synchronization obligation.
 - **Authority and gates:** resolve [the active selector](../../.specify/feature.json),
-  then follow the approved specification, constitution 3.0.0 and
+  then follow the approved specification, [constitution 3.1.0](../../.specify/memory/constitution.md) and
   [current acceptance scope](../../specs/acceptance-scope.md). The
   [study brief](../../specs/002-physical-record-opening/design/3d-study-brief.md) maps
   the exploration to them. Feature 002's T020 real-scene demonstration and
@@ -273,9 +272,9 @@ The owner now accepts the current quiet/swipe UI, collection presentation and fu
 standalone inherited journey, with no adjustment requested. [Clarified acceptance](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 At that acceptance checkpoint, T035–T040 were pending. Later task-by-task execution
 completed T035/T037 and T038–T040; T036 has the owner-reported full V7 execution pass.
-Required phone metadata/console evidence and phase/release acceptance remain open
-under the [current continuation](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29).
-Production integration remains separate.
+The subsequent owner waiver retires remaining feature 003 phone evidence and closes
+phases 4/5 and feature acceptance under the [current continuation](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29).
+Separate feature 002/S02 and production/release gates remain.
 **Latest input revision:** the separately authorized `tap-r1` now replaces the pickup
 study's unwrap/open buttons with fresh taps on the held wrapped record and then its
 revealed closed cover. [Delivery and affected evidence](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
@@ -291,7 +290,7 @@ The owner subsequently accepts the delivered `tap-r1` / `close-r1` / `skip-r1` U
 "the simplified ui is good enough". No further UI adjustment is requested; no new
 environment or verification outcome was supplied. [Acceptance and next scope](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 That checkpoint's next-review scope is superseded by the later three-area acceptance;
-the current continuation above records subsequent task outcomes and open evidence gates.
+the current continuation above records subsequent task outcomes and scoped owner-waiver closure.
 **Later `quiet-r1` cleanup:** the owner requests removing pickup/held explanatory
 banners and redundant state/side/gesture/return text. The authorized pickup-only revision
 was delivered with passing affected browser checks; repository/document gates and

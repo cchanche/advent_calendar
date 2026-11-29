@@ -175,8 +175,9 @@ and restored unfiltered scene `scroll-r2-v3-accepted` in `../turntable.js`. The
 owner withdrew `scroll-r2-v3-soft-blur-trial` and approved existing reflections.
 The [T038 no-tuning decision](../evidence/s03-macro-vinyl/r2/t038-feedback.md) retains
 these exact assets/settings; [T039 evidence reuse](../evidence/s03-macro-vinyl/r2/t039-verification-reuse.md)
-adds no recipe, export or source revision. Phone evidence and phase/release gates
-remain separately recorded in the [current handoff](../evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29).
+adds no recipe, export or source revision. The 2026-11-29 owner waiver of remaining
+feature 003 phone evidence closes its acceptance and phases 4/5; separate feature 002/S02
+and production/release gates remain in the [current handoff](../evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29).
 S03.2's historical
 `static-r1-v3-accepted` used the same prepared images:
 

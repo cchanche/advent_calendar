@@ -1,8 +1,9 @@
 # Current acceptance scope
 
-**Owner decision: 2026-11-27.** Applies to the calendar foundation and physical-record
-redesign under [constitution 3.0.0](../.specify/memory/constitution.md). This is current
-guidance; older device matrices and performance protocols remain historical evidence.
+**Owner decision: 2026-11-27; feature 003 amendment: 2026-11-29.** Applies to the
+calendar foundation and physical-record redesign under [constitution 3.1.0](../.specify/memory/constitution.md).
+This is current guidance; older device matrices and performance protocols remain
+historical evidence.
 
 ## Intended device and browser
 
@@ -25,6 +26,27 @@ both orientations, long/unbroken text, visible Safari controls, ≥44 × 44 CSS-
 labelled targets, reduced motion, rotation, actual background/resume and console
 warnings. Desktop emulation remains supplementary. This decision identifies the target;
 it does not claim a device check has occurred.
+
+### Feature 003 standalone-study acceptance waiver — 2026-11-29
+
+The owner explicitly approves closing feature 003 without collecting the
+outstanding T036/V7 phone evidence discussed during T038–T040, to finish the study
+and move on. **Phases 4–5 are accepted by explicit owner waiver**, retaining the existing
+owner-reported execution pass; unrecorded versions, viewports, density/zoom,
+console findings and tested revision remain unrecorded, not verified passes.
+No further collection of those facts is required for feature 003's study closure.
+
+The [named constitution exception](../.specify/memory/constitution.md#feature-003-standalone-study-phone-record-exception)
+permanently retires that closure's outstanding phone-documentation requirement;
+it does not expire or reopen the same evidence obligation later. This one-off,
+nonrelease decision covers only the outstanding phone documentation under
+feature 003 **QR-001–002, SC-005, V7, study contract §7** and their **QR-004/SC-007
+phase 4–5** dependencies. The [phase-exit review](003-macro-vinyl-background/phase-exit-review.md)
+and canonical [phone record](../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+retain the distinction between acceptance by waiver and technical verification.
+It authorizes no implementation and claims no new test or runtime-performance
+result. Feature 002, S02, production integration and constitution-mandated
+production/release gates remain outside this waiver.
 
 ## Performance acceptance retired
 

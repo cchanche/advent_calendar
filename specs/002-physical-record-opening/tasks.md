@@ -19,10 +19,15 @@ task-by-task execution and a narrow pickup scroll-ownership repair under feature
 Feature 002's task IDs/checkmarks and real-scene/device/integration boundaries remain unchanged.
 T035 is now [complete](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
 feature 003's [current T037 record and Photo 1-only scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
-are complete. T036 has an [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete.
-Feature 003's [T038–T040 reconciliation](../003-macro-vinyl-background/tasks.md#t038t040-continuation--2026-11-29)
-records no tuning and evidence reuse while retaining device/phase gates. This feature's
-T020/T021 and application integration remain pending.
+are complete. T036 preserves the actual [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
+**2026-11-29 OWNER WAIVER:** remaining feature 003 T036 / QR-001 / SC-005 phone
+evidence is durably waived; its acceptance is COMPLETE and phases 4/5 are closed.
+Unknown facts remain unrecorded, with no further feature 003 phone follow-up.
+[Current closure](../003-macro-vinyl-background/tasks.md#owner-waiver-and-current-continuation--2026-11-29)
+retains no tuning/evidence reuse. This feature's T020/T021, separate S02 Safari and
+production/release gates remain pending; every feature 002 checkbox stays unchanged.
+The S03 row's earlier feature 003 incomplete-evidence wording is historical and
+superseded by this scoped waiver, without closing S03's separate feature 002 gates.
 
 **Latest swipe-only direction — 2026-11-29:** the owner removes pickup's left/right
 and overview buttons and approves swipes as the sole panel-switch input. This supersedes
@@ -61,7 +66,7 @@ task checkboxes, T020/T021, S02 physical Safari and broader integrated/phone gat
 
 **Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [record-interaction contract](contracts/record-interaction.md), [record-progress contract](contracts/record-progress.md), [navigation contract](contracts/navigation.md), and [quickstart.md](quickstart.md).
 
-**Authority**: [Constitution 3.0.0](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md) and the clarified specification govern acceptance. Preserve inherited calendar behavior except for explicit approved changes. Work on `main`.
+**Authority**: [Current constitution](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md) and the clarified specification govern acceptance. Preserve inherited calendar behavior except for explicit approved changes. Work on `main`.
 
 **Tests**: Behavioral test tasks are required by spec QR-004 and constitution II. Use the existing Vite+ runner, Testing Library, synthetic content, injected clocks/storage/renderers, controlled promises and lifecycle events. Write or update each behavioral test before its corresponding implementation and establish the relevant failing assertion. Materials and painted readability require recorded live/browser evidence; animation-end events and DOM-only checks do not establish either milestone.
 

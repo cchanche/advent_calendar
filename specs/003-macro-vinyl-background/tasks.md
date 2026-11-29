@@ -6,25 +6,27 @@ description: "Executable, story-organized delivery tasks for the photographic tu
 
 **Input**: Design documents from `specs/003-macro-vinyl-background/`.
 
-**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [prepared-assets contract](contracts/prepared-assets.md), [study contract](contracts/turntable-study.md), and [quickstart.md](quickstart.md). Apply [constitution 3.0.0](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md), and the inherited [002 interaction contract](../002-physical-record-opening/contracts/record-interaction.md).
+**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [prepared-assets contract](contracts/prepared-assets.md), [study contract](contracts/turntable-study.md), and [quickstart.md](quickstart.md). Apply [constitution 3.1.0](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md), and the inherited [002 interaction contract](../002-physical-record-opening/contracts/record-interaction.md).
 
-**Status**: **T001–T035 and T037–T040 complete; T036 checked as owner-reported full V7 execution pass, required record incomplete.**
-All task boxes are checked; complete feature/device acceptance and delivery-phase
-4/5 acceptance exits remain open. [Reconciled phase exits](phase-exit-review.md).
+**Status — 2026-11-29: feature 003 acceptance COMPLETE; T001–T040 complete.**
+Delivery phases 4/5 are closed by the **OWNER WAIVER** of remaining T036 / QR-001 /
+SC-005 phone evidence, preserving the actual owner-reported full V7 execution pass.
+Unknown facts remain unrecorded; this is an acceptance exception, not new test evidence.
+[Reconciled phase exits](phase-exit-review.md).
 T035's authorized pickup scroll-ownership repair, integrated direct/server checks
 and repository gates pass. [Completion and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
 T036's [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
-now records the owner's confirmed full V7 pass. Required installed-version,
-viewport/zoom and console details were not recorded; complete device evidence and
-phase/release closure remain pending. T037's [formal review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
+records the owner's confirmed full V7 pass and the waiver of remaining evidence.
+Installed-version, viewport/zoom and console details remain unrecorded; no further
+feature 003 phone follow-up is required. T037's [formal review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
 now maps the existing acceptance and the owner's Photo 1 normal-speed review clarification.
 The owner explicitly retires Photo 2 from live use; narrow delivery and affected checks pass.
 [Current scope and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
 Background design review is closed. S03.4 `staged-r1` implements the separately
 authorized narrow pickup/reverse-return scope with affected checks and is now
 owner-accepted as reviewed on 2026-11-29. [R2 implementation, decisions and actual checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
-preserves the accepted unfiltered background and rejected blur history. Required phone
-metadata/console evidence and phase/release acceptance remain pending. The selected V3
+preserves the accepted unfiltered background and rejected blur history. Separate
+feature 002/S02 and production/release gates retain their status. The selected V3
 rim's [acceptance](spec.md#owner-visual-acceptance--2026-11-28) and
 [historical T020 checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#static-handoff-and-final-checks--t020)
 retain their original attribution. The delivered simplified UI's acceptance is preserved
@@ -36,7 +38,35 @@ collection presentation and full standalone inherited journey; see the attribute
 Dated records preserve earlier checkpoints; their then-next review
 and Git directions are historical and superseded by the current scope.
 
+### Owner waiver and current continuation — 2026-11-29
+
+**Subsequent commit authorization:** the owner authorizes one commit on `main` of
+this completed documentation update, then a fresh-session continuation prompt
+insisting on useful subagent delegation to keep the parent's token count low.
+No push is requested. This supersedes the no-staging/commit boundary below for
+that commit only; later Git mutations require fresh authorization.
+
+The owner durably waives the remaining feature 003 T036 / QR-001 / SC-005 phone
+evidence requirement and closes feature acceptance and phases 4/5. T038 was already
+complete with no tuning needed. Preserve the actual full V7 owner-reported pass;
+do not invent measurements, itemized observations or console findings. Earlier
+phone-evidence recovery/follow-up and open-exit instructions below are superseded.
+
+Recovered checkpoint: `3fffe10` on `main`, parent `a12a680`, clean entry and one
+worktree. This continuation is documentation-only, with no runtime rerun. Prior
+commit authority is consumed; no new staging, commit, push, reset, branch or worktree
+authority is granted. [Current R2 handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29).
+
+**Next scope:** separately authorized feature 002 work.
+Feature 003 has no further phone-evidence follow-up. Feature 002 real-component
+T020/T021, separate S02 Safari, font/separator integration and production/release
+retain their own gates and authorization requirements.
+
 ### T038–T040 continuation — 2026-11-29
+
+**Historical documentation checkpoint:** its remaining phone-evidence requirements
+and open phase exits are superseded by the owner waiver above; its one-time commit
+authority was consumed by `3fffe10`.
 
 **Later owner instruction:** commit this completed documentation reconciliation once
 on `main`, without push, then provide a fresh-session continuation prompt emphasizing
@@ -58,13 +88,10 @@ staged handling and the full quiet/swipe standalone journey remain the baseline.
 retains original revision attribution. T038 changes no runtime/assets; recorded
 passing checks remain applicable. **T040 complete — records and handoffs reconciled:**
 the [requirement/phase-exit matrix](phase-exit-review.md) joins the completed outputs,
-canonical evidence and open acceptance exits. [Current R2 handoff and document checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29).
+canonical evidence and then-open acceptance exits. [Historical R2 handoff and document checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29).
 
-**Exact next scope:** recover missing actual-run phone facts, then targeted
-measurement/console follow-up where necessary. Keep the owner-reported full V7 pass;
-no blanket rerun or general design reapproval is required. Feature 002 real-component
-T020/T021, separate S02 Safari, font/separator integration and production/release
-retain their separate gates and authorization requirements.
+**Superseded next scope:** phone-record recovery/targeted follow-up was requested
+at this checkpoint; the later owner waiver closes that work without supplying facts.
 
 ### Owner phone pass and commit request — 2026-11-29
 
@@ -956,7 +983,7 @@ does not rewrite earlier results or require rerunning archived comparison cases.
 
 **Independent test**: Execute V3's held/reduced/zoomed completion cases and V5–V6: wrapped/unwrapped holds, both reading panels and long scrolling, interrupted gather/return, selected-divider recovery, wrapping resets, queued frames, overlapping suspension reasons, restored positions, orientation/toolbar changes and native zoom. Compare the displayed pose before/after each boundary and verify one usable jacket scene. Actual phone background/resume is the final device gate.
 
-**Outputs / exit evidence**: Explicit freeze/rebase integration and deterministic interruption/race results, with phone-specific outcomes pending until measured.
+**Outputs / exit evidence**: Explicit freeze/rebase integration and deterministic interruption/race results; T036 preserves the owner-reported full V7 pass, with remaining feature 003 phone evidence waived on 2026-11-29.
 
 ### Tests before corresponding implementation
 
@@ -981,7 +1008,7 @@ does not rewrite earlier results or require rerunning archived comparison cases.
 
 **Purpose**: Complete plan delivery phase 4 verification/review, then phase 5 feedback-led tuning and final evidence reconciliation.
 
-**Prerequisites**: US1–US3 exits. T038 requires actual review feedback; final completion requires the applicable affirmative owner and actual phone outcomes.
+**Prerequisites**: US1–US3 exits. T038 requires actual review feedback; final completion uses the affirmative owner review, owner-reported full V7 pass and dated owner waiver of remaining phone evidence.
 
 **Outputs / exit evidence**: Fresh integrated checks, matching visual evidence, attributed phone/owner records, subsequent tuning revisions if requested, and completed-task links with remaining blockers accurately retained.
 
@@ -989,15 +1016,16 @@ does not rewrite earlier results or require rerunning archived comparison cases.
 T036/T037 feedback. Photo 2 retirement has its own [affected
 evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/photo1-r1/README.md).
 T039 evidence reuse and T040 pointer/phase-exit reconciliation are complete. The
-phone execution pass is accepted; its incomplete record still blocks complete
-device evidence and phase/release acceptance. [Reconciled exits](phase-exit-review.md).
+phone execution pass is preserved; the 2026-11-29 **OWNER WAIVER** closes the remaining
+T036 / QR-001 / SC-005 evidence requirement and delivery phases 4/5. Feature 003
+acceptance is complete. [Reconciled exits](phase-exit-review.md).
 
 - [x] T035 Execute the integrated V2–V6 matrix and full inherited pickup regressions in `tools/record-pickup-study/verify-pickup.mjs` with a fresh `STUDY_OUTPUT`, capture both photos at matching introduction/middle/lower/final/held/inside/reduced-motion poses, verify direct-file and owner-run static-server use, run classic-script syntax checks and `vp fmt --check`, `vp check`, `vp test run`, `vp build`, and `git diff --check` per `specs/003-macro-vinyl-background/quickstart.md`; record actual revision/console/outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md`, running `tools/record-material-study/verify-panel-travel.mjs` with fresh output only if shared material runtime changed (FR-001/018; QR-002; SC-001–004). [Completed evidence and reuse boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#t035-integrated-verification--2026-11-29).
-- [x] T036 [P] Perform owner-operated V7 on the intended A2275/iOS 27.2.1 bundled Safari, covering both 2× target orientations, actual visible-controls viewports, long text, ≥44 × 44 targets, native scrolling/elastic bounds, pinch/pan, orientation, reduced motion and real background/resume across V2–V6; record actual OS/build and identifiable Safari/WebKit version, layout/visual viewports, density/display/page zoom, console access/findings and per-scenario outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md`, leaving unavailable checks pending (QR-001/002; SC-005). **Owner-reported full V7 execution pass; required metadata/console record remains incomplete.** [Attribution and outstanding evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md). This checkbox does not close complete SC-005/QR-001 evidence or phase/release acceptance.
+- [x] T036 [P] Perform owner-operated V7 on the intended A2275/iOS 27.2.1 bundled Safari, covering both 2× target orientations, actual visible-controls viewports, long text, ≥44 × 44 targets, native scrolling/elastic bounds, pinch/pan, orientation, reduced motion and real background/resume across V2–V6; the original requirement to record actual OS/build and identifiable Safari/WebKit version, layout/visual viewports, density/display/page zoom, console access/findings and per-scenario outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md` is subject to the **2026-11-29 OWNER WAIVER of remaining T036 / QR-001 / SC-005 phone evidence** (QR-001/002; SC-005). **Complete: actual owner-reported full V7 execution pass preserved; remaining evidence waived, unknown facts unrecorded.** [Attribution and waiver](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md). Feature 003 acceptance and phases 4/5 are closed; separate feature 002/S02 and production/release gates remain.
 - [x] T037 [P] Reconcile V8 live owner review of the sole current source, Photo 1, at normal-speed poses and record attributed judgments on recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel, lower-gutter visibility, rotating reflections and pickup/return continuity in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md`, with affirmative acceptance or requested adjustments and the final-photo decision. Apply the explicit 2026-11-29 Photo 2 retirement; preserve its assets/historical evidence without requiring a new Photo 2 review (QR-003; SC-006). [Completed review and verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
 - [x] T038 Assess T036/T037 feedback and implement only attributable requested source/crop/framing/gain/quality changes in `tools/record-pickup-study/turntable.js`, `tools/record-pickup-study/study.css` and, for changed assets, a fresh recipe under `tools/record-pickup-study/assets/turntable/` using an unused future revision identifier and revisioned outputs; preserve accepted `preparation-r2.json` and choose/create no new recipe before authorized tuning. Record decisions and affected tasks in `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md`, obtain owner agreement before any gutter redistribution, and record an explicit no-tuning-needed outcome instead if review requests none (plan delivery phase 5; FR-002/006/008; QR-004). [Completed: no tuning needed](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t038-feedback.md).
-- [x] T039 Verify any T038 revision with affected V1–V8 scenarios, inherited checks and required runtime gates from `specs/003-macro-vinyl-background/quickstart.md`, updating `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md` with new preparation/current-source evidence and renewed owner/phone outcomes where affected; if T038 made no changes, reference the existing passing results rather than manufacture a rerun, and keep requested-but-unverified tuning incomplete (SC-001–006). [Completed: applicable evidence reused](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t039-verification-reuse.md); incomplete phone evidence remains open.
-- [x] T040 Reconcile every completed task and plan delivery exit in `specs/003-macro-vinyl-background/tasks.md` with exact recipe/scene/check/owner/device links in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md` and any later revision index, update current review and asset pointers in `tools/record-pickup-study/README.md`, `tools/record-pickup-study/assets/README.md`, `tools/record-material-study/README.md` and `readme.md`, and confirm coverage against `specs/003-macro-vinyl-background/spec.md`; preserve historical artifacts and all pending gates without inferring feature 002 completion or production authorization (QR-004; SC-007). [Completed reconciliation and open exits](phase-exit-review.md); [shared handoff and validation](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29).
+- [x] T039 Verify any T038 revision with affected V1–V8 scenarios, inherited checks and required runtime gates from `specs/003-macro-vinyl-background/quickstart.md`, updating `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md` with new preparation/current-source evidence and renewed owner/phone outcomes where affected; if T038 made no changes, reference the existing passing results rather than manufacture a rerun, and keep requested-but-unverified tuning incomplete (SC-001–006). [Completed: applicable evidence reused](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t039-verification-reuse.md); remaining feature 003 phone evidence is waived on 2026-11-29, with no follow-up.
+- [x] T040 Reconcile every completed task and plan delivery exit in `specs/003-macro-vinyl-background/tasks.md` with exact recipe/scene/check/owner/device links in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md` and any later revision index, update current review and asset pointers in `tools/record-pickup-study/README.md`, `tools/record-pickup-study/assets/README.md`, `tools/record-material-study/README.md` and `readme.md`, and confirm coverage against `specs/003-macro-vinyl-background/spec.md`; preserve historical artifacts and all pending gates without inferring feature 002 completion or production authorization (QR-004; SC-007). [Completed reconciliation and closed feature 003 exits](phase-exit-review.md); [current owner-waiver handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-waiver-and-current-continuation--2026-11-29).
 
 ---
 
@@ -1005,19 +1033,21 @@ device evidence and phase/release acceptance. [Reconciled exits](phase-exit-revi
 
 ### Phase mapping and stop rules
 
-| Plan delivery phase           | Tasks                   | Prerequisites                                | Durable outputs and exit                                                                                                        |
-| ----------------------------- | ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0 — Specify, plan, tasks      | This generated document | Active feature/design documents              | Document validation; no delivery task implicitly completed                                                                      |
-| 1 — Calibrate and prepare     | T001–T011               | Explicit authorization, tools, live baseline | Inventory, recipe, landmarks/masks, derivatives and V1 exit; unresolved fidelity blocks assembly                                |
-| 2 — Static scene and live A/B | T012–T020               | T011 preparation exit                        | Registered complete composition, safe A/B/inspection and V2/V3 evidence; full-turn defects block motion                         |
-| 3 — Scroll and continuity     | T021–T034               | T019/T020 static exit                        | US2 mapping plus US3 suspension/recovery; V3–V6 outcomes, updated runnable review                                               |
-| 4 — Verify and review         | T035–T037               | Both motion-story exits                      | Integrated regressions/gates, matching captures, actual phone and seven-quality owner records; pending results block acceptance |
-| 5 — Feedback-led tuning       | T038–T040               | Actual phase 4 feedback                      | Attributable revisions or no-change decision, affected checks/reviews and reconciled completion links                           |
+| Plan delivery phase           | Tasks                   | Prerequisites                                | Durable outputs and exit                                                                                                                          |
+| ----------------------------- | ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Specify, plan, tasks      | This generated document | Active feature/design documents              | Document validation; no delivery task implicitly completed                                                                                        |
+| 1 — Calibrate and prepare     | T001–T011               | Explicit authorization, tools, live baseline | Inventory, recipe, landmarks/masks, derivatives and V1 exit; unresolved fidelity blocks assembly                                                  |
+| 2 — Static scene and live A/B | T012–T020               | T011 preparation exit                        | Registered complete composition, safe A/B/inspection and V2/V3 evidence; full-turn defects block motion                                           |
+| 3 — Scroll and continuity     | T021–T034               | T019/T020 static exit                        | US2 mapping plus US3 suspension/recovery; V3–V6 outcomes, updated runnable review                                                                 |
+| 4 — Verify and review         | T035–T037               | Both motion-story exits                      | Integrated regressions/gates, matching captures, owner-reported full V7 pass and seven-quality review; remaining phone evidence waived 2026-11-29 |
+| 5 — Feedback-led tuning       | T038–T040               | Actual phase 4 feedback                      | Attributable revisions or no-change decision, affected checks/reviews and reconciled completion links                                             |
 
-**Reconciled status:** phases 0–3 retain their recorded completion. Phase 4 has
-passing T035/T037 and owner-reported T036 execution, but its acceptance exit is open
-for incomplete phone evidence. Phase 5's no-tuning/reuse/reconciliation outputs are
-complete; final acceptance remains open through phase 4. [Exact evidence and remaining gates](phase-exit-review.md).
+**Reconciled status — 2026-11-29:** phases 0–3 retain their recorded completion.
+Phase 4 is closed with passing T035/T037, the owner-reported full V7 pass and the
+explicit waiver of remaining T036 / QR-001 / SC-005 phone evidence. Phase 5 is closed
+with no tuning, evidence reuse and reconciliation complete. **Feature 003 acceptance
+is COMPLETE**; unknown phone facts remain unrecorded and no follow-up is required.
+[Exact evidence, waiver and separate gates](phase-exit-review.md).
 
 ### Story dependency graph
 
@@ -1088,9 +1118,10 @@ separately authorized `staged-r1` implements FR-012/013/018's reconciled staging
 [affected verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#actual-staged-verification)
 and scoped owner acceptance. The later simplified UI is also accepted as reviewed
 above. Earlier direct-route reports retain their original attribution; checked tasks
-do not retroactively certify later revisions. Carry applicable staged/UI evidence into
-T035–T039 when authorized; integrated and phone gates remain pending, with task states
-unchanged and closed background decisions preserved.
+do not retroactively certify later revisions. T035–T039 now carry the applicable
+staged/UI evidence, preserved owner-reported full V7 pass and dated owner waiver of
+remaining phone evidence. Feature 003 acceptance is complete; closed background
+decisions and separate feature 002/S02/production gates retain their scope.
 
 | Scope                                  | Implementing / verification tasks                                          |
 | -------------------------------------- | -------------------------------------------------------------------------- |
@@ -1127,6 +1158,10 @@ unchanged and closed background decisions preserved.
 | Study contract §7; quickstart V1–V8    | Story exits T011/T019/T025/T033 and integrated review T035–T039            |
 
 ## Implementation Strategy
+
+**Historical delivery sequence:** retained as task-generation context. All feature
+003 tasks and acceptance are now complete under the current owner-waiver closure;
+these steps create no further phone-evidence collection or implementation authority.
 
 ### MVP First — User Story 1
 

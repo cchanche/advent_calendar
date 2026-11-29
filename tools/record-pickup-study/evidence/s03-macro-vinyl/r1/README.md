@@ -1,14 +1,16 @@
 # Feature 003 · R1 preparation and static comparison
 
-**Current continuation — 2026-11-29:** T001–T035 are complete; background, staged
-handling and all three current standalone designs are accepted. The owner now
-chooses to skip nothing and proceed task by task with subagents. **T035 is complete**;
+**Current continuation — 2026-11-29: feature 003 acceptance COMPLETE; T001–T040 complete.**
+Background, staged handling and all three current standalone designs are accepted.
+The **OWNER WAIVER** of remaining T036 / QR-001 / SC-005 phone evidence closes
+phases 4/5 while preserving the actual owner-reported full V7 pass. **T035 is complete**;
 [current completion and outcomes](../r2/README.md#t035-completion--2026-11-29)
 are recorded in R2 and linked here for T035's integrated evidence requirement.
-T036 is checked as an [owner-reported full V7 pass](phone.md), with metadata/console
-evidence incomplete. [T038–T040 continuation](../r2/README.md#t038t040-documentation-continuation--2026-11-29)
-records no tuning needed, applicable evidence reuse and phase-exit reconciliation;
-T037's completed review is linked below. Separate phone/integration/release gates remain pending. The
+T036 is checked as an [owner-reported full V7 pass with remaining evidence waived](phone.md);
+unknown metadata/console facts remain unrecorded. [Current owner-waiver continuation](../r2/README.md#owner-waiver-and-current-continuation--2026-11-29)
+retains no tuning needed, applicable evidence reuse and phase-exit reconciliation;
+no further feature 003 phone follow-up is required. T037's completed review is linked
+below. Separate feature 002/S02 and production/release gates remain pending. The
 dated static checkpoint, phase table and pending decisions below are historical;
 later acceptance and execution do not rewrite their original outcomes.
 
@@ -16,7 +18,7 @@ later acceptance and execution do not rewrite their original outcomes.
 The owner confirms Photo 1-only normal-speed review and explicitly retires Photo 2
 from live use. [Retirement delivery/checks and task disposition](../r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
 preserve original/prepared assets and all earlier both-photo outcomes. T036's later
-owner-confirmed execution and outstanding evidence are recorded above; no repeat
+owner-confirmed execution and evidence waiver are recorded above; no repeat
 general design approval is requested.
 
 ## T035 integrated verification — 2026-11-29

@@ -1,13 +1,14 @@
 # T036 / V7 — Owner-reported intended-phone execution
 
-**Statement date: 2026-11-29. Execution: OWNER-REPORTED V7 PASS. Required evidence:
-incomplete.** The statement date is not an independently established test date.
+**2026-11-29 · OWNER-REPORTED FULL V7 PASS; feature 003 acceptance CLOSED by
+explicit owner waiver of the remaining phone evidence/documentation requirement.**
+The statement and waiver date is not an independently established test date.
 
 ## Owner report and clarification
 
 Initial instruction: “i did the phone thing and it's alright. Makr t036 as ok.”
 
-Asked: “Was your check the full T036/V7 sequence on intended iPhone SE—both
+Historical clarification asked: “Was your check the full T036/V7 sequence on intended iPhone SE—both
 orientations, reading/touch, zoom, reduced motion, rotation and actual
 background/resume? Please add installed iOS/Safari versions, viewport/zoom
 measurements and console status if recorded; otherwise mark unsupplied.”
@@ -30,7 +31,10 @@ not operate or observe the phone.
 - **Tested revision and exact run date:** unsupplied. The current checkout's
   Photo 1-only revision is context, not proof of the particular revision tested.
 
-## Required record still missing
+## Unrecorded facts retained for attribution
+
+These gaps remain unrecorded. The 2026-11-29 owner waiver below removes the
+feature 003 follow-up requirement; it does not supply technical findings.
 
 | Evidence                                                                               | Disposition                                                                         |
 | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -39,19 +43,28 @@ not operate or observe the phone.
 | Actual density, display/page zoom and ordinary/pinch scale                             | Unrecorded; no measured values inferred from the target.                            |
 | Console access/inspection status and findings                                          | Unrecorded; neither a clean console nor unavailable access is established.          |
 | Detailed scenario record beyond the confirmed full-V7 grouped pass                     | Unsupplied; no itemized observations or measurements invented.                      |
+| Tested revision and exact run date                                                     | Unsupplied; the statement date and current checkout are not execution attribution.  |
 
-## Task disposition and remaining boundaries
+## Owner waiver and acceptance disposition — 2026-11-29
 
-T036's execution is accepted as **OWNER-REPORTED V7 EXECUTION PASS**, following the
-explicit owner instruction and clarification. This does not establish complete
-T036 documentation or waive its evidence requirements. Complete SC-005 / QR-001
-evidence, dependent phase closure and release closure remain blocked by the missing
-record under [current acceptance scope](../../../../../specs/acceptance-scope.md).
+The owner explicitly directed that the remaining feature 003 phone
+evidence/documentation be skipped and acceptance marked done, with no further
+phone-evidence requests. This is an **owner waiver**, recorded separately from the
+actual **OWNER-REPORTED FULL V7 EXECUTION PASS** above. It supplies no missing
+measurements, console findings, installed versions or execution attribution.
 
-Supply the missing facts from the actual run where possible; no blanket phone rerun
-is required merely because the result is owner-reported. Any checks subsequently
-identified as unperformed remain pending and need their own outcomes. Missing
-measurements or console inspection may require targeted follow-up.
+T036 remains complete. The residual SC-005 / QR-001 phone evidence/documentation
+requirement is waived for feature 003: **delivery phase 4 acceptance is closed by
+the recorded full V7 pass plus owner waiver; phase 5 outputs and acceptance are
+complete.** T038 was already complete with no tuning needed. The prior
+incomplete-record acceptance blocker is historical and superseded; no further
+feature 003 phone-evidence follow-up is required. See the
+[phase-exit review](../../../../../specs/003-macro-vinyl-background/phase-exit-review.md)
+and [current acceptance scope](../../../../../specs/acceptance-scope.md).
+
+This closes owner acceptance of the standalone feature, not independent technical
+verification of the unrecorded facts or production release acceptance. No new
+phone execution or agent-observed test is asserted.
 
 This report covers the feature 003 standalone study. Separate S02 material-study
 phone verification, feature 002 real-scene T020/T021, production integration and

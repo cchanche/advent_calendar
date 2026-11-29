@@ -2,6 +2,9 @@
 
 **Status:** Phase 1 design, 2026-11-28; current source scope reconciled 2026-11-29
 under the [Photo 1-only authorization](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29).
+Feature 003 is complete as of 2026-11-29: phase 4 acceptance is closed by explicit
+**OWNER WAIVER** of the remaining T036/SC-005/QR-001 phone-record requirement; phase 5
+is complete. See [phase completion and evidence](#6-phase-completion-and-evidence).
 Authority: [spec.md](spec.md).
 This is an asset/document and transient UI model, not a database schema.
 All runtime values are visit-local; there is no storage migration or calendar
@@ -187,10 +190,13 @@ No separate custom continuation file or per-session report is required.
 Every evidence record references the scene/derivative revisions and photo ID, page
 position/angle, layout and visual viewport, density/zoom and motion preference when
 applicable. Physical records also identify installed OS/build and identifiable
-Safari/WebKit version. Each acceptance outcome is pass, fail, pending or blocked;
-historical results retain their date/revision and cannot be counted as a fresh pass.
+Safari/WebKit version. Each acceptance outcome is pass, fail, pending, blocked or
+explicitly owner-waived with date and scope. A waiver is not a technical pass;
+missing values remain unrecorded rather than inferred from selected target versions.
+Historical results retain their date/revision and cannot be counted as a fresh pass.
 
-A delivery phase advances only with its dependencies and exit evidence. Phase 4
+A delivery phase advances with its dependencies and exit evidence or an explicit,
+scoped owner waiver of an outstanding requirement. Phase 4
 visual acceptance uses the [formal seven-quality matrix](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md#seven-quality-matrix)
 and the owner's clarified earlier Photo 1 motion observations. The explicit 2026-11-29
 Photo 1-only authorization retires Photo 2 live use, preserving originals, prepared
@@ -201,8 +207,13 @@ the intended iPhone SE, including both orientations, reading/touch, zoom, reduce
 motion, rotation and actual background/resume, with details unrecorded. The [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
 retains attribution and unsupplied installed OS/build/browser versions, measured
 layout/visual viewports and density/zoom, console findings and tested revision.
-Complete SC-005/QR-001 evidence and phase/release closure remain pending; the report
-does not waive required evidence. T038 confirms no tuning needed;
+The later **OWNER WAIVER — 2026-11-29** closes the remaining T036/SC-005/QR-001
+phone-record requirement, not by supplying measurements or new technical verification.
+The prior owner-reported full V7 pass stands. Feature 003 is complete: phase 4
+acceptance is closed by waiver and phase 5 is complete; no further feature-003 phone
+follow-up is required. T038 remains complete with no tuning needed;
 [T038–T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29) records evidence
-reuse and phase-exit dependencies separately from task completion.
+reuse. The [phase-exit review](phase-exit-review.md) and canonical phone record above
+retain the current disposition and actual evidence gaps. Feature 002/T020/T021,
+S02, production integration and release gates remain separate and unchanged.
 Trace: QR-001–004, SC-005–007.

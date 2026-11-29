@@ -1,11 +1,19 @@
 # Contract: Photo 1 turntable and browsing
 
+**Current disposition — 2026-11-29:** feature 003 is complete by explicit **OWNER WAIVER**
+of the remaining T036/SC-005/QR-001 phone-record requirement. Phase 4 acceptance is
+closed by waiver; phase 5 is complete. No further feature-003 phone follow-up is required.
+See the [waiver](../spec.md#owner-waiver-and-feature-completion--2026-11-29),
+[canonical phone record](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+and [phase-exit review](../phase-exit-review.md). Earlier pending-task/phone statements
+below are historical checkpoints superseded by this disposition.
+
 **Status:** Phase 1 UI/integration contract, 2026-11-28; staged-handling ordering
 reconciled 2026-11-29 and delivered as owner-accepted S03.4 `staged-r1` with affected
 supplementary evidence. Delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI is also
 [owner-accepted as reviewed](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 T035/T037 integrated verification/review are complete. T036 has the owner-reported
-full V7 execution pass below; complete phone evidence and phase/release closure remain pending.
+full V7 execution pass below; missing phone data remain unrecorded under the waiver.
 The subsequent `quiet-r1` explanatory-text cleanup is delivered with passing affected
 browser checks. Repository/document gates were pending at that historical delivery
 checkpoint; the recorded `swipe-r1` results below supersede that gate status.
@@ -21,18 +29,19 @@ design acceptance and running checks: current quiet/swipe UI, collection present
 and the full standalone inherited journey are accepted, with no adjustment requested.
 [Attributed acceptance](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 No new environment, device/check outcomes or itemized seven-quality judgments were supplied.
-T035–T040, feature 002 T020/T021 and S02 physical Safari remain pending. Background and
+At that checkpoint, T035–T040, feature 002 T020/T021 and S02 physical Safari remained pending. Background and
 staged handling stay closed. That acceptance alone authorized no later execution,
 tests, implementation, phone verification, integration or Git mutations. The owner
-subsequently chooses to skip nothing and proceed task by task with subagents:
+subsequently chose to skip nothing and proceed task by task with subagents:
 **T035 integrated verification is complete**. [Completion and outcomes](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
 The earlier pending-task range describes the acceptance checkpoint.
 **T036 is checked as OWNER-REPORTED EXECUTION PASS:** the owner confirms full V7 on
 the intended iPhone SE, including both orientations, reading/touch, zoom, reduced
 motion, rotation and actual background/resume, with details unrecorded. The [phone record](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
 lists unsupplied installed OS/build/browser versions, measured layout/visual viewports
-and density/zoom, console findings and tested revision. Complete SC-005/QR-001 evidence
-and phase/release closure remain pending; required evidence is not waived.
+and density/zoom, console findings and tested revision. The remaining record
+requirement is now owner-waived; the prior owner-reported pass stands, with no
+new technical verification or fabricated data.
 T037 review reconciliation is complete independently after T035 in the [formal owner-review record](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
 The owner now confirms earlier short reversals, rotation behind lower sleeves and
 pickup/return observations concerned Photo 1 only, then selects **“Yes, Photo 1 only”**.
@@ -43,7 +52,8 @@ and historical selection/comparison evidence. Existing acceptance maps to the se
 qualities; no new general approval or phone test is implied. T037 joins acceptance
 and passing changed-runtime verification in the formal record. T038 confirms no
 tuning needed; [T038–T040 reconciliation](../tasks.md#t038t040-continuation--2026-11-29)
-retains incomplete device evidence and dependent acceptance gates. Accepted background, staging, UI, collection and
+retains actual evidence gaps and the no-tuning decision. Phase 4 acceptance is closed
+by waiver and phase 5 is complete. Accepted background, staging, UI, collection and
 full standalone journey remain in force.
 Authority: [feature 003](../spec.md); inherited jacket behavior follows the
 [feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).
@@ -242,6 +252,10 @@ of native-scroll reversal or a new product milestone.
 
 ## 7. Validation obligations
 
+**Current exception:** the remaining feature-003 phone-record obligation below is
+owner-waived on 2026-11-29; it is preserved as historical procedure, not a request
+for further phone work. Missing data remain unrecorded in the canonical phone record.
+
 [Quickstart](../quickstart.md) maps runnable scenarios V1–V8 to requirements.
 Use Photo 1 in both target orientations, intro/lower positions, bright/dark
 poses, failure/race cases and actual current-slot return. Screenshots establish
@@ -257,7 +271,7 @@ Retain attributable normal-speed Photo 1 live review and affirmative owner accep
 supplied by the existing decisions and clarification; overall acceptance is distinct
 from itemized quotations. T037 also requires affected verification of the changed runtime;
 those checks supplement rather than replace the owner review and joined record.
-No new general approval or Photo 2 comparison is required. Pending checks remain pending.
-Feature 002's complete demonstration/release and production authorization remain
-separate. Standard task completion links recipes and study evidence with actual
+No new general approval or Photo 2 comparison is required. Feature 003 is complete
+under the dated waiver; separate feature-002/T020/T021, S02, production integration
+and release gates remain unchanged. Standard task completion links recipes and study evidence with actual
 outcomes and pending checks; no custom per-session report is required.
