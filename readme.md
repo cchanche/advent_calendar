@@ -104,6 +104,17 @@ for feature 003's completed T034 scope, narrow S03.4 delivery and attributed dec
 T035–T040 remain unchecked; current authorization covers review intake/documentation. Feature 002's complete-journey
 gates remain separate.
 
+**Latest study input revision:** separately authorized `tap-r1` implements direct
+held-record taps to unwrap, then open the revealed closed cover, with no dedicated
+unwrap/open buttons. [Delivery and verification](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
+Owner review of this input/UI revision is next; accepted background/staged handling
+and all broader phone/integration gates retain their existing status.
+The later `close-r1` also removes Close sleeve: outside tap gathers and returns,
+with no separate close-and-hold action. [Follow-up delivery and verification](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#close-sleeve-removal-delivery--2026-11-29).
+Latest **`skip-r1`** removes pickup-only animation interruption buttons (See cover
+now, Read left/right now). Ordinary input still supersedes decoration immediately;
+the material lab retains its controls. [Current delivery and owner-review scope](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+
 As of 2026-11-27, routine design iterations use concise repository decisions and
 evidence, without Penpot connection, uploads, boards, audits or exports. The
 [native archive](design/archive/README.md) and

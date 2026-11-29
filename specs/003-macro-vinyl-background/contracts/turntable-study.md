@@ -116,7 +116,31 @@ reserves are implemented as study settings under the later narrow request. Subse
 result acceptance closes the scoped handling review, with no separately approved
 numeric thresholds or physical-phone acceptance.
 
+**Requested direct object activation, 2026-11-29:** fresh taps/clicks on the held
+wrapped record and then its revealed closed cover invoke unwrap and open respectively,
+without dedicated buttons. Follow [inherited input arbitration](../../002-physical-record-opening/contracts/record-interaction.md#1-stable-visitor-states-and-actions):
+one command per contact, no pickup/unwrap click-through, non-tap/cancel rejection,
+immediate fresh-input actions and return precedence. These commands retain held
+suspension and use the existing material journey. Clear minimal non-button guidance
+and ≥44 × 44 object targets remain required. Input `tap-r1` implements this revision
+with affected evidence; owner review remains pending. [Delivery and follow-ups](../tasks.md#direct-record-tap-delivery--2026-11-29).
+
+**Close-and-hold removal, 2026-11-29:** outside return gathers the open jacket and
+puts it back; no dedicated Close sleeve control or replacement close gesture remains
+in the intended pickup UI. Preserve internal gather/fold cancellation, panel reading,
+return priority and held suspension through final insertion/layout/rebase. A fresh
+pickup retains the unwrapped closed cover and fresh opening starts left. The narrow
+revision is implemented as `close-r1` with affected checks; owner review remains
+pending. [Decision and scope](../spec.md#outside-return-replaces-close-and-hold--2026-11-29).
+
 ## 5. Lifecycle, reduced motion and viewport
+
+**Pickup animation-only UI removed, `skip-r1`:** no See cover now or Read left/right
+now buttons, skip-promoting captions or replacement special gesture. Fresh object
+intent, labelled panel commands, existing reading-touch-to-settle and outside return
+still supersede motion immediately. These ordinary commands preserve held suspension,
+generation ownership and final return rebase; removal changes no progress boundary.
+The material lab retains its independent skip demonstration controls.
 
 - Entry reduced motion is static. Enabling it freezes displayed angle; disabling it
   rebases and follows only future travel. Choices remain usable.

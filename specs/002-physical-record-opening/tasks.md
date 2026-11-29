@@ -4,6 +4,14 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 # Tasks: Physical Record Opening
 
+**Latest pickup-only UI clarification — 2026-11-29:** `skip-r1` removes dedicated
+See cover now / Read left/right now controls and skip-promoting captions. Ordinary
+fresh intent, panel selection, existing reading-touch settling and outside return
+remain immediate during decoration; no replacement skip gesture or input lockout.
+The independent material lab retains its controls. [Exclusive subagent authorization,
+delivery and checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+This narrow study delivery changes no task checkbox or 002 T020/T021/phone gate.
+
 **Input**: Design documents in `specs/002-physical-record-opening/`.
 
 **Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [record-interaction contract](contracts/record-interaction.md), [record-progress contract](contracts/record-progress.md), [navigation contract](contracts/navigation.md), and [quickstart.md](quickstart.md).
@@ -50,6 +58,30 @@ gesture/scroll arbitration, cancellation and latest-intent outcomes; T015/T019 i
 labelled and gesture input through one semantic panel command; T018 carries animated
 panel travel; T043 preserves scrolling/offsets; T050/T051 verify real touch behavior.
 Do not implement a separate gesture-owned scene/progress state machine.
+
+**Direct unwrap/open tap follow-up, 2026-11-29:** the owner requests replacing both
+dedicated buttons with fresh taps/clicks on the held wrapped record and then its
+revealed closed cover. [Direction and contract](spec.md#session-2026-11-29--direct-record-taps-for-unwrap-and-open),
+[attributed intake and standalone follow-ups](../003-macro-vinyl-background/tasks.md#direct-record-tap-follow-ups--2026-11-29).
+The owner subsequently authorized narrow standalone-study implementation/affected
+checks by a subagent. Input `tap-r1` is delivered with passing affected evidence;
+owner review remains pending. [Delivery record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
+Later authorized T012/T014/T019/T022 work must route the object target to the existing
+unwrap/open intents, preserve current capability/progress guards and verify one
+command per contact, synthesized-click isolation, non-tap/cancel rejection, distinct
+held pauses, immediate fresh-input actions and return precedence. Keep concise
+non-button guidance and ≥44 × 44 targets. These are allocations to pending tasks,
+not new completed work or production authorization; S02/S03 and T020/T021 stay open.
+
+**Close-and-hold removal, 2026-11-29:** the owner confirms removing Close sleeve
+and using outside-tap gather/return instead, without a replacement close gesture.
+[Specification clarification](spec.md#session-2026-11-29--outside-return-replaces-close-and-hold).
+The narrow standalone-study subagent follow-up `close-r1` is delivered with passing
+affected checks; owner review and production task execution remain pending. For later T012/T019/T022/T027 and
+interruption/phone coverage, earlier standalone close/reopen references now mean
+outside return followed by a fresh pickup/open where applicable. Preserve internal
+gather/fold cancellation, retained milestones and left-first reopening. No checkbox
+or broader integration/device gate is completed by this clarification.
 
 ## Format: `[ID] [P?] [Story] Description`
 

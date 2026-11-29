@@ -1,0 +1,10 @@
+{
+  "node": "v24.22.3",
+  "results": [
+    { "file": "tools/record-pickup-study/study.js", "exitCode": 0 },
+    { "file": "tools/record-material-study/study.js", "exitCode": 0 },
+    { "file": "tools/record-pickup-study/verify-outside-return.mjs", "exitCode": 0 },
+    { "file": "tools/record-pickup-study/verify-record-tap.mjs", "exitCode": 0 },
+    { "file": "tools/record-pickup-study/verify-pickup.mjs", "exitCode": 0 }
+  ]
+}

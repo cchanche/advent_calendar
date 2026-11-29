@@ -126,26 +126,33 @@ create semantic reveal intent.
 
 ### Semantic transitions
 
-| Event                           | Guard                                   | Result / milestone                                                                         |
-| ------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Inspect / change inspected date | Calendar ready                          | One modest lift; no navigation or milestone                                                |
-| Settle inspected slot           | Inspected                               | Browsing, no milestone                                                                     |
-| Pick up                         | Current pickup capability               | Held-wrapped if !U, otherwise held-closed; date route; no milestone                        |
-| Unwrap gift                     | Held-wrapped, current supplied/released | Prepare authorized closed presentation; successful acknowledgement adds U only             |
-| Open sleeve                     | Held-closed, current open capability    | Prepare both panels, select left; successful complete acknowledgement adds O and ensures U |
-| View right / left inside        | Open, destination ready                 | Set selected panel; no new intent/milestone; motion follows                                |
-| Close sleeve                    | Opening or either inside panel          | Cancel unearned opening; held-closed; next opening selects left                            |
-| Put back / navigate away        | Any active stage                        | Cancel unearned candidate immediately, return/browse; preserve earned U/O                  |
-| Date rollback before U          | Pending/wrapped, permission lost        | Cancel new disclosure, settle safely to wrapped slot with locked feedback                  |
-| Date rollback after U, before O | Supplied held jacket                    | Preserve cover, cancel unearned open, hold closed with disabled Open sleeve                |
-| Date rollback after O           | Supplied                                | Preserve full reading/access and current panel                                             |
-| Content unavailable             | Any                                     | Cancel new disclosure, retain U/O, no art/pickup; usable unavailable/retry/return          |
-| Rotation / visible resume       | Active scene                            | Recheck permission, rebase/settle motion; preserve panel when continuing valid reading     |
+| Event                           | Guard                                   | Result / milestone                                                                           |
+| ------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Inspect / change inspected date | Calendar ready                          | One modest lift; no navigation or milestone                                                  |
+| Settle inspected slot           | Inspected                               | Browsing, no milestone                                                                       |
+| Pick up                         | Current pickup capability               | Held-wrapped if !U, otherwise held-closed; date route; no milestone                          |
+| Unwrap gift                     | Held-wrapped, current supplied/released | Prepare authorized closed presentation; successful acknowledgement adds U only               |
+| Open sleeve                     | Held-closed, current open capability    | Prepare both panels, select left; successful complete acknowledgement adds O and ensures U   |
+| View right / left inside        | Open, destination ready                 | Set selected panel; no new intent/milestone; motion follows                                  |
+| Put back / navigate away        | Any active stage                        | Cancel unearned candidate immediately, gather if open and return/browse; preserve earned U/O |
+| Date rollback before U          | Pending/wrapped, permission lost        | Cancel new disclosure, settle safely to wrapped slot with locked feedback                    |
+| Date rollback after U, before O | Supplied held jacket                    | Preserve cover, cancel unearned open, hold closed with disabled Open sleeve                  |
+| Date rollback after O           | Supplied                                | Preserve full reading/access and current panel                                               |
+| Content unavailable             | Any                                     | Cancel new disclosure, retain U/O, no art/pickup; usable unavailable/retry/return            |
+| Rotation / visible resume       | Active scene                            | Recheck permission, rebase/settle motion; preserve panel when continuing valid reading       |
 
 Returning during unwrapping before successful closed presentation leaves no U. Returning
 after successful closed presentation retains U even if paper decoration has not finished.
-Likewise closing after complete readable-left/right-ready acknowledgement retains O without
+Likewise returning after complete readable-left/right-ready acknowledgement retains O without
 visiting right; cancellation before that boundary creates no O.
+
+**2026-11-29 clarification:** there is no visitor close-and-keep-holding transition.
+Outside return owns internal gathering; subsequent pickup presents the retained
+unwrapped closed cover and fresh opening selects left. [Confirmed disposition](spec.md#session-2026-11-29--outside-return-replaces-close-and-hold).
+
+Removing dedicated animation-only skips adds or removes no semantic transition.
+Ordinary intent may settle/supersede decoration at its authorized destination;
+neither settling nor animation completion creates a progress acknowledgement.
 
 ## 5. PresentationCandidate — transient authorization
 
@@ -171,7 +178,8 @@ Derive both panels from the same validated `MusicalDiscovery`:
 - **Left:** complete title, creator and authored type label.
 - **Right:** every trivia item in author order and complete note, with distinct headings.
 - **Shared context/actions:** date, selected-panel label, labelled opposite-panel action,
-  Listen, Close sleeve and Put back. Actions stay reachable from either panel.
+  Listen and outside-tap Put back. Actions stay reachable from either panel; no
+  dedicated close-and-hold or animation-only skip action is exposed.
 
 Each panel contains discovery content even for valid note-only or trivia-only selections.
 Text remains plain text, including all supplied paragraphs/unbroken strings. Each panel

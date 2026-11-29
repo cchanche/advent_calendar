@@ -17,6 +17,12 @@ staged-handling implementation/checks, then a stop for owner review. S03.4 `stag
 implements that sequence with supplementary browser evidence and is now owner-accepted
 as reviewed. Exact values remain study settings, not separately approved thresholds.
 Current authorization is review intake/documentation; phone acceptance stays pending.
+The latest owner request replaces dedicated unwrap/open buttons with fresh taps on
+the held wrapped record and then its revealed closed cover. The owner subsequently
+authorized a subagent to implement this narrow revision and affected checks. Input
+`tap-r1` and the later `close-r1` removal of Close sleeve are delivered with
+supplementary evidence; owner review of the simplified input/reading UI remains pending.
+This does not execute T035–T040 as a batch.
 See [tasks.md](tasks.md).
 
 **Input**: Create a standalone-study feature from the 2026-11-28 macro-vinyl plan:
@@ -321,6 +327,34 @@ alone supplied no numeric settings or implementation permission. The later narro
 implementation and result acceptance above supersede its proposed-only status.
 [Original direction attribution](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#compact-collection-direction-approval--2026-11-29).
 
+### Direct record taps for unwrap and open — 2026-11-29
+
+The owner requests unwrapping by a simple click/tap on the record, with no dedicated
+button and minimal UI, then adds the same direction for **Open sleeve**. A fresh tap
+on the held wrapped record invokes unwrap; a separate fresh tap on its revealed closed
+cover invokes open. Pickup and unwrapping cannot carry the same contact into the next
+step, including synthesized clicks. Preserve distinct held pauses, current permissions,
+accepted paper removal/fold/left-first reading, immediate actions during decoration
+and return precedence. Concise non-button guidance and ≥44 × 44 object targets retain
+clear touch affordances; exact hint presentation remains a design detail.
+
+S03.4's existing controls were live at intake; the owner subsequently
+[authorized narrow subagent implementation/checks](tasks.md#direct-record-tap-implementation-authorization--2026-11-29),
+followed by a stop for review. Input `tap-r1` now implements the requested behavior
+with [affected evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29);
+owner design review and phone acceptance remain pending. Trace: FR-018; 002 FR-005/007/011/014/015, US1.3–4 and interaction
+§§1/3/9. [Attributed feedback and follow-ups](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-intake--2026-11-29).
+
+### Outside return replaces close-and-hold — 2026-11-29
+
+The owner requests removing Close sleeve and confirms that outside tap gathers closed
+and returns, with no separate close-and-keep-holding action or replacement reading
+gesture. Inherit revised 002 FR-008/009 and US1.5: outside return works from either
+panel and during opening/panel travel, preserving accepted gathering and return
+precedence. Subsequent pickup is unwrapped held-closed, with fresh cover tap opening
+left. The narrowly authorized revision is implemented as `close-r1`, with affected
+checks; owner review and broader gates remain pending. [Delivery and attribution](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#close-sleeve-removal-delivery--2026-11-29).
+
 ### Functional Requirements
 
 **Owner reflection acceptance, 2026-11-29:** after a requested slight whole-background
@@ -436,7 +470,17 @@ above; integrated handling and physical-phone acceptance remain separate.
   and reduced-motion instant placement/restrained fades. Preserve accepted
   unwrap/fold/handling, left-first reading, labelled panel travel, optional swipe,
   per-panel offsets and interruption rules. Study controls MUST remain distinct
-  from product milestones. Trace: 002 FR-001/002/004–010/014/015/017 and contract
+  from product milestones. Fresh taps/clicks on the held wrapped record and then its
+  unwrapped closed cover MUST invoke unwrap and open respectively, with concise
+  non-button state/action guidance and no dedicated unwrap/open buttons. Each contact
+  MUST invoke at most one command; non-tap/cancelled contacts MUST NOT reveal, and
+  late object input MUST NOT override return. There MUST be no dedicated Close sleeve
+  control or separate close-while-held action; outside return owns gathering under
+  the accepted reverse route. Dedicated animation-only interruption controls (See
+  cover now, Read left/right now) MUST NOT appear in pickup. Ordinary fresh object
+  intent, panel actions, existing reading-touch settling, cancellation and reduced
+  motion MUST retain immediate usable destinations without animation lockout.
+  Trace: 002 FR-001/002/004–010/014/015/017 and contract
   §§1, 3, 4, 7, 9; calendar permissions and persistence remain inherited authority.
 
 ### Experience, verification and delivery requirements

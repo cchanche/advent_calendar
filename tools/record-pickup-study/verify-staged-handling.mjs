@@ -72,8 +72,8 @@ export async function verifyStagedHandling(h) {
       );
       await evaluate(`window.placedY=scrollY;traceOn=false;beginTrace()`);
       if (date === "09") {
-        await click(".held [data-unwrap]");
-        await click(".held [data-open]");
+        await click(".held .jacket");
+        await click(".held .jacket");
         await settled();
         await click('.held [data-panel="right"]');
         await settled();
@@ -232,6 +232,7 @@ export async function verifyStagedHandling(h) {
     "staged stationary contact across owned positioning still returns",
     `held.hidden&&one()`,
   );
+  await click("[data-reset-box]");
   await evaluate(`box.scrollTop=0`);
   await painted();
   await evaluate(`document.querySelector('[data-date="09"] .slot-tap').click()`);
@@ -246,12 +247,12 @@ export async function verifyStagedHandling(h) {
     "staged cancelled contact never becomes outside return",
     `!held.hasAttribute('data-returning')`,
   );
-  await click(".held [data-unwrap]");
+  await click(".held .jacket");
   await check(
     "staged explicit unwrap bypasses decorative extraction immediately",
     `stage()==='held'&&pose()==='closed'`,
   );
-  await click(".held [data-open]");
+  await click(".held .jacket");
   await settled();
   await evaluate(
     `const selection=getSelection();selection.selectAllChildren(study().querySelector('.left-copy h2'));document.querySelector('[data-return]').click()`,

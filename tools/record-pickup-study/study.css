@@ -442,21 +442,12 @@ button:disabled {
 .held .jacket {
   pointer-events: auto;
 }
-.held .pose-controls legend {
-  display: none;
-}
-.held .pose-controls {
-  padding-top: 6px;
-}
-.held .pose-controls {
-  background: #f4f3ed;
+.held .study:has(:is([data-pose="wrapped"], [data-pose="closed"]):checked) .jacket {
+  cursor: pointer;
 }
 .held .pose-caption {
   margin-top: 6px;
   min-height: 28px;
-}
-.held .pose-options {
-  min-height: 44px;
 }
 .held .stage {
   height: calc(var(--size) + 66px);
@@ -513,16 +504,16 @@ button:disabled {
   opacity: 0;
   pointer-events: none;
 }
-.held[data-route="pickup"] .pose-controls {
+.held[data-route="pickup"] .pose-caption {
   position: fixed;
-  z-index: 25;
   bottom: 0;
   left: var(--view-left, 0px);
   width: var(--view-width, 100%);
   margin: 0;
-  min-height: 52px;
+  padding: 12px;
+  background: #f4f3ed;
 }
-.held[data-route="pickup"] :is(.pose-caption, .held-lab, .held-actions, .scroll-hint) {
+.held[data-route="pickup"] :is(.held-lab, .held-actions, .scroll-hint) {
   visibility: hidden;
 }
 .held[data-route] {

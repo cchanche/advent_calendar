@@ -12,21 +12,38 @@ types use the same construction; this is a gift metaphor, not a vinyl-release cl
 | Automatically inspected eligible   | Modest lift in fixed slot, no click-selected outline or separate pickup control                                                        | Sleeve tap extracts the same object to held-wrapped or held-closed; further browsing settles the prior lift   |
 | Inspected future never-unwrapped   | Restrained/lower wrapped response; opening date/midnight, return                                                                       | No pickup; no difference for supplied versus empty                                                            |
 | Inspected unavailable              | Restrained/lower response; unavailable, applicable opened/unwrapped label, Try again, return                                           | Same-date retry; no pickup or artwork                                                                         |
-| Held-wrapped                       | Christmas gift concealing cover/details; Unwrap gift, Put back                                                                         | Explicit unwrap prepares usable closed cover/fallback; return stays wrapped if U not earned                   |
-| Held-closed                        | Square current cover/fallback, Open sleeve, Put back                                                                                   | Explicit eligible open starts left; return retains unwrapped state                                            |
+| Held-wrapped                       | Christmas gift concealing cover/details; concise record-tap unwrap and outside-return guidance                                         | Fresh record tap prepares usable closed cover/fallback; return stays wrapped if U not earned                  |
+| Held-closed                        | Square current cover/fallback; concise cover-tap open and outside-return guidance                                                      | Fresh eligible cover tap opens left; return retains unwrapped state                                           |
 | Held-closed before release, U only | Cover remains; Open sleeve disabled with opening date/midnight; Put back                                                               | Return usable; no first inside disclosure                                                                     |
-| Inside left                        | Full title/creator/type; View right inside, Listen, Close sleeve, Put back                                                             | Switch to right, listen explicitly, close to cover, or return                                                 |
-| Inside right                       | All trivia/notes; View left inside, Listen, Close sleeve, Put back                                                                     | Switch to left, listen explicitly, close to cover, or return                                                  |
+| Inside left                        | Full title/creator/type; View right inside, Listen, outside-tap Put back                                                               | Switch to right, listen explicitly, or gather and return                                                      |
+| Inside right                       | All trivia/notes; View left inside, Listen, outside-tap Put back                                                                       | Switch to left, listen explicitly, or gather and return                                                       |
 
 Held states persist indefinitely without input. Tests observe at least ten seconds; this
 is not a time limit. Unwrapping never opens automatically; left never advances automatically
-to right. Reopening after Close sleeve always starts left. Actions must remain reachable
+to right. Opening after return and fresh pickup always starts left. Actions must remain reachable
 while scrolling, including on short landscape screens.
 
 One automatically lifted sleeve at a time, driven by browsing position rather than a
 prerequisite tap. Any visible eligible sleeve can be picked up with one tap, lifted or not.
 Inspection adds no route/progress and no full-cover-height row. Previously unwrapped supplied
 covers are permitted; never-unwrapped covers/details are not.
+
+**Unwrap gift** and **Open sleeve** name semantic commands, not dedicated buttons.
+Per the [2026-11-29 owner direction](../spec.md#session-2026-11-29--direct-record-taps-for-unwrap-and-open),
+a fresh tap/click on the held wrapped record unwraps it; a separate fresh tap/click
+on the unwrapped closed cover opens it. The visible object is an ample ≥44 × 44 target,
+with concise non-button action/state guidance. Exact hint wording/placement is a design
+detail. An unavailable opening retains clear locked/unavailable feedback on this target.
+
+One contact performs at most one command. Consume the pickup/unwrap contact and its
+synthesized click so it cannot also unwrap/open as the state changes. A new deliberate
+contact may use the current authorized held destination immediately, settling decorative
+pickup/paper motion as necessary; no mandatory animation wait or timed double tap.
+Scrolling, selection, dragging, pinch, control input and cancelled contacts cannot
+become object activation. During return, late object taps cannot reveal or reopen.
+The accepted paper removal, fold and left-first reading remain the same.
+Input `tap-r1` implements this direction in the standalone pickup study with affected
+checks; owner review and physical-phone acceptance remain pending. [Delivery and scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
 
 **Put back** names the return command throughout this contract, not a dedicated button.
 Tap the surrounding outside area to invoke it; show “Tap outside to put back” and preserve
@@ -37,7 +54,23 @@ A repeated outside tap can settle return immediately. Jacket/control taps, text 
 scrolling, pinch and drags do not invoke return. This owner decision (2026-11-28) supersedes
 the earlier two-step inspection and dedicated pickup/return controls.
 
+**Close-and-hold removed, 2026-11-29:** the owner confirmed removing Close sleeve
+without adding another close gesture. Outside return gathers closed and puts the
+record back; a later pickup presents the retained closed cover for fresh opening.
+Internal gathering and cancellation remain; the standalone material lab can retain
+its independent close demonstration. The pickup study implements this as `close-r1`
+with affected checks; owner review is pending. [Decision and delivery](../spec.md#session-2026-11-29--outside-return-replaces-close-and-hold).
+
 ## 2. Permission and disclosure
+
+**Animation-only controls removed, 2026-11-29:** pickup does not expose See cover
+now or Read left/right now, or a replacement special skip gesture. This is a visible
+UI decision, not removal of semantic commands or immediate interruption. Fresh
+object intent, ordinary panel actions (including repeated selection), existing
+reading-touch settling during panel travel and outside return remain usable during
+motion. No animation lockout is permitted; cancellation/recovery/reduced motion and
+milestone rules remain unchanged. The independent material lab retains its controls.
+[Latest delivery](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
 
 Use the full [capability matrix](../data-model.md#3-derived-capabilities-and-presentation),
 not a single status-string check. Recheck current content/date/progress before pickup,
@@ -80,7 +113,9 @@ unveiled. Only then center it to a frontal hold while introducing the white/crea
 Here “jacket” is the foreground wrapped/unwrapped object; “holder” is its dated slot/divider.
 Source slot remains a gap with divider/context, not a second visible record.
 Held silhouette is the wrapped gift or free-standing jacket; utility controls
-are outside paper/artwork rather than a surrounding framed title-bar card.
+are outside paper/artwork rather than a surrounding framed title-bar card. Direct
+unwrap/open activation uses the object surface itself, without drawing a utility
+button over the wrapping or cover; concise guidance remains outside the artwork.
 
 The jacket has a square frontal cover, visible cardboard thickness/spine/edges, matte
 paper surfaces, coherent lighting/contact/cast shadows, and an inner face on the hinged
@@ -90,7 +125,7 @@ cover left around its spine, hiding outward artwork and showing connected conten
 inside panels. The normal-motion brief spread cue then centers left. Panel switching moves
 the view across that open jacket, without closing it or turning another leaf.
 
-Close sleeve folds to the same held cover. Put back first gathers open leaves closed,
+Put back first gathers open leaves closed through the accepted fold,
 then accurately positions the current selected holder for visible reinsertion. Fade the
 veil while moving the same jacket toward that holder, then visibly slide it in, preserving
 wrapping/progress. Resume browsing at the final selected-holder position. This deliberate
@@ -125,7 +160,7 @@ Allocate existing authored fields without adding authoring requirements:
 - **Left inside:** complete title, credited creator, authored type label.
 - **Right inside:** every trivia item and complete note under separate headings when supplied.
 - **Either panel:** date/panel context, a persistent labelled route to the other panel,
-  Listen, Close sleeve and Put back. Panel switching is an explicit ≥44 × 44 touch action,
+  Listen and outside-tap Put back. Panel switching is an explicit ≥44 × 44 touch action,
   never dependent on seeing the opening cue, dragging, swiping or a physical keyboard.
 
 Each panel uses normal vertical scrolling; text must not shrink to fit a physical square.
@@ -139,7 +174,7 @@ deliberate horizontal intent without a precision drag or minimum flick speed; pr
 vertical/ambiguous scrolling, controls/links, selection, pinch and Safari edge navigation.
 Short/cancelled or outward-at-boundary gestures do not switch. Retain visit-local panel
 scroll offsets on switching, reset on fresh open and clamp after resize. Latest intent,
-close/return precedence, reduced motion and failure settling apply equally to taps/swipes.
+return precedence, reduced motion and failure settling apply equally to taps/swipes.
 
 Before a first opening can establish O, the left is successfully committed/readable and
 all right content has successfully prepared/rendered and is reachable through its working
@@ -166,21 +201,21 @@ See [storage contract](record-progress.md) for silent persistence, legacy import
 
 ## 6. Loading, empty, disabled and failed states
 
-| Condition                                         | Required response / recovery                                                                                                      |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Calendar loading                                  | Experience-focused loading feedback                                                                                               |
-| Calendar load failure                             | Calendar unavailable and Try again                                                                                                |
-| Unknown/invalid date                              | Brief unavailable feedback and Back to calendar only                                                                              |
-| Future never-unwrapped date                       | Wrapped locked feedback with opening date/midnight; no pickup/content-presence leak                                               |
-| Unwrapped-only rollback                           | Keep supplied cover/pickup; disabled first Open sleeve and opening-date/midnight label                                            |
-| Known applicable unavailable discovery            | Unavailable, Try again and return; no art/pickup; preserve earned markings                                                        |
-| Unwrap/open preparing                             | Clear loading state; suppress duplicate initiating action; keep Put back reachable                                                |
-| Either-panel incomplete/failed preparation/render | No new O; loading or brief unavailable/retry feedback as applicable; Close/Put back or Back to calendar remain usable; preserve U |
-| Unwrap failed before closed success               | No new U/O; safe wrapped/unavailable state with applicable retry/return                                                           |
-| Optional artwork absent/delayed/failed            | Generic unwrapped cover fallback with reserved shape; no content/action/progress wait                                             |
-| Storage read/write unavailable                    | Silent best-effort fallback; successful visit-local milestones retained                                                           |
-| Listening action failure visible to app           | Brief retry feedback; keep current readable content and return usable                                                             |
-| Decorative animation failure/cancellation         | Settle to current authorized semantic pose; actions remain usable                                                                 |
+| Condition                                         | Required response / recovery                                                                                                |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Calendar loading                                  | Experience-focused loading feedback                                                                                         |
+| Calendar load failure                             | Calendar unavailable and Try again                                                                                          |
+| Unknown/invalid date                              | Brief unavailable feedback and Back to calendar only                                                                        |
+| Future never-unwrapped date                       | Wrapped locked feedback with opening date/midnight; no pickup/content-presence leak                                         |
+| Unwrapped-only rollback                           | Keep supplied cover/pickup; disabled first Open sleeve and opening-date/midnight label                                      |
+| Known applicable unavailable discovery            | Unavailable, Try again and return; no art/pickup; preserve earned markings                                                  |
+| Unwrap/open preparing                             | Clear loading state; suppress duplicate initiating action; keep Put back reachable                                          |
+| Either-panel incomplete/failed preparation/render | No new O; loading or brief unavailable/retry feedback as applicable; Put back or Back to calendar remain usable; preserve U |
+| Unwrap failed before closed success               | No new U/O; safe wrapped/unavailable state with applicable retry/return                                                     |
+| Optional artwork absent/delayed/failed            | Generic unwrapped cover fallback with reserved shape; no content/action/progress wait                                       |
+| Storage read/write unavailable                    | Silent best-effort fallback; successful visit-local milestones retained                                                     |
+| Listening action failure visible to app           | Brief retry feedback; keep current readable content and return usable                                                       |
+| Decorative animation failure/cancellation         | Settle to current authorized semantic pose; actions remain usable                                                           |
 
 If eligibility disappears before successful unwrapping, cancel new disclosure and settle
 the wrapped gift safely with locked feedback. After successful U but before O, retain
@@ -203,7 +238,7 @@ fades, including immediate page positioning without required animated extraction
 Mid-journey preference changes settle coherently. No animation promise/callback can
 grant permission, save progress, reopen a date or strand the scene.
 
-Close works from either panel and during panel travel/opening. Put back works throughout
+Put back works from either panel and during panel travel/opening, throughout
 handling, including positioning, unveiled extraction, insertion and pending operations.
 The outside target and visible hint do not depend on veil opacity. Return intent immediately
 supersedes pickup/open/panel work, cancels gesture candidates and gathers first if open;
@@ -240,7 +275,10 @@ remains the owner's inherited publication responsibility.
 Required layouts: 375 × 667 and 667 × 375 CSS pixels at 2× on A2275. Record actual
 layout/visual viewports and zoom. Check visible Safari controls, long text, ordinary vertical
 scrolling, rotation, ≥44 × 44 targets even during movement, and console warnings. Keep
-controls unscaled outside moving cover surfaces and reachable on short landscape screens.
+utility controls unscaled outside moving cover surfaces and reachable on short landscape
+screens. Direct unwrap/open object targets must retain ≥44 × 44 usable areas and clear
+state guidance. Verify one-command-per-contact behavior with real taps/clicks, including
+synthesized clicks, non-tap rejection, immediate actions during decoration and return precedence.
 
 Live owner review must approve SC-006's five physical qualities before broad integration.
 Release requires the confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled

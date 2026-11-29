@@ -172,11 +172,11 @@ export async function verifyContinuity(h) {
     );
     await settled();
     await check("V5: wrapped hold keeps latest pose", `pose()==='wrapped' && turn()===frozen`);
-    await click(".held [data-unwrap]");
+    await click(".held .jacket");
     await check("V5: unwrap starts with frozen background", `turn()===frozen`);
     await settled();
     await check("V5: closed unwrapped hold retains pose", `pose()==='closed' && turn()===frozen`);
-    await click(".held [data-open]");
+    await click(".held .jacket");
     await check("V5: opening remains frozen", `turn()===frozen`);
     await settled();
     await evaluate(
@@ -486,9 +486,9 @@ export async function verifyEntry(h, url) {
     await wait(`document.querySelector('[data-turntable]').dataset.shared==='failed'`);
     await click("[data-reset-box]");
     await h.pick("07");
-    await click(".held [data-unwrap]");
+    await click(".held .jacket");
     await settled();
-    await click(".held [data-open]");
+    await click(".held .jacket");
     await settled();
     await click('.held [data-panel="right"]');
     await settled();

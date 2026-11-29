@@ -103,6 +103,30 @@ of T020/T021. Broader integrated review and phone acceptance remain pending. Fur
 implementation or integration requires explicit authorization.
 
 - Use a small viewport-filling collection with native page scrolling and stable study dates,
+  **Subsequent input revision, 2026-11-29 — `tap-r1` implemented:** replace dedicated
+  unwrap/open buttons with a fresh tap/click on the held wrapped record to unwrap,
+  then a separate fresh tap/click on its revealed closed cover to open. Preserve accepted
+  paper/fold/panel choreography, distinct held pauses, one command per contact,
+  non-tap/cancel rejection and outside-return precedence. Use concise non-button
+  action/state guidance and ≥44 × 44 object targets. [Attributed intake](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-intake--2026-11-29).
+  The owner subsequently authorized narrow subagent implementation and affected checks.
+  Input `tap-r1` is delivered with passing evidence; owner review is next.
+  [Delivery record](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
+  Background/staged handling remain accepted; broader gates, phone verification and
+  integration remain separate.
+
+**Subsequent `close-r1` follow-up:** the owner confirmed removing Close sleeve,
+leaving outside-tap gather/return without a separate close-and-hold action or new
+reading gesture. The authorized revision is implemented with affected checks;
+owner review remains pending. [Delivery and evidence](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#close-sleeve-removal-delivery--2026-11-29).
+
+**Latest `skip-r1` follow-up:** the owner requests no dedicated animation-only
+interruption UI in pickup, including See cover now and Read left/right now. The
+authorized subagent owns implementation/docs/checks exclusively. Ordinary input and
+existing settling remain immediate; no new gesture or animation wait. Material-lab
+skip controls remain local to that demonstration. [Current evidence and next review](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+
+- Use a small viewport-filling collection with native page scrolling and stable study dates,
   neighboring sleeves and dividers. The music-direction revision uses ten real reference album
   covers, documented locally with sources, while notes and dates remain study fixtures.
   A full calendar, production content, storage and date authorization are not needed.

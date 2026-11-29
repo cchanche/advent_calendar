@@ -120,28 +120,13 @@
         <input class="state-input" type="radio" name="pose" data-pose="open" />
         <input class="state-input" type="radio" name="pose" data-pose="right" />
         <input class="state-input" type="radio" name="pose" data-pose="spread" />
-        <fieldset class="pose-controls">
-          <legend>In your hands</legend>
-          <div class="pose-options">
-            <button class="when-wrapped" type="button" data-unwrap>Unwrap gift</button>
-            <button class="when-unwrapping when-closing" type="button" data-cover>
-              See cover now
-            </button>
-            <button class="when-closed" type="button" data-open>Open sleeve</button>
-            <button class="when-reading" type="button" data-close>Close sleeve</button>
-            <button class="when-opening when-travelling" type="button" data-read>
-              Read left now
-            </button>
-          </div>
-        </fieldset>
         <div class="pose-caption" aria-label="Current view">
-          <p class="when-wrapped">Wrapped · hold until you choose</p>
-          <p class="when-closed">Unwrapped · sleeve closed</p>
-          <p class="when-unwrapping">Unwrapping · paper comes all the way off</p>
+          <p class="when-wrapped">Wrapped · Tap record to unwrap</p>
+          <p class="when-closed">Sleeve closed · Tap cover to open</p>
+          <p class="when-unwrapping">Unwrapping · Tap record to open now</p>
           <p class="when-opening">Opening sleeve · left inside</p>
-          <p class="when-closing">Gathering the leaves · same cover</p>
-          <p class="when-travelling travelling-left">Moving to left inside · read now to skip</p>
-          <p class="when-travelling travelling-right">Moving to right inside · read now to skip</p>
+          <p class="when-travelling travelling-left">Moving to left inside</p>
+          <p class="when-travelling travelling-right">Moving to right inside</p>
           <p class="when-left">Sleeve opened · left inside</p>
           <p class="when-right">Sleeve opened · right inside</p>
           <p class="when-spread">Both halves · choose an inside to read</p>

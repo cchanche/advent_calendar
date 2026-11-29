@@ -1,0 +1,36 @@
+{
+  "node": "v24.22.3",
+  "commands": [
+    {
+      "command": "vp fmt --check",
+      "exitCode": 0,
+      "summary": ["All matched files use the correct format."]
+    },
+    {
+      "command": "vp check",
+      "exitCode": 0,
+      "summary": [
+        "warn: Lint or type warnings found",
+        "! typescript(no-floating-promises): Promises must be awaited, add void operator to ignore.",
+        ",-[tools/record-pickup-study/marker-fonts.js:91:3]",
+        "Found 0 errors and 2 warnings in 56 files (899ms, 10 threads)"
+      ]
+    },
+    {
+      "command": "vp test run",
+      "exitCode": 0,
+      "summary": ["Test Files  14 passed (14)", "Tests  329 passed (329)"]
+    },
+    { "command": "vp build", "exitCode": 0, "summary": ["\u2713 built in 399ms"] },
+    { "command": "git diff --check", "exitCode": 0, "summary": [] },
+    { "command": "node --check tools/record-pickup-study/study.js", "exitCode": 0 },
+    { "command": "node --check tools/record-material-study/study.js", "exitCode": 0 },
+    { "command": "node --check tools/record-pickup-study/verify-skip-controls.mjs", "exitCode": 0 },
+    { "command": "node --check tools/record-pickup-study/verify-record-tap.mjs", "exitCode": 0 },
+    {
+      "command": "node --check tools/record-pickup-study/verify-outside-return.mjs",
+      "exitCode": 0
+    },
+    { "command": "node --check tools/record-pickup-study/verify-pickup.mjs", "exitCode": 0 }
+  ]
+}

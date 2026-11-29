@@ -247,6 +247,18 @@ background rebase. [Acceptance, evidence and fresh-session scope](../record-pick
 Broader integrated journey, full seven-quality review and physical Safari acceptance
 remain pending. T035–T040 stay unchecked. Current scope is review intake/documentation;
 further implementation, later-task execution and phone verification need authorization.
+**Latest input revision:** the separately authorized `tap-r1` now replaces the pickup
+study's unwrap/open buttons with fresh taps on the held wrapped record and then its
+revealed closed cover. [Delivery and affected evidence](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
+Owner review is pending. This material study retains its existing standalone controls;
+the minimal shared command-export/optional-button change passes a fresh 149-check regression.
+The later `close-r1` removes the pickup study's Close sleeve control in favor of
+outside-tap gather/return; this material lab keeps its independent close demonstration.
+[Follow-up delivery and fresh checks](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#close-sleeve-removal-delivery--2026-11-29).
+Owner review of the simplified pickup UI remains pending.
+The later pickup-only **`skip-r1`** removes See cover now and Read left/right now
+plus their empty action row. Ordinary commands and reading-touch settling remain;
+this material lab retains its independent demonstration controls. [Current delivery](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
 Ten actual reference covers, square floating sleeves, bold staggered dates, automatic
 lift, direct pickup/outside return and the accepted material journey remain. Use
 **Try gift wrapping** to exercise unwrap; initial review shows all covers.

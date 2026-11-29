@@ -273,7 +273,57 @@ Trace: 003 FR-012/013/018, SC-004/006; 002 FR-001/004/009/014/015,
 [navigation return contract](../002-physical-record-opening/contracts/navigation.md#return-destination-and-scene-ownership)
 and [S03](../002-physical-record-opening/design/study-follow-ups.md#s03--separate-pickup-and-return-study).
 
+## Direct record activation follow-up — 2026-11-29
+
+The owner requests removing the dedicated unwrap/open buttons: a fresh tap/click
+on the held wrapped record invokes unwrap, then a separate fresh tap/click on the
+closed revealed cover invokes open. [Direction and scope](spec.md#direct-record-taps-for-unwrap-and-open--2026-11-29).
+Input `tap-r1` is implemented with affected evidence; accepted S03.4 staging and
+background remain. Owner review of the new input/UI is pending.
+
+The authorized implementation routes object activation through existing semantic
+commands and state/permission guards. One contact, including synthesized click, may
+invoke only one command across reparenting and state changes. Preserve immediate
+fresh-input actions during decoration, non-tap cancellation, return precedence and
+current-generation ownership. Use concise state/action guidance rather than replacement
+buttons; keep targets ≥44 × 44 and preserve disabled/loading feedback. Exact hint
+presentation is a design detail. Existing material motion and progress boundaries
+remain authoritative; justify any shared-runtime change and verify affected behavior.
+
+Affected V5 checks cover tap/click parity, independent pickup/unwrap/open
+contacts, held pauses, non-tap/cancelled input, repeated actions, return interruption,
+reduced motion and both orientations. Existing evidence remains attributed to its
+original input model. New owner review and actual phone acceptance remain distinct.
+The owner subsequently [authorized narrow subagent implementation and affected checks](tasks.md#direct-record-tap-implementation-authorization--2026-11-29),
+then a stop for review. No T035–T040 batch, phone work or integration is authorized.
+The [delivery record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29)
+now links passing input/staged/inherited/background checks and a fresh shared-material
+regression for the minimal command-export/optional-button binding change. Runtime
+gates pass with the recorded existing marker-font warning. Owner review is next.
+[Concrete follow-ups](tasks.md#direct-record-tap-follow-ups--2026-11-29).
+
+**Authorized close-control follow-up:** remove the pickup UI's dedicated Close sleeve
+control and standalone close-and-hold action. Outside return continues to use the
+existing internal gather/fold, including from either panel or interrupted opening/travel.
+No replacement reading gesture is introduced. Preserve the material lab's independent
+close demonstration; if its shared close-button binding must become optional, make
+only that narrow API accommodation and rerun its affected regression. New checks
+exercise control absence, reading input, outside gather/return, fresh unwrapped pickup
+and left-first open, repeated return and reduced motion. `close-r1` now delivers this
+follow-up with passing affected checks and the optional shared close binding's fresh
+material regression. Evidence stays separate from tap-r1; owner review is next.
+[Delivery](tasks.md#close-sleeve-removal-delivery--2026-11-29).
+
 ## Sequential delivery plan for task generation
+
+**Latest narrow controls revision, `skip-r1`:** the owner explicitly authorizes the
+subagent alone to remove pickup animation-only skips and perform all documentation
+and checks. Remove See cover now, Read left/right now and empty rows/promotional
+hints; retain existing semantic commands, ordinary immediate intent and reading-touch
+settling. Shared references to optional controls must be guarded at every use, while
+the standalone material lab keeps them. Run fresh affected groups and meaningful
+test-first absence/interruption checks, then owner review; no later-task batch.
+[Current evidence and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
 
 The planning command's research/design phases above are complete. Delivery phases
 below are the separate multi-session sequence required by QR-004. Generate tasks

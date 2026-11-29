@@ -18,6 +18,160 @@ rim's [acceptance](spec.md#owner-visual-acceptance--2026-11-28) and
 [historical T020 checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#static-handoff-and-final-checks--t020)
 retain their original attribution. Dated records below preserve earlier checkpoints.
 
+### Commit and continuation handoff — 2026-11-29
+
+The owner authorizes committing accumulated direct-input/control simplification,
+checks/evidence and documentation, without push. This does not accept the new UI or
+authorize further implementation, phone work, integration or later-task execution.
+Next scope is review intake/documentation one observation at a time. The next session
+should use as much meaningful scoped subagent delegation as possible, parallelizing
+independent units with disjoint write ownership and joining dependencies; avoid
+shared-file races and simultaneous resource-heavy browser/app-test loads. No arbitrary
+concurrency cap. [Durable state, protections and exact continuation scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-authorization-and-fresh-session-handoff--2026-11-29).
+All task checkbox and owner/phone acceptance states remain unchanged.
+
+### Animation-skip removal — 2026-11-29
+
+**Owner request and narrow authorization:** remove buttons appearing only during
+animations, including Read left/right now and See cover now; use the subagent
+exclusively for implementation, documentation and all checks. No dedicated replacement
+skip gesture, animation lockout or removal of ordinary panel/reading/return actions.
+
+**Disposition:** `skip-r1` removes those pickup controls, their row and obsolete skip
+hints. Shared optional references cover binding and label updates; material-lab
+controls remain independently regression-checked. Tests first demonstrate baseline
+control presence, then verify absent controls during paper/open/panel travel and
+ordinary immediate intent/settling in both orientations. Input, outside-return,
+inherited/staged/background/material checks use fresh evidence, with repository and
+document/preservation gates. [Delivery and exact results](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+
+**Next:** owner reviews simplified UI one observation at a time. Accepted background
+and staged handling stay closed. T001–T034 remain checked; T035–T040, 002 T020/T021,
+S02 phone and integration/release gates stay pending. No task batch, phone work,
+staging or commit. Earlier control inventories below describe their dated revisions.
+
+### Close-sleeve removal delivery — 2026-11-29
+
+**Implemented:** `close-r1` removes Close sleeve, its obsolete reopening hint and
+empty stable reading action rows. Outside tap owns gather/return; no replacement
+close gesture or close-and-hold action. Retained direct unwrap/open, panels, reading,
+skips and accepted background/staging remain. The material lab's close binding is
+optional for pickup but its own controls/fold/gather remain. [Delivery and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#close-sleeve-removal-delivery--2026-11-29).
+
+**Actual checks:** direct/server input 83/83 each, inherited/staged 123/123 each,
+motion 86/86 and material 149/149; zero browser console findings. Full formatting,
+329 application tests, build, syntax and whitespace pass; `vp check` retains the
+existing protected marker-font warning, 0 errors. Earlier tap-r1 evidence is preserved.
+
+**Concrete next action:** owner reviews simplified input/reading UI; record the next
+observation without inferring acceptance. Reuse applicable evidence in later authorized
+coverage reconciliation. T001–T034 stay complete; T035–T040, 002/S02/phone/integration
+gates remain pending. Further implementation needs authorization. No staging or commit.
+
+### Close-sleeve control follow-up — 2026-11-29
+
+**Historical intake/authorization:** confirmation, reconciliation and narrow delivery
+are now complete as recorded above. Earlier proposed next steps retain their attribution.
+
+**Disposition and execution authorized:** the owner answered “yes” to removing
+Close sleeve, retaining outside-tap gather/return with no separate close-and-hold
+action, and having the subagent implement this narrow follow-up with affected checks.
+This supersedes the pending confirmation below. Stop after delivery for owner review;
+T035–T040, physical-phone verification, integration and staging/commit remain outside
+the authorization. Coordinator owns existing documentation; the subagent owns runtime,
+affected checks and fresh revision evidence. Preserve all existing working-tree work.
+
+**Owner request:** “no need to keep the close sleeve button”. [Attributed intake](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#close-sleeve-control-intake--2026-11-29).
+Remove that dedicated control in a later authorized revision; current `tap-r1`
+still includes it. This feedback does not supply whole-revision or phone acceptance.
+
+- Confirm the proposed interaction consequence: outside tap gathers closed and
+  returns, with no separate close-while-held action and no newly invented reading-surface
+  gesture. Ask explicitly before another subagent implementation/check pass.
+- If confirmed, reconcile 002 FR-007/009 and its scenarios/interaction contract,
+  003 FR-018 inheritance and current study walkthrough. Preserve gather-before-return,
+  immediate interruption/repeated-return precedence and panel/scroll/selection behavior.
+- After authorization, remove the pickup-study control and verify outside return from
+  both panels/during opening or panel travel, fresh pickup of the retained unwrapped
+  cover, reduced motion and reachable guidance. Keep shared material-study controls
+  unless a necessary narrow API adjustment is justified and regression-checked.
+
+Current work is intake/documentation only. Preserve existing work, protected studies,
+assets/checklists and accepted background/staging. T001–T034 remain complete;
+T035–T040 and broader gates remain pending. No staging or commit.
+
+### Direct record tap delivery — 2026-11-29
+
+**Implemented:** `tap-r1` routes fresh held wrapped/closed object contacts to existing
+unwrap/open commands, removes both dedicated buttons and empty stable action rows,
+and supplies concise state guidance. One command per contact, immediate fresh-input
+actions during decoration, non-tap cancellation and return precedence are exercised.
+The narrow shared-material API adjustment preserves its standalone controls/motion.
+[Delivery, evidence and attribution](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
+
+**Actual checks:** final input direct/server 56/56 each, staged 123/123, inherited
+123/123, motion 86/86, shared material 149/149; zero browser console findings. Full
+formatting, 329 application tests, build, syntax and whitespace pass; `vp check`
+retains the existing protected marker-font floating-promise warning (0 errors).
+Preserved intermediate failures/checkpoints are attributed in the revision evidence.
+
+**Concrete next action:** owner reviews the new object taps and minimal guidance,
+one observation at a time. Implementation/automated evidence do not imply design
+acceptance or phone results. Reuse applicable passing evidence during later authorized
+coverage reconciliation. T001–T034 stay complete; T035–T040 and feature 002/S02 gates
+stay pending. Further implementation, phone/later-task execution and integration need
+authorization. No staging or commit occurred.
+
+### Direct record tap implementation authorization — 2026-11-29
+
+**Direct owner instruction:** “make a subagent impplement this here”. This authorizes
+one subagent to implement the requested tap-to-unwrap and tap-to-open interactions
+in the standalone pickup study, remove their dedicated buttons, and run affected
+behavioral checks and required repository gates. Preserve separate fresh contacts,
+minimal clear guidance, accepted material/staged handling and background behavior.
+Stop after delivery for owner review. The earlier documentation-only ceiling below
+is superseded for this narrow revision; no T035–T040 batch or task completion is implied.
+
+The coordinator owns Spec Kit and shared README/R2 updates; the subagent owns the
+runtime, affected browser checks and a fresh revision-specific evidence directory.
+Preserve the existing working tree and index, protected studies/assets/checklists;
+no staging, commit, server operation, physical-phone check or production integration.
+Actual results and remaining gates are recorded above.
+
+### Direct record tap follow-ups — 2026-11-29
+
+**Owner direction:** unwrap by tapping/clicking the held wrapped record, then open
+by a separate tap/click on its revealed closed cover. Remove both dedicated buttons
+and keep the UI minimal. [Attributed feedback](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-intake--2026-11-29).
+This intake described a requested revision; the subsequent narrow implementation
+authorization above now permits its delivery and checks. The live baseline at intake
+was S03.4 with its existing controls; results remain pending until recorded.
+
+**Concrete follow-ups:**
+
+- Reconciled specification/contract direction: 002 FR-005/007 and US1.3–4 define object
+  taps as the existing unwrap/open commands; 003 FR-018 inherits them. Keep separate
+  held pauses, current permissions/progress boundaries, accepted paper/fold/panel
+  animation, outside-return priority and frozen-background continuity.
+- Before coding, ask for explicit authorization for a narrow standalone-study
+  revision and affected checks, preferably in a separate session or explicitly
+  authorized subagent. Use the current semantic commands; avoid duplicate touch/click
+  dispatch or carrying a pickup/unwrap contact into the next stage. Choose concise
+  non-button hint placement with ≥44 × 44 object targets and clear disabled states.
+- After authorization, verify single-contact pickup/unwrap/open separation, fresh
+  taps during decorative motion, no spontaneous advance during held pauses,
+  scroll/drag/pinch/selection/cancel rejection, repeated-input/stale-work handling,
+  return precedence, reduced motion and both target orientations. Reuse existing
+  reports where applicable; new input behavior needs its own affected evidence and
+  subsequent owner review. Shared-runtime edits require affected material regressions.
+- Carry actual delivery/feedback into later T035/T037–T039 when authorized; actual
+  phone outcomes belong to T036. This intake executes none of those tasks and creates
+  no new acceptance result. T001–T034 remain complete; T035–T040 stay unchecked.
+
+Preserve accepted background/staged handling, separate separator/font studies and
+reviewer checklists. Production/separate-study integration, physical verification,
+staging and commit are not authorized. Continue one observation at a time.
+
 ### Root-image cleanup authorization — 2026-11-29
 
 After committing the study work, the owner explicitly requested removal of manually

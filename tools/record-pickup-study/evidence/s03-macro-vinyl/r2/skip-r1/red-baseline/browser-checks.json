@@ -1,0 +1,42 @@
+{
+  "revision": "S03.4 / close-r1 controls / tap-r1 input over staged-r1 / scroll-r2-v3-accepted",
+  "group": "skip",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    { "name": "skip 375x667: unwrap has no dedicated skip controls or hints", "passed": false }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "close-r1",
+      "stage": "held",
+      "usableTop": "60",
+      "usableBottom": "607",
+      "fit": "fits",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}"
+    },
+    "pose": "closed",
+    "boxTop": 415,
+    "identityPreserved": false,
+    "one": true,
+    "jackets": 10,
+    "shells": 0
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}

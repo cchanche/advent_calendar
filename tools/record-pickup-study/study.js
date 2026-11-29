@@ -30,10 +30,14 @@
   let loseGeometry = false;
   let gatherObserver;
   let browseFrame;
+  let recordContact;
+  const pointers = new Set();
   const wash = document.createElement("div");
   wash.className = "handling-wash";
   held.prepend(wash);
   held.dataset.handlingRevision = "staged-r1";
+  held.dataset.inputRevision = "tap-r1";
+  held.dataset.controlsRevision = "skip-r1";
   let background = {
     hold(value) {
       document.querySelector("[data-turntable-controls]").hidden = value;
@@ -182,6 +186,106 @@
       action();
     });
   }
+
+  // Click is the sole activation event. Pointer/touch release never invokes a
+  // command, so its synthesized click cannot advance a second state. Remember
+  // the destination at contact start, not whichever state a later click finds.
+  function recordAction(target) {
+    if (!active || returning() || !active.study.contains(target) || !target.closest?.(".jacket"))
+      return;
+    if (target.closest("button, label, a, input, summary, .inside-copy")) return;
+    const pose = active.controller.currentPose();
+    if (pose === "wrapped" || pose === "closed") return { record: active, pose };
+  }
+  const cancelRecordContact = () => {
+    recordContact = undefined;
+  };
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      pointers.add(event.pointerId);
+      const action = recordAction(event.target);
+      recordContact =
+        pointers.size === 1 &&
+        event.isPrimary &&
+        event.button === 0 &&
+        action &&
+        !getSelection()?.toString()
+          ? { ...action, id: event.pointerId, x: event.clientX, y: event.clientY, released: false }
+          : undefined;
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (
+        recordContact &&
+        Math.hypot(event.clientX - recordContact.x, event.clientY - recordContact.y) > 8
+      )
+        cancelRecordContact();
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener(
+    "pointerup",
+    (event) => {
+      pointers.delete(event.pointerId);
+      if (recordContact?.id === event.pointerId) {
+        if (Math.hypot(event.clientX - recordContact.x, event.clientY - recordContact.y) > 8)
+          cancelRecordContact();
+        else recordContact.released = true;
+      }
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener(
+    "pointercancel",
+    (event) => {
+      pointers.delete(event.pointerId);
+      cancelRecordContact();
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener("selectionchange", () => {
+    if (getSelection()?.toString()) cancelRecordContact();
+  });
+  document.addEventListener("wheel", cancelRecordContact, { capture: true, passive: true });
+  document.addEventListener("dragstart", cancelRecordContact, true);
+  document.addEventListener(
+    "scroll",
+    (event) => {
+      // Owned holder positioning may pass beneath a stationary fresh contact.
+      if (event.target === document && picking()) return;
+      cancelRecordContact();
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener(
+    "click",
+    (event) => {
+      const candidate = recordContact;
+      cancelRecordContact();
+      const action = recordAction(event.target);
+      if (!action || getSelection()?.toString()) return;
+      // Detail-zero .click()/keyboard activation has no physical pointer contact.
+      // A touch-generated PointerEvent, even with zero detail, must own one.
+      if (event.detail > 0 || event.pointerType) {
+        if (
+          !candidate?.released ||
+          candidate.record !== action.record ||
+          candidate.pose !== action.pose
+        )
+          return;
+      }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      settlePickup(true);
+      if (action.pose === "wrapped") action.record.controller.unwrap();
+      else action.record.controller.fold("open");
+    },
+    true,
+  );
 
   function slotGeometry(record) {
     const rect = record.anchor.getBoundingClientRect();
@@ -410,6 +514,7 @@
   }
 
   function pickup(record) {
+    cancelRecordContact();
     if (active) {
       settlePickup();
       return;
@@ -457,6 +562,7 @@
   }
 
   function completeReturn() {
+    cancelRecordContact();
     if (!active) return;
     const recordForPlacement = active;
     layoutObserver?.disconnect();
@@ -535,6 +641,7 @@
   }
 
   function putBack() {
+    cancelRecordContact();
     if (!active) return;
     if (returning()) {
       completeReturn();
@@ -681,6 +788,8 @@
   });
 
   function recover(event) {
+    cancelRecordContact();
+    pointers.clear();
     background.beginRecovery?.(event);
     const returnedRecord = returning() ? active : undefined;
     if (returning()) completeReturn();
@@ -707,6 +816,7 @@
     "scroll",
     () => {
       if (active && Math.abs(box.scrollTop - (expectedScroll ?? box.scrollTop)) > 1) {
+        cancelRecordContact();
         if (returning()) completeReturn();
         else if (picking()) settlePickup();
       }

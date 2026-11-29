@@ -1,8 +1,9 @@
 # Quickstart: validate the photographic turntable study
 
 **Status:** T001–T034 complete; current background design review closed by the owner
-on 2026-11-29. The live S03.3 revision uses preparation R2 / accepted V3,
-unfiltered Photo 1, native-scroll coupling and freeze/rebase integration. See
+on 2026-11-29. The live S03.4 revision uses accepted `staged-r1` handling plus
+implemented `tap-r1` input / `skip-r1` controls, preparation R2 / accepted V3, unfiltered Photo 1,
+native-scroll coupling and freeze/rebase integration. New input owner review is pending. See
 [current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
 for actual outcomes and attributed closure. Inherited integrated handling, the full
 seven-quality review and intended-phone acceptance remain pending. T035–T040 remain
@@ -214,6 +215,28 @@ The owner subsequently accepted the implemented handling result: [scoped design
 validation](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
 That feedback supplies no new per-scenario or phone outcome; preserve report attribution.
 
+**Direct record-tap checkpoint:** input `tap-r1` removes dedicated unwrap/open
+buttons in favor of fresh taps/clicks on the wrapped record and then the revealed
+closed cover. [Delivery and affected evidence](tasks.md#direct-record-tap-delivery--2026-11-29).
+The authorized implementation exercised the following input checks in the new `tap`
+group, with staged/inherited/background and fresh shared-material regressions:
+
+- Collection pickup consumes its initiating contact without unwrapping; a new object
+  tap unwraps only, and another new cover tap opens left. Synthesized clicks cannot
+  advance two stages from one contact. Wrapped/closed holds persist without input.
+- Mouse click and touch tap reach the same semantic commands. Fresh input remains
+  usable during decorative pickup/paper motion; no timed gesture or animation wait.
+- Scroll, drag, selection, pinch, control input and cancelled contacts neither reveal
+  nor return. Repeated/stale input cannot duplicate a command or override return.
+- Concise non-button guidance accurately reflects wrapped, closed, disabled/preparing
+  states; object targets remain ≥44 × 44 in both target orientations and reduced motion.
+  Preserve accepted same-jacket animation, outside return and background freeze/rebase.
+
+Final direct/server input reports each pass 56/56 with zero console findings; exact
+coverage and supplementary limits are in [tap-r1 evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/tap-r1/README.md).
+Actual phone input remains pending; new owner design review is next. Further
+verification requires authorization and fresh output paths.
+
 1. Browse lower, arrange a pending browse frame, then pick up. Latest eligible pose
    applies before freeze; old queued work cannot move it.
 2. Wrapped hold → explicit unwrap → closed hold → open left → right/left labelled
@@ -231,7 +254,27 @@ That feedback supplies no new per-scenario or phone outcome; preserve report att
 Expected: inherited one-jacket/veil/reading behavior, complete text, retained per-panel
 offsets and zero held rotation/catch-up. Touch arbitration remains intact.
 
+**Authorized close-control follow-up:** the owner confirms removing Close sleeve
+with no separate close-and-hold action or new reading gesture. Affected checks must
+verify its absence, ordinary reading/touch/scroll/selection, outside gather/return
+from both panels and during opening/panel travel, repeated-return priority, reduced
+motion and fresh pickup of the retained unwrapped cover with left-first opening.
+Keep shared material-lab close coverage separate from the pickup journey. `close-r1`
+now records passing direct/server input checks (83/83 each), inherited/staged/motion
+checks and a fresh material regression. [Exact evidence and limits](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/close-r1/README.md).
+Owner review and phone acceptance remain pending; this does not complete T035–T040.
+
 **Affected staging coverage and remaining device obligations:**
+
+**Latest skip-control revision:** run `STUDY_GROUP=skip` with fresh `STUDY_OUTPUT`.
+This includes new animation-only control absence/ordinary interruption checks plus
+the updated direct-input and outside-return groups. In both target orientations,
+unwrap/open/panel travel must show no See cover now or Read left/right now. Fresh
+cover input interrupts paper; panel commands immediately select readable content
+during opening; reading touch/repeated panel input settles travel. Outside return,
+repeat settlement, selection/swipe arbitration and reduced motion remain usable.
+Do not substitute removed buttons in inherited checks. Shared standalone material
+regression still exercises its own skips. [Current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/skip-r1/README.md).
 
 - Pick up high/low/partly clipped and first/last holders in both orientations, including
   short visible-controls viewports. Observe accurate page positioning, then visible
@@ -315,8 +358,9 @@ Trace: QR-003–004, SC-006–007; delivery phases 4–5.
 the current result accepted and no further tuning requested. Carry the
 [attributed closure](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29)
 into the eventual integrated record; do not repeat background-only questions absent
-a new concern or present this overall decision as individual test results. Inherited
-handling and full T037 completion remain pending. The procedure below still defines
+a new concern or present this overall decision as individual test results. Carry
+accepted staged handling forward too; `tap-r1` input review, the broader inherited
+journey and full T037 completion remain pending. The procedure below still defines
 the complete review record; this update does not execute it.
 
 Review both photos live at normal speed and matching positions. Attribute judgments

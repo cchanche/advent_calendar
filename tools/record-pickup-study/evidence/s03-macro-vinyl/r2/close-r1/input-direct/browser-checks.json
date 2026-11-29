@@ -1,0 +1,116 @@
+{
+  "revision": "S03.4 / close-r1 controls / tap-r1 input over staged-r1 / scroll-r2-v3-accepted",
+  "group": "close",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    { "name": "close 375x667: inside has no close control or empty action row", "passed": true },
+    { "name": "close 375x667: reading touch remains left and never returns", "passed": true },
+    { "name": "close 375x667: scrolling and selected reading stay open", "passed": true },
+    { "name": "close 375x667: overview remains available without closing", "passed": true },
+    {
+      "name": "close 375x667: right outside tap immediately commits gather and return",
+      "passed": true
+    },
+    {
+      "name": "close 375x667: same unwrapped jacket returns with frozen background",
+      "passed": true
+    },
+    { "name": "close 375x667: subsequent pickup is closed and preserves identity", "passed": true },
+    { "name": "close 375x667: fresh cover tap reopens left", "passed": true },
+    { "name": "close 375x667: outside return interrupts opening with gathering", "passed": true },
+    { "name": "close 375x667: repeat outside settles gathering immediately", "passed": true },
+    {
+      "name": "close 375x667: stale gathering and late object/panel input cannot reopen",
+      "passed": true
+    },
+    { "name": "close 375x667: outside return interrupts panel travel", "passed": true },
+    { "name": "close 667x375: inside has no close control or empty action row", "passed": true },
+    { "name": "close 667x375: reading touch remains left and never returns", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "right-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "left-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "123.66°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "evaluationError": "SyntaxError",
+  "evaluationState": "{\"stage\":\"held\",\"fit\":\"fits\",\"animations\":[],\"scrollY\":280}",
+  "pathDiagnostic": "{\"handlingRevision\":\"staged-r1\",\"inputRevision\":\"tap-r1\",\"controlsRevision\":\"close-r1\",\"stage\":\"held\",\"usableTop\":\"52\",\"usableBottom\":\"315\",\"fit\":\"fits\",\"pathBounds\":\"{\\\"top\\\":52.4622802734375,\\\"bottom\\\":304.78125,\\\"left\\\":272.01239013671875,\\\"right\\\":394.98760986328125}\"}",
+  "failureCategory": "Synthetic evaluation failed",
+  "passed": false
+}

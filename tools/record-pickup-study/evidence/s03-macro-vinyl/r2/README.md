@@ -864,10 +864,316 @@ still resolve to intact bytes. [Exact mapping and cleanup verification](../../..
 This supersedes earlier root-location/untracked-separator instructions for relocation
 only; accepted visuals, prepared assets, prior evidence and pending feature gates remain.
 
+## Direct record tap intake — 2026-11-29
+
+**Direct owner feedback:** “i'd like unwrapping to be a simple click (tap or touch or
+whatever) on the record. Not a dedicated button. Make the ui as pure as possible”,
+followed by “same for \"open sleeve\"”. This requests direct object activation for
+both steps, with minimal surrounding UI.
+
+- **Requested behavior:** a fresh tap/click on the held wrapped record invokes
+  **Unwrap gift**; a separate fresh tap/click on its revealed closed cover invokes
+  **Open sleeve**. Remove both dedicated action buttons in the later authorized
+  revision. Pickup still preserves wrapping, unwrapping still ends closed, and each
+  held state persists until new input. Preserve accepted paper removal/fold/panel
+  choreography and left-first reading.
+- **Interaction constraints:** each contact invokes at most one command; the pickup
+  contact, unwrap contact and synthesized click must not carry into a subsequent
+  stage. A new deliberate tap may use the current usable state without waiting for
+  decoration. Preserve non-tap/selection/pinch cancellation, immediate outside-return
+  precedence, repeated-return settling and rejection of stale reveal/open work.
+  Current permissions and distinct progress boundaries remain authoritative.
+- **Minimal guidance:** retain a clear ≥44 × 44 object target and concise non-button
+  action/state guidance under constitution III. Exact hint wording/placement is a
+  design detail, not an owner-approved mockup. The owner has supplied no further
+  collection/date typography or automatic-lift feedback in this intake.
+- **Attribution and implementation:** this is requested interaction direction,
+  not acceptance of a delivered tap revision. S03.4 / `staged-r1` remains the live
+  baseline with its existing unwrap/open buttons. No runtime source, shared material
+  behavior or assets changed. No new capture, environment, individual scenario or
+  physical-phone result was supplied; the last owner-reported environment remains
+  VS Code integrated-browser SE emulation, 375 × 667, DPR 2, scale 100%.
+- **Spec Kit follow-up:** reconcile 002 FR-005/007, US1.3–4 and interaction §§1/3/9
+  with 003 FR-018, its integration plan/contract and future affected V5 checks. Keep
+  [concrete task follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#direct-record-tap-follow-ups--2026-11-29)
+  separate from completed implementation and recorded automated evidence.
+- **Decisions and gates:** accepted background and staged pickup/reverse return
+  remain closed and carry forward into later integrated review. T001–T034 retain
+  completion; T035–T040, feature 002 gates and S02 phone verification stay pending.
+  Separate separator/marker-font studies, selected Permanent Marker, reviewer
+  checklists, originals and historical evidence remain protected.
+- **Checkpoint and next scope:** `main`, HEAD `da30630`, one worktree, clean at intake;
+  source cleanup above explains the newer checkout. Current work is documentation
+  only. Ask explicitly before implementation and affected checks; the owner prefers
+  a separate session or an explicitly authorized subagent. Later-task execution,
+  phone verification and integration need their own authorization. No staging or
+  commit is authorized.
+
+**Validation boundary:** reuse prior passing evidence with its exact revision
+attribution; it does not verify the requested direct unwrap/open taps. No runtime,
+browser, build or phone check is rerun for this document-only intake.
+
+**Document checks:** pinned Node **24.22.3**; scoped formatting for **11 Markdown
+files**, **338 local links/anchors**, unchanged feature task states/requirement IDs
+and repository whitespace checks pass. All other snapshotted repository files and
+the Git index match intake, including protected runtime, separate studies, original
+assets and reviewer checklists. Constitution II permits document validation for
+this interaction-specification intake. No staging or commit occurred.
+
+## Direct record tap implementation authorization — 2026-11-29
+
+**Direct owner instruction:** “make a subagent impplement this here”. Following the
+two input requests above, the owner explicitly authorizes a subagent in this session
+to implement direct record taps for unwrap/open and run the affected checks and
+required repository gates. This is narrow standalone-study authorization, followed
+by a stop for owner review; it is not acceptance of the forthcoming implementation.
+
+Preserve the separate pickup/unwrap/open intents, minimal clear non-button guidance,
+accepted material/staged handling and background. The coordinator owns Spec Kit and
+shared evidence/README updates; the subagent owns runtime, behavioral checks and new
+revision-specific evidence. Protect existing uncommitted documentation and all
+separate studies, original/prepared assets, reviewer checklists and the Git index.
+T035–T040 and feature 002/S02/phone gates remain pending. No staging, commit, server
+start/restart/stop, physical-phone verification or integration is authorized.
+
+## Direct record tap delivery — 2026-11-29
+
+**Implemented under the authorization above:** input `tap-r1` over accepted S03.4
+handling `staged-r1` and background `scroll-r2-v3-accepted`. A collection contact
+only picks up; a fresh held-record contact unwraps; another fresh cover contact opens
+left. Dedicated unwrap/open buttons and empty stable action rows are removed. Fresh
+input works during pickup/paper decoration, with one command per contact, non-tap
+rejection and immediate outside-return precedence. Accepted animation and background
+settings remain. The shared material change exports its existing unwrap command and
+makes its open-button binding optional; its own controls and motion remain intact.
+
+**Guidance:** “Wrapped · Tap record to unwrap”, “Sleeve closed · Tap cover to open”,
+“Unwrapping · Tap record to open now”, and “Closing · Tap cover to reopen”. Outside
+return, See cover now, Read left/right now, Close sleeve and panel/overview controls
+remain. [Detailed implementation and evidence](tap-r1/README.md) includes limitations,
+the expected test-first failure and preserved intermediate attempts.
+
+**Actual supplementary checks:** Node 24.22.3, Chromium 159.0.8154.6; direct files
+and the already-running owner server, both target orientations at 2×. Final input
+direct/server **56/56 each**; staged direct **123/123**; inherited direct **123/123**;
+motion server **86/86**; shared material direct **149/149**. These six groups total
+593 checks and 41 captures with zero browser warnings/errors/exceptions; they do not
+represent distinct product requirements or phone acceptance. Earlier S03.4 reports
+retain their original attribution. Coordinator inspected the runtime diff, report
+counts and portrait/landscape closed captures; this is not live owner-tab access.
+
+**Repository gates:** final full formatting, `vp check`, 329/329 application tests
+in 14 files, build, six affected script syntax checks and whitespace checks pass.
+`vp check` retains **0 errors and 1 existing floating-promise warning** in protected
+`marker-fonts.js:91`. The evidence records initial report-format drift, two test
+timeouts under concurrent browser load, and successful final reruns with unchanged
+default timeouts. No warning-free result is claimed.
+
+**Review status:** the two closed-cover stills accompanying this delivery show
+portrait/landscape presentation, without a written acceptance or new environment
+measurement. They establish neither normal-speed feel nor physical-phone behavior.
+The last owner-reported environment remains VS Code integrated-browser SE emulation,
+375 × 667, DPR 2, scale 100%. `tap-r1` awaits affirmative owner review; accepted
+background/staged handling remain closed. Actual phone verification, integrated
+seven-quality review, 003 T035–T040, 002 T020/T021 and S02 phone gates remain pending.
+
+**Next scope:** owner review of this input/UI revision, one observation at a time,
+with attributed feedback and documentation. Further implementation needs explicit
+authorization. No staging, commit, server lifecycle action, physical-phone check,
+separate-study integration or production integration occurred.
+
+**Coordinator reconciliation:** scoped formatting passes for the 13 updated existing
+Markdown files; **406 local links/anchors**, unchanged task states/requirement IDs and
+whitespace checks pass. One unchanged deployment link requires the external checkout.
+All other pre-existing files and the Git index match intake, except the seven explicitly
+reviewed runtime/driver files; new files are confined to the tap driver and revision
+evidence. Protected separator/font studies, assets and reviewer checklists are intact.
+The six final reports' check counts/pass flags and zero console counts were independently
+read back. No runtime rerun was needed for this final documentation reconciliation.
+
+## Close-sleeve control intake — 2026-11-29
+
+**Direct owner feedback:** “no need to keep the close sleeve button”. This requests
+removing the dedicated Close sleeve control from the pickup study's reading UI,
+continuing the minimal-UI direction. It is not affirmative acceptance of the whole
+`tap-r1` revision or a new browser/phone result.
+
+**Proposed disposition:** retain the existing outside-tap return, which gathers the
+open jacket closed before positioning/approach/insertion. Remove the separate
+close-while-still-held action rather than infer a new tap-on-reading-surface gesture.
+Confirm this behavior and explicit narrow implementation/affected-check authorization
+before changing runtime; the previous subagent delivery has stopped for review.
+Inherited 002 FR-007/009 and related inside-panel actions currently include a separate
+Close sleeve command and will need reconciliation if this disposition is confirmed.
+
+**Current state and scope:** `tap-r1` still contains Close sleeve. No runtime or
+verification rerun accompanies this intake. Accepted material/staged return and
+background stay preserved; broader owner/phone gates and T035–T040 remain pending.
+No new environment or measurements were supplied. [Concrete follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#close-sleeve-control-follow-up--2026-11-29)
+record the next decision. No staging or commit is authorized.
+
+## Close-sleeve removal authorization — 2026-11-29
+
+**Direct owner confirmation:** “yes”, answering whether a subagent should remove
+Close sleeve and run affected checks, with outside tap gathering/returning and no
+separate close-and-keep-holding action. This confirms the proposed disposition and
+authorizes that narrow standalone-study implementation, then a stop for owner review.
+It does not accept an implementation not yet delivered or complete any broader gate.
+
+Preserve tap-r1's direct unwrap/open, accepted paper/fold/panel choreography, internal
+gather-before-return and its precedence, current geometry and background continuity.
+The coordinator owns existing documentation; the subagent owns runtime, affected
+checks and fresh evidence. No new gesture, physical-phone check, later-task batch,
+separate-study/production integration, staging or commit is authorized.
+
+## Close-sleeve removal delivery — 2026-11-29
+
+**Delivered:** control revision `close-r1` retains input `tap-r1`, accepted handling
+`staged-r1` and background `scroll-r2-v3-accepted`. Pickup reading now has no Close
+sleeve control, standalone close-and-hold action or replacement gesture. Empty stable
+reading action rows and the obsolete “Closing · Tap cover to reopen” hint are removed.
+Outside tap immediately commits gather/return; repeated outside input settles it.
+Reading input stays reading; subsequent pickup shows the retained unwrapped closed
+cover and a fresh cover tap opens left. Accepted staging/background remain intact.
+
+See cover now during paper removal, Read left/right now, panel/overview actions and
+disabled sample Listen remain. The independent material study retains Close sleeve;
+the shared binding is now optional, with internal fold/gather unchanged. [Exact scope,
+fresh reports and preserved failed checkpoints](close-r1/README.md).
+
+**Actual verification:** Node 24.22.3, Chromium 159.0.8154.6, direct-file and the
+existing server. Final direct/server input **83/83 each**, inherited **123/123**,
+staged **123/123**, motion **86/86**, material **149/149**: **647 checks across six
+groups**, 49 final captures, zero browser warnings/errors/exceptions. Both target
+orientations at 2× are supplementary browser checks. Expected baseline failure and
+one corrected driver-scope failure remain attributed in the evidence, not final passes.
+
+Full formatting, `vp check`, **329/329 application tests in 14 files**, build, five
+affected script syntax checks and whitespace pass. `vp check` retains **0 errors and
+1 existing floating-promise warning** in protected `marker-fonts.js:91`. The coordinator
+reviewed the runtime changes and independently read back final report counts/pass flags
+and console counts. The subagent records 780 prior evidence files and 75 protected files
+unchanged; no staging, commit or server lifecycle action occurred.
+
+**Next scope:** owner review of the simplified input/reading UI, one observation at a
+time. No new affirmative design acceptance, environment measurement or phone result
+has been supplied. Keep background/staged-handling acceptance closed; `tap-r1`/`close-r1`
+implementation and automated evidence remain distinct from owner acceptance. T035–T040,
+feature 002's gates, S02 phone verification and production integration remain pending.
+Further implementation, later-task execution or physical-phone work needs authorization.
+
+**Coordinator documentation checks:** pinned Node 24.22.3; scoped formatting for
+14 updated existing Markdown files, **429 local links/anchors**, unchanged task
+states/requirement IDs and whitespace pass. One unchanged deployment link still
+requires the external checkout. Intake snapshots confirm the Git index and all
+pre-existing files outside these documents and six reviewed runtime/driver files
+unchanged, including prior tap-r1 evidence. New files are confined to the outside-return
+driver and close-r1 evidence. Runtime gates were reused for this final documentation
+reconciliation; no browser/phone rerun was performed by the coordinator.
+
+## Animation-skip removal — 2026-11-29
+
+**Exact owner request:** “I still see some buttons appearing during animations that
+suggest interrupting them. also remove these. ex: "read right now", "read left now".
+Use subagent exclusively, also for checks”. This explicitly authorizes the narrow
+pickup-only revision, documentation and all checks by the subagent, then owner review.
+The coordinator performs no investigation, file edits or verification for this pass.
+
+**Delivered `skip-r1`:** remove `[data-read]` / `[data-cover]`, their action row and
+obsolete skip-promoting captions/CSS. No dedicated replacement skip gesture or
+animation lockout. Ordinary fresh cover intent, panel commands, existing reading-touch
+settling and outside return remain immediately usable during decoration. Close-and-hold
+remains absent. Accepted background/staged handling, identity/wrapping and progress
+boundaries remain intact. The independent material lab retains all demonstration
+controls; optional shared bindings and read-label assignment are guarded.
+
+The inventories of visible skips in earlier tap-r1/close-r1 entries are historical.
+[Exact current controls, fresh evidence, development failures and gate results](skip-r1/README.md)
+are owned and checked by the subagent. Implementation/testing is not owner acceptance.
+Next scope is owner review one observation at a time; T035–T040 and broader
+002/S02/phone/integration gates stay pending. No staging, commit or server lifecycle
+action is authorized or performed.
+
+**Fresh browser evidence:** direct/server skip+input+outside-return groups **99/99
+each**, inherited and staged **123/123 each**, background motion **86/86**, material
+**149/149**. Six final groups total **679 checks / 61 captures**, zero browser console
+warnings/errors/exceptions, Node 24.22.3 / Chromium 159.0.8154.6. Target orientations
+at 2×, direct files and existing owner server; no physical Safari claim. Expected
+baseline failure and a corrected driver attribute-presence wait are preserved in
+`skip-r1`. Repository/document outcomes are recorded in its evidence README/reports.
+
+**Subagent-only gates:** repository formatting, strict check, **329/329 app tests**,
+build, six affected syntax checks and whitespace pass. Final strict check has 0
+errors and the single existing protected `marker-fonts.js:91` floating-promise
+warning. A new unused helper warning was corrected; transient generated-report
+formatting is attributed in the new evidence. Documentation checks cover **16 files,
+454 local links / 248 anchors**, unchanged **136 task checkboxes / 85 requirement
+IDs**; one unchanged external-checkout deployment link is excluded. Before/after
+comparison confirms **1,054 unrelated files**, including **843 prior evidence files**,
+**75 protected files**, the protected separate-study README excerpt and Git index
+unchanged. Main remains `da30630`. No coordinator checks or edits occurred this pass.
+
+## Commit authorization and fresh-session handoff — 2026-11-29
+
+**Owner instruction:** commit the accumulated changes and prepare a fresh-session
+continuation prompt, insisting on as much meaningful subagent delegation and parallel
+work as possible. This authorizes one cohesive commit of direct record taps,
+close/animation-skip removal, affected evidence and specification reconciliation;
+no push, new implementation, phone work or later-task execution is authorized.
+Earlier no-commit statements above describe their dated checkpoints. A commit request
+does not accept the new simplified UI design.
+
+**Current:** control `skip-r1` / input `tap-r1`; no pickup Unwrap gift, Open sleeve,
+Close sleeve, See cover now or Read left/right now buttons. Collection tap only picks
+up; separate fresh held-record taps unwrap, then open left. Ordinary new intent,
+panel commands, existing reading-touch settling and outside return remain immediate.
+Outside return gathers → positions current holder → approaches/fades → inserts;
+repeat return settles. Accepted `staged-r1` handling and `scroll-r2-v3-accepted`
+background remain unchanged. Background review is closed: Photo 1 final, Photo 2
+retained, +25% assembly, spindle/framing, 0.18°/CSS px, unfiltered reflections and
+documented trim/V3 tradeoffs. Do not ask to reapprove these choices.
+
+**Next session:** begin with AGENTS, the material-study handoff, this latest section,
+the pickup walkthrough and `.specify/feature.json` (003). Review the live pickup study
+at `/tools/record-pickup-study/` on an already-running owner server or open its
+`index.html` directly. Next scope is owner review intake/documentation, one observation
+at a time; obtain explicit authorization for further implementation, later tasks,
+physical-phone work or integration. T001–T034 stay complete; T035–T040, 002 T020/T021,
+S02 physical Safari and intended-phone/integration/release gates remain pending.
+
+**Delegation requested for the next session:** use as many subagents as meaningfully
+useful for scoped work. Split independent investigation, implementation, documentation
+and verification into disjoint write ownership; parallelize independent units, join
+dependencies and reconcile results before acceptance. Do not impose an arbitrary
+concurrency cap. Shared files require a single owner; resource-heavy browser checks
+and app tests must not compete concurrently (prior load-induced timeouts are recorded).
+Delegate only the minimum sanitized context; this preference does not enlarge scope.
+
+**Protections and evidence:** retain all `tap-r1/`, `close-r1/` and `skip-r1/` reports,
+including failed development checkpoints. Reuse applicable final runtime evidence
+when source state is unchanged; new checks must use fresh output. Keep original and
+prepared assets, reviewer checklists, separator/font studies and their handoff excerpts
+unchanged. Canonical separator source is `assets/separators/separator-source.png`
+under the pickup study; root-source cleanup predates this commit. Permanent Marker
+is selected but integration remains withheld. Material-lab controls remain independent.
+Pinned Node 24.22.3 via nvm in each project-command shell; use Vite+ and existing
+lockfile. No server lifecycle action without permission. Browser emulation does not
+prove A2275/iOS 27.2.1 bundled Safari acceptance.
+
 ## Completion and next review
 
 **Current:** staged handling is implemented and **owner-accepted as reviewed**, per
 the [latest decision and next scope](#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+The subsequent [direct record tap request](#direct-record-tap-intake--2026-11-29)
+specifies unwrap/open without dedicated buttons; input `tap-r1` is now
+[implemented with affected checks](#direct-record-tap-delivery--2026-11-29) and awaits
+owner review.
+It does not reopen accepted pickup/return or background choices.
+The latest [Close sleeve removal request](#close-sleeve-control-intake--2026-11-29)
+now has [confirmed outside-return-only disposition and narrow implementation authorization](#close-sleeve-removal-authorization--2026-11-29).
+Control revision `close-r1` is [delivered with affected checks](#close-sleeve-removal-delivery--2026-11-29);
+Its visible skip controls are superseded by [skip-r1](#animation-skip-removal--2026-11-29);
+owner review of the simplified input/reading UI remains pending.
 Continue remaining integrated review intake/documentation; phone acceptance and later
 task execution require authorization. The following delivery-phase-3 summary preserves its
 pre-staging historical checkpoint, including then-pending implementation status.
@@ -910,4 +1216,6 @@ absent at the final check, so no hooks were dispatched.
 Background design review is closed and S03.4 handling is owner-accepted as reviewed.
 T035–T040, broader integrated seven-quality/feature 002 review and actual A2275/iOS
 27.2.1 Safari verification remain later work; desktop emulation cannot provide phone
-approval. No commit has been requested.
+approval. The owner has now authorized the accumulated commit as recorded in the
+[fresh-session handoff](#commit-authorization-and-fresh-session-handoff--2026-11-29);
+that request supplies no new design or phone acceptance.

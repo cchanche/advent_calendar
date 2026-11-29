@@ -6,6 +6,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { join } from "node:path";
 import { readinessControl, verifyTurntable } from "./verify-turntable.mjs";
 import { verifyStagedHandling } from "./verify-staged-handling.mjs";
+import { verifyRecordTap } from "./verify-record-tap.mjs";
+import { verifyOutsideReturn } from "./verify-outside-return.mjs";
+import { verifySkipControls } from "./verify-skip-controls.mjs";
 import {
   verifyScroll,
   verifyContinuity,
@@ -23,6 +26,9 @@ if (
     "static",
     "inherited",
     "staged",
+    "tap",
+    "close",
+    "skip",
     "scroll",
     "continuity",
     "lifecycle",
@@ -68,7 +74,7 @@ browser.stdio[4].on("data", (data) => {
     if (message.id) {
       const callback = pending.get(message.id);
       pending.delete(message.id);
-      if (message.error) callback.reject(new Error("Browser command failed"));
+      if (message.error) callback.reject(new Error(`Browser command failed: ${callback.method}`));
       else callback.resolve(message.result);
     }
   }
@@ -76,12 +82,12 @@ browser.stdio[4].on("data", (data) => {
 function send(method, params = {}, sessionId) {
   return new Promise((resolve, reject) => {
     const id = ++sequence;
-    pending.set(id, { resolve, reject });
+    pending.set(id, { resolve, reject, method });
     browser.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + "\0");
   });
 }
 const report = {
-  revision: "S03.4 / staged-r1 handling over accepted scroll-r2-v3-accepted",
+  revision: "S03.4 / skip-r1 controls / tap-r1 input over staged-r1 / scroll-r2-v3-accepted",
   group,
   mode: studyURL.startsWith("file:") ? "direct-file" : "existing static server",
   environment: "Supplementary Chromium, local study HTML and artwork; not physical Safari",
@@ -168,7 +174,7 @@ try {
     report.captures.push({
       name,
       ...(await evaluate(
-        `({sceneRevision:window.turntableStudyConfig.revision,handlingRevision:held.dataset.handlingRevision,stage:held.dataset.stage,pathBounds:held.dataset.pathBounds,fit:held.dataset.fit,slotSize:getComputedStyle(document.documentElement).getPropertyValue('--slot-size'),backgroundFilter:getComputedStyle(document.querySelector('[data-turntable]')).filter,candidate:document.querySelector('[data-turntable]').dataset.displayed,angle:document.querySelector('[data-angle-readout]').textContent,scrollY,layout:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height],viewportKind:[540,280].includes(innerHeight)?'reduced-height proxy, not Safari controls':'target CSS layout',scale:visualViewport.scale,density:devicePixelRatio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches})`,
+        `({sceneRevision:window.turntableStudyConfig.revision,handlingRevision:held.dataset.handlingRevision,inputRevision:held.dataset.inputRevision,stage:held.dataset.stage,pathBounds:held.dataset.pathBounds,fit:held.dataset.fit,slotSize:getComputedStyle(document.documentElement).getPropertyValue('--slot-size'),backgroundFilter:getComputedStyle(document.querySelector('[data-turntable]')).filter,candidate:document.querySelector('[data-turntable]').dataset.displayed,angle:document.querySelector('[data-angle-readout]').textContent,scrollY,layout:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height],viewportKind:[540,280].includes(innerHeight)?'reduced-height proxy, not Safari controls':'target CSS layout',scale:visualViewport.scale,density:devicePixelRatio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches})`,
       )),
     });
   };
@@ -257,6 +263,9 @@ try {
     tap,
   };
   if (["all", "scroll", "motion"].includes(group)) await verifyScroll(motionHarness);
+  if (["all", "skip"].includes(group)) await verifySkipControls(motionHarness);
+  if (["all", "close", "skip"].includes(group)) await verifyOutsideReturn(motionHarness);
+  if (["all", "tap", "close", "skip"].includes(group)) await verifyRecordTap(motionHarness);
   if (["all", "staged"].includes(group)) await verifyStagedHandling(motionHarness);
   if (["all", "continuity", "motion"].includes(group)) await verifyContinuity(motionHarness);
   if (group === "lifecycle") await verifyContinuity({ ...motionHarness, lifecycleOnly: true });
@@ -344,9 +353,9 @@ try {
         `${label}: wrapped hold, targets and reachable surrounding veil return`,
         `pose()==='wrapped'&&targets()&&document.elementFromPoint(20,24).matches('[data-return]')&&!document.querySelector('button[data-return]')&&one()`,
       );
-      await tap(".held .jacket");
+      await click(".held .scene-window");
       await check(
-        `${label}: tapping the jacket holds it rather than returning through the veil`,
+        `${label}: wrapper activation does not unwrap or return through the veil`,
         `!held.hidden&&!held.hasAttribute('data-returning')&&pose()==='wrapped'`,
       );
       await path({ x: 20, y: 24 }, 95, 0);
@@ -361,9 +370,9 @@ try {
         `one()&&rect(document.querySelector('[data-date="07"] .slot-label')).top>=0&&rect(document.querySelector('[data-date="07"] .slot-label')).bottom<=innerHeight&&document.querySelector('[data-date="07"].slot .jacket')===identity&&document.querySelector('[data-date="07"] [data-pose="wrapped"]').checked`,
       );
       await pick("09");
-      await tap(".held [data-unwrap]");
+      await tap(".held .jacket");
       await settled();
-      await tap(".held [data-open]");
+      await tap(".held .jacket");
       await settled();
       await check(
         `${label}: accepted left-first fold and connected reading`,
@@ -416,7 +425,7 @@ try {
       );
       await pick("09");
       await check(`${label}: revisiting starts unwrapped and closed`, `pose()==='closed'`);
-      await tap(".held [data-open]");
+      await tap(".held .jacket");
       await settled();
       await tap("[data-return]");
       await returned();
@@ -516,25 +525,43 @@ try {
     await click("[data-return]");
     await returned();
     await pick("07");
-    await click(".held [data-unwrap]");
+    await click(".held .jacket");
     await click("[data-return]");
     await returned();
     await check(
       "Return during unwrapping retains earned cover",
       `document.querySelector('[data-date="07"] [data-pose="closed"]').checked&&one()`,
     );
-    for (const action of ["opening", "closing", "panel"]) {
+    for (const action of ["opening", "gathering", "panel"]) {
       await pick("06");
-      await click(".held [data-open]");
+      await click(".held .jacket");
       if (action !== "opening") await settled();
-      if (action === "closing") await click(".held [data-close]");
+      if (action === "gathering") {
+        await click("[data-return]");
+        await check(
+          "Outside return starts gathering before repeat-return settling",
+          `held.dataset.stage==='gathering'&&study().dataset.folding==='closed'`,
+        );
+        await evaluate(
+          `window.oldGather=[...document.getAnimations()].map(a=>a.onfinish).filter(Boolean)`,
+        );
+        await click(".held .jacket");
+        await click('.held [data-panel="right"]');
+        await click("[data-return]");
+        await evaluate(`oldGather.forEach(f=>f())`);
+        await check(
+          "Repeated outside return settles gathering; late input/completion cannot reopen",
+          `held.hidden&&one()&&document.querySelector('[data-date="06"] [data-pose="closed"]').checked`,
+        );
+        continue;
+      }
       if (action === "panel") await click('.held [data-panel="right"]');
       await click("[data-return]");
       await check(
         `Return visibly gathers during ${action}`,
         `study().dataset.folding==='closed'&&held.dataset.returning!==undefined`,
       );
-      await click(".held [data-open]");
+      await click(".held .jacket");
       await click('.held [data-panel="right"]');
       await returned();
       await check(
@@ -543,7 +570,7 @@ try {
       );
     }
     await pick("08");
-    await click(".held [data-open]");
+    await click(".held .jacket");
     await settled();
     await click('.held [data-panel="right"]');
     await settled();
@@ -563,7 +590,7 @@ try {
     await viewport(375, 667);
     await painted();
     await pick("06");
-    await click(".held [data-open]");
+    await click(".held .jacket");
     await settled();
     await evaluate(
       `window.touchTarget=study().querySelector('.left-copy');window.touch=(type,x)=>{const t=new Touch({identifier:81,target:touchTarget,clientX:x,clientY:300});touchTarget.dispatchEvent(new TouchEvent(type,{bubbles:true,touches:type==='touchend'?[]:[t],changedTouches:[t]}));};touch('touchstart',200);touch('touchmove',130);`,
@@ -576,7 +603,7 @@ try {
       `held.hidden&&one()&&document.querySelector('[data-date="06"] [data-pose="closed"]').checked`,
     );
     await pick("06");
-    await click(".held [data-open]");
+    await click(".held .jacket");
     await settled();
     await evaluate(`study().querySelector('.left-copy').scrollIntoView({block:'center'})`);
     await painted();
@@ -629,7 +656,7 @@ try {
     await returned();
     for (const event of ["pagehide", "pageshow", "blur", "visibilitychange"]) {
       await pick("06");
-      await click(".held [data-open]");
+      await click(".held .jacket");
       await settled();
       await click('.held [data-panel="right"]');
       await evaluate(
@@ -658,8 +685,8 @@ try {
       "Preference change during pickup settles wrapped",
       `pose()==='wrapped'&&!document.querySelector('.travel-shell')&&one()`,
     );
-    await click(".held [data-unwrap]");
-    await click(".held [data-open]");
+    await click(".held .jacket");
+    await click(".held .jacket");
     await click('.held [data-panel="right"]');
     await check(
       "Reduced motion retains all explicit readable states",
@@ -710,7 +737,7 @@ try {
       "Artwork failure shows generic fallback without losing jacket geometry or actions",
       `failedCover.hidden&&rect(study().querySelector('.object-position')).width===heldSize.width&&pose()==='closed'&&one()&&targets()`,
     );
-    await tap(".held [data-open]");
+    await tap(".held .jacket");
     await settled();
     await check(
       "Failed artwork still permits complete readable content",
@@ -761,7 +788,7 @@ try {
       "V3: failed decoration still hides controls during pickup",
       `!held.hidden && document.querySelector('[data-turntable-controls]').hidden && one()`,
     );
-    await click(".held [data-open]");
+    await click(".held .jacket");
     await settled();
     await check(
       "V3: failed decoration retains readable jacket actions",

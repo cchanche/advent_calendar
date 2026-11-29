@@ -1,0 +1,29 @@
+{
+  "documents": 16,
+  "localLinks": 454,
+  "markdownAnchors": 248,
+  "unchangedExternalCheckoutLinks": 1,
+  "linkFailures": [],
+  "tasks": {
+    "specs/001-music-advent-calendar/tasks.md": { "count": 44, "unchanged": true },
+    "specs/002-physical-record-opening/tasks.md": { "count": 52, "unchanged": true },
+    "specs/003-macro-vinyl-background/tasks.md": { "count": 40, "unchanged": true }
+  },
+  "requirementIds": {
+    "specs/001-music-advent-calendar/spec.md": { "count": 27, "unchanged": true },
+    "specs/002-physical-record-opening/spec.md": { "count": 29, "unchanged": true },
+    "specs/003-macro-vinyl-background/spec.md": { "count": 29, "unchanged": true }
+  },
+  "unrelatedFiles": 1054,
+  "unexpectedChanges": [],
+  "priorEvidenceFiles": 843,
+  "priorEvidenceUnchanged": true,
+  "protectedFiles": 75,
+  "protectedUnchanged": true,
+  "protectedReadmeExcerptUnchanged": true,
+  "newFilesWithinScope": true,
+  "indexUnchanged": true,
+  "branch": "main",
+  "head": "da30630",
+  "passed": true
+}

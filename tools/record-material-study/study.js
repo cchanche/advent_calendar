@@ -46,7 +46,7 @@ window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
     if (id === "wrapped" || (inside(id) && !inside(source))) {
       readingPanels.forEach((panel) => (panel.scrollTop = 0));
     }
-    readNow.textContent = id === "right" ? "Read right now" : "Read left now";
+    if (readNow) readNow.textContent = id === "right" ? "Read right now" : "Read left now";
   }
 
   function viewPanel(destination) {
@@ -296,10 +296,10 @@ window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
   study
     .querySelectorAll("[data-unwrap]")
     .forEach((button) => button.addEventListener("click", unwrap));
-  study.querySelector("[data-cover]").addEventListener("click", () => selectPose("closed"));
-  study.querySelector("[data-open]").addEventListener("click", () => fold("open"));
-  study.querySelector("[data-close]").addEventListener("click", () => fold("closed"));
-  readNow.addEventListener("click", () => selectPose(currentPose()));
+  study.querySelector("[data-cover]")?.addEventListener("click", () => selectPose("closed"));
+  study.querySelector("[data-open]")?.addEventListener("click", () => fold("open"));
+  study.querySelector("[data-close]")?.addEventListener("click", () => fold("closed"));
+  readNow?.addEventListener("click", () => selectPose(currentPose()));
   study.querySelector("[data-reset]")?.addEventListener("click", () => selectPose("wrapped"));
   study.querySelector("[data-replay]")?.addEventListener("click", () => {
     selectPose("wrapped");
@@ -492,6 +492,7 @@ window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
   document.addEventListener("visibilitychange", settleMotion);
   return {
     selectPose,
+    unwrap,
     fold,
     gather: () => fold("closed", true),
     settleMotion,

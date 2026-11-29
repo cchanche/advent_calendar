@@ -1,4 +1,4 @@
-# S03.4 — Staged pickup and reverse return
+# S03.4 — Staged handling and direct record taps
 
 **Standalone design study · 2026-11-29 · S03.4 handling `staged-r1` owner-accepted as reviewed.**
 Feature 003 T001–T034 retain their historical completion; T035–T040 remain pending.
@@ -43,6 +43,21 @@ positioning and source-scale release with continuous next-holder occlusion.
 [Scoped acceptance and fresh-session next scope](evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
 Continue remaining review intake/documentation; physical-phone and broader integrated
 acceptance remain pending. Do not reopen the accepted handling without a new concern.
+
+**Latest controls — `skip-r1` over `tap-r1`, implemented; owner review pending:** tap/click
+the held wrapped record to unwrap it, then make a separate fresh tap/click on its
+revealed closed cover to open the sleeve. Both dedicated buttons and empty stable
+action rows are removed. Concise guidance identifies the current action; outside
+return and ordinary panel controls remain. Close sleeve, its obsolete reopen
+hint and empty reading action rows are now removed too. Outside tap gathers and
+returns; there is no separate close-and-hold action or replacement gesture. Fresh
+input can act during pickup/paper decoration; the same contact cannot advance two
+steps. Dedicated **See cover now** and **Read left/right now** controls and their
+action row are now removed too. Ordinary fresh cover/panel input, reading-touch
+settling during panel travel and outside return remain available during motion;
+there is no special replacement skip gesture or animation lockout.
+[Delivery, affected checks and next review](evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+Accepted pickup, reverse return and background choices remain the baseline.
 
 The owner accepted the selected V3 rim's documented dot/tonal/resampling tradeoffs.
 The owner accepted the current closer framing on 2026-11-29: “the framing feels great.”
@@ -101,7 +116,7 @@ verification and later-task execution require explicit authorization.
 3. Browse **05–14 DEC**: all ten actual reference covers start unwrapped. The nearby
    sleeve lifts automatically. Review the centered date numerals, staggered tabs,
    square covers and exposed photographic cues behind lower sleeves.
-4. **Tap any album once** → inspect its full cover against the light veil → **Open sleeve**
+4. **Tap any album once** → inspect its full cover against the light veil → **tap the held cover to open**
    → switch panels and scroll → **tap outside** to gather and return. The inside uses its
    real album/artist/year, with explicitly identified sample reading prose.
    Photo/inspection controls disappear throughout pickup, reading and return, then
@@ -115,12 +130,15 @@ verification and later-task execution require explicit authorization.
    **Tap 07's record once** to pick it up. Watch the same wrapped jacket leave its measured
    slot with a source gap and stable neighbors, then settle against the light veil. Pause.
    **Tap the veil outside the jacket** (including the top hint area) to put it back, still wrapped.
-6. Tap 07 again → **Unwrap gift** to reveal Mezzanine. Pause at the closed cover → **tap outside**.
+6. Tap 07 again → **tap the held wrapped record** to reveal Mezzanine. Pause at the closed cover → **tap outside**.
    Tap 07 once more: the cover stays unwrapped throughout this page visit. Tapping the cover
-   itself does not put it back; use **Open sleeve** to read.
-7. **Open sleeve → View right inside → View left inside**. Scroll each face partway;
+   itself does not put it back; a fresh **tap on the held cover** opens it to read.
+7. **Tap the held cover → View right inside → View left inside**. Scroll each face partway;
    optional swipes use the accepted panel travel and retain offsets. From **left inside**,
    **tap outside** and watch the leaves gather before the return. Repeat from **right**.
+   During opening, either panel action immediately selects readable content. During
+   panel travel, reading touch or repeating the selected panel settles it; a fresh
+   swipe can then switch. No animation-only buttons appear.
 8. Tap **06 or 08** (unwrapped in gift mode), including a sleeve that is not automatically
    lifted, and the lower **13/14** slots. Tap outside during pickup, paper removal, opening,
    closing and panel travel. **Tap outside again** during return to settle immediately;
@@ -181,7 +199,7 @@ verification and later-task execution require explicit authorization.
   has one bounded correction and a 900ms lost-frame settle; these are not performance gates.
 - Reuse [accepted C6–C8](../record-material-study/README.md): material CSS and controller
   now support independently identified study instances. Paper exit, segmented construction,
-  handling, opening pull-back/pacing, immediate skips, connected full-size panel travel,
+  handling, opening pull-back/pacing, immediate ordinary-input settling, connected full-size panel travel,
   scroll retention and optional conservative swipe remain shared. No dedicated tilt action.
   The original material study remains independently runnable and regression-checked.
 - S03-only surface overrides remove grain/tint overlays from the album art, use thin clean
@@ -220,7 +238,7 @@ verification and later-task execution require explicit authorization.
   hint in its fixed unscaled header, even on short landscape screens. There is no dedicated
   pickup or return button. Cover/reading/control surfaces intercept their own touches;
   pointer cancellation/movement rejects pan/pinch contacts rather than turning them into taps.
-  Held content scrolls natively; Close/panel/read-now controls are reachable by scrolling.
+  Held content scrolls natively; ordinary panel controls are reachable by scrolling.
   Surrounding intro/lab/end-of-collection copy is hidden while holding to avoid ghost text; the stack
   remains recognizable under a quiet wash. Trace: QR-001, SC-003/004; contract §9.
 
@@ -228,6 +246,9 @@ verification and later-task execution require explicit authorization.
 
 [Current framing/scroll-continuity evidence](evidence/s03-macro-vinyl/r2/README.md)
 records the authorized T021–T034 revision and its actual verification status.
+[Direct object-input evidence](evidence/s03-macro-vinyl/r2/tap-r1/README.md) records
+the separately authorized unwrap/open tap revision, its test-first failure and fresh
+input/staged/inherited/background/shared-material results. Owner review remains pending.
 [Static milestone evidence](evidence/s03-macro-vinyl/r1/README.md)
 preserves T001–T020, selected V3 acceptance, V1–V3 outcomes and first owner feedback.
 [Previous proportions/date refinement and verification](evidence/s03-proportions/README.md).

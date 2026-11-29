@@ -1,0 +1,33 @@
+{
+  "revision": "S03.4 / staged-r1 handling over accepted scroll-r2-v3-accepted",
+  "group": "tap",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    { "name": "tap: collection contact only picks up the wrapped record", "passed": true },
+    { "name": "tap: fresh held-record touch unwraps without opening", "passed": false }
+  ],
+  "viewports": [],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "stage": "held",
+      "usableTop": "60",
+      "usableBottom": "607",
+      "fit": "fits",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}"
+    },
+    "pose": "wrapped",
+    "boxTop": 415,
+    "identityPreserved": false,
+    "one": true,
+    "jackets": 10,
+    "shells": 0
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}
