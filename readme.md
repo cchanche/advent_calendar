@@ -205,7 +205,7 @@ The **Release Drafter** workflow creates or updates the next draft release on ev
 
 `.github/release-drafter.yml` enables `include-commits` and formats both kinds of change with a title, linked PR number or short commit SHA, and authors, newest first. The proposed release name and tag use the next patch version (`vX.Y.Z`). Review the draft and adjust its version if needed before publishing it in GitHub Releases. Subsequent pushes update the same draft until it is published, then start the next one.
 
-The action is pinned to commit `c1991dc2a5eab50aeb12828bbe2d3f3924fe665d` from upstream [`feat/individual-commit-support`](https://github.com/release-drafter/release-drafter/tree/feat/individual-commit-support). That branch supplies individual-commit support and the v8 `$CHANGE_*` template variables. When updating the pin, retain support for this configuration. The workflow uses the built-in GitHub token with `contents: write` and `pull-requests: read` permissions; publication remains manual.
+The action is pinned to commit `18706c7461eca02b589258398f335d281e164c44` from upstream [`main`](https://github.com/release-drafter/release-drafter/tree/main). This is unreleased v8 code with individual-commit support and the `$CHANGE_*` template variables; the latest published release, v7.11.0, does not support this configuration. When updating the pin, retain that support. The workflow uses the built-in GitHub token with `contents: write` and `pull-requests: read` permissions; publication remains manual.
 
 ## CI and deployment
 

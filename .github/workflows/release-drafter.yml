@@ -18,8 +18,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      # Pinned upstream feat/individual-commit-support branch (v8 template syntax).
-      - uses: release-drafter/release-drafter@c1991dc2a5eab50aeb12828bbe2d3f3924fe665d
+      # Pinned upstream main commit (unreleased v8 template syntax).
+      - uses: release-drafter/release-drafter@18706c7461eca02b589258398f335d281e164c44
         with:
           config-name: release-drafter.yml
           commitish: main
