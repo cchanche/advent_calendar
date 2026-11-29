@@ -67,8 +67,8 @@ supplies actual motion-review context without inventing additional perceptual cl
 ## Evidence provenance and reuse
 
 - **Final T035 runtime:** `828ef2a` plus the **then-uncommitted owned-held-scroll
-  repair and five bounded verification-driver changes**. Current checkout HEAD
-  `df86fe9` does not retrospectively relabel those runs.
+  repair and five bounded verification-driver changes**. Later commits
+  `df86fe9` and `a12a680` do not retrospectively relabel those runs.
 - **Actual results:** final direct-file and existing-server integrated runs each
   passed **561/561**, with zero console findings and 87 unique PNGs per mode.
   Focused owned-scroll **27/27** and combined staged **144/144** establish repaired
@@ -83,10 +83,11 @@ supplies actual motion-review context without inventing additional perceptual cl
 
 ## Attribution and outstanding work
 
-The last owner-reported environment remains VS Code integrated-browser iPhone SE
+The owner-reported environment for that design review was VS Code integrated-browser iPhone SE
 emulation, **375 × 667, DPR 2, scale 100%**. These are reported preview settings,
-not measured phone layout/visual viewports or zoom. The latest clarification supplies
-no new environment, capture or individual orientation/scenario result.
+not measured phone layout/visual viewports or zoom. The Photo 1 review clarification
+supplied no new environment, capture or individual orientation/scenario result.
+The later full V7 phone pass is attributed separately in [phone.md](phone.md).
 
 - **T037 complete:** [Photo 1 retirement evidence](../r2/photo1-r1/README.md) passes
   **429/429 direct-file and 429/429 existing-server**, 48 captures per mode, zero

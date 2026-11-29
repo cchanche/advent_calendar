@@ -241,6 +241,9 @@ integration or Git authorization. Historical delivery checkpoints retain their a
 map the accepted standalone qualities and explicitly retire Photo 2's live option.
 T036 now has an [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete; this does not complete
 feature 002's real-component T020/T021, separate S02 Safari or production/release gates.
+Feature 003's [T038–T040 reconciliation](../003-macro-vinyl-background/tasks.md#t038t040-continuation--2026-11-29)
+records no tuning and evidence reuse while retaining those separate gates and missing
+phone metadata; it changes none of this feature's requirements.
 
 ## User Scenarios & Testing _(mandatory)_
 

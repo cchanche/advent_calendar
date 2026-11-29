@@ -1,9 +1,11 @@
 # S03.4 — Staged handling and direct record taps
 
 **Standalone design study · 2026-11-29 · S03.4 handling `staged-r1` owner-accepted as reviewed.**
-Feature 003 T001–T035 are complete; [T037's current disposition](evidence/s03-macro-vinyl/r1/owner-review.md)
-is recorded separately. T036 is now an [owner-reported full V7 pass](evidence/s03-macro-vinyl/r1/phone.md),
-with required metadata/console details unrecorded. T038–T040 remain unchecked.
+Feature 003 T001–T035 and [T037](evidence/s03-macro-vinyl/r1/owner-review.md) are complete.
+T036 is an [owner-reported full V7 pass](evidence/s03-macro-vinyl/r1/phone.md),
+with required metadata/console details unrecorded. [T038–T040 are complete](evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29):
+no tuning needed, evidence reuse and phase-exit reconciliation. Complete device
+evidence and phase/release acceptance remain open.
 **Current execution:** the owner chooses to skip nothing and proceed task by task
 with subagents. T035 integrated verification/evidence reconciliation is complete.
 [Completion and results](evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
@@ -12,7 +14,7 @@ open. T037's [formal review record](evidence/s03-macro-vinyl/r1/owner-review.md)
 maps existing acceptance and the owner's Photo 1 normal-speed review clarification.
 **Photo 2 is retired from live use**; narrow removal and affected checks pass,
 completing T037's joined record. [Current scope](evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
-Accepted designs are preserved; no physical verification is inferred.
+The physical execution result is owner-attributed; required device evidence remains incomplete.
 **Latest owner acceptance:** the current quiet/swipe UI, collection presentation and
 full standalone inherited journey are accepted as reviewed, with no adjustment requested.
 [Exact feedback, clarified choice and remaining gates](evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
@@ -22,8 +24,8 @@ record and dotted rim together using manual steps. Ordinary native page scrollin
 now turns them together, with immediate reversal and a held pose when scrolling
 stops. The registered turntable retains its accepted **25%-larger** framing.
 Pickup/reading/return, reduced motion, focus/visibility, restoration and zoom preserve
-the angle and resume only future browsing. Formal integrated task records/required
-outcomes and phone acceptance remain pending.
+the angle and resume only future browsing. Complete phone evidence and phase/release
+acceptance remain pending.
 
 **Current decision:** the owner considers the background covered and closes its
 design review with no further adjustment requested. Preserve unfiltered scene
@@ -56,8 +58,8 @@ The current revision implements compact browsing before pickup, nearest-feasible
 positioning and source-scale release with continuous next-holder occlusion.
 [Implementation, actual checks and limitations](evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
 [Scoped acceptance and fresh-session next scope](evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
-T035 integrated verification is complete; physical-phone acceptance
-and formal integrated records remain pending. Do not reopen accepted designs without a new concern.
+T035 integrated verification and T037 review are complete; T036 has the owner-reported
+full V7 pass with required metadata still missing. Do not reopen accepted designs without a new concern.
 
 **Pre-quiet controls — `tap-r1` / `close-r1` / `skip-r1`, owner-accepted as reviewed:** tap/click
 the held wrapped record to unwrap it, then make a separate fresh tap/click on its
@@ -109,8 +111,8 @@ The owner accepted the current closer framing on 2026-11-29: “the framing feel
 The owner subsequently approved **Photo 1 as the final source choice**;
 [source selection and fresh-session handoff](evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29).
 The documented Photo 1 trim remains part of the accepted background presentation.
-The full current standalone inherited journey is design-accepted; formal integrated
-task evidence and physical Safari acceptance remain pending. Ten real reference covers, centered square dated sleeves,
+The full current standalone inherited journey is design-accepted; complete phone
+evidence and phase/release acceptance remain pending. Ten real reference covers, centered square dated sleeves,
 bold staggered tabs, automatic lift, light veil and accepted pickup/reading/return
 remain the foreground. Dates and reading notes are study fixtures.
 
@@ -137,7 +139,7 @@ No server or dependency installation is needed for direct local HTML.
 
 The steps below document the accepted Photo 1 scene and full standalone journey;
 their design questions are closed unless the owner raises a new concern. Current
-execution is the authorized Photo 2 retirement and T037 evidence reconciliation.
+continuation records T038's no-tuning decision, T039 evidence reuse and T040 reconciliation.
 T036 phone execution is owner-confirmed; its required metadata/console record remains incomplete.
 
 1. Reload: **Photo 1 · red label** appears after all required layers are ready. Inspect
@@ -194,7 +196,8 @@ T036 phone execution is owner-confirmed; its required metadata/console record re
     jacket actions still work. Disable it: only future scrolling turns it. Zoom/pan
     natively, return to ordinary scale, rotate and switch away/back: expect one usable
     scene, no catch-up spin and a preserved angle. Toolbar-only visual-area changes
-    should leave the spindle in place. Actual phone behavior remains to verify.
+    should leave the spindle in place. Full V7 passed by owner report; measured
+    phone details remain unrecorded.
     Repeat with visible browser controls, reduced motion, long text and actual
     background/resume. **Lab reset · restore wrapping** explicitly restores the initial
     alternating wrapped/unwrapped samples; **Show all album covers** or reload returns to
@@ -329,7 +332,7 @@ journey, with no adjustment requested. No environment, screenshot, itemized scen
 phone outcome accompanied that acceptance. The owner subsequently authorizes task-by-task
 execution with no skipped requirements, beginning with [T035 evidence reconciliation/integrated checks](evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
 Do not ask to reapprove these areas. Separate separator/font
-integration still needs authorization. The [current T038 feedback disposition](evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+integration still needs authorization. The [completed T038 feedback disposition](evidence/s03-macro-vinyl/r2/t038-feedback.md)
 records no visual tuning needed from available feedback; T036's execution now
 passes by owner report, while missing device metadata remains an evidence gate.
 
@@ -347,8 +350,9 @@ has advanced from its separate T020 static milestone through T034 and the narrow
 authorized blur trial/removal; the owner has now closed background design review.
 All three current standalone design areas are owner-accepted. The [formal T037
 record](evidence/s03-macro-vinyl/r1/owner-review.md) maps all seven qualities and the
-confirmed Photo 1-only live review. T036 and T038–T040 retain their device/dependency
-gates. Historical document validations retain their own attribution.
+confirmed Photo 1-only live review. [T038–T040 reconciliation](evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29)
+retains the device/phase gates separately from task completion. Historical document
+validations retain their own attribution.
 T035's authorized pickup repair and integrated/repository checks pass; T036's
 owner-reported full V7 pass is recorded, with required device metadata/console
 evidence still incomplete.

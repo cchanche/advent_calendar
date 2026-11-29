@@ -155,8 +155,9 @@ supersede that earlier execution stop for T035; accepted designs and separate
 real-scene, phone and integration gates remain in force.
 T035 is now [complete](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
 feature 003's [T037 review record and Photo 1-only scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
-are complete. T036 now has an [owner-reported full V7 pass](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete. T038–T040 retain
-their dependencies. No feature 002 checkbox changes follow.
+are complete. T036 has an [owner-reported full V7 pass](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete.
+Feature 003's [T038–T040 reconciliation](../../003-macro-vinyl-background/tasks.md#t038t040-continuation--2026-11-29)
+records no tuning and evidence reuse. No feature 002 checkbox changes follow.
 
 - Use a small viewport-filling collection with native page scrolling and stable study dates,
   **Subsequent input revision, 2026-11-29 — `tap-r1` implemented:** replace dedicated

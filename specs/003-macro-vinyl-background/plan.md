@@ -10,14 +10,16 @@ T035 integrated verification and repository gates pass for their recorded revisi
 The owner authorizes [Photo 1-only scope](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29),
 retiring live Photo 2 comparison while preserving its assets and evidence.
 T036 is checked as **OWNER-REPORTED EXECUTION PASS** for full V7 on the intended
-iPhone SE; T038–T040 remain unchecked in [tasks.md](tasks.md).
+iPhone SE. [T038–T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29)
+follows the confirmed no-tuning-needed feedback.
 T037 review reconciliation is complete in the [formal owner-review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md),
 which joins existing seven-quality acceptance and the clarified Photo 1-only motion
 observations with affected runtime verification. No new general approval is needed.
 The [phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
 records full V7 with details unrecorded: installed versions, measured viewports/density/zoom,
 console findings and tested revision remain unsupplied. Complete SC-005/QR-001 evidence
-and phase/release closure remain pending; T038–T040 retain downstream dependencies.
+and phase/release closure remain pending, independently of the completed T038–T040
+documentation tasks. [Requirement and phase-exit reconciliation](phase-exit-review.md).
 [Current completion and next step](#current-next-step).
 The dedicated
 request authorized narrow staged-handling implementation/checks, then live review.
@@ -359,20 +361,20 @@ The planning command's research/design phases above are complete. Delivery phase
 below are the separate multi-session sequence required by QR-004. Generate tasks
 in order; planning does not authorize implementation.
 
-| Delivery phase                   | Prerequisites                                                                                     | Durable outputs                                                                                           | Exit evidence / stop rule                                                                                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 — Specify, plan, tasks         | Active feature and approved scope                                                                 | Existing spec/checklist, this design set, then phase-scoped tasks                                         | Specification, planning and task generation complete; task-generation validation is recorded in tasks.md. Explicit authorization is required before asset/runtime work. |
-| 1 — Calibrate and prepare        | Plan/tasks, explicit authorization, preparation tools; live baseline review before visual changes | Photo 1 first, then neutral rim; Photo 2/player copies; landmarks, recipe/masks and source-scale evidence | Untouched originals, repeatable full-detail exports and clean full-turn geometry/rim. Unresolved fidelity blocks dependent assembly.                                    |
-| 2 — Static scene and live review | Phase 1 assets/calibration                                                                        | Fixed/moving layers, Photo 1 readiness/fallback, manual-angle lab and phone framing                       | Photo 1 aligns across full turn; no live A/B chooser, glow/ghost rim or mat/spindle leaks; readable controls and useful lower-gutter exposure.                          |
-| 3 — Scroll and continuity        | Phase 2 registered scene                                                                          | Anchored coupling, freeze/rebase, lifecycle/zoom/reduced-motion and current-pose image commits            | Input reversals/stops/bounds, held/final-return recovery, queued work and load/retry races pass targeted checks.                                                        |
-| 4 — Verify and review            | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, Photo 1 evidence, attributed owner review and phone record | V1–V8 outcomes attributed; seven owner qualities and sole-source choice recorded. Missing runtime/device results remain pending.                                        |
-| 5 — Feedback-led tuning          | Actual Phase 4 feedback                                                                           | Attributable source/crop/gain revisions and affected evidence                                             | Repeat affected checks; Photo 2 live use explicitly retired, originals/prepared assets/history preserved; record accepted tuning and remaining gates.                   |
+| Delivery phase                   | Prerequisites                                                                                     | Durable outputs                                                                                                | Exit evidence / stop rule                                                                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Specify, plan, tasks         | Active feature and approved scope                                                                 | Existing spec/checklist, this design set, then phase-scoped tasks                                              | Specification, planning and task generation complete; task-generation validation is recorded in tasks.md. Explicit authorization is required before asset/runtime work.           |
+| 1 — Calibrate and prepare        | Plan/tasks, explicit authorization, preparation tools; live baseline review before visual changes | Photo 1 first, then neutral rim; Photo 2/player copies; landmarks, recipe/masks and source-scale evidence      | Untouched originals, repeatable full-detail exports and clean full-turn geometry/rim. Unresolved fidelity blocks dependent assembly.                                              |
+| 2 — Static scene and live review | Phase 1 assets/calibration                                                                        | Fixed/moving layers, Photo 1 readiness/fallback, manual-angle lab and phone framing                            | Photo 1 aligns across full turn; no live A/B chooser, glow/ghost rim or mat/spindle leaks; readable controls and useful lower-gutter exposure.                                    |
+| 3 — Scroll and continuity        | Phase 2 registered scene                                                                          | Anchored coupling, freeze/rebase, lifecycle/zoom/reduced-motion and current-pose image commits                 | Input reversals/stops/bounds, held/final-return recovery, queued work and load/retry races pass targeted checks.                                                                  |
+| 4 — Verify and review            | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, Photo 1 evidence, attributed owner review and phone record      | V1–V8 outcomes attributed; seven owner qualities and sole-source choice recorded. Missing runtime/device results remain pending.                                                  |
+| 5 — Feedback-led tuning          | Actual Phase 4 feedback                                                                           | Attributable revisions or explicit no-tuning decision, affected evidence or applicable reuse, reconciled links | Repeat affected checks only for changes; retain Photo 2 retirement/history and unresolved acceptance gates. No-change task completion does not close incomplete Phase 4 evidence. |
 
 The 2026-11-29 Photo 1-only authorization supersedes current both-candidate exits
 and FR-007's former retention-until-retirement condition. Earlier completed A/B
 phases and their evidence remain historically attributed, not rewritten or rerun
-as current requirements. The narrow runtime change needs affected checks before
-its results are joined to T037; it changes no accepted handling or collection design.
+as current requirements. The narrow runtime change's passing affected checks are
+joined to T037; it changes no accepted handling or collection design.
 
 Track phase completion in the standard task breakdown, linking exact source,
 derivative/recipe/evidence paths and revisions, selected versus proposed decisions,
@@ -380,6 +382,11 @@ actual checks and blockers. Preserve existing evidence and owner files. Update
 current-review links only when a new live revision exists. Pending source/phone
 review remains explicit. The owner's revised workflow requires no custom continuation
 document or additional per-session report.
+
+**Current exit disposition:** phases 0–3 retain completion. Phase 4's T036 execution
+is owner-reported passed, but required phone evidence is incomplete. Phase 5's
+no-tuning/reuse/reconciliation outputs are complete; final acceptance remains open
+through phase 4. [Task/evidence matrix and separate gates](phase-exit-review.md).
 
 ## Acceptance and verification mapping
 
@@ -440,10 +447,10 @@ specification/review updates and affected checks. Preserve all originals, prepar
 assets and historical comparison/selection evidence. Existing acceptance maps to
 all seven qualities; no new general design approval or phone result is implied.
 T037 is complete with this attribution and passing affected direct/server and
-repository checks joined. T038–T040 remain unchecked for task-by-task continuation
-with their downstream dependencies; no new tuning is requested.
-Later review outcomes and production
-integration remain pending. Existing requirements and acceptance are preserved.
+repository checks joined. T038 confirms no tuning needed; completed [T039/T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29)
+uses applicable evidence and retains unresolved phase exits. Next recover missing
+phone-record facts where available, with targeted measurement/console follow-up
+only where necessary. Existing requirements and acceptance are preserved.
 Historically, the landscape reading-to-next-pickup trace identified a held-scroller
 reset event settling positioning before extraction/centering. The owner's
 “Repair and verify (Recommended)” selection authorized the completed narrow repair
@@ -474,10 +481,9 @@ were supplied by that design acceptance. At that checkpoint, T036–T040, featur
 T020/T021 and S02 physical Safari remained pending.
 Acceptance authorizes no later execution, tests, implementation, phone verification,
 integration or Git mutations.
-The current verified `main` checkpoint is `df86fe9c7843b29464791ae27e155ae6e0b38af2`.
-The [earlier one-time commit authorization](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29)
-is consumed. The later phone-report instruction authorizes one new commit without
-push and a fresh-session prompt. T035 runtime evidence remains attributed
+The current verified `main` checkpoint is `a12a680ff07e0172b89672ed61c5a1340ce1d0e2`.
+The phone-report commit authorization is consumed; current authorization covers
+T038–T040 documentation, with no further Git mutation. T035 runtime evidence remains attributed
 to `828ef2ad2088af3640b6b0d1e452957d51cb8e8d` plus the then-uncommitted repair and
 verification-driver changes, not a fresh run at this checkpoint. T035 used the
 existing owner-run server; its lifecycle remains owner-controlled.

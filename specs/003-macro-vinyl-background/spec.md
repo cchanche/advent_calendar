@@ -20,7 +20,9 @@ qualities; **T037 is complete** with [joined live-review and affected verificati
 the intended iPhone SE, with details unrecorded. [Phone report and evidence gaps](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
 Installed versions, measured viewports/density/zoom, console findings and tested
 revision remain unsupplied; complete SC-005/QR-001 evidence and phase/release closure
-remain pending. T038–T040 remain unchecked for task-by-task continuation.
+remain pending. **T038–T040 are complete:** no tuning needed, applicable evidence
+reused and phase exits reconciled in [tasks.md](tasks.md#t038t040-continuation--2026-11-29)
+and the [requirement/phase-exit matrix](phase-exit-review.md).
 [Completion and current outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
 The explicitly authorized pickup-interruption repair preserves the accepted design.
 The [earlier phone-unavailable disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29)
@@ -472,7 +474,8 @@ joining this attribution with the formal owner-review record and affected verifi
 of the changed runtime; that joined evidence now completes T037 in the linked record.
 The later [intended-phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
 records T036's owner-reported full V7 execution pass with required metadata still
-unsupplied. T038–T040 remain unchecked with their downstream dependencies.
+unsupplied. The [T038–T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29)
+retains those evidence dependencies separately from task bookkeeping.
 Feature 002's integration/release gates remain separate.
 
 ### Intended-phone execution report — 2026-11-29
@@ -485,7 +488,8 @@ retains the attribution and missing installed OS/build/browser versions, measure
 layout/visual viewports and density/zoom, console findings and tested revision.
 This supersedes earlier phone-unavailable execution summaries; it neither supplies
 those measurements nor waives SC-005/QR-001 evidence. Phase/release closure remains
-pending. T038–T040 remain unchecked for task-by-task continuation; no new tuning is requested.
+pending. T038 confirms no tuning needed; [task reconciliation](tasks.md#t038t040-continuation--2026-11-29)
+preserves the missing record and separate acceptance gates.
 
 ### Functional Requirements
 

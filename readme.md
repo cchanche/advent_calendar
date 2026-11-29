@@ -88,8 +88,10 @@ T037's [formal review record](tools/record-pickup-study/evidence/s03-macro-vinyl
 maps existing acceptance and confirmed Photo 1 normal-speed review. The owner now
 explicitly retires Photo 2's live option; delivery/checks pass and **T037 is complete**.
 [Current scope](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
-This supersedes the earlier stop-for-authorization checkpoints below for T035;
-later phone, real-scene integration and release outcomes remain pending.
+[T038–T040 are complete](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t038t040-documentation-continuation--2026-11-29):
+no tuning needed, evidence reuse and phase-exit reconciliation. Next recover
+missing phone-record facts or obtain targeted measurements/console evidence as needed.
+Complete phone evidence, real-scene integration and release acceptance remain pending.
 Open `tools/record-pickup-study/index.html` directly or `/tools/record-pickup-study/`
 on the owner's existing server. Feature 003 replaces the blurred record-shop backdrop
 with a registered player and selected **Photo 1** plus **Inspect full turn**
@@ -109,13 +111,14 @@ centering/veil, gather-first reverse return and compact browsing. [Latest accept
 and handoff](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
 The current quiet/swipe UI, collection and full standalone inherited journey are
 design-accepted; [T037's formal record](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
-maps that acceptance. Physical Safari acceptance remains pending. The ten reference album
+maps that acceptance. Full V7 has an owner-reported pass; required phone metadata and
+console evidence remain incomplete. The ten reference album
 covers, floating dated sleeves, automatic lift, direct pickup/outside return and
 accepted unwrap/fold/reading remain study fixtures. Follow the
 [current evidence and review](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
 for feature 003's completed T034 scope, narrow S03.4 delivery and attributed decisions.
-T036 and T038–T040 retain their unresolved gates; T037's current disposition is in
-the linked formal record. T035 is complete as recorded above. Feature 002's
+T038–T040 reconcile tasks separately from unresolved device/phase gates; T037 is
+complete in the linked formal record. T035 is complete as recorded above. Feature 002's
 real-scene complete-journey gates remain separate.
 
 **Latest study input revision:** separately authorized `tap-r1` implements direct
@@ -132,8 +135,8 @@ The owner subsequently states **"the simplified ui is good enough"**, accepting
 delivered `tap-r1` / `close-r1` / `skip-r1` as reviewed, with no further UI adjustment
 requested. [Scoped acceptance and next review](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 That earlier checkpoint's remaining design review is superseded by the three-area
-acceptance below. Formal integrated task outcomes/phone gates stay pending, and further
-execution requires authorization.
+acceptance below. Later T035/T037 and owner-reported T036 outcomes are recorded above;
+complete phone evidence and separate integration/release gates remain pending.
 
 **Latest `quiet-r1` presentation cleanup:** the owner subsequently requests removal
 of transient pickup banners and redundant held-view state/side/gesture/return explanations.
@@ -173,8 +176,9 @@ The owner accepted the existing material/reading/unwrap/fold/handling on 2026-11
 keep paper exit and opening pacing. [Future study briefs](specs/002-physical-record-opening/design/study-follow-ups.md)
 record accepted S01 panel travel, S02 optional swipe design owner-approved on 2026-11-28
 (physical Safari verification pending), and S03.4's current quiet/swipe UI, collection
-and full standalone journey accepted as reviewed, with formal integrated task outcomes
-and physical Safari gates pending.
+and full standalone journey accepted as reviewed. T035/T037 integrated records are
+complete; T036's owner-reported full V7 pass retains missing device metadata/console
+evidence. S02's separate physical Safari gate remains pending.
 R3.C7's new motion and physical iPhone Safari study verification are owner-approved on
 2026-11-27; [approval attribution](tools/record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27)
 distinguishes owner confirmation from agent-run checks and unsupplied device measurements.

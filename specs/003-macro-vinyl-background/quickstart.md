@@ -15,9 +15,9 @@ and selects **“Yes, Photo 1 only”**, explicitly retiring Photo 2's live opti
 authorizing the narrow runtime/document change with affected checks. See the
 [dated supersession and seven-quality mapping](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29).
 T037 joins existing acceptance, that clarification and passing changed-runtime
-verification. No new general approval is needed. T038–T040 remain unchecked for
-task-by-task continuation with their downstream dependencies; no new tuning is requested.
-Later task outcomes and complete phone evidence remain pending. The acceptance and delivery checkpoints
+verification. No new general approval is needed. [T038–T040 are complete](tasks.md#t038t040-continuation--2026-11-29):
+no tuning needed, evidence reused and phase exits reconciled while complete phone
+evidence remains pending. The acceptance and delivery checkpoints
 below retain their historical attribution.
 
 **Accepted baseline:** T001–T034 complete; current background design review closed by the owner
@@ -451,6 +451,11 @@ and density/zoom, console findings and tested revision. The evidence requirement
 below remain in force; complete SC-005/QR-001 evidence and phase/release closure
 remain pending.
 
+**Current follow-up:** recover missing actual-run facts first, then obtain only
+missing measurements/console inspection or a specifically identified unperformed
+check. The procedure below defines V7 coverage; the confirmed owner-reported pass
+does not require a blanket repeat. Attribute later measurements to their own run.
+
 On **A2275 / iOS 27.2.1 / bundled Safari**, repeat critical V2–V6 journeys in both
 orientations, visible controls, long/unbroken text, ordinary/pinch zoom, reduced
 motion and real app background/resume. Verify ≥44 × 44 labelled control/return
@@ -512,7 +517,8 @@ Complete T037's record by joining:
 
 These records are now joined and T037 is complete. T036 is checked as an
 owner-reported full V7 execution pass, with evidence gaps in the [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
-T038–T040 remain unchecked with their downstream dependencies. Feature 002
+The [T038–T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29) preserves
+those evidence gaps after the no-tuning decision and applicable evidence reuse. Feature 002
 T020/T021, S02 physical Safari and production-integration authorization remain separate.
 Any new owner concern can reopen only its affected scope; no repeat A/B or general
 approval session is required for this reconciliation.

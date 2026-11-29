@@ -41,9 +41,9 @@ retires live Photo 2/A/B scope and former FR-007 retention, authorizing the narr
 runtime/specification change and affected checks. Preserve originals, prepared assets
 and historical selection/comparison evidence. Existing acceptance maps to the seven
 qualities; no new general approval or phone test is implied. T037 joins acceptance
-and passing changed-runtime verification in the formal record. T038–T040 remain
-unchecked for task-by-task continuation with downstream dependencies; no new tuning
-is requested. Accepted background, staging, UI, collection and
+and passing changed-runtime verification in the formal record. T038 confirms no
+tuning needed; [T038–T040 reconciliation](../tasks.md#t038t040-continuation--2026-11-29)
+retains incomplete device evidence and dependent acceptance gates. Accepted background, staging, UI, collection and
 full standalone journey remain in force.
 Authority: [feature 003](../spec.md); inherited jacket behavior follows the
 [feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).

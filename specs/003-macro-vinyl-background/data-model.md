@@ -202,6 +202,7 @@ motion, rotation and actual background/resume, with details unrecorded. The [pho
 retains attribution and unsupplied installed OS/build/browser versions, measured
 layout/visual viewports and density/zoom, console findings and tested revision.
 Complete SC-005/QR-001 evidence and phase/release closure remain pending; the report
-does not waive required evidence. T038–T040 remain unchecked for task-by-task
-continuation with their downstream dependencies; no new tuning is requested.
+does not waive required evidence. T038 confirms no tuning needed;
+[T038–T040 reconciliation](tasks.md#t038t040-continuation--2026-11-29) records evidence
+reuse and phase-exit dependencies separately from task completion.
 Trace: QR-001–004, SC-005–007.

@@ -1,6 +1,6 @@
 # Feature 003 · R2 closer framing and scroll continuity
 
-**2026-11-29 · S03.4 / `staged-r1` / `quiet-r1` / `swipe-r1` · T001–T035 complete; background design review closed.**
+**2026-11-29 · S03.4 / `staged-r1` / `quiet-r1` / `swipe-r1` · T038–T040 complete; phone evidence and phase/release acceptance remain open.**
 **Current acceptance:** the delivered quiet/swipe UI, collection presentation and full
 current standalone inherited journey are now [owner design-accepted](#three-area-owner-design-acceptance--2026-11-29).
 **Current execution:** [T035 is complete](#t035-completion--2026-11-29). T037's
@@ -8,8 +8,9 @@ current standalone inherited journey are now [owner design-accepted](#three-area
 the owner confirms Photo 1-only normal-speed review and explicitly retires Photo 2.
 [Narrow retirement delivery/checks and remaining gates](#photo-1-only-review-and-retirement--2026-11-29).
 **T037 is complete. T036 is now checked as an owner-reported full V7 pass**;
-required metadata/console evidence remains incomplete. T038–T040 remain unchecked.
-[Current phone disposition and commit authority](#owner-phone-pass-and-commit-handoff--2026-11-29).
+required metadata/console evidence remains incomplete. **T038–T040 are complete:**
+no tuning needed, applicable passing evidence reused, requirements/phase exits reconciled.
+[Current continuation](#t038t040-documentation-continuation--2026-11-29) supersedes earlier next-task/Git directions.
 Earlier [simplified UI owner acceptance](#simplified-ui-owner-acceptance--2026-11-29)
 remains a valid scoped historical decision.
 [Committed recovery checkpoint](#current-recovery-and-continuation--2026-11-29):
@@ -33,7 +34,88 @@ the closer framing, current rotation speed, existing reflections and Photo 1 bel
 then closed the remaining background design review. Inherited integrated handling,
 the full seven-quality review and intended-phone results remain pending.
 
+## T038–T040 documentation continuation — 2026-11-29
+
+**Subsequent commit instruction:** the owner authorizes one coordinator-performed
+commit on `main` of this completed documentation reconciliation, followed by a
+fresh-session prompt. No push is requested. This supersedes the no-staging/commit
+boundary below for that one commit only; subsequent Git mutations need fresh
+permission. Read the actual resulting HEAD rather than inferring a tested revision.
+
+**Fresh-session delegation:** the owner specifically insists on subagents to keep
+the parent's token count low. Delegate narrowly scoped investigation, evidence-gap
+recovery, independent documentation and review; return concise findings, decisions,
+blockers and paths instead of full document contents. Keep shared tasks/R2/handoffs
+under one writer and join dependent findings before completion claims. Use as many
+meaningfully useful agents as independent work supports, without duplicate reads
+or busywork. Browser/application runs stay serial; reuse applicable passing evidence.
+
+**Recovered checkpoint:** `main` at `a12a680ff07e0172b89672ed61c5a1340ce1d0e2`,
+parent `df86fe9c7843b29464791ae27e155ae6e0b38af2`, clean index/tree and one worktree.
+The owner authorizes continuing T038–T040 with useful parallel investigation and
+documentation. The earlier commit authorization is consumed; fresh permission is
+required for staging, commit, push, reset, branch or worktree creation.
+
+**T038 complete — no tuning needed:** [feedback disposition](t038-feedback.md)
+joins the actual T036 grouped pass and completed T037 acceptance. No source, crop,
+framing, gain, quality or gutter adjustment is requested. Photo 1 is the sole live
+source; accepted preparation R2 and the full standalone journey remain in force.
+No new recipe or runtime revision is created.
+
+**T039 complete — applicable evidence reused:** [coverage and provenance](t039-verification-reuse.md)
+confirm no runtime/asset/driver changes since the recorded Photo 1-only baseline.
+Reuse Photo1-r1's **429/429 per mode**, 48 captures each, zero console/Photo 2 requests,
+and 15 geometry comparisons per mode at 0px shift; its repository gates include
+329 tests/14 files, format/check/build, 13 syntax checks and whitespace. The existing
+`marker-fonts.js:91` warning remains. Attribution stays **`df86fe9` plus then-uncommitted
+retirement/footer/retry-space repair/drivers**. T035's **561/561 per mode** retains
+**`828ef2a` plus then-uncommitted repair/drivers**; material **149/149** remains
+historical reused evidence. No runtime/browser/application rerun is warranted by
+this documentation-only no-tuning outcome.
+
+**T040 complete — requirements, phase exits and shared handoffs reconciled:**
+[phase-exit review](../../../../../specs/003-macro-vinyl-background/phase-exit-review.md)
+maps every requirement group and task range to recipe/scene/check/owner/device
+evidence. The standard tasks, R1/R2 indexes, spec/plan/validation/contracts, asset
+pointers and project/study handoffs now share this disposition. Feature 002
+cross-references retain its own unchecked tasks and real-component gates.
+
+| Delivery exit                                                       | Current disposition                                                                                                                                 |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phases 0–3 / planning, preparation, static scene, scroll/continuity | Recorded completion retained with exact historical scope and evidence.                                                                              |
+| Phase 4 / T035–T037                                                 | T035/T037 complete; T036 owner-reported full V7 execution pass. **Acceptance exit open:** required phone record incomplete.                         |
+| Phase 5 / T038–T040                                                 | No-tuning/reuse/reconciliation outputs complete. **Final acceptance open through phase 4**; checked task boxes do not close the feature or release. |
+
+The [phone record](../r1/phone.md) remains the canonical owner-reported full V7
+execution pass. Missing installed versions/build, measured viewports/density/zoom,
+console access/findings and exact tested revision remain required evidence gaps.
+Earlier unavailable-phone passages are historical; no blanket rerun is required.
+
+**Exact next scope:** recover actual installed iOS/build and identifiable browser
+version, measured layout/visual viewports/density/zoom, console access/findings and
+tested revision/date from the actual run where possible. Record targeted follow-up
+measurements/inspection against their own actual revision/date where needed; preserve
+the confirmed grouped pass and do not invent itemized observations. Separate S02
+physical Safari, feature 002 T020/T021, permissions/distinct progress milestones/
+routing/persistence/production Listen, content/publication and production acceptance
+remain pending. Permanent Marker and photographic separator integration remain withheld.
+
+**Document verification:** Node 24.22.3; scoped Vite+ formatting/check and whitespace
+pass. The joined validator passes **22 Markdown documents** (19 modified, 3 new),
+**965 local link occurrences** and **523 anchor references**, zero findings; the
+existing adjacent deployment-checkout prerequisite is the one explicit exemption.
+Requirement identifiers and task identities/order are preserved; checkbox changes
+are exactly feature 003 **T038/T039/T040**, with all feature 002 checkboxes preserved.
+Protected tracked runtime/assets/history/checklists/constitution remain unchanged.
+`main`/HEAD and the unstaged index remain at the recovered checkpoint; no commit or
+push. Constitution II/workflow §4 permits these document checks for this
+no-behavior-change update; runtime results above are reused, not fresh execution
+on `a12a680`.
+
 ## Owner phone pass and commit handoff — 2026-11-29
+
+**Historical handoff:** the authorized commit is now `a12a680`; its one-time
+authority is consumed. Current task scope is recorded above.
 
 The owner reports **“i did the phone thing and it's alright. Makr t036 as ok”**.
 Asked to confirm the full V7 sequence on the intended iPhone SE, including both

@@ -6,8 +6,9 @@ chooses to skip nothing and proceed task by task with subagents. **T035 is compl
 [current completion and outcomes](../r2/README.md#t035-completion--2026-11-29)
 are recorded in R2 and linked here for T035's integrated evidence requirement.
 T036 is checked as an [owner-reported full V7 pass](phone.md), with metadata/console
-evidence incomplete. T038–T040 remain unchecked; T037's current disposition is linked
-below. Separate phone/integration/release gates remain pending. The
+evidence incomplete. [T038–T040 continuation](../r2/README.md#t038t040-documentation-continuation--2026-11-29)
+records no tuning needed, applicable evidence reuse and phase-exit reconciliation;
+T037's completed review is linked below. Separate phone/integration/release gates remain pending. The
 dated static checkpoint, phase table and pending decisions below are historical;
 later acceptance and execution do not rewrite their original outcomes.
 
@@ -22,6 +23,8 @@ general design approval is requested.
 
 **Complete.** Runtime revision `828ef2a` plus the explicitly
 authorized, uncommitted owned-scroll repair and verification/documentation changes.
+The pending-phone/review and commit directions at this delivery checkpoint below
+are historical; the current continuation above governs later task dispositions.
 [T035-r1 reports, diagnostics and captures](../r2/t035-r1/README.md)
 preserve a landscape pickup interruption: a programmatic held-scroller reset
 settles positioning before extraction/centering. The original unpaused close group
