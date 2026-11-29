@@ -4,6 +4,48 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 # Tasks: Physical Record Opening
 
+**Current interrupted US3 checkpoint — 2026-11-29:** the owner stops iteration to
+commit current work and prepare a fresh-session handoff. Commit is authorized, push
+is not; no commit result is yet recorded. **US2 remains complete; T034–T045 remain
+unchecked.** Full tests pass **700 / 25**, build passes **46 modules**, final defensive
+motion tests pass **116 / 3**. Browser campaign and narrow reruns failed with unresolved
+harness limitations; no US3 browser pass or resulting runtime defect is established.
+Post-cleanup maintenance passes **10 / 1**. Final precommit formatting passes **384 files**;
+`vp check` passes **82 source files, 0 errors / 1 inherited marker warning**, Node 24.22.3.
+[Actual checkpoint and remaining limits](implementation-evidence.md#us3-delivery-and-verification-checkpoint--2026-11-29).
+Handoff scope is remaining T034–T045 only, without implied future execution permission;
+T046+ and feature 003 reopening remain outside scope.
+
+**Historical US3 authorization — 2026-11-29:** the owner's “go for it” explicitly
+authorizes **T034–T045 only**, superseding the prior proposed-next status and US2 stop.
+Preserve existing uncommitted US2 work on `main`; no commit or push is authorized.
+**T034–T045 remain unchecked pending actual implementation and verification.** Stop
+after T045; T046 onward and feature 003 reopening are outside this batch.
+[Authorization and coordinator-reported checkpoint](implementation-evidence.md#t034t045-authorization-and-checkpoint--2026-11-29).
+Targeted results: semantic **72 / 4**, navigation **17 / 1**, persistence/maintenance
+**38 / 2**, reading **15 / 1**, and motion **148 / 4** before a defensive follow-up
+whose final regression passes **116 / 3**. Later full-gate and interrupted browser
+outcomes are recorded above; these results do not yet complete tasks.
+
+**Completed US2 checkpoint — 2026-11-29:** the owner explicitly authorized only
+**T028–T033**, superseding the earlier proposed-next status and US1 stop below.
+Scope: inspection/state feedback, controlled date/lifecycle behavior, fresh capabilities,
+failure/retry handling and independent inspection-only verification. **T028–T033 complete;
+stop at US2.** Fresh post-CSS/US2 full-suite verification passes
+**620 tests / 21 files**, with build passing **46 modules** and `vp check` passing with
+only the inherited marker warning. Synthetic root-development browser acceptance passes
+**19 scenarios / 289 checks across attributed runs**; the post-cleanup lifecycle/reveal
+rerun passes **58 tests / 2 files**.
+The narrow rollback-feedback fix
+passed **183 / 4** targeted tests after its recorded **30 / 31** red checkpoint.
+Work stays on `main`, without commits or pushes; US3 is outside this batch.
+[Authorization and coordinator-reported baseline](implementation-evidence.md#t028t033-authorization-and-checkpoint--2026-11-29).
+[Current delivery and verification](implementation-evidence.md#us2-delivery-and-verification-checkpoint--2026-11-29).
+The US1 results below retain their original tested-working-tree and evidence-reuse
+attribution; they are not verification of this US2 batch.
+At that US2 checkpoint, T034–T045 were proposed next without execution authorization;
+the current US3 authorization above supersedes that stop.
+
 **Current T021 disposition — 2026-11-29:** **complete by scoped owner review and
 explicit pre-integration evidence override**. The owner reports the requested checks
 passing in VS Code integrated-browser device emulation at 375 × 667 / 667 × 375 at
@@ -12,11 +54,11 @@ state-explanation revisions. Physical-phone review moves to production/pre-relea
 it no longer blocks this gate. This supersedes earlier pending/full-package T021
 wording below, without approving the defective choreography. [Decision, attribution
 and open T021-F1–F4 follow-ups](implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29).
-**Current continuation — 2026-11-29:** the owner's “proceed” explicitly authorizes
+**Prior US1 continuation — 2026-11-29:** the owner's “proceed” explicitly authorizes
 **T022–T027, including T021-F1–F4**, stopping at the US1 MVP checkpoint. Work stays
 on `main`, without a new commit or push. Completion is based on the verified delivery
 below. [Authorization and post-pull baseline](implementation-evidence.md#t022t027-authorization-and-post-pull-baseline--2026-11-29).
-**Current delivery: T022–T027 and F1–F4 complete; stop at US1.** Independent lossless
+**Completed US1 delivery: T022–T027 and F1–F4 complete; then stop at US1.** Independent lossless
 transition review verifies the approved content-bearing spread, visible gather and
 corrected continuous cover handoff. The owner approved the direction, not a reported
 observation of corrected runtime. Progress still follows actual usable presentation,
@@ -27,7 +69,8 @@ synthetic application checks. Pre-CSS **394 / 12** and **942 / 14** synthetic pr
 checks are reused for unaffected behavior; these do not verify a production artifact.
 Prior **574 / 21**, **212 / 100**, **232 / 2** results and visual failures retain their
 historical attribution. [Actual checks and visual acceptance](implementation-evidence.md#content-bearing-correction-automated-verification--2026-11-29).
-T028–T033 are proposed next, not executed or auto-completed. No commit or push.
+At that US1 checkpoint, T028–T033 were proposed next, not executed or auto-completed.
+No commit or push occurred during that delivery.
 Separate S02 and production/release obligations remain; feature 003 stays closed.
 
 **Completed limited-demonstration batch — 2026-11-29:** after the completed foundation,
@@ -275,17 +318,17 @@ or broader integration/device gate is completed by this clarification.
 
 ### Tests for User Story 2
 
-- [ ] T028 [P] [US2] Extend `tests/integration/calendar.test.tsx` with the US2 browsing/inspection matrix and `specs/002-physical-record-opening/contracts/record-interaction.md` feedback states: settle/change inspection, indistinguishable future supplied/empty entries, wrapped versus generic-unwrapped unavailable states, retained opened labels, rollback U-only cover/pickup with locked first open, and opened-only counts.
-- [ ] T029 [P] [US2] Extend `tests/integration/lifecycle.test.tsx` with controlled midnight, November/December boundaries, December 25/later years, time-zone changes, rollback between action and acknowledgement and visible resume; verify the existing polling meets the visible-update limit, all revealing actions recheck immediately and arbitrary-order catch-up never expires.
+- [x] T028 [P] [US2] Extend `tests/integration/calendar.test.tsx` with the US2 browsing/inspection matrix and `specs/002-physical-record-opening/contracts/record-interaction.md` feedback states: settle/change inspection, indistinguishable future supplied/empty entries, wrapped versus generic-unwrapped unavailable states, retained opened labels, rollback U-only cover/pickup with locked first open, and opened-only counts.
+- [x] T029 [P] [US2] Extend `tests/integration/lifecycle.test.tsx` with controlled midnight, November/December boundaries, December 25/later years, time-zone changes, rollback between action and acknowledgement and visible resume; verify the existing polling meets the visible-update limit, all revealing actions recheck immediately and arbitrary-order catch-up never expires.
 
 ### Implementation for User Story 2
 
-- [ ] T030 [P] [US2] Apply the independent capability matrix to labels, restrained locked/unavailable inspection, wrapping/retained covers, disabled first-open feedback and opened-only summary wording in `src/components/CalendarDoor.tsx`, `src/components/Calendar.tsx` and `src/components/ScheduleMessage.tsx`, following `specs/002-physical-record-opening/contracts/record-interaction.md` sections 1–2 and 6 without leaking future content presence.
-- [ ] T031 [P] [US2] Integrate fresh date/capability refresh in `src/browser/clock.ts` and `src/app/useCalendarSession.ts`, preserving the existing 30-second visible polling and immediate focus/pageshow/resume refresh; implement safe pre-U rollback return, post-U locked held-cover behavior, retained-O reading and content-loss cancellation using `specs/002-physical-record-opening/data-model.md` section 4 transitions.
-- [ ] T032 [US2] Wire distinct calendar-load failure, invalid-date return-only, known-unavailable retry/return and pending/failed-operation feedback in `src/app/CalendarApp.tsx`, `src/components/RecordScene.tsx` and `src/browser/navigation.ts`; retain the build-pinned initial retry and same-date document-reload retry in `specs/002-physical-record-opening/contracts/navigation.md`, with no substituted discovery and no storage warnings.
-- [ ] T033 [US2] Run the US2 unit/integration checks and controlled inspection-only acceptance matrix in `specs/002-physical-record-opening/quickstart.md`; record date, state, image-permission, label/count, retry and milestone outcomes in `specs/002-physical-record-opening/implementation-evidence.md` and resolve deviations before completing the story.
+- [x] T030 [P] [US2] Apply the independent capability matrix to labels, restrained locked/unavailable inspection, wrapping/retained covers, disabled first-open feedback and opened-only summary wording in `src/components/CalendarDoor.tsx`, `src/components/Calendar.tsx` and `src/components/ScheduleMessage.tsx`, following `specs/002-physical-record-opening/contracts/record-interaction.md` sections 1–2 and 6 without leaking future content presence.
+- [x] T031 [P] [US2] Integrate fresh date/capability refresh in `src/browser/clock.ts` and `src/app/useCalendarSession.ts`, preserving the existing 30-second visible polling and immediate focus/pageshow/resume refresh; implement safe pre-U rollback return, post-U locked held-cover behavior, retained-O reading and content-loss cancellation using `specs/002-physical-record-opening/data-model.md` section 4 transitions.
+- [x] T032 [US2] Wire distinct calendar-load failure, invalid-date return-only, known-unavailable retry/return and pending/failed-operation feedback in `src/app/CalendarApp.tsx`, `src/components/RecordScene.tsx` and `src/browser/navigation.ts`; retain the build-pinned initial retry and same-date document-reload retry in `specs/002-physical-record-opening/contracts/navigation.md`, with no substituted discovery and no storage warnings.
+- [x] T033 [US2] Run the US2 unit/integration checks and controlled inspection-only acceptance matrix in `specs/002-physical-record-opening/quickstart.md`; record date, state, image-permission, label/count, retry and milestone outcomes in `specs/002-physical-record-opening/implementation-evidence.md` and resolve deviations before completing the story.
 
-**Checkpoint**: Every US2 state can be verified by inspection without earning a new milestone. The P1 increment now includes both physical handling and date/surprise behavior.
+**Checkpoint — complete 2026-11-29**: US2 inspection verifies states without earning a new milestone; the P1 increment includes physical handling and date/surprise behavior. New gap tests, verified existing integration and the narrow rollback-feedback fix are attributed in [US2 evidence](implementation-evidence.md#us2-delivery-and-verification-checkpoint--2026-11-29). Stop at US2; T034–T045 are proposed only, without execution authorization.
 
 ---
 

@@ -1,0 +1,418 @@
+{
+  "kind": "synthetic-us3-root-chromium-only",
+  "pass": false,
+  "startedAt": "2026-11-29T21:39:58.329Z",
+  "scope": "attributed-rerun-type-art-absent",
+  "node": "v24.22.3",
+  "browser": "Chrome/159.0.8154.6",
+  "source": {
+    "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+    "dirty": true,
+    "changedEntryCount": 25,
+    "runtimeDirty": true
+  },
+  "runtimeStableDuringRun": true,
+  "physicalSafari": "not-run",
+  "lifecycle": "synthetic-events",
+  "rootComposition": "real-calendar-app-observer-and-preparation-props",
+  "priorRuns": [
+    {
+      "startedAt": "2026-11-29T21:32:35.489Z",
+      "pass": false,
+      "scope": "full-bounded-us3",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 19,
+      "failures": [
+        { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "u-only-reload-rollback",
+          "size": [375, 667],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        {
+          "id": "u-only-reload-rollback",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "wrapped-cold-history",
+          "size": [375, 667],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        {
+          "id": "wrapped-cold-history",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "changed-deleted-restored-snapshots",
+          "size": [375, 667],
+          "category": "deleted-unavailable-no-substitution-art-pickup"
+        },
+        {
+          "id": "changed-deleted-restored-snapshots",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "category": "complete-current-synthetic-content"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [375, 667],
+          "category": "touch-target-unavailable"
+        },
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        { "id": "type-art-absent", "size": [375, 667], "category": "post-drain-safe-diagnostics" },
+        {
+          "id": "type-art-failed",
+          "size": [375, 667],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        { "id": "type-art-failed", "size": [375, 667], "category": "post-drain-safe-diagnostics" },
+        {
+          "id": "fresh-normal-motion-opposite-return",
+          "size": [375, 667],
+          "category": "swipe-surface-unavailable"
+        },
+        {
+          "id": "fresh-normal-motion-opposite-return",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        { "id": "motion-api-rejected", "size": [375, 667], "category": "motion-fallback-return" },
+        {
+          "id": "motion-api-rejected",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        { "id": "restored-live-history", "size": [667, 375], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "u-only-reload-rollback",
+          "size": [667, 375],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        {
+          "id": "u-only-reload-rollback",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "wrapped-cold-history",
+          "size": [667, 375],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        {
+          "id": "wrapped-cold-history",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "changed-deleted-restored-snapshots",
+          "size": [667, 375],
+          "category": "deleted-unavailable-no-substitution-art-pickup"
+        },
+        {
+          "id": "changed-deleted-restored-snapshots",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "category": "complete-current-synthetic-content"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [667, 375],
+          "category": "touch-target-unavailable"
+        },
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        },
+        {
+          "id": "type-art-delayed",
+          "size": [667, 375],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        { "id": "type-art-delayed", "size": [667, 375], "category": "post-drain-safe-diagnostics" },
+        {
+          "id": "type-art-nonsquare",
+          "size": [667, 375],
+          "category": "no-music-contact-before-explicit-listen"
+        },
+        {
+          "id": "type-art-nonsquare",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        },
+        { "id": "motion-api-missing", "size": [667, 375], "category": "motion-fallback-return" },
+        {
+          "id": "motion-api-missing",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:34:26.837Z",
+      "pass": false,
+      "scope": "attributed-rerun-restored-live-history",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "failures": [
+        { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        { "id": "restored-live-history", "size": [667, 375], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:35:16.393Z",
+      "pass": false,
+      "scope": "attributed-rerun-restored-live-history",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "failures": [
+        { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        { "id": "restored-live-history", "size": [667, 375], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:36:05.536Z",
+      "pass": false,
+      "scope": "attributed-rerun-restored-live-history",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "failures": [
+        { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [375, 667],
+          "category": "post-drain-safe-diagnostics"
+        },
+        { "id": "restored-live-history", "size": [667, 375], "category": "return-collection" },
+        {
+          "id": "restored-live-history",
+          "size": [667, 375],
+          "category": "post-drain-safe-diagnostics"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:36:48.343Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:37:17.224Z",
+      "pass": false,
+      "scope": "attributed-rerun-restored-live-history",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "failures": [
+        { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
+        { "id": "restored-live-history", "size": [667, 375], "category": "return-collection" }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:38:19.895Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "type-art-return-for-visible-cover"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:38:54.660Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:39:20.412Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        },
+        { "id": "type-art-absent", "size": [375, 667], "category": "post-drain-safe-diagnostics" }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "type-art-absent",
+      "group": "partitioned-supplement",
+      "size": [375, 667],
+      "density": 2,
+      "motion": "reduced",
+      "startedAt": "2026-11-29T21:39:58.617Z",
+      "checks": [
+        { "category": "root-real-calendar-ready", "pass": true },
+        { "category": "dpr-two-visible-scale-one", "pass": true },
+        { "category": "type-art-restored-left", "pass": true },
+        { "category": "type-art-return-for-visible-cover", "pass": true },
+        { "category": "inspected-3", "pass": true },
+        { "category": "type-art-visible-held-cover", "pass": true },
+        { "category": "fallback-reserves-square-shape", "pass": true },
+        { "category": "optional-art-independent-opening", "pass": true },
+        { "category": "complete-current-synthetic-content", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-left", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-left", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "absent-art-fallback", "pass": true },
+        { "category": "absent-art-no-image-resolution", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "type-art-no-new-milestones", "pass": true },
+        { "category": "no-music-contact-before-explicit-listen", "pass": true },
+        { "category": "no-music-preconnect-prefetch-player", "pass": true },
+        { "category": "explicit-listen-intercepted-before-contact", "pass": false },
+        { "category": "post-drain-safe-diagnostics", "pass": false }
+      ],
+      "diagnostics": {
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "exceptions": 0,
+        "interceptionErrors": 1,
+        "blockedRequests": 0,
+        "editionRequests": 1,
+        "documentRequests": 1,
+        "artworkRequests": 0,
+        "hmrUpdates": 0,
+        "hmrReloads": 0,
+        "popupTargets": 1,
+        "interceptedListens": 0,
+        "externalAttempts": 0,
+        "failedImages": 0,
+        "targetTypes": { "page": 1 },
+        "targetOrigins": { "other": 1 },
+        "consoleKinds": {},
+        "popupSetupStage": "disable-script"
+      },
+      "failureState": {
+        "pose": "inside",
+        "stage": "idle",
+        "active": "right",
+        "returnPresent": true,
+        "panels": 2,
+        "events": 0,
+        "writes": 0,
+        "selection": false,
+        "touch": [
+          { "type": "pointerdown", "prevented": false, "target": "other" },
+          { "type": "touchstart", "prevented": false, "target": "other" },
+          { "type": "pointerup", "prevented": false, "target": "other" },
+          { "type": "touchend", "prevented": false, "target": "other" },
+          { "type": "click", "prevented": false, "target": "other" },
+          { "type": "click", "prevented": false, "target": "other" },
+          { "type": "click", "prevented": false, "target": "other" },
+          { "type": "click", "prevented": false, "target": "other" }
+        ]
+      },
+      "completedAt": "2026-11-29T21:40:17.183Z"
+    }
+  ],
+  "sourceAfter": {
+    "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+    "dirty": true,
+    "changedEntryCount": 25,
+    "runtimeDirty": true
+  },
+  "completedAt": "2026-11-29T21:40:17.272Z"
+}

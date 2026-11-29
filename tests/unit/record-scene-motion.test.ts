@@ -3,12 +3,15 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 import {
   useRecordSceneMotion,
   type RecordSceneHolder,
+  type RecordSceneMotionPhase,
 } from "../../src/browser/useRecordSceneMotion";
 
 interface ControlledAnimation {
   element: HTMLElement;
   frames: Keyframe[];
   finish: () => void;
+  cancel: ReturnType<typeof vi.fn>;
+  captureFinish: () => () => void;
 }
 
 let fixture: HTMLDivElement;
@@ -66,14 +69,20 @@ function element(rect: () => DOMRect): HTMLDivElement {
     offsetHeight: { get: () => rect().height },
   });
   node.animate = (frames) => {
+    const cancel = vi.fn();
     const animation = {
       onfinish: null,
       oncancel: null,
-      cancel: vi.fn(),
+      cancel,
     } as unknown as Animation;
     animations.push({
       element: node,
       frames: frames as Keyframe[],
+      cancel,
+      captureFinish: () => {
+        const callback = animation.onfinish;
+        return () => callback?.call(animation, new Event("finish") as AnimationPlaybackEvent);
+      },
       finish: () => {
         animation.onfinish?.call(animation, new Event("finish") as AnimationPlaybackEvent);
       },
@@ -280,4 +289,107 @@ describe("record scene insertion endpoint ownership", () => {
     await scene.returning;
     expect(scene.onSettled).not.toHaveBeenCalled();
   });
+});
+
+async function interruptiblePhase(phase: RecordSceneMotionPhase) {
+  const preference = Object.assign(new EventTarget(), { matches: false });
+  vi.stubGlobal("matchMedia", () => preference);
+  const holder: RecordSceneHolder = {
+    id: "synthetic-date",
+    anchor: element(() => new DOMRect(100, 250, 100, 100)),
+    divider: element(() => new DOMRect(90, 300, 120, 80)),
+  };
+  const travel = element(() => new DOMRect(50, 200, 200, 200));
+  const tilt = element(() => new DOMRect(50, 200, 200, 200));
+  const hinge = element(() => new DOMRect(50, 200, 200, 200));
+  const body = element(() => new DOMRect(50, 200, 200, 200));
+  const veil = element(() => new DOMRect(0, 0, 375, 667));
+  const onSettled = vi.fn();
+  const hook = renderHook(
+    ({ reducedMotion }) =>
+      useRecordSceneMotion({
+        travel: { current: travel },
+        tilt: { current: tilt },
+        hinge: { current: hinge },
+        body: { current: body },
+        veil: { current: veil },
+        getHolder: () => holder,
+        collection: { getScrollTop: () => 100, getMaxScrollTop: () => 1000, scrollTo: vi.fn() },
+        reducedMotion,
+        onSettled,
+      }),
+    { initialProps: { reducedMotion: false } },
+  );
+  let pending: Promise<void> | undefined;
+  act(() => {
+    hook.result.current.captureSource(holder);
+    pending = hook.result.current.pickUp();
+  });
+  if (phase === "centering") await finishAnimations();
+  if (phase !== "extracting" && phase !== "centering") {
+    await act(async () => {
+      hook.result.current.settle();
+      await pending;
+    });
+    animations = [];
+    onSettled.mockClear();
+    if (phase === "recovery") holder.anchor.remove();
+    act(() => {
+      pending = hook.result.current.putBack({ inside: phase === "gathering" });
+    });
+    if (phase === "inserting") await finishAnimations();
+  }
+  expect(hook.result.current.getPhase()).toBe(phase);
+  return { ...hook, pending, onSettled, preference, travel, hinge, body };
+}
+
+describe("record motion interruption ownership", () => {
+  const phases = [
+    "extracting",
+    "centering",
+    "gathering",
+    "approaching",
+    "inserting",
+    "recovery",
+  ] as const;
+  test.each(
+    phases.flatMap((phase) =>
+      (["controlled preference", "native preference", "viewport resize", "pagehide"] as const).map(
+        (interruption) => ({ phase, interruption }),
+      ),
+    ),
+  )(
+    "$interruption settles $phase once and rejects captured obsolete completion",
+    async ({ phase, interruption }) => {
+      const scene = await interruptiblePhase(phase);
+      const running = [...animations];
+      const stale = running.map((animation) => animation.captureFinish());
+      expect(running.length).toBeGreaterThan(0);
+      await act(async () => {
+        if (interruption === "controlled preference") scene.rerender({ reducedMotion: true });
+        else if (interruption === "native preference") {
+          scene.preference.matches = true;
+          scene.preference.dispatchEvent(new Event("change"));
+        } else
+          window.dispatchEvent(
+            new Event(interruption === "viewport resize" ? "resize" : "pagehide"),
+          );
+      });
+      await scene.pending;
+      const held = phase === "extracting" || phase === "centering";
+      expect(scene.result.current.getPhase()).toBe(held ? "held" : "idle");
+      expect(scene.onSettled.mock.calls).toEqual([[held ? "held" : "collection"]]);
+      expect(running.every(({ cancel }) => cancel.mock.calls.length === 1)).toBe(true);
+      if (!held) {
+        expect(scene.hinge.style.transform).toBe("rotateY(0deg)");
+        expect(scene.body.style.transform).toBe("none");
+      }
+      const endpoint = scene.travel.style.transform;
+      await act(async () => stale.forEach((finish) => finish()));
+      expect(scene.travel.style.transform).toBe(endpoint);
+      expect(scene.onSettled).toHaveBeenCalledTimes(1);
+      scene.unmount();
+      expect(scene.travel.style.transform).toBe("none");
+    },
+  );
 });

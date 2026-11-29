@@ -63,8 +63,23 @@ interface SessionRecord {
   readonly handling: RecordHandling;
 }
 
+interface ReadableSelection {
+  readonly editionId: string;
+  readonly year: number;
+  readonly date: string;
+  readonly panel: InsidePanel;
+}
+
+interface SessionContinuity {
+  readable?: ReadableSelection;
+}
+
 /** Browser commands own semantic state and progress; the scene owns presentation evidence. */
-function createSession(options: SessionOptions, progress: Map<string, RecordProgress>) {
+function createSession(
+  options: SessionOptions,
+  progress: Map<string, RecordProgress>,
+  continuity: SessionContinuity,
+) {
   const clock = createClock({ now: options.now });
   let view: SessionView = { kind: "loading" };
   let snapshot: {
@@ -81,6 +96,7 @@ function createSession(options: SessionOptions, progress: Map<string, RecordProg
   let active = false;
   let loadPending = false;
   let livePickup: { date: string; edition: CalendarEdition; generation: number } | undefined;
+  let retainedReading: ReadableSelection | undefined;
   const listeners = new Set<() => void>();
 
   function context(): RecordSnapshot | undefined {
@@ -188,6 +204,8 @@ function createSession(options: SessionOptions, progress: Map<string, RecordProg
   }
 
   function select() {
+    // A route change during replacement abandons the warm reading position too.
+    retainedReading = undefined;
     const current = context();
     if (!active || !current) return;
     const route = options.navigation.getRoute();
@@ -239,7 +257,22 @@ function createSession(options: SessionOptions, progress: Map<string, RecordProg
       );
       progressStore.restore();
       progress.set(identity, progressStore.progress);
+      const reading = retainedReading;
       select();
+      // Only a settled, still-readable same-edition/date replacement inherits selection.
+      // Cold routes and pending operations keep the reducer's left-first restoration.
+      if (
+        reading &&
+        reading.editionId === edition.id &&
+        reading.year === edition.year &&
+        handling.pose.kind === "inside" &&
+        handling.pose.date === reading.date &&
+        handling.stage === "idle" &&
+        progressStore.opened.has(reading.date)
+      ) {
+        handling = { ...handling, pose: { ...handling.pose, panel: reading.panel } };
+        publishHandling();
+      }
     } catch {
       if (active && request === loadGeneration) publish({ kind: "load-unavailable" });
     } finally {
@@ -397,6 +430,8 @@ function createSession(options: SessionOptions, progress: Map<string, RecordProg
     },
     start() {
       active = true;
+      retainedReading = continuity.readable;
+      continuity.readable = undefined;
       const unsubscribe = options.navigation.subscribe(select);
       if (edition) select();
       else void load();
@@ -406,7 +441,19 @@ function createSession(options: SessionOptions, progress: Map<string, RecordProg
       });
       const unsubscribeClock = clock.subscribe(refresh);
       return () => {
+        const pose = handling.pose;
+        // Keep only reading position, never a candidate or authority from the old session.
+        continuity.readable =
+          edition &&
+          view.kind === "readable" &&
+          pose.kind === "inside" &&
+          handling.stage === "idle" &&
+          handling.candidate === null &&
+          progressStore?.opened.has(pose.date)
+            ? { editionId: edition.id, year: edition.year, date: pose.date, panel: pose.panel }
+            : undefined;
         active = false;
+        retainedReading = undefined;
         livePickup = undefined;
         loadGeneration += 1;
         loadPending = false;
@@ -447,14 +494,16 @@ function createSession(options: SessionOptions, progress: Map<string, RecordProg
 
 export function useCalendarSession(options: SessionOptions) {
   const [progress] = useState(() => new Map<string, RecordProgress>());
+  const [continuity] = useState<SessionContinuity>(() => ({}));
   const { loader, now, navigation, onOpened, onUnwrapped, getProgressStorage } = options;
   const session = useMemo(
     () =>
       createSession(
         { loader, now, navigation, onOpened, onUnwrapped, getProgressStorage },
         progress,
+        continuity,
       ),
-    [loader, now, navigation, onOpened, onUnwrapped, getProgressStorage, progress],
+    [loader, now, navigation, onOpened, onUnwrapped, getProgressStorage, progress, continuity],
   );
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
   useEffect(() => session.start(), [session]);

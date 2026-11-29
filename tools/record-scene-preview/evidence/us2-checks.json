@@ -1,0 +1,295 @@
+{
+  "kind": "synthetic-us2-root-chromium-only",
+  "pass": true,
+  "combinedAcceptedSummary": {
+    "pass": true,
+    "scenarios": 19,
+    "checks": 289,
+    "failedChecks": 0,
+    "attribution": "Combined observed passes across frozen-runtime attempts; final run is portrait inspection only.",
+    "runtimeSource": {
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "dirty": true,
+      "runtimeDirty": true,
+      "runtimeChangedBetweenAcceptedAttempts": false,
+      "runtimeStableDuringAcceptedAttempts": true
+    },
+    "groups": [
+      {
+        "group": "independent-inspection-acceptance",
+        "scenarios": 2,
+        "checks": 108,
+        "sources": [
+          {
+            "attemptId": "2026-11-29T21:05:22.265Z",
+            "startedAt": "2026-11-29T21:05:22.265Z",
+            "completedAt": "2026-11-29T21:05:24.637Z",
+            "size": [375, 667],
+            "scenarios": 1,
+            "checks": 54,
+            "reused": false
+          },
+          {
+            "attemptId": "2026-11-29T21:00:49.265Z",
+            "startedAt": "2026-11-29T21:00:49.265Z",
+            "size": [667, 375],
+            "scenarios": 1,
+            "checks": 54,
+            "reused": true
+          }
+        ]
+      },
+      {
+        "group": "supporting-actions-races",
+        "scenarios": 17,
+        "checks": 181,
+        "sources": [
+          {
+            "attemptId": "2026-11-29T21:00:49.265Z",
+            "startedAt": "2026-11-29T21:00:49.265Z",
+            "sizes": [
+              [375, 667],
+              [667, 375]
+            ],
+            "scenarios": 17,
+            "checks": 181,
+            "reused": true,
+            "includesRealVisibleThirtySecondPoll": true
+          }
+        ]
+      }
+    ],
+    "diagnostics": {
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "exceptions": 0,
+      "interceptionErrors": 0,
+      "blockedRequests": 0,
+      "unexpectedImageRequests": 0,
+      "hmrUpdates": 0,
+      "hmrReloads": 0
+    },
+    "resolvedHarnessIssues": [
+      "Initial Vite dependency allowlist blocked app startup; explicit safe Vite path and synthetic icon/manifest handlers corrected.",
+      "Unavailable sleeve was the wrong action target; inspection hit test now checks its Try again control.",
+      "Portrait retry border-box fractional edge quantization caused false failure; measured 44px minimum retained with samples 0.5px inside boundaries."
+    ],
+    "runtimeFixRequiredByBrowserCampaign": false,
+    "physicalSafari": "not-run",
+    "us1CampaignRerun": false
+  },
+  "finalRun": {
+    "attemptId": "2026-11-29T21:05:22.265Z",
+    "scope": "portrait-inspection-only",
+    "startedAt": "2026-11-29T21:05:22.265Z",
+    "completedAt": "2026-11-29T21:05:24.637Z",
+    "pass": true,
+    "scenarios": 1,
+    "checks": 54,
+    "reused": false
+  },
+  "motion": "reduced-behavioral-only",
+  "lifecycle": "synthetic-events-real-visible-poll",
+  "inheritedEvidence": {
+    "attribution": "historical-US1-not-rerun",
+    "harnesses": ["verify-production.mjs", "verify-scene.mjs"]
+  },
+  "physicalSafari": "not-run",
+  "startedAt": "2026-11-29T21:05:22.265Z",
+  "node": "v24.22.3",
+  "browser": "Chrome/159.0.8154.6",
+  "source": {
+    "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+    "dirty": true,
+    "changedEntryCount": 12,
+    "runtimeDirty": true
+  },
+  "runtimeStableDuringRun": true,
+  "priorRuns": [
+    {
+      "startedAt": "2026-11-29T20:54:19.826Z",
+      "pass": false,
+      "scenarioCount": 19,
+      "failures": [
+        { "id": "inspection-only-matrix", "category": "root-real-calendar-ready" },
+        { "id": "rollback-and-lifecycle", "category": "root-real-calendar-ready" },
+        { "id": "fresh-action-rollback", "category": "root-real-calendar-ready" },
+        { "id": "navigation-and-content-retry", "category": "root-real-calendar-ready" },
+        { "id": "initial-build-pinned-retry", "category": "initial-calendar-load-failure" },
+        { "id": "wait-unwrap", "category": "root-real-calendar-ready" },
+        { "id": "fail-unwrap", "category": "root-real-calendar-ready" },
+        { "id": "wait-open", "category": "root-real-calendar-ready" },
+        { "id": "fail-open", "category": "root-real-calendar-ready" },
+        { "id": "real-visible-poll", "category": "root-real-calendar-ready" },
+        { "id": "inspection-only-matrix", "category": "root-real-calendar-ready" },
+        { "id": "rollback-and-lifecycle", "category": "root-real-calendar-ready" },
+        { "id": "fresh-action-rollback", "category": "root-real-calendar-ready" },
+        { "id": "navigation-and-content-retry", "category": "root-real-calendar-ready" },
+        { "id": "initial-build-pinned-retry", "category": "initial-calendar-load-failure" },
+        { "id": "wait-unwrap", "category": "root-real-calendar-ready" },
+        { "id": "fail-unwrap", "category": "root-real-calendar-ready" },
+        { "id": "wait-open", "category": "root-real-calendar-ready" },
+        { "id": "fail-open", "category": "root-real-calendar-ready" }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T20:58:41.125Z",
+      "pass": false,
+      "scenarioCount": 1,
+      "failures": [{ "id": "inspection-only-matrix", "category": "root-real-calendar-ready" }]
+    },
+    {
+      "startedAt": "2026-11-29T20:59:22.567Z",
+      "pass": false,
+      "scenarioCount": 19,
+      "failures": [
+        {
+          "id": "inspection-only-matrix",
+          "category": "inspection-nonactivating-clear-touch-square-4"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:00:49.265Z",
+      "pass": false,
+      "scenarioCount": 19,
+      "failures": [
+        {
+          "id": "inspection-only-matrix",
+          "category": "inspection-nonactivating-clear-touch-square-6"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:02:43.270Z",
+      "pass": false,
+      "scenarioCount": 1,
+      "failures": [
+        {
+          "id": "inspection-only-matrix",
+          "category": "inspection-nonactivating-clear-touch-square-6"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:03:25.544Z",
+      "pass": false,
+      "scenarioCount": 1,
+      "failures": [
+        {
+          "id": "inspection-only-matrix",
+          "category": "inspection-nonactivating-clear-touch-square-6"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:04:43.523Z",
+      "pass": false,
+      "scenarioCount": 1,
+      "failures": [
+        {
+          "id": "inspection-only-matrix",
+          "category": "inspection-nonactivating-clear-touch-square-6"
+        }
+      ]
+    }
+  ],
+  "scope": "portrait-inspection-only",
+  "results": [
+    {
+      "id": "inspection-only-matrix",
+      "group": "independent-inspection-acceptance",
+      "size": [375, 667],
+      "density": 2,
+      "checks": [
+        { "category": "root-real-calendar-ready", "pass": true },
+        { "category": "density-and-visible-layout", "pass": true },
+        { "category": "seeded-history-only", "pass": true },
+        { "category": "opened-only-markings-and-quiet-schedule", "pass": true },
+        { "category": "inspect-1", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-1", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-1", "pass": true },
+        { "category": "matrix-1", "pass": true },
+        { "category": "inspection-no-milestone-1", "pass": true },
+        { "category": "inspect-2", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-2", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-2", "pass": true },
+        { "category": "matrix-2", "pass": true },
+        { "category": "inspection-no-milestone-2", "pass": true },
+        { "category": "inspect-3", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-3", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-3", "pass": true },
+        { "category": "matrix-3", "pass": true },
+        { "category": "inspection-no-milestone-3", "pass": true },
+        { "category": "inspect-4", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-4", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-4", "pass": true },
+        { "category": "matrix-4", "pass": true },
+        { "category": "inspection-no-milestone-4", "pass": true },
+        { "category": "unavailable-4", "pass": true },
+        { "category": "inspect-5", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-5", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-5", "pass": true },
+        { "category": "matrix-5", "pass": true },
+        { "category": "inspection-no-milestone-5", "pass": true },
+        { "category": "unavailable-5", "pass": true },
+        { "category": "inspect-6", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-6", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-6", "pass": true },
+        { "category": "matrix-6", "pass": true },
+        { "category": "inspection-no-milestone-6", "pass": true },
+        { "category": "unavailable-6", "pass": true },
+        { "category": "inspect-20", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-20", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-20", "pass": true },
+        { "category": "matrix-20", "pass": true },
+        { "category": "inspection-no-milestone-20", "pass": true },
+        { "category": "future-feedback-20", "pass": true },
+        { "category": "inspect-21", "pass": true },
+        { "category": "inspection-exclusive-modest-lift-stable-neighbors-21", "pass": true },
+        { "category": "inspection-nonactivating-clear-touch-square-21", "pass": true },
+        { "category": "matrix-21", "pass": true },
+        { "category": "inspection-no-milestone-21", "pass": true },
+        { "category": "future-feedback-21", "pass": true },
+        { "category": "future-supplied-empty-indistinguishable", "pass": true },
+        { "category": "artwork-permission-before-resolution", "pass": true },
+        { "category": "image-request-permission", "pass": true },
+        { "category": "no-forbidden-artwork-resolution", "pass": true },
+        { "category": "safe-clean-diagnostics", "pass": true }
+      ],
+      "diagnostics": {
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "exceptions": 0,
+        "interceptionErrors": 0,
+        "blockedRequests": 0,
+        "blockedKinds": {},
+        "editionRequests": 1,
+        "imageRequests": 2,
+        "artworkRequests": 2,
+        "unexpectedImageRequests": 0,
+        "documentRequests": 1,
+        "hmrUpdates": 0,
+        "hmrReloads": 0
+      },
+      "startedAt": "2026-11-29T21:05:22.523Z",
+      "completedAt": "2026-11-29T21:05:24.617Z"
+    }
+  ],
+  "sourceAfter": {
+    "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+    "dirty": true,
+    "changedEntryCount": 12,
+    "runtimeDirty": true
+  },
+  "groups": [
+    {
+      "group": "independent-inspection-acceptance",
+      "scenarios": 1,
+      "checks": 54,
+      "failedChecks": 0
+    },
+    { "group": "supporting-actions-races", "scenarios": 0, "checks": 0, "failedChecks": 0 }
+  ],
+  "completedAt": "2026-11-29T21:05:24.637Z"
+}

@@ -253,6 +253,9 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
           easing: "cubic-bezier(.22,.7,.2,1)",
           fill: "both",
         });
+        // Cancellation may reject an adapter's eagerly exposed finished promise.
+        // Events/deadline, not that promise, retain endpoint/revision ownership.
+        void animation.finished?.catch(() => {});
         animation.onfinish = () => finish(false);
         // A browser-side cancellation settles the authorized decorative endpoint.
         animation.oncancel = () => finish(false);

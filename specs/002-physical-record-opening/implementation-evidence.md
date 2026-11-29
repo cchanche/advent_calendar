@@ -1,5 +1,235 @@
 # Physical Record Opening — Implementation Evidence
 
+## US3 delivery and verification checkpoint — 2026-11-29
+
+**Interrupted US3 checkpoint: T034–T045 remain unchecked.** The owner stops iteration
+to commit the current work and prepare a fresh-session handoff. **Commit is now
+authorized; push is not.** No commit result is yet reported here. US2 remains complete.
+Final precommit static verification passes; browser acceptance remains incomplete. The remaining
+handoff scope is T034–T045 only; this record grants no future execution authorization.
+The coordinator supplies the targeted and full-suite results below
+under Node **24.22.3**, against `10f0283` plus uncommitted US2/US3 edits, not a committed
+tested artifact. This documentation writer has not run tests or browser checks.
+
+### Task mapping and actual targeted checks
+
+| Tasks            | Delivery / coverage                                                                                                                                  | Reported outcome                                                                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| T034–T035 / T039 | Persistence and maintenance: legacy/v2 restoration, earned-opened unmount/cold entry, current snapshots, loss/restoration and changed-asset recovery | **38 tests / 2 files passed**                                                                                                                 |
+| T036 / T040      | New navigation coverage for routes, traversal, same-date entry and stale work; existing runtime verified                                             | **17 / 1 passed** after scoped jsdom fixture correction                                                                                       |
+| T037 / T042      | Interruption, reduced-motion cancellation and owned animation rejection handling; event/deadline cleanup remains authoritative                       | **148 / 4 passed** before the defensive registration-order patch; final **116 / 3 passed**, including throwing-`finished`-getter cancellation |
+| T038 / T043–T044 | Reading, nonzero offsets/reset, types, artwork and listening checks; existing reading runtime verified                                               | **15 / 1 passed** after fixture corrections; no reading/CSS change                                                                            |
+| T039–T041        | Warm loaded-snapshot replacement preserves the selected right panel when still authorized; hidden and departure/reentry cases                        | **72 / 4 passed** across US3 session, record-session, lifecycle and persistence                                                               |
+| T045             | Full independent revisit/interruption journey and browser evidence                                                                                   | **700 tests / 25 files passed; build passed, 46 modules.** Final static checks pass; browser acceptance incomplete                            |
+
+Incremental runtime changes over US2 are limited to `useCalendarSession.ts`,
+`RecordScene.tsx` and `useRecordSceneMotion.ts` at this checkpoint. The session fix
+hands off the selected panel only for matching edition ID/year/date and a currently
+restored readable record; route departure during loading drops it and cancels the
+old session. Motion checks reduced motion before the same-pose early return and
+handles rejection of owned animation `finished` promises without using them for
+readiness, candidate authorization or milestones. Independent motion review found no
+readiness/candidate blocker; its defensive throwing-getter finding prompted registering
+the scene handle before reading `finished`. Final interruption/decoration/readiness
+verification passes **116 tests / 3 files**, with no errors. Runtime and tests are frozen.
+
+**Full gates at this checkpoint:** `vp test run` passes **700 tests / 25 files** and
+`vp build` passes **46 modules**, under Node 24.22.3. Formatting/check initially exits 1
+on formatting in this evidence document and `verify-us3.mjs`; lint was not reached,
+and no lint counts are inferred. The documentation writer then ran scoped `vp fmt`
+successfully on this evidence file under Node 24.22.3. The later interim format check
+passes **383 files** and `vp check` passes **82 source files, 0 errors / 4 warnings**:
+one inherited marker warning, one maintenance async-`act` warning and two harness
+spread warnings. After the maintenance async-`act` cleanup, **10 tests / 1 file pass**
+under Node 24.22.3. Both harness spread warnings were corrected and the harness/JSON
+formatted, with no functional change. Coordinator-reported final precommit checks pass
+under Node 24.22.3: **`vp fmt --check` 384 files; `vp check` 82 source files, 0 errors /
+1 inherited warning** (`tools/record-pickup-study/marker-fonts.js:91`).
+The full 700/25 suite and 46-module build above precede those test/harness-only cleanups.
+
+### Interrupted browser verification
+
+The synthetic root-development `verify-us3.mjs` campaign is **incomplete**: the initial
+19-scenario run and narrow reruns failed; no passing campaign is claimed.
+[US3 attempt record](../../tools/record-scene-preview/evidence/us3-checks.json) preserves
+earlier failures. The latest `type-art-absent` snapshot records **1 scenario / 27 checks:
+25 passed, 2 failed**, `pass: false`, with nine prior runs preserved. The exact failures
+are `explicit-listen-intercepted-before-contact` and `post-drain-safe-diagnostics`.
+Independent JSON review accepted it as a safe failed-attempt record, not acceptance.
+Reused CDP touch IDs suppressed clicks; unique IDs subsequently
+reached the Listen popup. The latest `type-art-absent` attempt fails
+`explicit-listen-intercepted-before-contact` / post-drain verification: the popup is
+safely paused and `Fetch.enable` succeeds, but setup fails at
+`Emulation.setScriptExecutionDisabled`. First-navigation capture is **not proved**.
+
+Earlier return, maintenance, pending, long-reading and normal-motion failures require
+reattribution after harness correction; they establish no runtime defect yet. Distant
+permitted-artwork byte-deferral verification is unimplemented/unrun. Short-viewport
+native reading-end reachability and clamp remain unverified. Browser work is quiescent
+at this handoff; no further browser execution occurred after the frozen failed record.
+
+### Historical failures and evidence limits
+
+| Checkpoint                | Actual failure / disposition                                                                                                                                                                                                                                                                                               |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Semantic regression       | **1 failed:** warm snapshot replacement reset right to left; session fix followed by the 72/4 pass above.                                                                                                                                                                                                                  |
+| Intermediate combined run | **85 passed / 10 failed:** navigation had 8 missing-jsdom-scroll failures and 1 earlier content assertion; maintenance had 1 held-collection image assertion. Corrected fixtures/assertions precede the final targeted passes.                                                                                             |
+| Isolated navigation       | **9 passed / 8 failed:** missing `scrollIntoView`; scoped fixture restores the original descriptor. Final 17/1 passes without navigation runtime changes.                                                                                                                                                                  |
+| Motion red                | **46 passed / 3 failed, 12 unhandled rejections:** two genuine same-pose reduced-motion cancellation failures; one outside-click fixture inherited a preceding swipe contact and needed a fresh pointer. Rejections came from eager adapter cancellation/eventless failure. Runtime and fixture corrections precede 148/4. |
+| Reading red               | **1 passed / 14 failed:** bare contacts after swipes and injected overflow without scroll-capable styles. Fresh contacts/styles corrected the fixtures with assertions retained; final 15/1 passes without reading runtime changes.                                                                                        |
+
+Maintenance checks now distinguish DOM presence while the collection is hidden from
+role queries after return. Failed-image recovery uses a changed asset, not same-URL
+retry. Numeric scroll offsets across replacement remounts are neither implemented nor
+verified; selected-panel preservation does not imply them. Reading clamp tests establish
+continuity after a modeled native clamp, not painted browser layout. Listening negatives
+instrument APIs/DOM, not real network traffic. Navigation traversal is synthetic;
+interruption WAAPI doubles are bounded, not full native fidelity. Session stale-candidate
+assertions run after effect cleanup; pre-effect/pending-U/O coverage remains attributed
+to inherited tests. Browser verification of applicable limits is pending.
+
+The approved brief spread, quiet UI and continued swipe access remain the baseline;
+no persistent visual cue is newly required in settled/reduced-motion reading. Browser
+execution and its unresolved instrumentation limits are attributed above. Earlier interim formatting/`findLast` check failures
+occurred during edits; the final passing static result above supersedes them. Preserve completed US1/US2,
+feature 003 closure and separate S02/release obligations. No T046+ execution or push
+is authorized; the owner's current commit request supersedes the earlier no-commit boundary.
+
+## T034–T045 authorization and checkpoint — 2026-11-29
+
+**Historical starting checkpoint; subsequent targeted results are recorded above.**
+
+The owner's **“go for it” explicitly authorizes T034–T045 (US3) only**, superseding
+the prior proposed-next status and US2 stop. Scope: restored progress, current-content
+and navigation recovery, interruptions, reading/artwork/listening behavior and the
+independent revisit journey. **Completion remains pending; T034–T045 stay unchecked.**
+Stop after T045; T046 onward is not authorized, and feature 003 remains closed.
+
+**Coordinator-reported starting checkpoint:** `main` at **`10f0283`**, 13 existing
+modified/untracked US2 paths, none staged, one worktree and active feature 002.
+The existing server returns HTTP 200 for both checked routes; the Node pin is
+**24.22.3**. Preserve the uncommitted US2 work. No commit or push is authorized.
+These are supplied checkpoint facts, not independently rerun by the documentation
+writer; no new US3 test, browser, build or implementation outcome is reported.
+
+Completed US1/US2 and their failures, check totals and reused evidence retain their
+original attribution. They are not a US3 rerun. Separate S02 and production/release
+obligations retain their scope.
+
+## US2 delivery and verification checkpoint — 2026-11-29
+
+**Historical completed US2 checkpoint:** the new authorization above supersedes only
+its execution stop/proposed-next status, preserving the actual evidence below.
+
+**T028–T033 complete; stop at US2.** The post-cleanup lifecycle/reveal rerun passes
+**58 tests / 2 files**, and browser acceptance passes as attributed below.
+The coordinator reports checks under Node **24.22.3**
+against **`10f0283` plus uncommitted edits**, not a committed tested artifact. Runtime
+is frozen. This documentation writer records supplied outcomes and has not run checks.
+
+### Delivery and task mapping
+
+- **T028 / T030:** new inspection-matrix coverage verifies the existing integrated
+  capability UI: wrapped/U-only/opened and supplied/empty states, future nondisclosure,
+  retained cover permissions, labels and opened-only counts. Initial calendar/record-box
+  run: **47 tests / 2 files passed**. T030 does not imply a new component implementation.
+- **T029 / T031:** controlled date/lifecycle coverage verifies 30-second polling,
+  midnight/season boundaries, timezone U-only and unearned relocking, action/acknowledgement
+  freshness and hidden/resume handling. Initial lifecycle/record-session run:
+  **40 / 2 passed**. Review restored the original unearned timezone-relock case separately
+  from the new U-only case. Existing persistence coverage supplies arbitrary-order
+  catch-up, December 25 and later-year behavior; reducer content-loss cases plus new
+  session-replacement coverage support U/O cancellation. Independent requirements review
+  found no substantive coverage blocker; these existing paths were verified rather than
+  reimplemented or expanded into US3.
+- **T032:** new/strengthened checks cover distinct load, invalid, unavailable and
+  pending/failed states, exact retry behavior, live rollback and hidden-DOM absence.
+  Initial reveal/retry run: **30 / 1 passed**. Stronger assertions then exposed the
+  narrow T031/T032 runtime defect below; initial passing coverage did not establish it.
+- **T033:** automated checks below pass at their stated checkpoint. Independent
+  inspection-only browser outcomes for date/state, image permission, labels/counts,
+  retry and exact unchanged U/O membership **pass: 108 checks / 2 orientations**.
+  Supporting action/lifecycle/race cases pass separately. Harness safety review found
+  no blockers for fail-closed requests, exact U/O membership or hidden-DOM checks.
+
+The only runtime changes in this batch are the narrow **`record-handling.ts`** and
+**`RecordScene.tsx`** correction. After failed preparation → clock rollback → focus,
+the strengthened reveal suite passed **30 of 31 tests**, failing because the required
+opening date/midnight feedback was absent while stale failed feedback persisted.
+The reducer now separates persistent failed stage from current locked feedback;
+scene failure/retry presentation follows the failed stage, allowing lock date/midnight
+and failure/retry feedback to coexist. The first post-fix run passed **183 tests /
+4 files** (reveal, record-handling, physical-record and record-readiness). Independent
+source review found no blocking findings and preserved readiness, authorization,
+candidates, milestones and the earlier content-loss branch.
+
+Quiet presentation applies the existing **T021-F4 approval**, with requirements-review
+concurrence: preserve schedule, essential locked/date-midnight and unavailable/retry
+feedback, and the opened indicator; omit routine per-record available/today/catch-up
+labels. This is application of prior approval, not a new owner observation or approval.
+
+### Actual verification
+
+- **Fresh post-CSS + US2 full suite: 620 tests / 21 files passed.** This is new full-suite
+  execution, distinct from the historical 594-test pre-cover-CSS result below.
+- **`vp build`: passed, 46 modules.** Runtime/test behavior was frozen for this run;
+  later warning cleanup is test-only.
+- **Final `vp fmt --check`: passed, 378 files**, exit 0 under Node 24.22.3.
+- Latest reported **`vp check`: passed, 0 errors / 1 inherited warning** at
+  `tools/record-pickup-study/marker-fonts.js:91` (`no-floating-promises`). All four
+  new async-`act` warnings in lifecycle (3) and reveal (1) were cleared by test-only
+  cleanup; the earlier 0-error/5-warning check covered 77 files. These were not harness warnings.
+  One intervening check exited 1 for an unexplained, unreproduced reason; no cause
+  is inferred. The post-cleanup lifecycle/reveal rerun passed **58 tests / 2 files**,
+  exit 0 under Node 24.22.3. The coordinator's final document-inclusive `vp check`
+  passed, exit 0: **77 source files, 0 errors, 1 inherited marker-font warning**.
+- **Synthetic root-development browser acceptance: 19 scenarios / 289 checks passed
+  across attributed runs**, comprising independent inspection-only **2 / 108** and
+  supporting **17 / 181**. Chrome **159.0.8154.6**, Node **24.22.3**, 375 × 667 and
+  667 × 375 CSS pixels at 2×. Final portrait-only run
+  **2026-11-29T21:05:22.265Z–21:05:24.637Z** passed 54 checks; the earlier passing
+  landscape 54 and supporting 181 checks are reused, not a final combined rerun.
+  Frozen runtime; zero HMR, console warnings/errors, exceptions, interception errors
+  or unexpected images in accepted runs. [Durable results and attempt attribution](../../tools/record-scene-preview/evidence/us2-checks.json).
+
+Browser failures remain preserved: the first attempt failed before edition loading
+because the harness Vite dependency allowlist was too narrow; it did not reach geometry.
+Later portrait Retry failures were a harness edge-sampling issue, not neighboring
+occlusion: the button measured **80.6875 × 44 CSS pixels**, with its bottom 0.15625px
+hitting its own sleeve but points at least 0.2px inside hitting the button. The corrected
+probe samples 0.5px inside while retaining the measured 44px minimum. No browser-driven
+runtime fix was required. These reduced-motion, synthetic lifecycle/development checks
+do not establish production-artifact, normal-speed continuity or physical-phone acceptance.
+
+No commit or push occurred. Completed US1/F1–F4, feature 003 closure and historical
+failures/evidence reuse keep their attribution. Separate S02 and production/release
+gates retain their scope. **T034–T045 are proposed next, not authorized or completed.**
+
+## T028–T033 authorization and checkpoint — 2026-11-29
+
+**Historical authorization checkpoint; subsequent results are recorded above.**
+
+The owner's current instruction explicitly authorizes **only T028–T033 (US2)**,
+superseding the historical proposed-next status and stop at US1 below. The batch covers
+T028 inspection matrices; T029 controlled date/lifecycle checks; T030 capability UI;
+T031 fresh permissions/content loss; T032 distinct failure, invalid, unavailable and
+pending feedback with exact retry behavior; and T033 independent inspection-only
+verification. US3 is outside this authorization. Work stays on `main`, without commits
+or pushes.
+
+**Coordinator-reported starting checkpoint:** clean `main` at the supplied HEAD,
+feature 002 selected, one worktree, no in-progress Git operation, an available server
+and Node **24.22.3**. The documentation writer did not independently rerun these checks.
+No new implementation verification, test, browser or build result is supplied at this
+checkpoint. **T028–T033 remain unchecked pending actual outcomes.**
+
+The prior US1 results retain their tested-before-commit working-tree attribution,
+including pre/post-cover-CSS distinctions, reused unaffected evidence and historical
+failures. They do not constitute a US2 rerun. Completed US1/F1–F4 and feature 003
+closure remain effective; separate S02 and production/release obligations retain their
+scope. Final US2 evidence will record actual date/state, image-permission, label/count,
+retry and milestone outcomes with their verification source.
+
 ## Bounded content-bearing fold approval — 2026-11-29
 
 The owner answered **yes** to content moving with the brief fold/spread, full-size

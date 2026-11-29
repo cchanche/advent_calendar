@@ -1,9 +1,10 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
-import { CalendarApp } from "../../src/app/CalendarApp";
+import { CalendarApp, type CalendarAppProps } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
 import { createNavigation } from "../../src/browser/navigation";
-import { createJsonResponse, createLocalClock } from "../fixtures/browser";
+import * as scheduleMessage from "../../src/components/ScheduleMessage";
+import { createJsonResponse, createLocalClock, createStorageDouble } from "../fixtures/browser";
 import { createEdition, type FixtureEdition } from "../fixtures/editions";
 
 const scrollIntoView = vi.fn();
@@ -24,6 +25,7 @@ function start(
   source: FixtureEdition = createEdition(),
   fragment = "",
   clock = createLocalClock(),
+  overrides: CalendarAppProps = {},
 ) {
   window.history.replaceState(null, "", `/${fragment}`);
   const loader = createEditionLoader({ fetch: async () => createJsonResponse(source) });
@@ -36,6 +38,7 @@ function start(
       navigation={navigation}
       getProgressStorage={memoryOnly}
       reducedMotion
+      {...overrides}
     />,
   );
   return { clock, reload, navigation };
@@ -106,6 +109,237 @@ function expectNoSpoilers() {
   );
   expect(document.querySelector('a[href^="https:"], img, audio, video, iframe')).toBeNull();
 }
+
+test.each([
+  {
+    name: "eligible wrapped",
+    day: 10,
+    empty: false,
+    milestone: "neither",
+    state: "available",
+    pickup: true,
+  },
+  {
+    name: "eligible U only",
+    day: 10,
+    empty: false,
+    milestone: "unwrapped",
+    state: "available",
+    pickup: true,
+  },
+  {
+    name: "opened supplied",
+    day: 10,
+    empty: false,
+    milestone: "opened",
+    state: "opened",
+    pickup: true,
+  },
+  {
+    name: "future supplied",
+    day: 11,
+    empty: false,
+    milestone: "neither",
+    state: "locked",
+    pickup: false,
+  },
+  {
+    name: "future empty",
+    day: 11,
+    empty: true,
+    milestone: "neither",
+    state: "locked",
+    pickup: false,
+  },
+  {
+    name: "released empty",
+    day: 10,
+    empty: true,
+    milestone: "neither",
+    state: "unavailable",
+    pickup: false,
+  },
+  {
+    name: "unwrapped empty after rollback",
+    day: 11,
+    empty: true,
+    milestone: "unwrapped",
+    state: "unavailable",
+    pickup: false,
+  },
+  {
+    name: "opened empty after rollback",
+    day: 11,
+    empty: true,
+    milestone: "opened",
+    state: "opened-unavailable",
+    pickup: false,
+  },
+  {
+    name: "U-only supplied after rollback",
+    day: 11,
+    empty: false,
+    milestone: "unwrapped",
+    state: "locked",
+    pickup: true,
+  },
+])("inspection matrix: $name", async ({ day, empty, milestone, state, pickup }) => {
+  const date = `2026-12-${day}`;
+  const source = createEdition({ artworkDays: [day], emptyDays: empty ? [day] : [] });
+  const unwrapped = milestone !== "neither";
+  const opened = milestone === "opened";
+  const key = `music-advent:progress:v2:${source.id}`;
+  const saved = JSON.stringify({
+    schemaVersion: 2,
+    editionId: source.id,
+    unwrappedDates: unwrapped ? [date] : [],
+    openedDates: opened ? [date] : [],
+  });
+  const storage = createStorageDouble({ [key]: saved });
+  const onUnwrapped = vi.fn();
+  const onOpened = vi.fn();
+  const artworkUrl = vi.fn(() => "/synthetic-artwork.svg");
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    const top = this.getAttribute("data-record-slot") === date ? 200 : 2000;
+    return {
+      x: 0,
+      y: top,
+      top,
+      bottom: top + 184,
+      left: 0,
+      right: 305,
+      width: 305,
+      height: 184,
+      toJSON: () => ({}),
+    };
+  });
+  const { reload } = start(source, "#calendar", createLocalClock(), {
+    getProgressStorage: () => storage.storage,
+    onUnwrapped,
+    onOpened,
+    artworkUrl,
+  });
+  await screen.findByRole("list", { name: "December doors" });
+  const slot = document.querySelector<HTMLElement>(`[data-record-slot="${date}"]`)!;
+  await waitFor(() => expect(slot.dataset.inspected).toBe("true"));
+  expect(document.querySelectorAll('[data-record-slot][data-inspected="true"]')).toHaveLength(1);
+  expect(slot.dataset.availability).toBe(state);
+  expect(slot.dataset.available).toBe(String(pickup));
+  expect(slot.dataset.opened).toBe(String(opened));
+  expect(slot.querySelector(".record-jacket")?.getAttribute("data-wrapped")).toBe(
+    String(!unwrapped),
+  );
+  expect(slot.querySelector("time")?.textContent).toBe(`${day}${opened ? "✓" : ""}`);
+  expect(within(slot).queryByRole("img", { name: "Opened" }) !== null).toBe(opened);
+  expect(slot.querySelector("img") !== null).toBe(unwrapped && !empty);
+  expect(artworkUrl.mock.calls.length > 0).toBe(unwrapped && !empty);
+  expect(
+    within(slot)
+      .getByRole("button", { name: /December/ })
+      .getAttribute("aria-disabled"),
+  ).toBe(String(!pickup));
+  if (!pickup) {
+    expect(within(slot).getByRole("status").textContent).toBe(
+      state === "locked"
+        ? `Opens December ${day}, 2026 at midnight.`
+        : "This discovery isn't available right now.",
+    );
+    expect(within(slot).queryByRole("button", { name: "Try again" }) !== null).toBe(
+      state !== "locked",
+    );
+  } else {
+    expect(within(slot).queryByRole("status")).toBeNull();
+    expect(slot.querySelector(".record-scene__availability")).toBeNull();
+  }
+  expect(
+    document.querySelector(".record-scene__held, [data-readable], a[href^='https:']"),
+  ).toBeNull();
+  expect(document.body.textContent).not.toMatch(
+    /Synthetic Selection|Synthetic Creator|Synthetic trivia|Synthetic note/,
+  );
+  expect(window.location.hash).toBe("#calendar");
+  expect(onUnwrapped).not.toHaveBeenCalled();
+  expect(onOpened).not.toHaveBeenCalled();
+  expect(storage.calls.writes).toHaveLength(0);
+  expect(storage.storage.getItem(key)).toBe(saved);
+  expect(reload).not.toHaveBeenCalled();
+
+  if (!pickup && state !== "locked") {
+    fireEvent.click(within(slot).getByRole("button", { name: "Try again" }));
+    expect(reload).toHaveBeenCalledOnce();
+    expect(window.location.hash).toBe(`#day/${date}`);
+    expect(storage.calls.writes).toHaveLength(0);
+    expect(slot.querySelector("img")).toBeNull();
+    expect(within(slot).queryByRole("img", { name: "Opened" }) !== null).toBe(opened);
+  }
+});
+
+test("future supplied and empty versions of the same date have identical inspected presentation", async () => {
+  const presentations: string[] = [];
+  for (const emptyDays of [[], [11]]) {
+    const artworkUrl = vi.fn(() => "/synthetic-artwork.svg");
+    const onOpened = vi.fn();
+    const onUnwrapped = vi.fn();
+    const storage = createStorageDouble();
+    start(createEdition({ artworkDays: [11], emptyDays }), "#calendar", createLocalClock(), {
+      artworkUrl,
+      onOpened,
+      onUnwrapped,
+      getProgressStorage: () => storage.storage,
+    });
+    await select("11");
+    const slot = document.querySelector('[data-record-slot="2026-12-11"]')!;
+    presentations.push(slot.outerHTML);
+    expect(within(slot as HTMLElement).getByRole("status").textContent).toBe(
+      "Opens December 11, 2026 at midnight.",
+    );
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(document.querySelector(".record-scene__held")).toBeNull();
+    expectNoSpoilers();
+    expect(window.location.hash).toBe("#calendar");
+    expect(artworkUrl).not.toHaveBeenCalled();
+    expect(onOpened).not.toHaveBeenCalled();
+    expect(onUnwrapped).not.toHaveBeenCalled();
+    expect(storage.calls.writes).toHaveLength(0);
+    cleanup();
+  }
+  expect(presentations[0]).toBe(presentations[1]);
+});
+
+test.each([0, 2, 24])(
+  "all-unwrapped collection marks and passes only its %s opened dates to the summary",
+  async (count) => {
+    const source = createEdition({ emptyDays: [1] });
+    const dates = source.doors.map(({ date }) => date);
+    const storage = createStorageDouble({
+      [`music-advent:progress:v2:${source.id}`]: JSON.stringify({
+        schemaVersion: 2,
+        editionId: source.id,
+        unwrappedDates: dates,
+        openedDates: dates.slice(0, count),
+      }),
+    });
+    const summary = vi.spyOn(scheduleMessage, "ScheduleMessage");
+    start(source, "#calendar", createLocalClock({ year: 2026, month: 11, day: 30 }), {
+      getProgressStorage: () => storage.storage,
+    });
+    await screen.findByRole("list", { name: "December doors" });
+    expect(document.querySelectorAll('[data-record-slot] [aria-label="Opened"]')).toHaveLength(
+      count,
+    );
+    expect(summary).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        schedule: expect.objectContaining({ openedCount: count, allDoorsOpened: count === 24 }),
+      }),
+      undefined,
+    );
+    // The approved compact schedule has no count-dependent prose; counts only feed its model.
+    expect(screen.getByRole("region", { name: "Opening schedule" }).textContent).toBe(
+      "First opening: 1 Dec · midnight",
+    );
+    expect(storage.calls.writes).toHaveLength(0);
+  },
+);
 
 test("independent reveal/listen/return journey and repeated any-order catch-up", async () => {
   const { clock } = start();

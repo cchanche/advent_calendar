@@ -215,15 +215,17 @@ function refreshContext(state: RecordHandling, snapshot: RecordSnapshot): Record
   if (current.pose.kind === "held-wrapped" && capabilities.coverAvailable) {
     return replacePose(current, { kind: "held-closed", date }, feedbackFor(entry, snapshot));
   }
-  const feedback = current.stage === "failed" ? "failed" : feedbackFor(entry, snapshot);
+  // Permission feedback can change without resolving a failed presentation.
+  const feedback = feedbackFor(entry, snapshot) ?? (current.stage === "failed" ? "failed" : null);
   return {
     ...current,
     feedback,
-    stage: current.candidate
-      ? current.stage
-      : feedback === "unavailable" || feedback === "failed"
-        ? feedback
-        : "idle",
+    stage:
+      current.candidate || current.stage === "failed"
+        ? current.stage
+        : feedback === "unavailable" || feedback === "failed"
+          ? feedback
+          : "idle",
   };
 }
 

@@ -52,6 +52,102 @@ async function tap(label: string) {
   });
 }
 
+test("native browsing changes inspection with stable DOM slots/order and no navigation or milestones", async () => {
+  let nearest = "2026-12-10";
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    const top = this.getAttribute("data-record-slot") === nearest ? 200 : 2000;
+    return {
+      x: 0,
+      y: top,
+      top,
+      bottom: top + 184,
+      left: 0,
+      right: 305,
+      width: 305,
+      height: 184,
+      toJSON: () => ({}),
+    };
+  });
+  const { artworkUrl, onOpened, onUnwrapped, storage } = start({ reducedMotion: false });
+  await screen.findByRole("list", { name: "December doors" });
+  await waitFor(() => expect(holder().dataset.inspected).toBe("true"));
+  const slots = [...document.querySelectorAll("[data-record-slot]")];
+  const anchors = slots.map((slot) => slot.querySelector("[data-record-anchor]"));
+  const dividers = slots.map((slot) => slot.querySelector("[data-record-divider]"));
+  expect(slots).toHaveLength(24);
+  for (const element of [...anchors, ...dividers]) expect(element).not.toBeNull();
+  const historyLength = window.history.length;
+  const push = vi.spyOn(window.history, "pushState");
+  const replace = vi.spyOn(window.history, "replaceState");
+  for (const date of ["2026-12-08", "2026-12-11", "2026-12-09", "2026-12-10"]) {
+    const previous = holder(nearest);
+    nearest = date;
+    fireEvent.scroll(window);
+    expect(previous.dataset.inspected).toBe("false");
+    expect(holder(date).dataset.inspected).toBe("true");
+    expect(document.querySelectorAll('[data-record-slot][data-inspected="true"]')).toHaveLength(1);
+    expect([...document.querySelectorAll("[data-record-slot]")]).toEqual(slots);
+    expect(slots.map((slot) => slot.querySelector("[data-record-anchor]"))).toEqual(anchors);
+    expect(slots.map((slot) => slot.querySelector("[data-record-divider]"))).toEqual(dividers);
+    expect(document.querySelectorAll('.record-jacket[data-wrapped="true"]')).toHaveLength(24);
+    expect(
+      document.querySelector('.record-scene__held, [data-gap="true"], img, [data-readable]'),
+    ).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(window.location.hash).toBe("#calendar");
+  }
+  expect(within(holder()).queryByRole("status")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  expect(window.history.length).toBe(historyLength);
+  expect(push).not.toHaveBeenCalled();
+  expect(replace).not.toHaveBeenCalled();
+  expect(artworkUrl).not.toHaveBeenCalled();
+  expect(onOpened).not.toHaveBeenCalled();
+  expect(onUnwrapped).not.toHaveBeenCalled();
+  expect(storage.calls.writes).toHaveLength(0);
+});
+
+test("restored U-only rollback permits its cover and pickup but locks the first sleeve opening", async () => {
+  const edition = createEdition();
+  const key = `music-advent:progress:v2:${edition.id}`;
+  const saved = JSON.stringify({
+    schemaVersion: 2,
+    editionId: edition.id,
+    unwrappedDates: ["2026-12-10"],
+    openedDates: [],
+  });
+  const storage = createStorageDouble({ [key]: saved });
+  const clock = createLocalClock({ year: 2026, month: 11, day: 30 });
+  const { artworkUrl, onOpened, onUnwrapped } = start({
+    now: clock.now,
+    getProgressStorage: () => storage.storage,
+  });
+  await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
+  expect(holder().querySelector('.record-jacket[data-wrapped="false"] img')).toBeTruthy();
+  expect(holder().querySelector('[aria-label="Opened"]')).toBeNull();
+  expect(artworkUrl).toHaveBeenCalled();
+  await tap("Pick up record — December 10, 2026");
+  expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Open sleeve" }).getAttribute("aria-disabled")).toBe(
+    "true",
+  );
+  expect(screen.getByRole("status").textContent).toBe("Opens December 10, 2026 at midnight.");
+  await tap("Open sleeve");
+  expect(document.querySelector("[data-readable]")).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(
+    document.querySelector('.record-scene__held .record-jacket[data-wrapped="false"] img'),
+  ).toBeTruthy();
+  await tap("Put back");
+  expect(document.querySelector(".record-scene__held")).toBeNull();
+  expect(holder().querySelector('.record-jacket[data-wrapped="false"] img')).toBeTruthy();
+  expect(holder().querySelector('[aria-label="Opened"]')).toBeNull();
+  expect(storage.calls.writes).toHaveLength(0);
+  expect(storage.storage.getItem(key)).toBe(saved);
+  expect(onUnwrapped).not.toHaveBeenCalled();
+  expect(onOpened).not.toHaveBeenCalled();
+});
+
 test("one persistent collection transfers one jacket and earns unwrap separately from opening", async () => {
   const { storage, onOpened, onUnwrapped, artworkUrl } = start();
   await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
@@ -74,11 +170,13 @@ test("one persistent collection transfers one jacket and earns unwrap separately
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(document.documentElement.style.overflow).toBe("hidden");
   expect(document.body.style.position).toBe("");
+  expect(document.querySelector(".record-scene__availability")).toBeNull();
   await tap("Unwrap gift");
   await waitFor(() => expect(onUnwrapped).toHaveBeenCalledOnce());
   expect(onOpened).not.toHaveBeenCalled();
   expect(storage.calls.writes).toHaveLength(1);
   expect(document.querySelector("[data-readable]")).toBeNull();
+  expect(document.querySelector(".record-scene__availability")).toBeNull();
   await tap("Put back");
   expect(screen.getByRole("list", { name: "December doors" })).toBe(collection);
   expect(slot.dataset.gap).toBe("false");

@@ -11,6 +11,7 @@ import {
   createDeferredFetch,
   createJsonResponse,
   createLocalClock,
+  createStorageDouble,
   installVisibility,
 } from "../fixtures/browser";
 import { createEdition } from "../fixtures/editions";
@@ -86,22 +87,130 @@ function prepareOpen(pending: Promise<void>): NonNullable<CalendarAppProps["prep
 
 test("first-load pending, duplicate suppression, nontechnical failure and asset retry", async () => {
   const network = createDeferredFetch();
-  const loader = createEditionLoader({ fetch: network.fetch });
-  setup({ loader });
+  const url = "/assets/synthetic-edition-build-a.json";
+  const loader = createEditionLoader({ url, fetch: network.fetch });
+  const { reload } = setup({ loader });
   expect(screen.getByText("Loading your calendar…")).toBeTruthy();
+  expect(screen.queryByText("Preparing record…")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   expect(network.requests).toHaveLength(1);
   await act(async () => {
     network.requests[0].response.reject(new Error("Synthetic failure"));
   });
   expect(screen.getByText("The calendar isn't available right now.")).toBeTruthy();
+  expect(screen.queryByText("Loading your calendar…")).toBeNull();
+  expect(screen.queryByText("This discovery isn't available right now.")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(screen.getByText("Loading your calendar…")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   expect(network.requests).toHaveLength(2);
+  expect(network.requests.map((request) => request.input)).toEqual([url, url]);
+  expect(reload).not.toHaveBeenCalled();
   await act(async () => {
     network.requests[1].response.resolve(createJsonResponse(createEdition()));
   });
   expect(screen.getByRole("button", { name: /Pick up record.*December 10, 2026/ })).toBeTruthy();
   expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
 });
+
+test.each(["focus", "document-retry"])(
+  "failed preparation then rollback retains U without O through %s",
+  async (recovery) => {
+    const storage = createStorageDouble();
+    const getProgressStorage = () => storage.storage;
+    const pending = createDeferred<void>();
+    const fetch = vi.fn(async () => createJsonResponse(createEdition()));
+    const loader = createEditionLoader({ url: "/assets/synthetic-edition-build-a.json", fetch });
+    const app = setup({
+      loader,
+      getProgressStorage,
+      preparePresentation: prepareOpen(pending.promise),
+    });
+    await open();
+    expect(screen.getByText("Preparing record…")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    await act(async () => pending.reject(new Error("Synthetic preparation failure")));
+    expect(screen.getByText("This record is unavailable. Please try again.")).toBeTruthy();
+    expect(screen.queryByText("Preparing record…")).toBeNull();
+    expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+    expect(document.querySelector("[data-record-panel], [data-readable]")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen", hidden: true })).toBeNull();
+    expect(app.onUnwrapped).toHaveBeenCalledOnce();
+    expect(app.onOpened).not.toHaveBeenCalled();
+    expect(storage.calls.writes).toHaveLength(1);
+    expect(JSON.parse(storage.calls.writes[0].value)).toEqual({
+      schemaVersion: 2,
+      editionId: "synthetic-music-2026",
+      unwrappedDates: ["2026-12-10"],
+      openedDates: [],
+    });
+
+    app.clock.setLocal({ year: 2026, month: 11, day: 30 });
+    if (recovery === "focus") {
+      await act(async () => {
+        window.dispatchEvent(new Event("focus"));
+      });
+      expect(screen.getByText(/Opens December 10, 2026 at midnight\./)).toBeTruthy();
+      expect(document.querySelector(".record-scene")?.getAttribute("data-pose")).toBe(
+        "held-closed",
+      );
+      expect(
+        document.querySelector('.record-scene__held .record-jacket[data-wrapped="false"]'),
+      ).toBeTruthy();
+      const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+      expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
+      fireEvent.click(openSleeve);
+      expect(document.querySelector("[data-record-panel], [data-readable]")).toBeNull();
+      expect(screen.queryByRole("link", { name: "Listen", hidden: true })).toBeNull();
+      expect(screen.getByText("This record is unavailable. Please try again.")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+      expect(app.reload).toHaveBeenCalledOnce();
+      expect(window.location.hash).toBe("#day/2026-12-10");
+      expect(fetch).toHaveBeenCalledOnce();
+      expect(app.onUnwrapped).toHaveBeenCalledOnce();
+      expect(app.onOpened).not.toHaveBeenCalled();
+      expect(storage.calls.writes).toHaveLength(1);
+      putBack();
+      expect(window.location.hash).toBe("#calendar");
+      return;
+    }
+
+    // Retry before a lifecycle refresh invokes the document boundary at the failed date.
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(app.reload).toHaveBeenCalledOnce();
+    expect(window.location.hash).toBe("#day/2026-12-10");
+    expect(fetch).toHaveBeenCalledOnce();
+    app.unmount();
+
+    // Simulate a new document with a different build-pinned loader; this is not a browser reload.
+    const currentFetch = vi.fn(async () => createJsonResponse(createEdition()));
+    const currentUrl = "/assets/synthetic-edition-build-b.json";
+    const restored = setup({
+      loader: createEditionLoader({ url: currentUrl, fetch: currentFetch }),
+      now: app.clock.now,
+      getProgressStorage,
+    });
+    await pickup();
+    expect(currentFetch).toHaveBeenCalledExactlyOnceWith(currentUrl, expect.any(Object));
+    expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+    expect(screen.getByText(/Opens December 10, 2026 at midnight\./)).toBeTruthy();
+    const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+    expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(openSleeve);
+    expect(screen.queryByRole("link", { name: "Listen", hidden: true })).toBeNull();
+    expect(document.querySelector("[data-record-panel], [data-readable]")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(restored.onUnwrapped).not.toHaveBeenCalled();
+    expect(restored.onOpened).not.toHaveBeenCalled();
+    expect(storage.calls.writes).toHaveLength(1);
+    putBack();
+    expect(window.location.hash).toBe("#calendar");
+    const slot = document.querySelector('[data-record-slot="2026-12-10"]');
+    expect(slot?.querySelector('.record-jacket[data-wrapped="false"]')).toBeTruthy();
+    expect(slot?.getAttribute("data-opened")).toBe("false");
+  },
+);
 
 test("pending reveal disables repeats and only the complete committed view acknowledges once in Strict Mode", async () => {
   const pending = createDeferred<void>();

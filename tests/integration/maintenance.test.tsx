@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
-import { CalendarApp } from "../../src/app/CalendarApp";
+import { CalendarApp, type CalendarAppProps } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
 import { createNavigation } from "../../src/browser/navigation";
 import { createJsonResponse, createLocalClock, createStorageDouble } from "../fixtures/browser";
@@ -25,11 +25,15 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function start(source: FixtureEdition, clock = createLocalClock()) {
+function start(
+  source: FixtureEdition,
+  clock = createLocalClock(),
+  overrides: CalendarAppProps = {},
+) {
   const loader = createEditionLoader({ fetch: async () => createJsonResponse(source) });
   const reload = vi.fn();
   const navigation = createNavigation({ reload });
-  const props = { loader, now: clock.now, navigation, reducedMotion: true };
+  const props = { loader, now: clock.now, navigation, reducedMotion: true, ...overrides };
   return {
     ...render(
       <StrictMode>
@@ -315,3 +319,129 @@ test("the visit keeps its build-pinned content until a new document loads the ed
   expect(screen.queryByRole("heading", { name: "Synthetic Selection 07" })).toBeNull();
   expect(browser.calls.writes).toHaveLength(2);
 });
+
+test.each([false, true])(
+  "loaded edits, deletion and restored artwork retain U/O through rollback (opened=%s)",
+  async (opened) => {
+    const snapshots = createMaintenanceSnapshots();
+    for (const [source, file] of [
+      [snapshots.added, "synthetic-original.svg"],
+      [snapshots.edited, "synthetic-edited.svg"],
+      [snapshots.restored, "synthetic-restored.svg"],
+    ] as const) {
+      source.doors[6].discovery!.artwork = { file, width: 720, height: 480 };
+    }
+    snapshots.edited.doors[6].discovery!.listeningUrl = "https://example.com/edited/07";
+    snapshots.restored.doors[6].discovery!.listeningUrl = "https://example.com/restored/07";
+    const onUnwrapped = vi.fn();
+    const onOpened = vi.fn();
+    const artworkUrl = vi.fn((file: string) => `/synthetic-artwork/${file}`);
+    const clock = createLocalClock();
+    const mounted = start(snapshots.added, clock, { onUnwrapped, onOpened, artworkUrl });
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Pick up record — December 7, 2026" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+    await waitForPose("held-closed");
+    const originalImage = document.querySelector(
+      '.record-scene__held img[src="/synthetic-artwork/synthetic-original.svg"]',
+    );
+    expect(originalImage).not.toBeNull();
+    fireEvent.error(originalImage!);
+    expect(document.querySelector(".record-scene__held img")).toBeNull();
+    if (opened) {
+      fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
+      await waitForPose("inside");
+      expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+    }
+    const saved = browser.storage.getItem(key);
+    expect(JSON.parse(saved!)).toEqual({
+      schemaVersion: 2,
+      editionId: "synthetic-music-2026",
+      unwrappedDates: ["2026-12-07"],
+      openedDates: opened ? ["2026-12-07"] : [],
+    });
+    clock.setLocal({ year: 2026, month: 11, day: 30 });
+    for (const source of [snapshots.edited, snapshots.deleted, snapshots.restored]) {
+      artworkUrl.mockClear();
+      mounted.rerender(
+        <StrictMode>
+          <CalendarApp
+            {...mounted.props}
+            loader={createEditionLoader({ fetch: async () => createJsonResponse(source) })}
+          />
+        </StrictMode>,
+      );
+      const discovery = source.doors[6].discovery;
+      if (!discovery) {
+        await screen.findByText("This discovery isn't available right now.");
+        expectNoReading();
+        expect(document.querySelector(".record-scene img")).toBeNull();
+        expect(screen.queryByRole("button", { name: /Pick up record/ })).toBeNull();
+        expect(document.querySelector(".record-scene__held")).toBeNull();
+        expect(artworkUrl).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+        expect(mounted.reload).toHaveBeenCalledExactlyOnceWith();
+        expect(window.location.hash).toBe("#day/2026-12-07");
+        expectNoReading();
+      } else {
+        if (opened) {
+          await screen.findByRole("heading", { name: discovery.title });
+          await waitForPose("inside");
+          expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
+            discovery.listeningUrl,
+          );
+          expect(document.querySelector('[data-readable="note"]')?.textContent).toBe(
+            discovery.note,
+          );
+          expect(screen.queryByRole("heading", { name: "Synthetic Selection 07" })).toBeNull();
+        } else {
+          const pickup = await screen.findByRole("button", {
+            name: "Pick up record — December 7, 2026",
+          });
+          expectNoReading();
+          expect(document.querySelector(".record-scene__held")).toBeNull();
+          fireEvent.click(pickup);
+          await waitForPose("held-closed");
+          const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+          expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
+          fireEvent.click(openSleeve);
+          expectNoReading();
+        }
+        expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+        const image = document.querySelector(".record-scene__held img");
+        expect(image?.getAttribute("src")).toBe(`/synthetic-artwork/${discovery.artwork!.file}`);
+        expect(image?.getAttribute("width")).toBe("720");
+        expect(image?.getAttribute("height")).toBe("480");
+        expect(window.location.hash).toBe("#day/2026-12-07");
+      }
+      expect(holder(7).getAttribute("data-opened")).toBe(String(opened));
+      // The mounted collection is inert/aria-hidden while a jacket is held.
+      // Its retained marking must still exist; verify role discoverability after return below.
+      expect(holder(7).querySelector('[role="img"][aria-label="Opened"]') !== null).toBe(opened);
+      expect(holder(8).getAttribute("data-availability")).toBe("locked");
+      expect(browser.storage.getItem(key)).toBe(saved);
+      expect(browser.calls.writes).toHaveLength(opened ? 2 : 1);
+      expect(onUnwrapped).toHaveBeenCalledExactlyOnceWith("synthetic-music-2026", "2026-12-07");
+      expect(onOpened).toHaveBeenCalledTimes(opened ? 1 : 0);
+    }
+    if (!opened) {
+      clock.setLocal({ year: 2026, month: 12, day: 10 });
+      await act(async () => {
+        window.dispatchEvent(new Event("focus"));
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
+      await waitForPose("inside");
+      expect(screen.getByRole("heading", { name: "Synthetic restored selection" })).toBeTruthy();
+      expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
+        "https://example.com/restored/07",
+      );
+      expect(onUnwrapped).toHaveBeenCalledOnce();
+      expect(onOpened).toHaveBeenCalledExactlyOnceWith("synthetic-music-2026", "2026-12-07");
+      expect(browser.calls.writes).toHaveLength(2);
+      expect(JSON.parse(browser.storage.getItem(key)!).openedDates).toEqual(["2026-12-07"]);
+    }
+    await putBack();
+    expect(within(holder(7)).getByRole("img", { name: "Opened" })).toBeTruthy();
+  },
+);

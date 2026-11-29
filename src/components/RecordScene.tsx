@@ -504,11 +504,15 @@ export function RecordScene(props: RecordSceneProps) {
     const pose = returning ? "returning" : `${current.pose.kind}:${panel}`;
     const previous = priorPose.current;
     priorPose.current = pose;
+    // A controlled preference change can keep the same semantic pose. It must
+    // still release the fold/panel handles before the unchanged-pose shortcut.
+    if (props.reducedMotion || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      cancelDecoration();
+      return;
+    }
     if (pose === previous) return;
     if (returning) return;
     cancelDecoration();
-    if (props.reducedMotion || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
-      return;
     const jacket = tilt.current?.querySelector<HTMLElement>(".record-jacket");
     if (!jacket || typeof jacket.animate !== "function") return;
     const animate = (element: HTMLElement | null, frames: Keyframe[], duration: number) => {
@@ -519,6 +523,9 @@ export function RecordScene(props: RecordSceneProps) {
           easing: "cubic-bezier(.22,.7,.2,1)",
         });
         decoration.current.push(animation);
+        // Some adapters eagerly expose finished. Own only this decorative
+        // rejection; events/deadlines still clean up and readiness observes DOM.
+        void animation.finished?.catch(() => {});
         const finish = () => {
           animation.onfinish = null;
           animation.oncancel = null;
@@ -1080,7 +1087,7 @@ export function RecordScene(props: RecordSceneProps) {
             {current.feedback === "locked" ? (
               <p role="status">Opens {dateLabel(activeDate)} at midnight.</p>
             ) : null}
-            {current.feedback === "failed" || current.feedback === "unavailable" ? (
+            {current.stage === "failed" || current.feedback === "unavailable" ? (
               <div role="status">
                 <p>This record is unavailable. Please try again.</p>
                 <button

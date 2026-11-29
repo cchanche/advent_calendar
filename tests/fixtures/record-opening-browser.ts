@@ -117,3 +117,67 @@ export function createRecordAnimationDouble<Owner>() {
 
   return { animate, animations };
 }
+
+/** Bounded event/finished seam, not a complete native WAAPI lifecycle model.
+ * The default avoids manufacturing a rejected promise when finished was never
+ * read. Eager mode models an adapter that already exposes a promise. Events are
+ * synchronous; getter-after-cancel/replay lifecycle is intentionally not modeled. */
+export function createRecordWaapiDouble({ eagerFinished = false } = {}) {
+  const animations: {
+    element: Element;
+    animation: Animation;
+    readonly cancelled: boolean;
+    readonly finishedRead: boolean;
+    finish: () => void;
+    fail: () => void;
+    rejectFinished: () => void;
+  }[] = [];
+  function animate(element: Element): Animation {
+    let completion = eagerFinished ? createDeferred<Animation>() : undefined;
+    let cancelled = false;
+    let finishedRead = false;
+    const events = new EventTarget();
+    const animation = Object.assign(events, {
+      onfinish: null as Animation["onfinish"],
+      oncancel: null as Animation["oncancel"],
+      cancel() {
+        if (cancelled) return;
+        cancelled = true;
+        completion?.reject(new DOMException("Synthetic animation cancellation", "AbortError"));
+        animation.oncancel?.call(animation, new Event("cancel") as AnimationPlaybackEvent);
+        events.dispatchEvent(new Event("cancel"));
+      },
+    }) as unknown as Animation;
+    Object.defineProperty(animation, "finished", {
+      get() {
+        finishedRead = true;
+        completion ??= createDeferred<Animation>();
+        return completion.promise;
+      },
+    });
+    animations.push({
+      element,
+      animation,
+      get cancelled() {
+        return cancelled;
+      },
+      get finishedRead() {
+        return finishedRead;
+      },
+      finish() {
+        completion?.resolve(animation);
+        animation.onfinish?.call(animation, new Event("finish") as AnimationPlaybackEvent);
+        events.dispatchEvent(new Event("finish"));
+      },
+      fail() {
+        animation.cancel();
+      },
+      rejectFinished() {
+        if (!completion) throw new Error("Synthetic finished rejection requires eager mode");
+        completion.reject(new Error("Synthetic finished failure without animation event"));
+      },
+    });
+    return animation;
+  }
+  return { animate, animations };
+}

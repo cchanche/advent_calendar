@@ -203,15 +203,59 @@ test.each(["getter", "read", "write"] as const)(
     browser.failures[failure] = true;
     const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    const { clock } = start();
+    const mounted = start();
+    const { clock } = mounted;
     await open(10);
     await open(3);
+    await pickup(8);
+    await unwrap();
+    putBack();
     clock.setLocal({ year: 2026, month: 11, day: 30 });
     await pickup(10);
     fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
     expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
     fireEvent.click(screen.getByRole("link", { name: "Listen" }));
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+    putBack();
+    act(() => mounted.navigation.toDay("2026-12-08"));
+    const writes = browser.calls.writes.length;
+    for (const id of ["synthetic-other-edition", "synthetic-music-2026"]) {
+      mounted.rerender(
+        <StrictMode>
+          <CalendarApp
+            {...mounted.props}
+            loader={createEditionLoader({
+              fetch: async () => createJsonResponse(createEdition({ id })),
+            })}
+          />
+        </StrictMode>,
+      );
+      if (id === "synthetic-other-edition") {
+        await screen.findByRole("button", { name: /Locked.*December 8, 2026/ });
+        expect(screen.queryByRole("button", { name: /Pick up record/ })).toBeNull();
+      } else {
+        await pickup(8);
+        expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+        const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+        expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
+        fireEvent.click(openSleeve);
+      }
+      expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+      expect(
+        document.querySelector('[data-record-slot="2026-12-08"]')?.getAttribute("data-opened"),
+      ).toBe("false");
+      expect(browser.calls.writes).toHaveLength(writes);
+      expect(mounted.onUnwrapped).toHaveBeenCalledTimes(3);
+      expect(mounted.onOpened).toHaveBeenCalledTimes(2);
+      expectSilent();
+    }
+    mounted.unmount();
+    const reloaded = start({}, clock);
+    await screen.findByRole("button", { name: /Locked.*December 8, 2026/ });
+    expect(screen.queryByRole("button", { name: /Pick up record/ })).toBeNull();
+    expect(reloaded.onUnwrapped).not.toHaveBeenCalled();
+    expect(reloaded.onOpened).not.toHaveBeenCalled();
+    expect(browser.calls.writes).toHaveLength(writes);
     expectSilent();
     expect(warning).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
@@ -418,6 +462,68 @@ test("cold O restore is readable immediately and emits neither milestone nor wri
   expect(restored.onOpened).not.toHaveBeenCalled();
   expect(browser.calls.writes).toHaveLength(2);
 });
+
+test.each([1, 2] as const)(
+  "cold v%s O restore provides both panels without milestones or migration writes",
+  async (version) => {
+    const saved = JSON.stringify({
+      schemaVersion: version,
+      editionId: "synthetic-music-2026",
+      ...(version === 2 ? { unwrappedDates: [] } : {}),
+      openedDates: ["2026-12-10"],
+    });
+    browser.storage.setItem(version === 1 ? legacyKey : key, saved);
+    browser.calls.writes.length = 0;
+    window.history.replaceState(null, "", "/#day/2026-12-10");
+    const restored = start({}, createLocalClock({ year: 2026, month: 11, day: 30 }));
+    await screen.findByRole("link", { name: "Listen" });
+    expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
+    await waitFor(() =>
+      expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
+    );
+    const left = screen.getByRole("region", { name: "Left inside" });
+    expect(left.getAttribute("data-active")).toBe("true");
+    // Supply touch-pointer fields without changing the suite's global browser double.
+    for (const [type, clientX] of [
+      ["pointerdown", 260],
+      ["pointermove", 110],
+      ["pointerup", 110],
+    ] as const) {
+      const event = new MouseEvent(type, { bubbles: true, clientX, clientY: 300 });
+      Object.defineProperties(event, {
+        pointerId: { value: 1 },
+        pointerType: { value: "touch" },
+        isPrimary: { value: true },
+      });
+      fireEvent(left, event);
+    }
+    await waitFor(() =>
+      expect(screen.getByRole("region", { name: "Right inside" }).getAttribute("data-active")).toBe(
+        "true",
+      ),
+    );
+    expect(screen.getByText("Synthetic trivia 10 A.")).toBeTruthy();
+    expect(screen.getByText("Synthetic trivia 10 B.")).toBeTruthy();
+    expect(screen.getByText(/Synthetic note 10\./).textContent).toBe(
+      "Synthetic note 10.\n\nAnother synthetic paragraph.",
+    );
+    expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
+      "https://example.com/listen/10",
+    );
+    expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+    expect(
+      document.querySelector(".record-scene__held .record-jacket")?.getAttribute("data-wrapped"),
+    ).toBe("false");
+    expect(
+      document.querySelector('[data-record-slot="2026-12-10"]')?.getAttribute("data-opened"),
+    ).toBe("true");
+    expect(restored.onUnwrapped).not.toHaveBeenCalled();
+    expect(restored.onOpened).not.toHaveBeenCalled();
+    expect(browser.calls.writes).toEqual([]);
+    expect(browser.storage.getItem(version === 1 ? legacyKey : key)).toBe(saved);
+    expect(browser.storage.getItem(version === 1 ? key : legacyKey)).toBeNull();
+  },
+);
 
 test.each(["cancelled", "rejected", "unmount"])(
   "%s unwrap writes neither U nor O",

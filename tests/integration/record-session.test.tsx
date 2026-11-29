@@ -72,7 +72,8 @@ async function start({
     onUnwrapped,
     getProgressStorage: () => storage.storage,
   };
-  const hook = renderHook(() => useCalendarSession(options), {
+  const hook = renderHook(({ loader }) => useCalendarSession({ ...options, loader }), {
+    initialProps: { loader: options.loader },
     wrapper: ({ children }: { children: ReactNode }) => <StrictMode>{children}</StrictMode>,
   });
   await act(async () => {});
@@ -213,6 +214,98 @@ test("hidden acknowledgements wait for visible refresh; rollback revokes first o
   act(() => {
     expect(session.acknowledge(opening, inside)).toBe(false);
   });
+});
+
+test.each(["action", "acknowledgement"] as const)(
+  "first U rechecks rollback at %s without a lifecycle notification",
+  async (boundary) => {
+    const { session, local, storage, onUnwrapped, onOpened } = await start();
+    act(() => session.pickup(date));
+    if (boundary === "action") {
+      local.setLocal({ year: 2026, month: 12, day: 9 });
+      act(() => session.unwrap());
+    } else {
+      act(() => session.unwrap());
+      const pending = candidate(session);
+      local.setLocal({ year: 2026, month: 12, day: 9 });
+      act(() => {
+        expect(session.acknowledge(pending, closed)).toBe(false);
+      });
+      local.setLocal({ year: 2026, month: 12, day: 10 });
+      act(() => {
+        expect(session.acknowledge(pending, closed)).toBe(false);
+      });
+    }
+    expect(session.record?.handling).toMatchObject({
+      pose: { kind: "collection", date },
+      candidate: null,
+      feedback: "locked",
+    });
+    expect(session.record?.progress.unwrapped.has(date)).toBe(false);
+    expect(session.record?.progress.opened.has(date)).toBe(false);
+    expect(storage.calls.writes).toHaveLength(0);
+    expect(onUnwrapped).not.toHaveBeenCalled();
+    expect(onOpened).not.toHaveBeenCalled();
+  },
+);
+
+test("first O rechecks rollback on action while retained U still permits pickup", async () => {
+  const { session, local, onUnwrapped, onOpened, storage } = await start();
+  unwrap(session);
+  local.setLocal({ year: 2026, month: 12, day: 9 });
+  act(() => session.open());
+  expect(session.record?.handling).toMatchObject({
+    pose: { kind: "held-closed", date },
+    candidate: null,
+    feedback: "locked",
+  });
+  act(() => {
+    session.putBack();
+    session.pickup(date);
+    session.open();
+  });
+  expect(session.record?.handling.pose).toEqual({ kind: "held-closed", date });
+  expect(session.record?.handling.candidate).toBeNull();
+  expect(onUnwrapped).toHaveBeenCalledOnce();
+  expect(onOpened).not.toHaveBeenCalled();
+  expect(storage.calls.writes).toHaveLength(1);
+  local.setLocal({ year: 2026, month: 12, day: 10 });
+  act(() => session.open());
+  const pending = candidate(session);
+  act(() => {
+    expect(session.acknowledge(pending, inside)).toBe(true);
+  });
+  expect(onUnwrapped).toHaveBeenCalledOnce();
+  expect(onOpened).toHaveBeenCalledOnce();
+  expect(storage.calls.writes).toHaveLength(2);
+});
+
+test("content replacement revokes pending first O and pickup while retaining earned U", async () => {
+  const { session, result, rerender, onUnwrapped, onOpened, storage } = await start();
+  unwrap(session);
+  act(() => session.open());
+  const pending = candidate(session);
+  await act(async () => {
+    rerender({
+      loader: createEditionLoader({
+        fetch: async () => createJsonResponse(createEdition({ emptyDays: [10] })),
+      }),
+    });
+  });
+  const replacement = result.current.session;
+  expect(replacement.getSnapshot().view.kind).toBe("unavailable");
+  expect(replacement.record?.progress.unwrapped.has(date)).toBe(true);
+  expect(replacement.record?.progress.opened.has(date)).toBe(false);
+  act(() => {
+    expect(session.acknowledge(pending, inside)).toBe(false);
+    expect(replacement.acknowledge(pending, inside)).toBe(false);
+    replacement.pickup(date);
+  });
+  expect(replacement.record?.handling.pose.kind).toBe("date-preview");
+  expect(replacement.record?.handling.candidate).toBeNull();
+  expect(onUnwrapped).toHaveBeenCalledOnce();
+  expect(onOpened).not.toHaveBeenCalled();
+  expect(storage.calls.writes).toHaveLength(1);
 });
 
 test("failed and unmounted presentations cannot save; earned unwrapping survives failure", async () => {

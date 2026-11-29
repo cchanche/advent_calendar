@@ -17,7 +17,69 @@ closure do not supply T021 approval.
 
 ## Verification · 2026-11-29
 
-**Current integration:** [integration-checks.json](evidence/integration-checks.json)
+**Current interrupted US3 checkpoint:** the owner stops iteration to commit current
+work and prepare a fresh-session handoff. Commit is authorized; push is not. **US2 is
+complete; T034–T045 remain unchecked.** Full tests pass **700 / 25**, build **46 modules**,
+and final defensive-motion tests **116 / 3**; post-cleanup maintenance passes **10 / 1**.
+The full suite/build precede test/harness-only cleanup. Final precommit checks pass under
+Node 24.22.3: formatting **384 files**, `vp check` **82 source files, 0 errors /
+1 inherited marker-font warning**.
+[Current US3 evidence and handoff limits](../../specs/002-physical-record-opening/implementation-evidence.md#us3-delivery-and-verification-checkpoint--2026-11-29).
+
+`verify-us3.mjs` and [us3-checks.json](evidence/us3-checks.json) are an **incomplete
+synthetic root-development campaign**, not passing browser acceptance. The initial
+19-scenario attempt and narrow reruns failed. Latest snapshot: **25 / 27 checks passed,
+2 failed**, with nine prior runs preserved; this is a failed record, not acceptance.
+Corrected CDP touch IDs reached Listen,
+but popup setup fails at `Emulation.setScriptExecutionDisabled` after safe pause /
+`Fetch.enable`; first-navigation capture is unproved. Earlier failures need reattribution
+after harness fixes, with no runtime defect established. The distant permitted-artwork
+byte-deferral verification case is unimplemented/unrun; runtime already uses lazy loading,
+with no application gap established. Short-viewport native reading-end/clamp is unverified.
+Browser work is quiescent. Remaining handoff scope is T034–T045, without future execution
+permission implied; T046+ and feature 003 reopening remain outside scope.
+Completed US2 evidence below retains its original attribution.
+
+### US2 inspection and date behavior
+
+T028–T033 synthetic root-development verification uses `verify-us2.mjs` against the
+owner's existing Vite server at `http://localhost:5173/`. Select the pinned Node in
+each shell, then run serially with runtime writers stopped:
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+. "$NVM_DIR/nvm.sh"
+nvm use "$(cat .nvmrc)" || exit 1
+node --version
+test "$(node --version)" = "v$(cat .nvmrc)" || exit 1
+node tools/record-scene-preview/verify-us2.mjs
+```
+
+[US2 evidence](evidence/us2-checks.json): **19 scenarios / 289 checks passed across
+attributed runs** — independent inspection-only **2 / 108**, supporting action/date/
+lifecycle/retry cases **17 / 181**. Chrome 159.0.8154.6, Node 24.22.3; both target
+orientations at 2×. The final run verifies portrait only (54 checks); passing landscape
+and supporting results are reused, not reported as one final combined rerun.
+Startup-allowlist and Retry edge-probe failures remain recorded, with no resulting
+application fix. **T028–T033 are complete:** fresh full-suite checks pass 620 tests /
+21 files, post-cleanup lifecycle/reveal passes 58 / 2, build passes 46 modules and
+`vp check` passes with one inherited warning. The historical US2 stop and proposed
+T034–T045 continuation are superseded by the current authorization above. No commit or
+push occurred during that delivery.
+[Current implementation and verification](../../specs/002-physical-record-opening/implementation-evidence.md#us2-delivery-and-verification-checkpoint--2026-11-29).
+
+Requests are intercepted before delivery; edition/artwork and failure inputs are
+synthetic, with exact progress-membership and hidden-content checks. Reduced-motion
+Chromium and synthetic lifecycle signals supplement existing US1 evidence; they do
+not verify a production artifact, normal-speed continuity or physical iPhone Safari.
+The harness writes the linked evidence record and retains prior attempt summaries.
+
+### Historical US1 integration
+
+The following records the earlier US1 checkpoint; the US2 completion above supersedes
+its execution stop and proposed-next status while preserving its evidence attribution.
+
+**Completed US1 integration:** [integration-checks.json](evidence/integration-checks.json)
 records **T022–T027/F1–F4 complete; authorized stop at US1**. Independent lossless
 PNG transition review verifies content attached to both panels in the brief spread,
 visible zoom-out/gather and the final corrected cover handoff from either panel in
@@ -39,7 +101,8 @@ failed-right preview checks, the F2 visual failure and old JPEG limitations. Tho
 results are distinct from the correction's new runs and lossless PNG review. The
 pre-cover-fix **232 / 2** campaign and its subsequently observed cover scale/crop jump
 also remain historical; the post-CSS 240-check campaign and new handoff sheets verify
-that correction. T028–T033 are proposed next, not executed or marked complete.
+that correction. At that historical checkpoint, T028–T033 were proposed next and
+had not been executed or marked complete; their subsequent completion is recorded above.
 
 The automated/browser results below retain their pre-pull/pre-rebase implementation
 attribution; they are not reruns for the newly authorized T022–T027 batch.

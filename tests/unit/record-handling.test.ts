@@ -210,6 +210,44 @@ describe("explicit record handling and independent milestones", () => {
     },
   );
 
+  test("failed opening retains its failure across rollback while reporting current locked permission", () => {
+    const visitor = session();
+    const candidate = prepare(visitor, "open");
+    const progress = visitor.snapshot.progress;
+    visitor.send({ type: "presentation-failed", candidate });
+    visitor.update({ today: "2026-11-30" });
+    expect(visitor.send({ type: "refresh" }).state).toMatchObject({
+      pose: { kind: "held-closed", date: candidate.date },
+      stage: "failed",
+      feedback: "locked",
+      candidate: null,
+    });
+    const lockedGeneration = visitor.state.generation;
+    expect(visitor.send({ type: "refresh" }).state).toMatchObject({
+      stage: "failed",
+      feedback: "locked",
+      generation: lockedGeneration,
+      candidate: null,
+    });
+    expect(visitor.send({ type: "open" }).state.candidate).toBeNull();
+    expect(
+      visitor.send({ type: "acknowledge", candidate, presentation: insideReady }).milestone,
+    ).toBeUndefined();
+    expect(visitor.snapshot.progress).toBe(progress);
+    expect(progress.unwrapped.has(candidate.date)).toBe(true);
+    expect(progress.opened.has(candidate.date)).toBe(false);
+
+    visitor.update({ today: "2026-12-24" });
+    expect(visitor.send({ type: "refresh" }).state).toMatchObject({
+      stage: "failed",
+      feedback: "failed",
+      candidate: null,
+    });
+    visitor.send({ type: "open" });
+    expect(pending(visitor).generation).toBeGreaterThan(candidate.generation);
+    expect(acknowledge(visitor).milestone?.operation).toBe("open");
+  });
+
   test("acknowledgement is once-only, including late failures and repeated completion callbacks", () => {
     const visitor = session();
     const candidate = prepare(visitor, "open");

@@ -127,7 +127,11 @@ test.each([false, true])("visible midnight refresh within 30 seconds (empty=%s)"
   expect(door(11, "Locked")).toBeTruthy();
   local.advance(1_000);
   act(() => {
-    vi.advanceTimersByTime(30_000);
+    vi.advanceTimersByTime(29_999);
+  });
+  expect(door(11, "Locked")).toBeTruthy();
+  await act(async () => {
+    vi.advanceTimersByTime(1);
   });
   expect(door(11, empty ? "Unavailable" : "Available today")).toBeTruthy();
   expect(door(10, "Available · catch up")).toBeTruthy();
@@ -213,6 +217,44 @@ test("time-zone correction rereads local components at the same instant", async 
   });
   expect(door(11, "Locked")).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
+});
+
+test("time-zone correction rereads local components and retained-U permissions at the same instant", async () => {
+  let localDay = 10;
+  const now = () => {
+    const instant = new Date("2026-12-10T23:30:00Z");
+    instant.getFullYear = () => 2026;
+    instant.getMonth = () => 11;
+    instant.getDate = () => localDay;
+    return instant;
+  };
+  const { onOpened, onUnwrapped } = await start({ now });
+  localDay = 11;
+  act(() => resume("focus"));
+  expect(door(11, "Available today")).toBeTruthy();
+  await unwrap(11);
+  expect(onUnwrapped).toHaveBeenCalledOnce();
+  localDay = 10;
+  act(() => {
+    vi.advanceTimersByTime(30_000);
+  });
+  expect(
+    document.querySelector(".record-scene__held .record-jacket")?.getAttribute("data-wrapped"),
+  ).toBe("false");
+  const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+  expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
+  fireEvent.click(openSleeve);
+  expectNoDiscovery();
+  expect(onOpened).not.toHaveBeenCalled();
+  localDay = 11;
+  act(() => resume("focus"));
+  expect(screen.getByRole("button", { name: "Open sleeve" }).getAttribute("aria-disabled")).toBe(
+    "false",
+  );
+  expect(onOpened).not.toHaveBeenCalled();
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Open sleeve" })));
+  expect(onOpened).toHaveBeenCalledOnce();
+  expect(onUnwrapped).toHaveBeenCalledOnce();
 });
 
 test("resume refreshes an already visible locked detail and navigation guards before polling", async () => {
@@ -318,6 +360,46 @@ test("rollback after candidate rendering is rejected by the pre-paint layout gua
 });
 
 test.each([false, true])(
+  "deferred U completion waits for visible fresh authorization (rollback=%s)",
+  async (rollback) => {
+    const pending = createDeferred<void>();
+    const { local, onOpened, onUnwrapped } = await start({
+      preparePresentation: (candidate) =>
+        candidate.operation === "unwrap" ? pending.promise : undefined,
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Pick up record.*December 10, 2026/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+    expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe(
+      "preparing-unwrap",
+    );
+    act(() => visibility.set("hidden"));
+    await act(async () => pending.resolve());
+    expect(onUnwrapped).not.toHaveBeenCalled();
+    expect(onOpened).not.toHaveBeenCalled();
+    expectNoDiscovery();
+    local.setLocal({ year: 2026, month: rollback ? 11 : 12, day: rollback ? 30 : 11 });
+    await act(async () => visibility.set("visible"));
+    if (rollback) {
+      expect(document.querySelector(".record-scene__held")).toBeNull();
+      expect(door(10, "Locked").querySelector(".record-jacket")?.getAttribute("data-wrapped")).toBe(
+        "true",
+      );
+      expect(onUnwrapped).not.toHaveBeenCalled();
+      local.setLocal({ year: 2026, month: 12, day: 10 });
+      await act(async () => resume("focus"));
+      expect(onUnwrapped).not.toHaveBeenCalled();
+      // Returning eligibility cannot revive the completed, revoked preparation.
+      await unwrap();
+    } else {
+      expect(screen.getByRole("button", { name: "Open sleeve" })).toBeTruthy();
+    }
+    expect(onUnwrapped).toHaveBeenCalledOnce();
+    expect(onOpened).not.toHaveBeenCalled();
+    expectNoDiscovery();
+  },
+);
+
+test.each([false, true])(
   "hidden completion resumes through fresh authorization (rollback=%s)",
   async (rollback) => {
     const pending = createDeferred<void>();
@@ -392,15 +474,18 @@ test("Strict Mode replay leaves one visible timer and unmount removes clock list
   expect(onOpened).not.toHaveBeenCalled();
 });
 
-test.each(["focus", "visibility", "pageshow"] as const)(
+test.each(["focus", "visibility", "pageshow", "poll"] as const)(
   "%s rollback preserves U's cover but withholds its first O",
   async (event) => {
+    const refresh = () => (event === "poll" ? vi.advanceTimersByTime(30_000) : resume(event));
     const { local, onUnwrapped, onOpened } = await start();
     await unwrap();
     expect(onUnwrapped).toHaveBeenCalledOnce();
     expect(onOpened).not.toHaveBeenCalled();
     local.setLocal({ year: 2026, month: 11, day: 30 });
-    act(() => resume(event));
+    await act(async () => {
+      refresh();
+    });
     expect(
       document.querySelector(".record-scene__held .record-jacket")?.getAttribute("data-wrapped"),
     ).toBe("false");
@@ -410,8 +495,18 @@ test.each(["focus", "visibility", "pageshow"] as const)(
     expectNoDiscovery();
     expect(onUnwrapped).toHaveBeenCalledOnce();
     expect(onOpened).not.toHaveBeenCalled();
+    putBack();
+    const pickup = screen.getByRole("button", { name: /Pick up record.*December 10, 2026/ });
+    expect(pickup.getAttribute("aria-disabled")).toBe("false");
+    fireEvent.click(pickup);
+    expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Open sleeve" }).getAttribute("aria-disabled")).toBe(
+      "true",
+    );
     local.setLocal({ year: 2026, month: 12, day: 10 });
-    act(() => resume(event));
+    await act(async () => {
+      refresh();
+    });
     expect(screen.getByRole("button", { name: "Open sleeve" }).getAttribute("aria-disabled")).toBe(
       "false",
     );
