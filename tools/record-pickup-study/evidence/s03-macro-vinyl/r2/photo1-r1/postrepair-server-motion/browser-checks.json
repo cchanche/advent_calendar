@@ -1,0 +1,578 @@
+{
+  "revision": "df86fe9 + uncommitted Photo2 retirement, accepted-handling footer correction, reserved retry space CSS repair and Photo1-r1 verification drivers",
+  "group": "motion",
+  "mode": "existing static server",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "touchHarness": "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
+  "checks": [
+    {
+      "name": "V4 375x667 photo-1: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-1: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 375x667 photo-1: same position restores pose", "passed": true },
+    {
+      "name": "V4 375x667 photo-1: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-1: touch flick settles without autonomous coast", "passed": true },
+    {
+      "name": "V4 667x375 photo-1: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-1: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 667x375 photo-1: same position restores pose", "passed": true },
+    {
+      "name": "V4 667x375 photo-1: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-1: touch flick settles without autonomous coast", "passed": true },
+    { "name": "V4: synthetic top elastic samples clamp without rebound turn", "passed": true },
+    { "name": "V4: synthetic bottom elastic samples clamp without rebound turn", "passed": true },
+    { "name": "V4: fractional native-position samples are retained", "passed": true },
+    { "name": "V4: a stationary scene schedules no autonomous decorative frames", "passed": true },
+    {
+      "name": "V5: pickup synchronously flushes pending travel then rejects queued held work",
+      "passed": true
+    },
+    { "name": "V5: wrapped hold keeps latest pose", "passed": true },
+    { "name": "V5: unwrap starts with frozen background", "passed": true },
+    { "name": "V5: closed unwrapped hold retains pose", "passed": true },
+    { "name": "V5: opening remains frozen", "passed": true },
+    {
+      "name": "V5: panel, held-container and programmatic document travel cannot turn held background",
+      "passed": true
+    },
+    { "name": "V5: panel travel retains background pose", "passed": true },
+    { "name": "V5: interrupted panel travel gathers with frozen background", "passed": true },
+    { "name": "V5: repeated return settles once without catch-up", "passed": true },
+    { "name": "V5: final-position continuation follows only new travel", "passed": true },
+    { "name": "V5: offscreen geometry return preserves pose and same jacket", "passed": true },
+    { "name": "V5: offscreen recovery rebases at final page position", "passed": true },
+    { "name": "V5: lost geometry return preserves pose and same jacket", "passed": true },
+    { "name": "V5: lost recovery rebases at final page position", "passed": true },
+    {
+      "name": "V5: browsing wrapping reset preserves position, photo, pose and identity",
+      "passed": true
+    },
+    {
+      "name": "V5: held wrapping reset preserves position, photo, pose and identity",
+      "passed": true
+    },
+    { "name": "V5: manual inspection pauses native coupling", "passed": true },
+    { "name": "V5: inspection exit retains pose", "passed": true },
+    { "name": "V5: inspection exit rebases future browsing", "passed": true },
+    { "name": "V6: enabling reduced motion freezes current angle without reset", "passed": true },
+    { "name": "V6: disabling reduced motion does not catch up", "passed": true },
+    { "name": "V6: after reduced motion only subsequent browsing turns", "passed": true },
+    { "name": "V6: blur rejects queued undisplayed travel", "passed": true },
+    { "name": "V6: blur recovery preserves displayed pose", "passed": true },
+    { "name": "V6: blur resumes only future movement", "passed": true },
+    { "name": "V6: hidden rejects queued undisplayed travel", "passed": true },
+    { "name": "V6: hidden recovery preserves displayed pose", "passed": true },
+    { "name": "V6: hidden resumes only future movement", "passed": true },
+    { "name": "V6: pagehide rejects queued undisplayed travel", "passed": true },
+    { "name": "V6: pagehide recovery preserves displayed pose", "passed": true },
+    { "name": "V6: pagehide resumes only future movement", "passed": true },
+    { "name": "V6: pageshow/focus do not clear hidden, held or reduced reasons", "passed": true },
+    { "name": "V6: completed return cannot clear reduced-motion reason", "passed": true },
+    { "name": "V6: final reason clears without a catch-up turn", "passed": true },
+    { "name": "V6: synthetic toolbar-only visual height preserves fit and angle", "passed": true },
+    {
+      "name": "V6: true orientation refits registered assembly with continuous angle",
+      "passed": true
+    },
+    { "name": "V6: held orientation preserves one jacket and frozen pose", "passed": true },
+    {
+      "name": "V6: orientation during return rebases after final foreground recovery",
+      "passed": true
+    },
+    {
+      "name": "V6: zoomed range change retains frozen pose and inspection controls",
+      "passed": true
+    },
+    { "name": "V6: ordinary zoom restores without catch-up", "passed": true },
+    { "name": "V6: post-zoom browsing continues from final position", "passed": true },
+    { "name": "V6: layout range change is not earned rotation", "passed": true },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "V6: reduced motion at entry supplies complete static scene", "passed": true },
+    {
+      "name": "V6: reload at browser-restored lower position is settled, without travel from zero",
+      "passed": true
+    },
+    { "name": "V6: restored entry follows only subsequent browsing", "passed": true },
+    {
+      "name": "V3/V4: first image readiness uses logical browsing pose earned while loading",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: loading is labelled, fallback remains and browsing earns pose",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: loading-to-failure preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: failure retains fallback and reachable labelled >=44px retry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: retry preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: ready completion preserves current feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: retry readiness uses current frozen pose without changing foreground",
+      "passed": true
+    },
+    { "name": "Photo1-r1 held: retry recovery resumes without catch-up", "passed": true },
+    { "name": "Photo1-r1 held: only subsequent browsing turns after recovery", "passed": true },
+    {
+      "name": "Photo1-r1 zoomed: loading is labelled, fallback remains and browsing earns pose",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 zoomed: loading-to-failure preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 zoomed: failure retains fallback and reachable labelled >=44px retry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 zoomed: retry preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 zoomed: ready completion preserves current feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 zoomed: retry readiness uses current frozen pose without changing foreground",
+      "passed": true
+    },
+    { "name": "Photo1-r1 zoomed: retry recovery resumes without catch-up", "passed": true },
+    { "name": "Photo1-r1 zoomed: only subsequent browsing turns after recovery", "passed": true },
+    {
+      "name": "Photo1-r1 reduced: loading is labelled, fallback remains and browsing earns pose",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 reduced: loading-to-failure preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 reduced: failure retains fallback and reachable labelled >=44px retry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 reduced: retry preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 reduced: ready completion preserves current feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 reduced: retry readiness uses current frozen pose without changing foreground",
+      "passed": true
+    },
+    { "name": "Photo1-r1 reduced: retry recovery resumes without catch-up", "passed": true },
+    { "name": "Photo1-r1 reduced: only subsequent browsing turns after recovery", "passed": true },
+    {
+      "name": "V6: absent viewport scale information keeps conservative static fallback",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 375x667: player-source.webp failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: player-source.webp failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "V3/V5: player-source.webp failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: player-source.webp failure permits current-slot return", "passed": true },
+    {
+      "name": "Photo1-r1 375x667: platter-neutral-r2.png failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: platter-neutral-r2.png failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "V3/V5: platter-neutral-r2.png failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: platter-neutral-r2.png failure permits current-slot return", "passed": true },
+    {
+      "name": "Photo1-r1 375x667: hardware-r2.png failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: hardware-r2.png failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "V3/V5: hardware-r2.png failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: hardware-r2.png failure permits current-slot return", "passed": true },
+    {
+      "name": "Photo1-r1 375x667: photo-1-r1.png failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: photo-1-r1.png failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "V3/V5: photo-1-r1.png failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: photo-1-r1.png failure permits current-slot return", "passed": true },
+    {
+      "name": "Photo1-r1 375x667: combined failure preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 375x667: all failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: combined failure preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: all failure keeps labelled inspection/retry controls reachable and >=44px",
+      "passed": true
+    },
+    { "name": "V3/V5: all failure keeps unwrap and both-panel reading usable", "passed": true },
+    { "name": "V3/V5: all failure permits current-slot return", "passed": true },
+    {
+      "name": "Photo1-r1 375x667: combined retry preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: combined retry preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 375x667: combined ready preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 667x375: combined ready preserves observed feedback, controls and first-slot geometry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1: combined retry restores complete Photo 1 scene and clears both retry actions",
+      "passed": true
+    },
+    {
+      "name": "V3: throwing initialization leaves dark fallback and ten usable jackets",
+      "passed": true
+    },
+    { "name": "V3: failed decoration still hides controls during pickup", "passed": true },
+    { "name": "V3: failed decoration retains readable jacket actions", "passed": true },
+    { "name": "V3: failed decoration permits return and recovery controls", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true },
+    {
+      "name": "Photo1-r1: Photo 2 is absent from live controls, configuration and runtime requests",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "scroll-photo-1-lower-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "191.88°",
+      "scrollY": 1066,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-1-lower-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "146.34°",
+      "scrollY": 642,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "continuity-landscape.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "box",
+      "pathBounds": "{\"top\":234.2662353515625,\"bottom\":759.453125,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "234.66°",
+      "scrollY": 710,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "photo1-error-held.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "error",
+      "angle": "126°",
+      "scrollY": 700,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "photo1-error-zoomed.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "error",
+      "angle": "126°",
+      "scrollY": 700,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "photo1-error-reduced.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "error",
+      "angle": "126°",
+      "scrollY": 700,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "combined-error-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "error",
+      "angle": "0°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "combined-error-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "error",
+      "angle": "0°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "retiredSourceRequests": { "photo2": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "recordTapScroll": [],
+  "readinessGeometry": [
+    {
+      "reason": "held",
+      "transition": "loading-to-error",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "held",
+      "transition": "error-to-retry",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "held",
+      "transition": "retry-to-ready",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "zoomed",
+      "transition": "loading-to-error",
+      "before": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "after": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "layout": [667, 375]
+    },
+    {
+      "reason": "zoomed",
+      "transition": "error-to-retry",
+      "before": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "after": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "layout": [667, 375]
+    },
+    {
+      "reason": "zoomed",
+      "transition": "retry-to-ready",
+      "before": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "after": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "layout": [667, 375]
+    },
+    {
+      "reason": "reduced",
+      "transition": "loading-to-error",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "reduced",
+      "transition": "error-to-retry",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "reduced",
+      "transition": "retry-to-ready",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "combined",
+      "transition": "loading-to-error",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "combined",
+      "transition": "loading-to-error",
+      "before": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "after": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "layout": [667, 375]
+    },
+    {
+      "reason": "combined",
+      "transition": "retry",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "combined",
+      "transition": "retry",
+      "before": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "after": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "layout": [667, 375]
+    },
+    {
+      "reason": "combined",
+      "transition": "ready",
+      "before": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "after": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+      "layout": [375, 667]
+    },
+    {
+      "reason": "combined",
+      "transition": "ready",
+      "before": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "after": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 339.4375 },
+      "layout": [667, 375]
+    }
+  ],
+  "passed": true
+}

@@ -34,13 +34,14 @@ export async function verifyTurntable(h) {
     returned,
   } = h;
   await check(
-    "V2: labelled photo chooser and registered layers exist",
+    "Photo1-r1: sole Photo 1 source and registered layers exist without comparison controls",
     `
-    !!document.querySelector('[data-photo="photo-1"]') &&
+    window.turntableStudyConfig.record.id==='photo-1' && !window.turntableStudyConfig.candidates &&
+    !document.querySelector('[data-photo]') && !document.body.textContent.includes('Photo 2') &&
     !!document.querySelector('[data-turntable-moving]') &&
     !!document.querySelector('[data-turntable-hardware]')`,
   );
-  await wait(`document.querySelector('[data-turntable]').dataset.displayed === 'photo-1'`);
+  await wait(`document.querySelector('[data-turntable]').dataset.state === 'ready'`);
   await evaluate(`
     window.scene = document.querySelector('[data-turntable]');
     window.moving = document.querySelector('[data-turntable-moving]');
@@ -54,9 +55,18 @@ export async function verifyTurntable(h) {
     `
     scene.dataset.shared === 'ready' && scene.dataset.state === 'ready' &&
     !document.querySelector('[data-turntable-assembly]').hidden &&
-    photo().naturalWidth === 2204 && feedback.textContent.includes('Showing Photo 1') &&
+    photo().naturalWidth === 2204 && photo().src.endsWith('/photo-1-r1.png') && feedback.textContent.includes('Showing Photo 1') &&
     getComputedStyle(scene).pointerEvents === 'none' && scene.getAttribute('aria-hidden') === 'true'`,
   );
+  await evaluate(
+    `window.readyRecord=photo();window.readyStatus=feedback.textContent;window.readyAngle=moving.style.transform;window.photoLoads=0;window.savedImage=window.Image;window.Image=class extends savedImage{set src(value){if(String(value).endsWith('/photo-1-r1.png'))photoLoads++;super.src=value}get src(){return super.src}};document.querySelector('[data-photo-retry]').click()`,
+  );
+  await painted();
+  await check(
+    "Photo1-r1: retry after ready is a no-op preserving complete scene, status and angle without a source request",
+    `photoLoads===0 && photo()===readyRecord && feedback.textContent===readyStatus && moving.style.transform===readyAngle && scene.dataset.state==='ready' && !document.querySelector('[data-turntable-assembly]').hidden && document.querySelector('[data-photo-retry]').hidden`,
+  );
+  await evaluate(`window.Image=savedImage`);
   for (const [width, height] of [
     [375, 667],
     [667, 375],
@@ -68,34 +78,30 @@ export async function verifyTurntable(h) {
       await evaluate(`box.scrollTop=${position === "intro" ? "0" : "1200"}`);
       await painted();
       await check(
-        `V2 ${width}x${height} ${position}: chooser is reachable, labelled and >=44px`,
+        `V2 ${width}x${height} ${position}: inspection controls are reachable, labelled and >=44px`,
         `
         visibleControls().every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}) &&
         document.documentElement.scrollWidth===innerWidth &&
-        [...document.querySelectorAll('[data-photo]')].some(e=>e.getAttribute('aria-pressed')==='true')`,
+        visibleControls().length>0 && visibleControls().every(e=>e.textContent.trim())`,
       );
       await evaluate(
         `window.savedBrowse={y:box.scrollTop,lift:document.querySelector('[data-lifted]').dataset.date,wrap:document.querySelector('[data-wrap-mode]').getAttribute('aria-pressed'),angle:moving.style.transform};`,
       );
-      for (const id of ["photo-1", "photo-2"]) {
-        await click(`[data-photo="${id}"]`);
-        await wait(`scene.dataset.displayed==='${id}' && scene.dataset.state==='ready'`);
-        await check(
-          `V2 ${width}x${height} ${position}: ${id} preserves foreground and pose`,
-          `
-          box.scrollTop===savedBrowse.y && document.querySelector('[data-lifted]').dataset.date===savedBrowse.lift &&
-          document.querySelector('[data-wrap-mode]').getAttribute('aria-pressed')===savedBrowse.wrap &&
-          moving.style.transform===savedBrowse.angle && one()`,
-        );
-        await capture(`static-${id}-${position}-${width}x${height}.png`);
-        await click("[data-inspect-toggle]");
-        for (let n = 1; n <= 12; n += 1) {
-          await click('[data-angle="30"]');
-          if (n % 3 === 0) await capture(`turn-${id}-${position}-${width}x${height}-${n * 30}.png`);
-        }
-        for (let n = 0; n < 12; n += 1) await click('[data-angle="-30"]');
-        await click("[data-inspection-exit]");
+      await capture(`static-photo-1-${position}-${width}x${height}.png`);
+      await click("[data-inspect-toggle]");
+      for (let n = 1; n <= 12; n += 1) {
+        await click('[data-angle="30"]');
+        if (n % 3 === 0) await capture(`turn-photo-1-${position}-${width}x${height}-${n * 30}.png`);
       }
+      for (let n = 0; n < 12; n += 1) await click('[data-angle="-30"]');
+      await click("[data-inspection-exit]");
+      await check(
+        `V2 ${width}x${height} ${position}: Photo 1 full-turn inspection preserves foreground and restores pose`,
+        `
+        box.scrollTop===savedBrowse.y && document.querySelector('[data-lifted]').dataset.date===savedBrowse.lift &&
+        document.querySelector('[data-wrap-mode]').getAttribute('aria-pressed')===savedBrowse.wrap &&
+        Math.abs(parseFloat(moving.style.transform.slice(7))-parseFloat(savedBrowse.angle.slice(7)))<.00001 && one()`,
+      );
     }
     await click("[data-inspect-toggle]");
     await check(
@@ -126,7 +132,7 @@ export async function verifyTurntable(h) {
     await click("[data-return]");
     await returned();
     await check(
-      `V2 ${width}x${height}: final return restores chooser`,
+      `V2 ${width}x${height}: final return restores inspection controls`,
       `!controls.hidden && one()`,
     );
     // Reset inspection angle through real step controls for the next orientation.
@@ -136,56 +142,6 @@ export async function verifyTurntable(h) {
     await click("[data-inspection-exit]");
   }
   await viewport(375, 667);
-  await click('[data-photo="photo-1"]');
-  await wait(`scene.dataset.displayed==='photo-1'`);
-  await evaluate(
-    `imageGates.set('photo-2-source.png',true);window.oldRecord=photo();window.statusHeight=feedback.getBoundingClientRect().height`,
-  );
-  await click('[data-photo="photo-2"]');
-  await wait(`imageWaiting.some(x=>x.name==='photo-2-source.png')`);
-  await check(
-    "V3: pending B retains A with showing/loading text and reserved feedback",
-    `
-    photo()===oldRecord && feedback.textContent.includes('Showing Photo 1') && feedback.textContent.includes('Loading Photo 2') &&
-    feedback.getBoundingClientRect().height===statusHeight && scene.dataset.requested==='photo-2'`,
-  );
-  await click('[data-photo="photo-1"]');
-  await evaluate(`releaseImage('photo-2-source.png')`);
-  await painted();
-  await check(
-    "V3: A/B/A ignores stale success",
-    `photo()===oldRecord && scene.dataset.displayed==='photo-1' && scene.dataset.state==='ready'`,
-  );
-  await click('[data-photo="photo-2"]');
-  await wait(`imageWaiting.some(x=>x.name==='photo-2-source.png')`);
-  await click('[data-photo="photo-1"]');
-  await evaluate(`releaseImage('photo-2-source.png',true)`);
-  await painted();
-  await check(
-    "V3: A/B/A ignores stale error",
-    `scene.dataset.state==='ready' && document.querySelector('[data-photo-retry]').hidden`,
-  );
-  await click('[data-photo="photo-2"]');
-  await wait(`imageWaiting.some(x=>x.name==='photo-2-source.png')`);
-  await evaluate(`releaseImage('photo-2-source.png',true)`);
-  await wait(`scene.dataset.state==='error'`);
-  await check(
-    "V3: candidate failure retains complete A and offers retry",
-    `photo()===oldRecord && !document.querySelector('[data-photo-retry]').hidden && feedback.textContent.includes('Unavailable Photo 2')`,
-  );
-  await click("[data-photo-retry]");
-  await wait(`imageWaiting.some(x=>x.name==='photo-2-source.png')`);
-  await pick("06");
-  await evaluate(
-    `window.heldAngle=moving.style.transform;releaseImage('photo-2-source.png');imageGates.clear()`,
-  );
-  await wait(`scene.dataset.displayed==='photo-2'`);
-  await check(
-    "V3: ready replacement during hold uses current pose without exposing controls",
-    `controls.hidden && moving.style.transform===heldAngle && one()`,
-  );
-  await click("[data-return]");
-  await returned();
   // A fresh detached study root exercises invalid/shared configuration without
   // changing the original foreground or adding production test flags.
   await evaluate(`
@@ -227,7 +183,7 @@ export async function verifyTurntable(h) {
   await wait(`!testRoot.querySelector('[data-turntable-assembly]').hidden`);
   await check(
     "V3: native load fallback works without decode()",
-    `testRoot.querySelector('[data-turntable]').dataset.displayed==='photo-1'`,
+    `testRoot.querySelector('[data-turntable]').dataset.state==='ready' && testRoot.querySelector('[data-turntable-record]').src.endsWith('/photo-1-r1.png')`,
   );
   await evaluate(
     `testController.destroy();testRoot.remove();HTMLImageElement.prototype.decode=savedDecode;box.scrollTop=0`,
@@ -239,22 +195,74 @@ export async function verifyTurntable(h) {
     `imageWaiting.some(x=>x.name==='photo-1-r1.png') && testRoot.querySelector('[data-turntable]').dataset.shared==='ready'`,
   );
   await check(
-    "V3: ready shared layers await first candidate before revealing",
+    "V3: ready shared layers await Photo 1 before revealing",
     `testRoot.querySelector('[data-turntable-assembly]').hidden`,
   );
   await evaluate(`releaseImage('photo-1-r1.png',true)`);
   await wait(`testRoot.querySelector('[data-turntable]').dataset.state==='error'`);
   await check(
-    "V3: initial candidate failure preserves fallback and another choice",
-    `testRoot.querySelector('[data-turntable-assembly]').hidden && !testRoot.querySelector('[data-photo-retry]').hidden`,
+    "V3: Photo 1 failure preserves fallback and labelled retry",
+    `testRoot.querySelector('[data-turntable-assembly]').hidden && !testRoot.querySelector('[data-photo-retry]').hidden && testRoot.querySelector('[data-photo-status]').textContent.includes('Unavailable Photo 1')`,
   );
-  await evaluate(`imageGates.clear();testRoot.querySelector('[data-photo="photo-2"]').click()`);
-  await wait(`testRoot.querySelector('[data-turntable]').dataset.displayed==='photo-2'`);
+  await evaluate(`imageGates.clear();testRoot.querySelector('[data-photo-retry]').click()`);
+  await wait(`testRoot.querySelector('[data-turntable]').dataset.state==='ready'`);
   await check(
-    "V3: alternate candidate recovers initial failure",
-    `!testRoot.querySelector('[data-turntable-assembly]').hidden`,
+    "V3: retry recovers the same Photo 1 source",
+    `!testRoot.querySelector('[data-turntable-assembly]').hidden && testRoot.querySelector('[data-turntable-record]').src.endsWith('/photo-1-r1.png') && testRoot.querySelector('[data-photo-retry]').hidden`,
   );
   await evaluate(`testController.destroy();testRoot.remove()`);
-  await click('[data-photo="photo-1"]');
-  await wait(`scene.dataset.displayed==='photo-1'`);
+  // Source switching is retired. Pending work still must not mutate a successor
+  // controller after destruction, for either successful or failed decodes.
+  for (const fail of [false, true]) {
+    await evaluate(`imageGates.set('photo-1-r1.png',true);imageGates.set('platter-neutral-r2.png',true);
+      testRoot=document.createElement('div');testRoot.hidden=true;testRoot.innerHTML=scene.outerHTML+controls.outerHTML;document.body.append(testRoot);
+      testController=window.createTurntableStudy(testRoot);`);
+    await wait(`imageWaiting.length===2`);
+    await evaluate(
+      `testController.destroy();imageGates.clear();testController=window.createTurntableStudy(testRoot)`,
+    );
+    await wait(`!testRoot.querySelector('[data-turntable-assembly]').hidden`);
+    await evaluate(
+      `testRoot.querySelector('[data-inspection]').open=true;testRoot.querySelector('[data-angle="30"]').click();window.successorRecord=testRoot.querySelector('[data-turntable-record]');window.successorRim=testRoot.querySelector('[data-turntable-rim]');window.successorStatus=testRoot.querySelector('[data-photo-status]').textContent;window.successorAngle=testRoot.querySelector('[data-turntable-moving]').style.transform;releaseImage('photo-1-r1.png',${fail});releaseImage('platter-neutral-r2.png',${fail})`,
+    );
+    await painted();
+    await check(
+      `Photo1-r1: destroyed controller's stale ${fail ? "failure" : "success"} cannot alter ready successor`,
+      `testRoot.querySelector('[data-turntable-record]')===successorRecord && testRoot.querySelector('[data-turntable-rim]')===successorRim && !testRoot.querySelector('[data-turntable-assembly]').hidden && testRoot.querySelector('[data-turntable]').dataset.state==='ready' && testRoot.querySelector('[data-turntable]').dataset.shared==='ready' && testRoot.querySelector('[data-photo-retry]').hidden && testRoot.querySelector('[data-background-retry]').hidden && testRoot.querySelector('[data-photo-status]').textContent===successorStatus && testRoot.querySelector('[data-turntable-moving]').style.transform===successorAngle`,
+    );
+    await evaluate(`testController.destroy();testRoot.remove()`);
+  }
+  // Synthetic overlapping retry events probe the remaining generation guard;
+  // the ordinary visible retry is separately exercised with trusted touch input.
+  for (const fail of [false, true]) {
+    await evaluate(`imageGates.set('photo-1-r1.png',true);
+      testRoot=document.createElement('div');testRoot.hidden=true;testRoot.innerHTML=scene.outerHTML+controls.outerHTML;document.body.append(testRoot);
+      testController=window.createTurntableStudy(testRoot);`);
+    await wait(
+      `imageWaiting.length===1 && testRoot.querySelector('[data-turntable]').dataset.shared==='ready'`,
+    );
+    await evaluate(`releaseImage('photo-1-r1.png',true)`);
+    await wait(`testRoot.querySelector('[data-turntable]').dataset.state==='error'`);
+    await evaluate(`testRoot.querySelector('[data-photo-retry]').click()`);
+    await wait(`imageWaiting.length===1`);
+    await evaluate(
+      `window.staleRetry=imageWaiting.shift();testRoot.querySelector('[data-photo-retry]').click()`,
+    );
+    await wait(`imageWaiting.length===1`);
+    await evaluate(`releaseImage('photo-1-r1.png');imageGates.clear()`);
+    await wait(`testRoot.querySelector('[data-turntable]').dataset.state==='ready'`);
+    await evaluate(
+      `testRoot.querySelector('[data-inspection]').open=true;testRoot.querySelector('[data-angle="30"]').click();window.successorRecord=testRoot.querySelector('[data-turntable-record]');window.successorStatus=testRoot.querySelector('[data-photo-status]').textContent;window.successorAngle=testRoot.querySelector('[data-turntable-moving]').style.transform;${fail ? "staleRetry.reject(new Error('Synthetic stale retry failure'))" : "staleRetry.resolve()"}`,
+    );
+    await painted();
+    await check(
+      `Photo1-r1: stale overlapping retry ${fail ? "failure" : "success"} preserves latest image, status and angle`,
+      `testRoot.querySelector('[data-turntable-record]')===successorRecord && testRoot.querySelector('[data-turntable]').dataset.state==='ready' && !testRoot.querySelector('[data-turntable-assembly]').hidden && testRoot.querySelector('[data-photo-retry]').hidden && testRoot.querySelector('[data-photo-status]').textContent===successorStatus && testRoot.querySelector('[data-turntable-moving]').style.transform===successorAngle`,
+    );
+    await evaluate(`testController.destroy();testRoot.remove()`);
+  }
+  await check(
+    "Photo1-r1: no retired Photo 2 runtime requests during inspection, retry or stale work",
+    `performance.getEntriesByType('resource').every(e=>!new URL(e.name).pathname.includes('photo-2'))`,
+  );
 }

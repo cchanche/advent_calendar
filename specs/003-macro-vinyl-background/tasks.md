@@ -8,12 +8,16 @@ description: "Executable, story-organized delivery tasks for the photographic tu
 
 **Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [prepared-assets contract](contracts/prepared-assets.md), [study contract](contracts/turntable-study.md), and [quickstart.md](quickstart.md). Apply [constitution 3.0.0](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md), and the inherited [002 interaction contract](../002-physical-record-opening/contracts/record-interaction.md).
 
-**Status**: **T001–T035 complete; T036–T040 remain unchecked.**
+**Status**: **T001–T035 and T037 complete; T036 checked as owner-reported full V7 execution pass; T038–T040 remain unchecked.**
 T035's authorized pickup scroll-ownership repair, integrated direct/server checks
 and repository gates pass. [Completion and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-T036's owner-operated intended-phone verification is pending: the owner does not
-have the phone available. T037 can proceed independently after T035; no phone
-outcome is inferred. [Latest disposition and commit authority](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+T036's [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+now records the owner's confirmed full V7 pass. Required installed-version,
+viewport/zoom and console details were not recorded; complete device evidence and
+phase/release closure remain pending. T037's [formal review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
+now maps the existing acceptance and the owner's Photo 1 normal-speed review clarification.
+The owner explicitly retires Photo 2 from live use; narrow delivery and affected checks pass.
+[Current scope and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
 Background design review is closed. S03.4 `staged-r1` implements the separately
 authorized narrow pickup/reverse-return scope with affected checks and is now
 owner-accepted as reviewed on 2026-11-29. [R2 implementation, decisions and actual checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
@@ -29,6 +33,45 @@ delivery document validation passes. The owner now accepts the current quiet/swi
 collection presentation and full standalone inherited journey; see the attributed decision below.
 Dated records preserve earlier checkpoints; their then-next review
 and Git directions are historical and superseded by the current scope.
+
+### Owner phone pass and commit request — 2026-11-29
+
+The owner reports “i did the phone thing and it's alright. Makr t036 as ok”, then
+confirms **“Full V7; details unrecorded”** when asked about the intended iPhone SE,
+both orientations, reading/touch, zoom, reduced motion, rotation and actual
+background/resume. Mark T036 checked as an **owner-reported execution pass**, with
+required metadata/console evidence still incomplete in the linked phone record.
+This supersedes the earlier unavailable-phone disposition, not the evidence
+requirements. No measurements, installed build or clean console are inferred.
+
+The owner authorizes one commit on `main` of the accumulated changes and this
+record, followed by a fresh-session continuation prompt emphasizing as many useful
+subagents as possible. No push is requested. T038–T040 are the next task-by-task
+scope: no-tuning feedback disposition, applicable evidence reuse and final
+reconciliation, retaining missing phone-record details and separate integration gates.
+
+### Photo 1-only review and retirement — 2026-11-29
+
+Recovery confirmed `main` at `df86fe9c7843b29464791ae27e155ae6e0b38af2`, one
+worktree and a clean index/tree. Prior commit authority is consumed; no staging,
+commit, push, reset, branch or worktree operation is authorized.
+
+The owner confirms their earlier normal-speed reversal/lower-sleeve/pickup-return
+review covered **Photo 1 only**, then explicitly selects **“Yes, Photo 1 only”**
+to retiring Photo 2, removing its live comparison option, updating specification/
+review scope and running affected checks. Preserve every original/prepared asset
+and historical A/B result. This supersedes current both-candidate review and live
+retention obligations; completed tasks below retain their historical scope.
+
+T037 reconciles the seven qualities in the prescribed owner-review record; existing
+background, staging, quiet/swipe UI, collection and **full standalone journey**
+acceptance remain affirmative. No new itemized quote, phone outcome or general
+approval is needed. **T037 is complete:** the formal record joins actual owner review,
+affirmative acceptance and passing retirement checks. T036 remains pending without actual phone evidence. Available T038
+feedback requests no source/crop/framing/gain tuning; its complete disposition and
+T039/T040 closure retain the outstanding device/dependency gates. The requested
+source retirement is the only new implementation scope. Feature 002 T020/T021,
+S02 physical Safari, font/separator integration and production/release remain separate.
 
 ### Commit request and unavailable phone — 2026-11-29
 
@@ -750,7 +793,7 @@ asset-contract trial permission is withdrawn. [Scoped attribution and removal ch
 - `[P]` identifies an optional, file-independent task within a named ready batch. Complete its prerequisites before starting that batch. Sequential execution remains the default.
 - `[US1]`, `[US2]`, `[US3]` map exactly to the specification's stories.
 - Every task names repository-relative implementation or evidence paths. Paths for future outputs are deliberate creation targets, not claims that files exist.
-- Field citations use the exact entity heading and field from `data-model.md`, for example `Comparison choice.requestedId`; each link resolves to that entity's canonical definitions. These headings are documentation names, not prescribed JavaScript class names.
+- Field citations use the entity heading and field from `data-model.md`, for example `Photo 1 readiness.requestGeneration`; historical comparison anchors remain for completed-task attribution. These headings are documentation names, not prescribed JavaScript class names.
 
 ## Path Conventions
 
@@ -760,6 +803,11 @@ asset-contract trial permission is withdrawn. [Scoped attribution and removal ch
 - Record completed task IDs, exact recipe/scene revisions, actual outcomes and blockers in that evidence index and link them from the completed task. Store source-integrity values locally in the recipe; diagnostic output uses safe field/error categories.
 
 ## Phase 1: Setup (Shared Infrastructure)
+
+**Historical delivery scope:** completed T001–T035 and the phase procedures below
+retain their original two-source implementation/check attribution. Current repeat
+verification uses the Photo 1-only [quickstart](quickstart.md); Photo 2 retirement
+does not rewrite earlier results or require rerunning archived comparison cases.
 
 **Purpose**: Establish authorized execution, the pinned tools and a freshly inspected baseline.
 
@@ -896,11 +944,19 @@ asset-contract trial permission is withdrawn. [Scoped attribution and removal ch
 
 **Outputs / exit evidence**: Fresh integrated checks, matching visual evidence, attributed phone/owner records, subsequent tuning revisions if requested, and completed-task links with remaining blockers accurately retained.
 
+**Current downstream disposition:** available owner feedback requests no visual
+tuning. Photo 2 retirement is explicitly authorized and has its own [affected
+evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/photo1-r1/README.md).
+T038 can now assess the confirmed T036/T037 feedback; T039 reuses applicable passes if no further
+change is requested, without inventing phone results. T040's current pointers and
+[phase-exit matrix](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+are reconciled incrementally; final closure retains those dependencies.
+
 - [x] T035 Execute the integrated V2–V6 matrix and full inherited pickup regressions in `tools/record-pickup-study/verify-pickup.mjs` with a fresh `STUDY_OUTPUT`, capture both photos at matching introduction/middle/lower/final/held/inside/reduced-motion poses, verify direct-file and owner-run static-server use, run classic-script syntax checks and `vp fmt --check`, `vp check`, `vp test run`, `vp build`, and `git diff --check` per `specs/003-macro-vinyl-background/quickstart.md`; record actual revision/console/outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md`, running `tools/record-material-study/verify-panel-travel.mjs` with fresh output only if shared material runtime changed (FR-001/018; QR-002; SC-001–004). [Completed evidence and reuse boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#t035-integrated-verification--2026-11-29).
-- [ ] T036 [P] Perform owner-operated V7 on the intended A2275/iOS 27.2.1 bundled Safari, covering both 2× target orientations, actual visible-controls viewports, long text, ≥44 × 44 targets, native scrolling/elastic bounds, pinch/pan, orientation, reduced motion and real background/resume across V2–V6; record actual OS/build and identifiable Safari/WebKit version, layout/visual viewports, density/display/page zoom, console access/findings and per-scenario outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md`, leaving unavailable checks pending (QR-001/002; SC-005).
-- [ ] T037 [P] Conduct V8 live owner review of both candidates at matching normal-speed poses and record explicit judgments on recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel, lower-gutter visibility, rotating reflections and pickup/return continuity in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md`, with affirmative acceptance or requested adjustments and a final-photo decision or explicit pending choice; retain Photo 2 absent explicit retirement (QR-003; SC-006).
+- [x] T036 [P] Perform owner-operated V7 on the intended A2275/iOS 27.2.1 bundled Safari, covering both 2× target orientations, actual visible-controls viewports, long text, ≥44 × 44 targets, native scrolling/elastic bounds, pinch/pan, orientation, reduced motion and real background/resume across V2–V6; record actual OS/build and identifiable Safari/WebKit version, layout/visual viewports, density/display/page zoom, console access/findings and per-scenario outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md`, leaving unavailable checks pending (QR-001/002; SC-005). **Owner-reported full V7 execution pass; required metadata/console record remains incomplete.** [Attribution and outstanding evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md). This checkbox does not close complete SC-005/QR-001 evidence or phase/release acceptance.
+- [x] T037 [P] Reconcile V8 live owner review of the sole current source, Photo 1, at normal-speed poses and record attributed judgments on recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel, lower-gutter visibility, rotating reflections and pickup/return continuity in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md`, with affirmative acceptance or requested adjustments and the final-photo decision. Apply the explicit 2026-11-29 Photo 2 retirement; preserve its assets/historical evidence without requiring a new Photo 2 review (QR-003; SC-006). [Completed review and verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
 - [ ] T038 Assess T036/T037 feedback and implement only attributable requested source/crop/framing/gain/quality changes in `tools/record-pickup-study/turntable.js`, `tools/record-pickup-study/study.css` and, for changed assets, a fresh recipe under `tools/record-pickup-study/assets/turntable/` using an unused future revision identifier and revisioned outputs; preserve accepted `preparation-r2.json` and choose/create no new recipe before authorized tuning. Record decisions and affected tasks in `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md`, obtain owner agreement before any gutter redistribution, and record an explicit no-tuning-needed outcome instead if review requests none (plan delivery phase 5; FR-002/006/008; QR-004).
-- [ ] T039 Verify any T038 revision with affected V1–V8 scenarios, inherited checks and required runtime gates from `specs/003-macro-vinyl-background/quickstart.md`, updating `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md` with new preparation/matching-photo evidence and renewed owner/phone outcomes where affected; if T038 made no changes, reference the existing passing results rather than manufacture a rerun, and keep requested-but-unverified tuning incomplete (SC-001–006).
+- [ ] T039 Verify any T038 revision with affected V1–V8 scenarios, inherited checks and required runtime gates from `specs/003-macro-vinyl-background/quickstart.md`, updating `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md` with new preparation/current-source evidence and renewed owner/phone outcomes where affected; if T038 made no changes, reference the existing passing results rather than manufacture a rerun, and keep requested-but-unverified tuning incomplete (SC-001–006).
 - [ ] T040 Reconcile every completed task and plan delivery exit in `specs/003-macro-vinyl-background/tasks.md` with exact recipe/scene/check/owner/device links in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md` and any later revision index, update current review and asset pointers in `tools/record-pickup-study/README.md`, `tools/record-pickup-study/assets/README.md`, `tools/record-material-study/README.md` and `readme.md`, and confirm coverage against `specs/003-macro-vinyl-background/spec.md`; preserve historical artifacts and all pending gates without inferring feature 002 completion or production authorization (QR-004; SC-007).
 
 ---

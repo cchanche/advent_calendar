@@ -82,15 +82,19 @@ connects the exploration to feature requirements and acceptance gates.
 The owner now chooses to skip nothing and proceed task by task with subagents:
 **feature 003 T035 integrated verification/evidence reconciliation is complete**.
 [Completion and outcomes](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-T036's owner-operated intended-phone verification remains pending because the
-phone is unavailable; T037's formal integrated record is independently actionable.
-[Latest disposition and handoff](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+T036 is now an [owner-reported full V7 phone pass](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md),
+with required installed-version, viewport/zoom and console details unrecorded.
+T037's [formal review record](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
+maps existing acceptance and confirmed Photo 1 normal-speed review. The owner now
+explicitly retires Photo 2's live option; delivery/checks pass and **T037 is complete**.
+[Current scope](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
 This supersedes the earlier stop-for-authorization checkpoints below for T035;
 later phone, real-scene integration and release outcomes remain pending.
 Open `tools/record-pickup-study/index.html` directly or `/tools/record-pickup-study/`
 on the owner's existing server. Feature 003 replaces the blurred record-shop backdrop
-with a registered player and **Photo 1 / Photo 2** choice plus **Inspect full turn**
-manual steps. Native scrolling now turns the record/rim together; pickup/reading/return,
+with a registered player and selected **Photo 1** plus **Inspect full turn**
+manual steps. Photo 2 originals/prepared assets and historical comparison evidence remain preserved.
+Native scrolling now turns the record/rim together; pickup/reading/return,
 preferences, lifecycle and zoom preserve the pose. Framing enlarges the registered
 assembly 25%. The selected V3 rim has owner acceptance
 with documented repair tradeoffs. The owner authorized closer framing and T021–T034
@@ -103,14 +107,15 @@ with no further adjustment requested. **S03.4 `staged-r1` handling is also imple
 and owner-accepted as reviewed**, including positioned unveiled extraction before
 centering/veil, gather-first reverse return and compact browsing. [Latest acceptance
 and handoff](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
-The current quiet/swipe UI, collection and full standalone inherited journey are now
-also design-accepted; formal integrated task records/required outcomes and physical
-Safari acceptance remain pending. The ten reference album
+The current quiet/swipe UI, collection and full standalone inherited journey are
+design-accepted; [T037's formal record](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
+maps that acceptance. Physical Safari acceptance remains pending. The ten reference album
 covers, floating dated sleeves, automatic lift, direct pickup/outside return and
 accepted unwrap/fold/reading remain study fixtures. Follow the
 [current evidence and review](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
 for feature 003's completed T034 scope, narrow S03.4 delivery and attributed decisions.
-T036–T040 remain unchecked; T035 is complete as recorded above. Feature 002's
+T036 and T038–T040 retain their unresolved gates; T037's current disposition is in
+the linked formal record. T035 is complete as recorded above. Feature 002's
 real-scene complete-journey gates remain separate.
 
 **Latest study input revision:** separately authorized `tap-r1` implements direct

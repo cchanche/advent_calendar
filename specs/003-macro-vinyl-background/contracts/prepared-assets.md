@@ -2,23 +2,29 @@
 
 **Status:** planning contract, 2026-11-28. Authority: [feature specification](../spec.md),
 FR-002–006; [data model](../data-model.md). Producer: offline preparation phase.
-Consumer: static scene/comparison phase. This contract does not claim assets exist.
+Consumer: static scene/review phase. The original planning contract is reconciled
+to the [2026-11-29 Photo 1-only authorization](../spec.md#photo-1-only-scope-and-review-clarification--2026-11-29):
+Photo 1 is the sole current source; Photo 2 live comparison and former FR-007 retention
+are retired. Preserve every original, prepared asset, recipe and historical A/B/
+selection record. Current validation concerns Photo 1 and shared layers; historical
+both-candidate preparation results retain their original revision attribution.
 
 ## 1. Source and output boundary
 
 Original bytes remain untouched. The owner's 2026-11-29 cleanup relocates/removes
 root uploads only after byte-identical preservation in the study assets:
 
-| Source                 | Role                       | Planned first-review output                                                                                                    |
-| ---------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `record_1.jpg`         | Preferred red-label record | `tools/record-pickup-study/assets/turntable/photo-1-r1.png`                                                                    |
-| `record_2.png`         | White-label comparison     | `tools/record-pickup-study/assets/turntable/photo-2-source.png` (byte-identical copy unless correction is documented)          |
-| `at-lp120xusb_04.webp` | Shared player              | `tools/record-pickup-study/assets/turntable/player-source.webp`, `platter-neutral-r1.png` and only necessary `hardware-r1.png` |
+| Source                 | Role                                      | Planned first-review output                                                                                                    |
+| ---------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `record_1.jpg`         | Sole active red-label record              | `tools/record-pickup-study/assets/turntable/photo-1-r1.png`                                                                    |
+| `record_2.png`         | Retired white-label comparison; preserved | `tools/record-pickup-study/assets/turntable/photo-2-source.png` (byte-identical copy unless correction is documented)          |
+| `at-lp120xusb_04.webp` | Shared player                             | `tools/record-pickup-study/assets/turntable/player-source.webp`, `platter-neutral-r1.png` and only necessary `hardware-r1.png` |
 
 These source names identify historical uploads. Current originals are
 `assets/turntable/photo-1-source.jpg`, `photo-2-source.png` and `player-source.webp`
 under `tools/record-pickup-study/`. The latter two already were byte-identical source
-copies and also remain live assets. Photo 1's prepared PNG is a distinct, trimmed
+copies; the player remains live and Photo 2 is preserved as a retired asset.
+Photo 1's prepared PNG is a distinct, trimmed
 derivative. [Canonical paths and cleanup verification](../../../tools/record-pickup-study/assets/README.md#original-upload-cleanup--2026-11-29).
 Historical recipes retain their identity/integrity values; the preparation tool
 resolves their explicit original-name aliases to the current protected sources.
@@ -58,9 +64,10 @@ is an offline document; runtime must not fetch it from a local-file origin.
 2. Photo 1 correction occurs in the prepared raster before rotation. Use the least
    complex measured correction that stabilizes edge and rings without stretched
    lettering. Record any conservative trim and its label/groove consequences.
-3. Both candidates mount to the same physical disc radius with uniform scaling after
+3. Photo 1 mounts at its accepted physical disc radius with uniform scaling after
    correction. Preserve genuine label proportions. Orientation offsets are permitted
-   only when recorded; common scroll displacement and gain stay identical.
+   only when recorded; record/rim share scroll displacement. Preserve the historical
+   equal-diameter Photo 2 registration with its earlier comparison evidence.
 4. Neutral platter is registered to a canonical circular plane and mapped to the
    measured player spindle. If perspective correction is needed, record plane-to-
    player projection after common rotation; never distort the stationary chassis.
@@ -80,7 +87,8 @@ to defect-free results. The accepted derivative uses a new revision path.
 
 Photo 1: stand/tabletop/exterior removed; recognizable wear/grooves/label retained;
 no conspicuous repeated repair, white fringe, stretched text or orbital wobble.
-Photo 2: transparent exterior and opaque white label retained. Neutral rim: red/
+Retired Photo 2: transparent exterior and opaque white label retained in preserved
+assets, with no current live-review obligation. Neutral rim: red/
 blue patches and conspicuous travelling luminance hotspots removed while keeping
 metal texture, dot spacing and sharpness. Stationary indicator housings remain fixed.
 
@@ -92,12 +100,16 @@ acceptable substitutions. Later tuning requires observed concerns and visual com
 The owner withdrew the 2026-11-29 whole-background blur trial and approved the
 design's existing reflections. The current scene and prepared files remain
 unfiltered. Preserve the trial evidence and documented preparation defects; this
-acceptance does not imply physical relighting or a final candidate choice.
+acceptance does not imply physical relighting. That decision's source-choice status
+is historical; the later explicit retirement makes Photo 1 the sole current source.
 
-Decode required shared layers and a candidate before revealing the photographic
-assembly. Missing/failed shared material leaves the dark base; missing new candidate
-retains the last complete scene. Fallback never exposes unprepared coloured rim,
-blocks foreground use or triggers repeated uncontrolled loads.
+Decode required shared layers and Photo 1 before revealing the photographic assembly.
+Initial loading/error and pre-ready retry keep the assembly hidden over the dark
+base, with labelled feedback and applicable retry. Only the latest pre-ready request
+may commit at the current pose; generation guards reject old completions. Repeated
+photo retry once ready is a no-op that preserves the complete scene. Fallback never exposes unprepared coloured
+rim, blocks foreground use or triggers repeated uncontrolled loads. No alternative
+photo or A/B control is required.
 
 ## 5. Delivery exit evidence
 
@@ -107,9 +119,9 @@ Before phase 2 assembly is accepted, record:
 - Source-scale Photo 1 edge/spindle/rings/label before/after, repair regions and
   justified identity/affine/projective choice; trim comparison when applicable.
 - Neutral-rim before/after including luminance and every repaired sector.
-- Full-turn inspection against fixed references, both mounted candidates and common
+- Full-turn Photo 1 inspection against fixed references and registered
   diameter/spindle; fixed hardware, clean edge, no mat/logo/spindle/dot leakage.
-- Candidate-specific alignment/orientation/crop differences, actual tools and
+- Photo 1 alignment/orientation/crop, actual tools and
   outcomes; unresolved fidelity concerns and concrete next action.
 
 Planned evidence root: `tools/record-pickup-study/evidence/s03-macro-vinyl/`, with

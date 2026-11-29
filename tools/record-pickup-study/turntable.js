@@ -1,4 +1,4 @@
-// S03.3 scroll-coupled comparison. Calibration is local data, never fetched from file://.
+// S03.3 Photo 1 scroll-coupled background. Calibration is local data, never fetched from file://.
 // Source: preparation-r2.json, owner-accepted V3 material (2026-11-28).
 (() => {
   const path = "./assets/turntable/";
@@ -20,26 +20,15 @@
       ],
     },
     recordMount: { radius: 575 },
-    candidates: [
-      {
-        id: "photo-1",
-        label: "Photo 1 — red label",
-        image: `${path}photo-1-r1.png`,
-        extent: [2204, 2204],
-        pivot: [1102, 1102],
-        radius: 1024,
-        orientation: 0,
-      },
-      {
-        id: "photo-2",
-        label: "Photo 2 — white label",
-        image: `${path}photo-2-source.png`,
-        extent: [1000, 1000],
-        pivot: [499, 501],
-        radius: 474.78125,
-        orientation: 0,
-      },
-    ],
+    record: {
+      id: "photo-1",
+      label: "Photo 1 — red label",
+      image: `${path}photo-1-r1.png`,
+      extent: [2204, 2204],
+      pivot: [1102, 1102],
+      radius: 1024,
+      orientation: 0,
+    },
     // Review framing, not acceptance constants. Stable small viewport height
     // keeps Safari toolbar changes from continually recentering the photograph.
     placement: {
@@ -93,22 +82,17 @@
       !(denominators.every((v) => v > 1e-8) || denominators.every((v) => v < -1e-8))
     )
       return false;
+    const record = c.record;
     return (
-      Array.isArray(c.candidates) &&
-      c.candidates.length === 2 &&
-      new Set(c.candidates.map((v) => v.id)).size === 2 &&
-      c.candidates.every(
-        (v) =>
-          ["photo-1", "photo-2"].includes(v.id) &&
-          typeof v.label === "string" &&
-          local(v.image) &&
-          extent(v.extent) &&
-          pair(v.pivot) &&
-          v.pivot.every((n, k) => n > 0 && n < v.extent[k]) &&
-          Number.isFinite(v.radius) &&
-          v.radius > 0 &&
-          Number.isFinite(v.orientation),
-      )
+      record?.id === "photo-1" &&
+      typeof record.label === "string" &&
+      local(record.image) &&
+      extent(record.extent) &&
+      pair(record.pivot) &&
+      record.pivot.every((n, k) => n > 0 && n < record.extent[k]) &&
+      Number.isFinite(record.radius) &&
+      record.radius > 0 &&
+      Number.isFinite(record.orientation)
     );
   }
 
@@ -150,9 +134,7 @@
     let alive = true;
     let requestGeneration = 0;
     let sharedGeneration = 0;
-    let requested = "photo-1";
-    let displayed = null;
-    let choiceState = "loading";
+    let photoState = "loading";
     let sharedState = "loading";
     let angle = 0;
     let anchorAngle = 0;
@@ -169,9 +151,7 @@
     if (reduced.matches) suspensions.add("reduced");
     if (document.hidden) suspensions.add("hidden");
     if (!document.hasFocus()) suspensions.add("unfocused");
-    let candidateImage;
     const usable = valid(settings);
-    const candidate = (id) => settings.candidates.find((v) => v.id === id);
     const on = (element, event, handler) =>
       element.addEventListener(event, handler, { signal: abort.signal });
     assembly.hidden = true;
@@ -241,34 +221,28 @@
     }
 
     function render() {
-      scene.dataset.requested = requested;
-      scene.dataset.displayed = displayed ?? "";
-      scene.dataset.state = choiceState;
+      scene.dataset.state = photoState;
       scene.dataset.shared = sharedState;
-      assembly.hidden = !usable || sharedState !== "ready" || !displayed;
+      assembly.hidden = !usable || sharedState !== "ready" || photoState !== "ready";
       controls.hidden = suspensions.has("held");
-      retry.hidden = choiceState !== "error" || !usable;
+      retry.hidden = photoState !== "error" || !usable;
       retryBackground.hidden = sharedState !== "failed" || !usable;
-      for (const button of controls.querySelectorAll("[data-photo]")) {
-        button.setAttribute("aria-pressed", String(button.dataset.photo === requested));
-      }
       if (!usable) {
         status.textContent = "Background unavailable · invalid calibration.";
         return;
       }
-      const showing = displayed ? `Showing ${candidate(displayed).label}. ` : "";
       const pending =
-        choiceState === "loading"
-          ? `Loading ${candidate(requested).label}.`
-          : choiceState === "error"
-            ? `Unavailable ${candidate(requested).label}.`
+        photoState === "loading"
+          ? `Loading ${settings.record.label}.`
+          : photoState === "error"
+            ? `Unavailable ${settings.record.label} · retry Photo 1.`
             : "";
       status.textContent =
         sharedState === "failed"
           ? "Background unavailable · retry background."
           : sharedState === "loading"
             ? "Preparing background. " + pending
-            : showing + pending;
+            : pending || `Showing ${settings.record.label}.`;
     }
 
     function fit() {
@@ -309,53 +283,41 @@
       previous.replaceWith(image);
     }
 
-    function commit() {
-      if (!candidateImage || !alive) return;
-      const item = candidate(requested);
+    function commit(image) {
+      if (!alive) return;
+      const item = settings.record;
       const scale = settings.recordMount.radius / item.radius;
       const [cx, cy] = settings.platterPlane.pivot;
-      candidateImage.style.width = `${item.extent[0] * scale}px`;
-      candidateImage.style.height = `${item.extent[1] * scale}px`;
-      candidateImage.style.left = `${cx - item.pivot[0] * scale}px`;
-      candidateImage.style.top = `${cy - item.pivot[1] * scale}px`;
-      candidateImage.style.transformOrigin = `${item.pivot[0] * scale}px ${item.pivot[1] * scale}px`;
-      candidateImage.style.transform = `rotate(${item.orientation}deg)`;
-      // Set only semantic attributes here: copying the previous style/src would
-      // restore the old candidate after a correctly decoded replacement.
-      candidateImage.setAttribute("data-turntable-record", "");
-      $("[data-turntable-record]").replaceWith(candidateImage);
-      candidateImage = undefined;
-      displayed = requested;
-      choiceState = "ready";
+      image.style.width = `${item.extent[0] * scale}px`;
+      image.style.height = `${item.extent[1] * scale}px`;
+      image.style.left = `${cx - item.pivot[0] * scale}px`;
+      image.style.top = `${cy - item.pivot[1] * scale}px`;
+      image.style.transformOrigin = `${item.pivot[0] * scale}px ${item.pivot[1] * scale}px`;
+      image.style.transform = `rotate(${item.orientation}deg)`;
+      image.setAttribute("data-turntable-record", "");
+      $("[data-turntable-record]").replaceWith(image);
+      photoState = "ready";
       paintAngle();
       render();
     }
 
-    async function choose(id) {
-      if (!usable || !alive || !candidate(id)) return;
+    async function loadPhoto() {
+      if (!usable || !alive || photoState === "ready") return;
       const own = ++requestGeneration;
-      requested = id;
-      candidateImage = undefined;
-      if (displayed === id) {
-        choiceState = "ready";
-        render();
-        return;
-      }
-      choiceState = "loading";
+      photoState = "loading";
       render();
       try {
-        const image = await load(candidate(id).image);
+        const image = await load(settings.record.image);
         if (!alive || own !== requestGeneration) return;
         if (
-          image.naturalWidth !== candidate(id).extent[0] ||
-          image.naturalHeight !== candidate(id).extent[1]
+          image.naturalWidth !== settings.record.extent[0] ||
+          image.naturalHeight !== settings.record.extent[1]
         )
           throw new Error("image.dimensions");
-        candidateImage = image;
-        commit();
+        commit(image);
       } catch {
         if (!alive || own !== requestGeneration) return;
-        choiceState = "error";
+        photoState = "error";
         render();
       }
     }
@@ -451,15 +413,13 @@
     };
     if (!usable) {
       sharedState = "failed";
-      choiceState = "error";
+      photoState = "error";
       render();
       return controller;
     }
     const [a, b, c, d, e, f, g, h, i] = settings.platterPlane.projection;
     $("[data-turntable-projection]").style.transform =
       `matrix3d(${a},${d},0,${g},${b},${e},0,${h},0,0,1,0,${c},${f},0,${i})`;
-    for (const button of controls.querySelectorAll("[data-photo]"))
-      on(button, "click", () => choose(button.dataset.photo));
     for (const button of controls.querySelectorAll("[data-angle]"))
       on(button, "click", () => {
         if (!inspection.open || suspensions.has("held")) return;
@@ -471,7 +431,7 @@
       else if (suspensions.has("inspection")) resume("inspection");
     });
     on($("[data-inspection-exit]"), "click", finishInspection);
-    on(retry, "click", () => choose(requested));
+    on(retry, "click", loadPhoto);
     on(retryBackground, "click", shared);
     preferences();
     fit();
@@ -479,7 +439,7 @@
     paintAngle();
     // Both loaders handle their own failures and update recoverable UI states.
     void shared();
-    void choose("photo-1");
+    void loadPhoto();
     return controller;
   };
 })();

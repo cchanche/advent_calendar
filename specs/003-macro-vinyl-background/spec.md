@@ -12,18 +12,25 @@
 on 2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted`, selected
 Photo 1 and the accepted settings/tradeoffs below. The current quiet/swipe UI,
 collection presentation and full standalone inherited-journey designs are owner-accepted.
-T035 integrated verification and repository gates pass; full seven-quality review
-and intended-phone acceptance remain pending. T036–T040 remain unchecked.
+T035 integrated verification and repository gates pass for their recorded revision.
+The owner now authorizes [Photo 1-only scope](#photo-1-only-scope-and-review-clarification--2026-11-29),
+retiring the live Photo 2 comparison. Existing acceptance covers the seven visual
+qualities; **T037 is complete** with [joined live-review and affected verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
+**T036 is checked as OWNER-REPORTED EXECUTION PASS:** the owner confirms full V7 on
+the intended iPhone SE, with details unrecorded. [Phone report and evidence gaps](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
+Installed versions, measured viewports/density/zoom, console findings and tested
+revision remain unsupplied; complete SC-005/QR-001 evidence and phase/release closure
+remain pending. T038–T040 remain unchecked for task-by-task continuation.
 [Completion and current outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-The explicitly authorized pickup-interruption repair preserves the accepted design;
-T036 remains pending while the owner's phone is unavailable; T037 can proceed
-independently. [Latest disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
-No requirement is waived. The dedicated implementation request authorized narrow
+The explicitly authorized pickup-interruption repair preserves the accepted design.
+The [earlier phone-unavailable disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29)
+is historical; the later owner report above supersedes its execution status.
+Current requirements follow the dated supersessions below. The dedicated implementation request authorized narrow
 staged-handling implementation/checks, then a stop for owner review. S03.4 `staged-r1`
 implements that sequence with supplementary browser evidence and is now owner-accepted
 as reviewed. Exact values remain study settings, not separately approved thresholds.
 The later narrow quiet-UI cleanup and affected checks were separately authorized;
-phone acceptance stays pending.
+phone evidence completeness remains pending despite the owner-reported execution pass.
 The separately delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI is now
 owner-accepted as reviewed: "the simplified ui is good enough". No further UI adjustment
 is requested. [Scoped acceptance and next review](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
@@ -41,7 +48,7 @@ with no adjustment requested. [Three-area design acceptance](../../tools/record-
 Quiet-r1 evidence predates these removals. [Latest delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
 See [tasks.md](tasks.md).
 
-**Input**: Create a standalone-study feature from the 2026-11-28 macro-vinyl plan:
+**Original input (historical; Photo 2 scope superseded below)**: Create a standalone-study feature from the 2026-11-28 macro-vinyl plan:
 an oversized photographic record on a stationary player, with its dotted platter
 rim and mounted record rotating together from native scrolling. Prefer prepared
 Photo 1, remove its stand/exterior and correct measured geometry as needed, remove
@@ -88,7 +95,9 @@ quality first, and sequential multi-session delivery on 2026-11-28.
 
 At initial specification, Photo 1 was preferred and source/framing/gain/preparation
 choices awaited review. The owner's subsequent decisions select Photo 1 and close
-the current background review as recorded below; Photo 2 remains available.
+the current background review. The later explicit retirement makes Photo 1 the
+sole current source; preserve Photo 2's originals, prepared assets and historical
+selection/comparison evidence without a live comparison option.
 Accepted settings are design choices, not numeric acceptance thresholds. An exposed record
 edge is permitted; the entire player need not fit on the phone. Full-source
 responsive framing is a proposal rather than a requirement to expose every part
@@ -96,19 +105,19 @@ of the photograph. Formal performance budgets and timed acceptance remain retire
 
 ## User Scenarios & Testing _(mandatory)_
 
-### User Story 1 - Compare convincing prepared photographs (Priority: P1)
+### User Story 1 - View the accepted prepared photograph (Priority: P1)
 
-As the owner, I want to compare both supplied records on the same turntable at the
-same browsing position, starting with preferred Photo 1, so I can choose based on
-their actual photographic quality and believable appearance.
+As the owner, I want the accepted Photo 1 mounted convincingly on the supplied
+turntable, so its photographic quality and believable appearance support browsing.
 
 **Why this priority**: A clean, faithful composition is the foundation of the
 selected direction; motion cannot conceal preparation defects.
 
-**Independent Test**: Inspect both prepared compositions in portrait and landscape
+**Independent Test**: Inspect the Photo 1 composition in portrait and landscape
 at the introduction and lower sleeves, including a full-turn inspection independent
-of scroll coupling. Switch candidates in place, then exercise delayed/failed and
-rapid selection. Compare source-scale preparation evidence with the originals.
+of scroll coupling. Confirm there is no live photo chooser, then exercise delayed/
+failed loading and overlapping retries. Compare source-scale preparation evidence
+with the originals; preserve earlier A/B evidence as historical.
 
 **Acceptance Scenarios**:
 
@@ -123,20 +132,21 @@ rapid selection. Compare source-scale preparation evidence with the originals.
    hotspots are absent, the metallic texture and dot spacing remain intact, and no
    original coloured rim leaks through. Surrounding hardware stays stationary.
 3. **Given** a freshly opened study, **When** the owner views it in either target
-   orientation, **Then** prepared Photo 1 is selected, Photo 2 remains clearly
-   available, each fits the same mat and spindle, and the heading, dated sleeves
+   orientation, **Then** prepared Photo 1 is the sole live record source, it fits
+   the mat and spindle, no photo chooser is shown, and the heading, dated sleeves
    and essential actions remain readable. Exposed areas form a coherent player
    scene with a dark fallback beyond its silhouette.
-4. **Given** either candidate at a scrolled position, **When** the owner selects
-   the other photograph, **Then** only the mounted record changes; the browse
-   position, current rotational displacement, rim/player pose, sleeve lift and
-   fixture state remain. The two real labels and any documented preparation or
-   initial-orientation differences remain available for a fair comparison.
+4. **Given** Photo 1 loading or retrying at a scrolled position, **When** a complete
+   composition becomes ready, **Then** it appears at the current rotational
+   displacement without changing browse position, rim/player pose, sleeve lift or
+   fixture state. Source registration and documented preparation/orientation remain
+   consistent with the accepted Photo 1 composition.
 5. **Given** delayed, failed or overlapping photo requests, **When** the owner
-   switches rapidly or retries, **Then** labelled feedback identifies the pending
-   or failed choice, the current image or dark fallback remains useful, and an
-   older result never replaces the latest requested candidate. Switching does not
-   pick up a sleeve or block browsing.
+   retries, **Then** labelled feedback identifies Photo 1 loading or failure,
+   the hidden assembly leaves a useful dark fallback, and an older result never
+   replaces the latest request's image or status. Loading and retry do not
+   pick up a sleeve or block browsing. Once Photo 1 is ready, repeated photo retry
+   is a no-op that preserves the complete scene.
 
 ---
 
@@ -151,8 +161,8 @@ from a static background or an independently spinning decoration.
 
 **Independent Test**: With an aligned composition, use ordinary scrolling for short
 forward/backward movements, a longer flick and stop, and top/bottom boundaries.
-Repeat behind lower sleeves and from bright and dark photographic poses, comparing
-the two photos with the same motion settings.
+Repeat with Photo 1 behind lower sleeves and from bright and dark photographic
+poses using the accepted motion settings.
 
 **Acceptance Scenarios**:
 
@@ -193,7 +203,7 @@ orientation changes, zoom, focus loss and actual phone background/resume.
    takes the latest eligible browsing pose before any handling-owned page positioning
    and freezes throughout positioning, extraction, centering/veil, holds,
    unwrapping, folding, reading, gathering and return. Neither inside-panel nor
-   held-container scrolling turns it, and the comparison chooser is hidden.
+   held-container scrolling turns it, and the full-turn inspection controls are hidden.
 2. **Given** a held jacket, **When** return completes normally or uses the
    selected-divider recovery path, **Then** the frozen pose survives all deliberate
    page positioning and reinsertion, and the next
@@ -230,17 +240,17 @@ orientation changes, zoom, focus loss and actual phone background/resume.
 
 - **Photo 1 geometry:** spindle centring alone may leave an elliptical photographed
   record. Measure before choosing correction; any deeper crop must expose its
-  changed label/groove proportions in the comparison record.
-- **Photo 2 transparency:** preserve its opaque white label while excluding its
-  transparent exterior. A white fringe against the dark mat is a preparation defect.
+  changed label/groove proportions in the preparation record.
+- **Retired Photo 2 assets:** preserve the original/prepared transparency and opaque
+  white label alongside historical evidence; no current live review is required.
 - **Visible edges and lighting:** inspect every sector, including repaired sectors,
   for stand remnants, ghost rims/dots, seams, mat/logo leaks and duplicate spindle
   appearance. Ordinary photographed reflections still rotate and require live judgment.
 - **Narrow gutters and dot aliasing:** motion visible at the introduction can disappear
   behind lower sleeves; fast dot patterns can seem stationary or reversed. Review
   slow reversals and normal-speed movement, not stills alone.
-- **Overlapping events:** a pending photo change may finish while scrolling, holding,
-  zoomed or reduced-motion. It must use the current common pose and latest selection,
+- **Overlapping events:** a pending Photo 1 load/retry may finish while scrolling,
+  holding, zoomed or reduced-motion. It must use the current common pose and latest request,
   without resuming suspended rotation or resetting the platter.
 - **Momentum versus touch:** touching the screen does not reverse the background
   until actual document displacement reverses. Elastic movement beyond the page
@@ -252,11 +262,11 @@ orientation changes, zoom, focus loss and actual phone background/resume.
   holder and document-range geometry. Delivered `staged-r1` compact browsing, positioning
   and document-end fit handling are owner-accepted as reviewed, with supplementary
   outcomes in [staged evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#actual-staged-verification).
-  Exact values remain study settings; actual phone/visible-controls scenario verification
-  remains pending. Lost/infeasible-geometry recovery remains available and is not a
+  Exact values remain study settings; full V7 has an [owner-reported execution pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md),
+  with detailed phone/visible-controls evidence unsupplied. Lost/infeasible-geometry recovery remains available and is not a
   normal full-path visibility pass.
 - **All decoration unavailable:** the dark fallback and existing foreground journey
-  remain usable; choice failure offers retry or the other photograph.
+  remain usable; Photo 1 or shared-layer failure offers the applicable retry.
 - **Interrupted delivery:** partial preparation or pending owner/device checks
   remain incomplete in tasks and evidence, never recorded as passed gates.
 
@@ -430,6 +440,53 @@ Safari remain pending. This decision authorizes no later execution, tests, imple
 phone verification, integration or Git mutations. Await explicit next execution scope
 or a new owner concern.
 
+### Photo 1-only scope and review clarification — 2026-11-29
+
+Asked whether the earlier live review compared both photos at matching scroll
+positions and normal speed, including short reversals, rotation behind lower
+sleeves and pickup/return, the owner replied: **“only photo 1, but i thout i had
+dropped use of photo 2 anyways so why dos it matter.”** This confirms those earlier
+motion observations for Photo 1 only. It supplies no new live run, phone test,
+environment or measurements; retain the earlier owner-reported emulation attribution.
+
+The owner then explicitly selected **“Yes, Photo 1 only”**, authorizing retirement
+of Photo 2, removal of the live comparison option, specification/review-scope
+updates and the narrow implementation with affected checks. This supersedes the
+original both-candidate requirements, scenarios and SC-006 review scope, including
+FR-007's retention **until explicit retirement**: that retirement has now occurred.
+Photo 1 is the sole current source. Preserve all three originals, all prepared assets,
+recipes, earlier A/B/Photo 2 selection evidence and dated decisions as historical;
+retirement does not delete or reinterpret them.
+
+The [formal seven-quality matrix](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md#seven-quality-matrix)
+maps the existing affirmative decisions to recognizable vinyl, photographic fidelity,
+neutral/clean edges, reversal feel, lower-gutter visibility, rotating reflections and
+pickup/return continuity. Its attributed decisions, disclosed preparation tradeoffs
+and supplementary-evidence limits govern this reconciliation. Overall acceptance is
+not a reconstructed itemized observation; the clarification adds the earlier Photo 1
+live-motion review context, not new individual perceptual verdicts or cross-photo pairing.
+
+No new general design approval is needed. Preserve accepted background, staging,
+quiet/swipe UI, collection and full inherited journey. T037 completion depends on
+joining this attribution with the formal owner-review record and affected verification
+of the changed runtime; that joined evidence now completes T037 in the linked record.
+The later [intended-phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+records T036's owner-reported full V7 execution pass with required metadata still
+unsupplied. T038–T040 remain unchecked with their downstream dependencies.
+Feature 002's integration/release gates remain separate.
+
+### Intended-phone execution report — 2026-11-29
+
+The owner reports completing full V7 on the intended iPhone SE and selects
+**“Full V7; details unrecorded”** after clarification covering both orientations,
+reading/touch, zoom, reduced motion, rotation and actual background/resume.
+**T036 is checked as OWNER-REPORTED EXECUTION PASS.** The [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+retains the attribution and missing installed OS/build/browser versions, measured
+layout/visual viewports and density/zoom, console findings and tested revision.
+This supersedes earlier phone-unavailable execution summaries; it neither supplies
+those measurements nor waives SC-005/QR-001 evidence. Phase/release closure remains
+pending. T038–T040 remain unchecked for task-by-task continuation; no new tuning is requested.
+
 ### Functional Requirements
 
 **Owner reflection acceptance, 2026-11-29:** after a requested slight whole-background
@@ -443,11 +500,11 @@ above; integrated handling and physical-phone acceptance remain separate.
 [Attributed decision and retained trial evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#blur-withdrawal-and-reflection-acceptance--2026-11-29).
 
 - **FR-001 — Study boundary**: The feature MUST remain within the standalone pickup
-  study: background, study-only comparison and the explicitly agreed inherited
+  study: Photo 1 background, study-only full-turn inspection and the explicitly agreed inherited
   handling clarification above. The background MUST remain silent, decorative,
   independent of album selection, and imply neither playback nor a vinyl release
   for the foreground discovery. Local-file and existing static-server use MUST work.
-- **FR-002 — Composition**: Both candidates MUST form an oversized photographic
+- **FR-002 — Composition**: Photo 1 MUST form an oversized photographic
   record mounted on the supplied player's mat, with coherent proportions, a shared
   spindle and a dark base beyond the finite player silhouette. Heading, foreground
   sleeves and actions MUST remain readable in both target orientations. Rotation
@@ -458,14 +515,14 @@ above; integrated handling and physical-phone acceptance remain separate.
   controls and light housings MUST remain stationary during scroll. A viewport
   refit may reposition the composition together. A full turn MUST show no seams,
   duplicate dots/rims, uncovered mat logo, double spindle or apparent orbital wobble.
-- **FR-004 — Preferred Photo 1 preparation**: Photo 1 MUST have its stand, tabletop
+- **FR-004 — Photo 1 preparation**: Photo 1 MUST have its stand, tabletop
   and exterior removed before composition review. Its spindle, edge and groove/label
   geometry MUST be assessed and corrected as needed for a stable circular rotation.
   Preserve photographic wear, grooves and label character, avoiding stretched text,
   obvious repeated repair texture and white fringes. Record the assessment, any
   correction/repair or crop tradeoff, and source-scale before/after evidence.
 - **FR-005 — Neutral moving rim**: The moving rim MUST have its baked-in blue/red
-  illumination removed before live comparison. Preserve metallic texture, sharp
+  illumination removed before live composition review. Preserve metallic texture, sharp
   dots, spacing and tonal continuity, without conspicuous travelling hotspots or
   repair patterns. Original coloured rim pixels MUST NOT leak at any angle.
   Stationary indicator hardware is outside this removal requirement.
@@ -474,24 +531,28 @@ above; integrated handling and physical-phone acceptance remain separate.
   detail for the first review and have named source relationships and reproducible
   preparation records. Do not substitute authored vinyl, inherited photo blur or
   aggressive resizing/compression. Photo 2's exterior transparency and opaque white
-  label MUST be retained. Quality/performance tuning follows the working visual
+  label MUST be retained in the preserved assets, alongside all prepared assets and
+  historical comparison evidence. Photo 2 has no current live-review obligation.
+  Quality/performance tuning follows the working visual
   review and observed issues, without a new formal budget.
-- **FR-007 — Live choice**: Prepared **Photo 1 — red label** MUST be the initial
-  candidate; **Photo 2 — white label** MUST remain available until the owner
-  explicitly retires it. A clearly labelled study-only chooser MUST be usable at
-  the current browse position, show the selected state beyond colour alone, avoid
-  sleeve/date actions, and be hidden throughout holding/reading/return.
-- **FR-008 — Fair in-place comparison**: Switching MUST preserve document position,
-  common rotational displacement, rim/player pose, lift and collection/wrapping
-  state. Both photos MUST initially share mounted disc size, spindle, motion gain
-  and common/minimal tonal treatment for a given composition. Document necessary
-  source-specific alignment, crop, orientation and preparation differences. A choice
-  change MUST NOT reload the scene, reset the platter or trigger pickup.
-- **FR-009 — Choice readiness and failure**: A requested photo MUST appear only
-  when ready, at the current common pose, with a direct comparison rather than a
-  prolonged transition. Until then retain the current image or dark fallback with
-  stable, labelled loading/error feedback. Only the latest choice may replace the
-  displayed candidate; failure MUST leave retry/other-choice and browsing usable.
+- **FR-007 — Sole live source**: Prepared **Photo 1 — red label** MUST be the only
+  current record source. Photo 2 and the user-facing A/B chooser MUST be absent from
+  the live study. The owner's explicit retirement supersedes the earlier retention
+  obligation; originals, prepared assets and historical evidence MUST remain preserved.
+- **FR-008 — In-place source continuity**: Photo 1 readiness/retry MUST preserve
+  document position, common rotational displacement, rim/player pose, lift and
+  collection/wrapping state. Retain its registered disc size, spindle, motion gain
+  and accepted unfiltered treatment; document alignment, crop, orientation and
+  preparation. A ready image commit MUST NOT reload the scene, reset the platter
+  or trigger pickup.
+- **FR-009 — Source readiness and failure**: The assembly MUST appear only when
+  Photo 1 and required shared layers are ready, at the current common pose, without
+  a prolonged transition. Initial loading/error and pre-ready retries MUST keep the
+  assembly hidden over the dark fallback with stable, labelled feedback. Only the
+  latest pre-ready request may commit image or status; generation guards MUST reject
+  old completions. Repeated photo retry once ready MUST be a no-op preserving the
+  complete scene. Failure MUST leave applicable photo/background retry and browsing
+  usable. No alternative photo is required.
 - **FR-010 — Direct scroll coupling**: Rotation MUST follow actual native document
   travel, including momentum, rather than an independent drag gesture. Record and
   rim MUST receive the same displacement. Reversal MUST follow the next eligible
@@ -517,7 +578,7 @@ above; integrated handling and physical-phone acceptance remain separate.
   preserves its resulting position. Other suspension reasons still apply.
 - **FR-014 — Reduced motion**: Reduced motion at load MUST show a complete static
   composition. Enabling it MUST freeze the current pose without resetting it;
-  disabling it MUST follow only subsequent browsing from that pose. All choices,
+  disabling it MUST follow only subsequent browsing from that pose. All controls,
   reading and actions MUST remain available.
 - **FR-015 — Lifecycle**: Hiding the page or losing focus MUST suspend decorative
   movement at the displayed pose. Visibility/focus/page restoration MUST continue
@@ -570,20 +631,25 @@ above; integrated handling and physical-phone acceptance remain separate.
   clipped/unreachable controls. Record actual installed OS/browser versions,
   layout/visual viewports, density/zoom and real background/resume outcomes.
 - **QR-002 — Evidence**: Subsequent delivery MUST map these scenarios to meaningful
-  behavior checks and fresh visual/touch evidence. Inspect both photos at matching
-  positions in both orientations, source-scale preparation and full-turn boundaries,
+  behavior checks and fresh visual/touch evidence. Inspect Photo 1 at introduction
+  and lower-collection positions in both orientations, source-scale preparation and full-turn boundaries,
   and normal-speed reversals/handling. Stills establish composition, not motion
   feel; desktop emulation is supplementary to the intended phone. Record actual
   checks, failures and pending checks separately from historical results.
-- **QR-003 — Review and completion**: Live owner feedback MUST explicitly cover
-  recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel,
-  lower-gutter visibility, rotating reflections and pickup/return continuity.
-  Record final image selection or an explicitly pending decision. Direction
-  selection and automated checks MUST NOT imply visual or physical-phone approval,
+- **QR-003 — Review and completion**: The integrated record MUST retain attributable
+  normal-speed Photo 1 live review and affirmative owner acceptance, supplied by the
+  existing decisions and dated motion-observation clarification. Map that existing
+  affirmative acceptance across recognizable vinyl, photographic fidelity,
+  neutral/clean edges, reversal feel, lower-gutter visibility, rotating reflections
+  and pickup/return continuity, distinguishing overall acceptance from itemized quotes.
+  Record Photo 1 as the sole selected source. Affected automated checks are an
+  additional delivery condition, not a replacement for live owner review or acceptance.
+  No new general reapproval is required. Direction selection and automated checks
+  MUST NOT imply visual or physical-phone approval,
   completion of 002 T020/T021, or production-integration authorization.
 - **QR-004 — Resumable sequential delivery**: Delivery MUST proceed through
   specification/planning → source calibration/preparation → static composition
-  and live comparison → scroll motion/continuity → integrated verification and
+  and live composition review → scroll motion/continuity → integrated verification and
   owner/device review → feedback-led tuning. Each phase MUST declare prerequisites,
   durable outputs and exit evidence in the implementation plan and task breakdown.
   Tasks MUST track completion and reference the applicable asset recipes and
@@ -593,14 +659,14 @@ above; integrated handling and physical-phone acceptance remain separate.
 
 ### Key Entities _(include if feature involves data)_
 
-- **Source photograph**: One of two owner-supplied record candidates or the shared
+- **Source photograph**: The active Photo 1, retired Photo 2 or the shared
   player original; identified by local source, quality reference and preparation
   history. Original and prepared version are distinct.
 - **Mounted scene**: Stationary player and dark surroundings with a record and dotted
   rim sharing spindle, placement and rotational displacement; foreground jackets
   remain the inherited objects.
-- **Comparison choice**: Photo 1 or Photo 2, its requested/displayed status and
-  readiness/failure feedback, plus documented source-specific presentation differences.
+- **Source readiness**: Photo 1's loading/ready/error status, load/retry generation
+  and readiness/failure feedback, with its documented source registration.
 - **Browsing pose**: The current record/rim orientation, related browsing position
   and whether movement is active or suspended; it is not playback or saved progress.
 - **Verification evidence**: Dated records of prepared outputs, recipes, decisions,
@@ -616,13 +682,13 @@ above; integrated handling and physical-phone acceptance remain separate.
   remnants, white exterior fringes, coloured rim patches, conspicuous repair
   hotspots, duplicate dots/spindles or orbital edge wobble; retained label/groove
   character is presented for owner judgment. Covers and actions remain readable
-  with both candidates in both target orientations.
-- **SC-002 — Fair choice**: Both labelled options can be compared at the introduction
-  and lower collection in both orientations, initially selecting Photo 1. Every
-  switch preserves browse position, common displacement, rim pose and fixture
-  state. Rapid/delayed/failed selection checks produce zero stale replacements,
-  unintended pickups or stranded retry/other-choice actions.
-- **SC-003 — Hand coupling**: For both candidates in each target orientation, short
+  with Photo 1 in both target orientations.
+- **SC-002 — Sole-source readiness**: Photo 1 alone is shown at the introduction
+  and lower collection in both orientations, with no live Photo 2/A/B option.
+  Load/retry completion preserves browse position, common displacement, rim pose
+  and fixture state. Delayed/failed/overlapping request checks produce zero stale
+  image/status replacements, unintended pickups or stranded retry actions.
+- **SC-003 — Hand coupling**: For Photo 1 in each target orientation, short
   forward/reverse travel, a flick-and-stop and boundary checks show shared record/rim
   displacement with zero scroll-driven chassis movement or autonomous spin. Every
   ordinary reversal follows the next eligible displayed update; return to the same
@@ -643,10 +709,15 @@ above; integrated handling and physical-phone acceptance remain separate.
   essential controls, inaccessible passages or ordinary horizontal-scroll
   requirements; every touch target is at least 44 × 44 CSS pixels. Record versions,
   viewports, density/zoom, console findings and outcomes; unavailable checks remain pending.
-- **SC-006 — Explicit visual decision**: Live review records the owner's judgment
-  on all seven QR-003 qualities for both candidates, plus a confirmed source choice
-  or specific requested adjustments. Final visual acceptance requires the owner's
-  affirmative result; a pending decision remains explicitly incomplete. Observed
+- **SC-006 — Explicit visual decision**: The integrated record retains attributable
+  normal-speed Photo 1 live review and affirmative owner acceptance, supplied by the
+  existing decisions and clarification of earlier motion observations. Existing
+  affirmative acceptance is mapped across all seven QR-003 qualities without
+  reconstructing itemized verdicts; Photo 1 is confirmed as the sole source.
+  Photo 2/A/B review is retired; historical evidence remains. Join that live review
+  and acceptance with affected verification of the changed Photo 1-only runtime
+  before completing T037. Automated checks are an additional delivery condition,
+  not a substitute for owner review. No new general approval or phone result is inferred. Observed
   quality/loading/scroll concerns inform any subsequent tuning, without a timed gate.
 - **SC-007 — Resumability**: Every delivery phase has dependencies, outputs and exit
   evidence defined in the plan and corresponding tasks. Completed tasks reference
@@ -658,14 +729,15 @@ above; integrated handling and physical-phone acceptance remain separate.
 ## Assumptions
 
 - **Audience and boundaries:** One intended visitor uses the confirmed phone; the
-  owner performs the study's A/B review. Other devices, mandatory keyboard/assistive
+  owner performs the study's Photo 1 review. Other devices, mandatory keyboard/assistive
   technology or formal accessibility-conformance campaigns are outside required
   acceptance, as are installation and formal performance testing.
 - **Inherited baseline:** C6 material/reading/unwrap/fold/handling and C7 panel travel
   are owner-accepted; C7 phone approval is owner-attributed without detailed supplied
   measurements. C8 optional-swipe design is accepted, its phone verification pending.
   The current standalone quiet/swipe UI, collection and full inherited-journey designs
-  are now accepted; formal integrated/phone gates and the complete 002 demonstration
+  are now accepted; T035/T037 are complete and T036 has the owner-reported full V7
+  execution pass above. Complete phone evidence and the complete 002 demonstration
   remain pending. Design acceptance does not establish new verification results.
 - **Available inputs:** The owner-supplied `record_1.jpg`, `record_2.png` and
   `at-lp120xusb_04.webp` identify the original uploads. After authorized root cleanup,
@@ -676,7 +748,7 @@ above; integrated handling and physical-phone acceptance remain separate.
 - **Open design tuning:** Measurement determines whether and how geometry needs
   correction. Exact masks, repair/rectification method, crop, photographic orientation,
   tonal framing and rotation gain are planning/review details, not unresolved product
-  behavior. Begin with existing centered sleeve geometry and compare both sources
+  behavior. Begin with existing centered sleeve geometry and review Photo 1
   before proposing a layout change.
 - **Lighting:** Removing coloured rim illumination does not physically relight a
   single photograph. Other baked-in reflections rotate with the material; the owner

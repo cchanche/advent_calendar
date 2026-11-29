@@ -42,7 +42,7 @@ async function stopped(h) {
 }
 
 export async function verifyScroll(h) {
-  const { check, evaluate, click, wait, viewport, painted, command, recordViewport, capture } = h;
+  const { check, evaluate, wait, viewport, painted, command, recordViewport, capture } = h;
   await setup(h);
   for (const [width, height] of [
     [375, 667],
@@ -51,9 +51,9 @@ export async function verifyScroll(h) {
     await viewport(width, height);
     await painted();
     await recordViewport();
-    for (const id of ["photo-1", "photo-2"]) {
-      await click(`[data-photo="${id}"]`);
-      await wait(`scene.dataset.displayed==='${id}'`);
+    {
+      const id = "photo-1";
+      await wait(`scene.dataset.state==='ready'`);
       await evaluate(
         `box.scrollTop+=document.querySelector('[data-date="10"].slot').getBoundingClientRect().top+60-innerHeight*.32`,
       );
@@ -146,7 +146,6 @@ export async function verifyContinuity(h) {
   const {
     check,
     evaluate,
-    wait,
     click,
     painted,
     pick,
@@ -230,8 +229,6 @@ export async function verifyContinuity(h) {
         `turn()<before.angle && before.angle-turn()<10`,
       );
     }
-    await click('[data-photo="photo-2"]');
-    await wait(`scene.dataset.displayed==='photo-2'`);
     for (const mode of ["browsing", "held"]) {
       if (mode === "held") await pick("08");
       await evaluate(`window.before=backgroundPose()`);
@@ -239,7 +236,7 @@ export async function verifyContinuity(h) {
       await painted();
       await check(
         `V5: ${mode} wrapping reset preserves position, photo, pose and identity`,
-        `held.hidden && turn()===before.angle && box.scrollTop===before.y && scene.dataset.displayed==='photo-2' && one()`,
+        `held.hidden && turn()===before.angle && box.scrollTop===before.y && scene.dataset.state==='ready' && photo().src.endsWith('/photo-1-r1.png') && one()`,
       );
     }
     await click("[data-inspect-toggle]");
@@ -350,15 +347,13 @@ export async function verifyContinuity(h) {
 
   await command("Emulation.setPageScaleFactor", { pageScaleFactor: 1.5 });
   await painted();
-  await evaluate(`window.frozen=turn();box.scrollTop=700;imageGates.set('photo-1-r1.png',true)`);
-  await click('[data-photo="photo-1"]');
-  await wait(`imageWaiting.some(x=>x.name==='photo-1-r1.png')`);
+  await evaluate(`window.frozen=turn();box.scrollTop=700`);
   await evaluate(
-    `window.spacer=document.createElement('div');spacer.style.height='120px';document.body.append(spacer);releaseImage('photo-1-r1.png');imageGates.clear()`,
+    `window.spacer=document.createElement('div');spacer.style.height='120px';document.body.append(spacer)`,
   );
-  await wait(`scene.dataset.displayed==='photo-1'`);
+  await painted();
   await check(
-    "V3/V6: ready replacement after zoomed range change retains frozen pose and chooser",
+    "V6: zoomed range change retains frozen pose and inspection controls",
     `turn()===frozen && !controls.hidden && visualViewport.scale>1 && one()`,
   );
   await command("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
@@ -374,17 +369,8 @@ export async function verifyContinuity(h) {
   await painted();
   await check("V6: layout range change is not earned rotation", `turn()===frozen`);
 
-  await preference("reduce");
-  await evaluate(`imageGates.set('photo-2-source.png',true);window.frozen=turn()`);
-  await click('[data-photo="photo-2"]');
-  await wait(`imageWaiting.some(x=>x.name==='photo-2-source.png')`);
-  await evaluate(`box.scrollTop+=40;releaseImage('photo-2-source.png');imageGates.clear()`);
-  await wait(`scene.dataset.displayed==='photo-2'`);
-  await check(
-    "V3/V6: readiness during reduced motion changes only material",
-    `turn()===frozen && !controls.hidden`,
-  );
-  await preference("no-preference");
+  // Delayed Photo 1 readiness while reduced/zoomed is checked on fresh entry:
+  // a ready sole-source scene no longer offers source replacement.
   await capture("continuity-landscape.png");
   await viewport(375, 667);
   await painted();
@@ -409,7 +395,7 @@ export async function verifyEntry(h, url) {
       `window.box=document.scrollingElement;window.held=document.querySelector('.held');window.study=()=>document.querySelector('.held-mount .study');window.pose=()=>study()?.querySelector('[data-pose]:checked').dataset.pose;window.one=()=>document.querySelectorAll('.jacket').length===10;`,
     );
     await setup(h);
-    if (!pendingPhoto) await wait(`scene.dataset.displayed==='photo-1'`);
+    if (!pendingPhoto) await wait(`scene.dataset.state==='ready'`);
     await painted();
     await painted();
   }
@@ -452,12 +438,119 @@ export async function verifyEntry(h, url) {
   await evaluate(`box.scrollTop=700`);
   await painted();
   await evaluate(`window.frozen=turn();releaseImage('photo-1-r1.png');imageGates.clear()`);
-  await wait(`scene.dataset.displayed==='photo-1'`);
+  await wait(`scene.dataset.state==='ready'`);
   await check(
     "V3/V4: first image readiness uses logical browsing pose earned while loading",
     `frozen>0 && turn()===frozen && !document.querySelector('[data-turntable-assembly]').hidden`,
   );
   await command("Page.removeScriptToEvaluateOnNewDocument", injected);
+
+  // Sole-source loading/retry must still respect handling and lifecycle reasons.
+  // Fresh navigation exercises reachable Photo 1 requests instead of reloading a
+  // successfully displayed image through the now-retired comparison chooser.
+  for (const reason of ["held", "zoomed", "reduced"]) {
+    injected = await command("Page.addScriptToEvaluateOnNewDocument", {
+      source: `imageGates.set('photo-1-r1.png',true);`,
+    });
+    await command("Page.navigate", { url });
+    await loaded(true);
+    await h.viewport(...(reason === "zoomed" ? [667, 375] : [375, 667]));
+    await painted();
+    await wait(`imageWaiting.some(x=>x.name==='photo-1-r1.png')`);
+    await evaluate(
+      `box.scrollTop=700;window.feedbackGeometry=()=>{const status=document.querySelector('[data-photo-status]').getBoundingClientRect(),controls=document.querySelector('[data-turntable-controls]').getBoundingClientRect(),slot=document.querySelector('.slot').getBoundingClientRect();return {statusHeight:status.height,controlsHeight:controls.height,firstSlotY:slot.top+scrollY}}`,
+    );
+    await painted();
+    await evaluate(`window.loadingGeometry=feedbackGeometry()`);
+    await check(
+      `Photo1-r1 ${reason}: loading is labelled, fallback remains and browsing earns pose`,
+      `scene.dataset.state==='loading' && document.querySelector('[data-photo-status]').textContent.includes('Loading Photo 1') && document.querySelector('[data-turntable-assembly]').hidden && turn()>0 && held.hidden && one()`,
+    );
+    await evaluate(`releaseImage('photo-1-r1.png',true)`);
+    await wait(`scene.dataset.state==='error'`);
+    await painted();
+    h.readinessGeometry.push(
+      await evaluate(
+        `({reason:${JSON.stringify(reason)},transition:'loading-to-error',before:loadingGeometry,after:feedbackGeometry(),layout:[innerWidth,innerHeight]})`,
+      ),
+    );
+    await h.capture(`photo1-error-${reason}.png`);
+    await check(
+      `Photo1-r1 ${reason}: loading-to-failure preserves observed feedback, controls and first-slot geometry`,
+      `(()=>{const current=feedbackGeometry();return Object.keys(loadingGeometry).every(k=>Math.abs(current[k]-loadingGeometry[k])<1)})()`,
+    );
+    await check(
+      `Photo1-r1 ${reason}: failure retains fallback and reachable labelled >=44px retry`,
+      `(()=>{const r=document.querySelector('[data-photo-retry]').getBoundingClientRect(),status=document.querySelector('[data-photo-status]');return document.querySelector('[data-turntable-assembly]').hidden && !document.querySelector('[data-photo-retry]').hidden && document.querySelector('[data-photo-retry]').textContent.includes('Photo 1') && status.textContent.includes('Unavailable Photo 1') && status.scrollHeight<=status.clientHeight && r.width>=44 && r.height>=44 && r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight && one();})()`,
+    );
+    await h.tap("[data-photo-retry]");
+    await wait(`imageWaiting.some(x=>x.name==='photo-1-r1.png')`);
+    await painted();
+    h.readinessGeometry.push(
+      await evaluate(
+        `({reason:${JSON.stringify(reason)},transition:'error-to-retry',before:loadingGeometry,after:feedbackGeometry(),layout:[innerWidth,innerHeight]})`,
+      ),
+    );
+    await check(
+      `Photo1-r1 ${reason}: retry preserves observed feedback, controls and first-slot geometry`,
+      `(()=>{const current=feedbackGeometry();return Object.keys(loadingGeometry).every(k=>Math.abs(current[k]-loadingGeometry[k])<1)})()`,
+    );
+    if (reason === "held") await h.pick("06");
+    else if (reason === "zoomed") {
+      await command("Emulation.setPageScaleFactor", { pageScaleFactor: 1.5 });
+      await painted();
+      await evaluate(
+        `window.spacer=document.createElement('div');spacer.style.height='120px';document.body.append(spacer)`,
+      );
+    } else {
+      await command("Emulation.setEmulatedMedia", {
+        features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+      });
+      await painted();
+    }
+    await evaluate(`window.frozen=turn();box.scrollTop+=40`);
+    await painted();
+    await evaluate(
+      `window.readyY=box.scrollTop;window.retryGeometry=feedbackGeometry();window.pendingBrowse={lift:document.querySelector('[data-lifted]')?.dataset.date,wrap:document.querySelector('[data-wrap-mode]').getAttribute('aria-pressed')};releaseImage('photo-1-r1.png');imageGates.clear()`,
+    );
+    await wait(`scene.dataset.state==='ready'`);
+    h.readinessGeometry.push(
+      await evaluate(
+        `({reason:${JSON.stringify(reason)},transition:'retry-to-ready',before:retryGeometry,after:feedbackGeometry(),layout:[innerWidth,innerHeight]})`,
+      ),
+    );
+    await check(
+      `Photo1-r1 ${reason}: ready completion preserves current feedback, controls and first-slot geometry`,
+      `(()=>{const current=feedbackGeometry();return Object.keys(retryGeometry).every(k=>Math.abs(current[k]-retryGeometry[k])<1)})()`,
+    );
+    await check(
+      `Photo1-r1 ${reason}: retry readiness uses current frozen pose without changing foreground`,
+      `turn()===frozen && photo().src.endsWith('/photo-1-r1.png') && !document.querySelector('[data-turntable-assembly]').hidden && controls.hidden===${reason === "held"} && box.scrollTop===readyY && document.querySelector('[data-wrap-mode]').getAttribute('aria-pressed')===pendingBrowse.wrap && document.querySelector('[data-lifted]')?.dataset.date===pendingBrowse.lift && one()`,
+    );
+    if (reason === "held") {
+      await click("[data-return]");
+      await returned();
+    } else if (reason === "zoomed") {
+      await evaluate(`spacer.remove()`);
+      await command("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+    } else {
+      await command("Emulation.setEmulatedMedia", {
+        features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
+      });
+    }
+    await painted();
+    await check(
+      `Photo1-r1 ${reason}: retry recovery resumes without catch-up`,
+      `turn()===frozen && held.hidden && !controls.hidden && one()`,
+    );
+    await evaluate(`box.scrollTop+=10`);
+    await painted();
+    await check(
+      `Photo1-r1 ${reason}: only subsequent browsing turns after recovery`,
+      `turn()>frozen && turn()-frozen<10`,
+    );
+    await command("Page.removeScriptToEvaluateOnNewDocument", injected);
+  }
 
   injected = await command("Page.addScriptToEvaluateOnNewDocument", {
     source: `Object.defineProperty(window,'visualViewport',{configurable:true,value:undefined});`,
@@ -472,7 +565,13 @@ export async function verifyEntry(h, url) {
   );
   await command("Page.removeScriptToEvaluateOnNewDocument", injected);
 
-  for (const layer of ["player-source.webp", "platter-neutral-r2.png", "hardware-r2.png", "all"]) {
+  for (const layer of [
+    "player-source.webp",
+    "platter-neutral-r2.png",
+    "hardware-r2.png",
+    "photo-1-r1.png",
+    "all",
+  ]) {
     injected = await command("Page.addScriptToEvaluateOnNewDocument", {
       source: `${JSON.stringify(layer === "all" ? ["player-source.webp", "platter-neutral-r2.png", "hardware-r2.png", "photo-1-r1.png"] : [layer])}.forEach(name=>imageGates.set(name,true));`,
     });
@@ -480,10 +579,49 @@ export async function verifyEntry(h, url) {
     await wait(
       `document.querySelectorAll('.slot-tap').length===10 && imageWaiting.length>=${layer === "all" ? 4 : 1}`,
     );
+    if (layer === "all") {
+      await evaluate(`document.fonts.ready`);
+      await evaluate(
+        `window.combinedGeometry={};window.feedbackGeometry=()=>{const status=document.querySelector('[data-photo-status]').getBoundingClientRect(),controls=document.querySelector('[data-turntable-controls]').getBoundingClientRect(),slot=document.querySelector('.slot').getBoundingClientRect();return {statusHeight:status.height,controlsHeight:controls.height,firstSlotY:slot.top+scrollY}}`,
+      );
+      for (const [width, height] of [
+        [375, 667],
+        [667, 375],
+      ]) {
+        await h.viewport(width, height);
+        await painted();
+        await evaluate(`combinedGeometry[${width}]=feedbackGeometry()`);
+      }
+    }
     await evaluate(
       `window.box=document.scrollingElement;window.held=document.querySelector('.held');window.study=()=>document.querySelector('.held-mount .study');window.pose=()=>study()?.querySelector('[data-pose]:checked').dataset.pose;window.one=()=>document.querySelectorAll('.jacket').length===10;while(imageWaiting.length)releaseImage(imageWaiting[0].name,true);imageGates.clear()`,
     );
-    await wait(`document.querySelector('[data-turntable]').dataset.shared==='failed'`);
+    await wait(
+      `document.querySelector('[data-turntable]').dataset.${layer === "photo-1-r1.png" ? "state==='error'" : "shared==='failed'"}`,
+    );
+    for (const [width, height] of [
+      [375, 667],
+      [667, 375],
+    ]) {
+      await h.viewport(width, height);
+      await painted();
+      if (layer === "all") {
+        h.readinessGeometry.push(
+          await evaluate(
+            `({reason:'combined',transition:'loading-to-error',before:combinedGeometry[${width}],after:feedbackGeometry(),layout:[innerWidth,innerHeight]})`,
+          ),
+        );
+        await check(
+          `Photo1-r1 ${width}x${height}: combined failure preserves observed feedback, controls and first-slot geometry`,
+          `(()=>{const current=feedbackGeometry(),before=combinedGeometry[${width}];return Object.keys(before).every(k=>Math.abs(current[k]-before[k])<1)})()`,
+        );
+        await h.capture(`combined-error-${width}x${height}.png`);
+      }
+      await check(
+        `Photo1-r1 ${width}x${height}: ${layer} failure keeps labelled inspection/retry controls reachable and >=44px`,
+        `(()=>{const controls=[...document.querySelectorAll('[data-turntable-controls] button,[data-turntable-controls] summary')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible');return controls.length>1&&controls.every(e=>{const r=e.getBoundingClientRect();return e.textContent.trim()&&r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})&&document.documentElement.scrollWidth===innerWidth;})()`,
+      );
+    }
     await click("[data-reset-box]");
     await h.pick("07");
     await click(".held .jacket");
@@ -499,6 +637,42 @@ export async function verifyEntry(h, url) {
     await click("[data-return]");
     await returned();
     await check(`V3/V5: ${layer} failure permits current-slot return`, `held.hidden && one()`);
+    if (layer === "all") {
+      await evaluate(
+        `['player-source.webp','platter-neutral-r2.png','hardware-r2.png','photo-1-r1.png'].forEach(name=>imageGates.set(name,true));document.querySelector('[data-background-retry]').click();document.querySelector('[data-photo-retry]').click()`,
+      );
+      await wait(`imageWaiting.length===4`);
+      for (const phase of ["retry", "ready"]) {
+        if (phase === "ready") {
+          await evaluate(
+            `while(imageWaiting.length)releaseImage(imageWaiting[0].name);imageGates.clear()`,
+          );
+          await wait(
+            `document.querySelector('[data-turntable]').dataset.state==='ready' && document.querySelector('[data-turntable]').dataset.shared==='ready'`,
+          );
+        }
+        for (const [width, height] of [
+          [375, 667],
+          [667, 375],
+        ]) {
+          await h.viewport(width, height);
+          await painted();
+          h.readinessGeometry.push(
+            await evaluate(
+              `({reason:'combined',transition:${JSON.stringify(phase)},before:combinedGeometry[${width}],after:feedbackGeometry(),layout:[innerWidth,innerHeight]})`,
+            ),
+          );
+          await check(
+            `Photo1-r1 ${width}x${height}: combined ${phase} preserves observed feedback, controls and first-slot geometry`,
+            `(()=>{const current=feedbackGeometry(),before=combinedGeometry[${width}];return Object.keys(before).every(k=>Math.abs(current[k]-before[k])<1)})()`,
+          );
+        }
+      }
+      await check(
+        "Photo1-r1: combined retry restores complete Photo 1 scene and clears both retry actions",
+        `!document.querySelector('[data-turntable-assembly]').hidden && document.querySelector('[data-turntable-record]').src.endsWith('/photo-1-r1.png') && document.querySelector('[data-photo-retry]').hidden && document.querySelector('[data-background-retry]').hidden && one()`,
+      );
+    }
     await command("Page.removeScriptToEvaluateOnNewDocument", injected);
   }
 }

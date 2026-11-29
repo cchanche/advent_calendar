@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-29",
+  "node": "v24.22.3",
+  "revision": "df86fe9c7843b29464791ae27e155ae6e0b38af2 plus uncommitted Photo 2 retirement, reserved retry-space correction, verification-driver and documentation changes",
+  "execution": "Serial, after affected browser execution completed",
+  "checks": [
+    {
+      "gate": "format",
+      "command": "vp fmt --check",
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.57
+    },
+    {
+      "gate": "strict",
+      "command": "vp check",
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 1.86,
+      "existingWarning": "tools/record-pickup-study/marker-fonts.js:91 no-floating-promises"
+    },
+    {
+      "gate": "tests",
+      "command": "vp test run",
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 7.02,
+      "testFilesPassed": 14,
+      "testsPassed": 329
+    },
+    {
+      "gate": "build",
+      "command": "vp build",
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.84
+    },
+    { "gate": "syntax", "scripts": 13, "failed": 0, "passed": true },
+    { "gate": "whitespace", "passed": true, "exitCode": 0 }
+  ],
+  "passed": true
+}

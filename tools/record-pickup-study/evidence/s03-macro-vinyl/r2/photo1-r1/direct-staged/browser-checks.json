@@ -1,0 +1,2968 @@
+{
+  "revision": "df86fe9 + uncommitted Photo2 retirement and Photo1-r1 verification drivers; corrected accepted-handling footer",
+  "group": "staged",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "touchHarness": "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
+  "checks": [
+    {
+      "name": "staged 375x667 05 high: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: open leaves gather before return page positioning",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    { "name": "staged 375x667 09 low: only subsequent browsing changes the angle", "passed": true },
+    {
+      "name": "staged 375x667 14 clipped: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    { "name": "staged 375x667: compact dates and touch areas remain legible", "passed": true },
+    {
+      "name": "staged 667x375 05 high: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: open leaves gather before return page positioning",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    { "name": "staged 667x375 09 low: only subsequent browsing changes the angle", "passed": true },
+    {
+      "name": "staged 667x375 14 clipped: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 14 clipped: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 14 clipped: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 14 clipped: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 14 clipped: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 14 clipped: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 14 clipped: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    { "name": "staged 667x375: compact dates and touch areas remain legible", "passed": true },
+    {
+      "name": "staged 375x540 05 high: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 05 high: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 05 high: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 05 high: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 05 high: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 05 high: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 05 high: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 09 low: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 09 low: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 09 low: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 09 low: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 09 low: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 09 low: open leaves gather before return page positioning",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 09 low: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    { "name": "staged 375x540 09 low: only subsequent browsing changes the angle", "passed": true },
+    {
+      "name": "staged 375x540 14 clipped: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 14 clipped: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 14 clipped: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 14 clipped: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 14 clipped: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 14 clipped: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x540 14 clipped: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    { "name": "staged 375x540: compact dates and touch areas remain legible", "passed": true },
+    {
+      "name": "staged 667x280 05 high: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 05 high: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 05 high: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 05 high: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 05 high: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 05 high: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 05 high: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 09 low: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 09 low: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 09 low: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 09 low: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 09 low: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 09 low: open leaves gather before return page positioning",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 09 low: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    { "name": "staged 667x280 09 low: only subsequent browsing changes the angle", "passed": true },
+    {
+      "name": "staged 667x280 14 clipped: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 14 clipped: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 14 clipped: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 14 clipped: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 14 clipped: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 14 clipped: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x280 14 clipped: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    { "name": "staged 667x280: compact dates and touch areas remain legible", "passed": true },
+    {
+      "name": "staged occlusion: reparented source remains masked by the next holder",
+      "passed": true
+    },
+    { "name": "staged fit: already suitable page position is retained", "passed": true },
+    { "name": "staged geometry: obsolete route settles to usable held actions", "passed": true },
+    { "name": "staged layout: obsolete route settles to usable held actions", "passed": true },
+    { "name": "staged reduced: obsolete route settles to usable held actions", "passed": true },
+    { "name": "staged user-scroll: obsolete route settles to usable held actions", "passed": true },
+    {
+      "name": "staged lost geometry is explicitly recovery, not full-path success",
+      "passed": true
+    },
+    {
+      "name": "staged positioning-pickup: early return avoids opaque centered detour",
+      "passed": true
+    },
+    {
+      "name": "staged positioning-pickup: repeated exit cancels owned scroll and stale completions",
+      "passed": true
+    },
+    { "name": "staged extracting: early return avoids opaque centered detour", "passed": true },
+    {
+      "name": "staged extracting: repeated exit cancels owned scroll and stale completions",
+      "passed": true
+    },
+    {
+      "name": "staged centering: repeated exit cancels owned scroll and stale completions",
+      "passed": true
+    },
+    {
+      "name": "staged positioning-return: repeated exit cancels owned scroll and stale completions",
+      "passed": true
+    },
+    {
+      "name": "staged approaching: repeated exit cancels owned scroll and stale completions",
+      "passed": true
+    },
+    {
+      "name": "staged inserting: repeated exit cancels owned scroll and stale completions",
+      "passed": true
+    },
+    {
+      "name": "staged positioning: real outside touch returns without waiting for centering",
+      "passed": true
+    },
+    { "name": "staged stationary contact across owned positioning still returns", "passed": true },
+    { "name": "staged cancelled contact never becomes outside return", "passed": true },
+    { "name": "staged explicit unwrap bypasses decorative extraction immediately", "passed": true },
+    { "name": "staged selection does not become outside return", "passed": true },
+    { "name": "staged final placement retains overlapping focus suspension", "passed": true },
+    { "name": "staged dropped scroll frames have bounded recovery", "passed": true },
+    { "name": "staged dropped-scroll cleanup cannot restore old coordinates", "passed": true },
+    { "name": "staged reduced: return places immediately", "passed": true },
+    {
+      "name": "staged reduced: pickup positions immediately with explicit actions",
+      "passed": true
+    },
+    {
+      "name": "owned scroll regression: landscape right reading leaves the observed 5px residue",
+      "passed": true
+    },
+    {
+      "name": "owned scroll regression: reset notification leaves final-holder extraction unveiled",
+      "passed": true
+    },
+    {
+      "name": "owned scroll regression: full final-holder extraction and centering survive reading residue",
+      "passed": true
+    },
+    { "name": "owned scroll fixture: next probe starts during positioning", "passed": true },
+    {
+      "name": "owned scroll synthetic: repeated synchronous equal-offset notifications retain positioning",
+      "passed": true
+    },
+    {
+      "name": "owned scroll synthetic: equal-offset notifications delivered later in extraction cannot skip it",
+      "passed": true
+    },
+    { "name": "owned scroll fixture: next probe starts during positioning", "passed": true },
+    {
+      "name": "owned scroll controlled wheel: native-input probe requires paused active extraction",
+      "passed": true
+    },
+    {
+      "name": "owned scroll controlled native wheel: delivered input cancels paused extraction in its handling event",
+      "passed": true
+    },
+    { "name": "owned scroll fixture: next probe starts during positioning", "passed": true },
+    {
+      "name": "owned scroll controlled touch: native-input probe requires paused active extraction",
+      "passed": true
+    },
+    {
+      "name": "owned scroll controlled native touch: delivered input cancels paused extraction in its handling event",
+      "passed": true
+    },
+    { "name": "owned scroll fixture: next probe starts during positioning", "passed": true },
+    {
+      "name": "owned scroll synthetic wheel: equal-offset input notification is not mistaken for reset bookkeeping",
+      "passed": true
+    },
+    { "name": "owned scroll fixture: next probe starts during positioning", "passed": true },
+    {
+      "name": "owned scroll synthetic touchmove: equal-offset input notification is not mistaken for reset bookkeeping",
+      "passed": true
+    },
+    { "name": "owned scroll return fixture: open record is actively gathering", "passed": true },
+    {
+      "name": "owned scroll native wheel: genuine reading input cannot defeat return precedence",
+      "passed": true
+    },
+    { "name": "owned scroll fixture: next probe starts during positioning", "passed": true },
+    {
+      "name": "owned scroll synthetic: indistinguishable late notification after repeat return and repick retains route",
+      "passed": true
+    },
+    {
+      "name": "owned scroll synthetic: extra notification after final reparent cannot reopen or duplicate",
+      "passed": true
+    },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    {
+      "name": "V3: throwing initialization leaves dark fallback and ten usable jackets",
+      "passed": true
+    },
+    { "name": "V3: failed decoration still hides controls during pickup", "passed": true },
+    { "name": "V3: failed decoration retains readable jacket actions", "passed": true },
+    { "name": "V3: failed decoration permits return and recovery controls", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true },
+    {
+      "name": "Photo1-r1: Photo 2 is absent from live controls, configuration and runtime requests",
+      "passed": true
+    }
+  ],
+  "viewports": [],
+  "captures": [
+    {
+      "name": "extraction-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "extracting",
+      "pathBounds": "{\"top\":59.67254638671875,\"bottom\":584.859375,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "268.2°",
+      "scrollY": 1374,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "compact-browsing-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "box",
+      "pathBounds": "{\"top\":59.67254638671875,\"bottom\":584.859375,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "269.1°",
+      "scrollY": 1379,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "extraction-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "extracting",
+      "pathBounds": "{\"top\":52.46229553222656,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "259.74°",
+      "scrollY": 662,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "compact-browsing-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "box",
+      "pathBounds": "{\"top\":52.46229553222656,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "260.64°",
+      "scrollY": 667,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "extraction-375x540.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "extracting",
+      "pathBounds": "{\"top\":59.671539306640625,\"bottom\":462.109375,\"left\":87.109375,\"right\":287.875}",
+      "fit": "fits",
+      "slotSize": "179.45815985457105px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "366.12°",
+      "scrollY": 1123,
+      "layout": [375, 540],
+      "visual": [375, 540],
+      "viewportKind": "reduced-height proxy, not Safari controls",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "compact-browsing-375x540.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "box",
+      "pathBounds": "{\"top\":59.671539306640625,\"bottom\":462.109375,\"left\":87.109375,\"right\":287.875}",
+      "fit": "fits",
+      "slotSize": "179.45815985457105px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "367.02°",
+      "scrollY": 1128,
+      "layout": [375, 540],
+      "visual": [375, 540],
+      "viewportKind": "reduced-height proxy, not Safari controls",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "extraction-667x280.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "extracting",
+      "pathBounds": "{\"top\":51.68348693847656,\"bottom\":211.5625,\"left\":294.12298583984375,\"right\":380.109375}",
+      "fit": "fits",
+      "slotSize": "69.55074875207987px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "350.46°",
+      "scrollY": 707,
+      "layout": [667, 280],
+      "visual": [667, 280],
+      "viewportKind": "reduced-height proxy, not Safari controls",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "compact-browsing-667x280.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "sourceRevision": "photo1-r1",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "box",
+      "pathBounds": "{\"top\":51.68348693847656,\"bottom\":211.5625,\"left\":294.12298583984375,\"right\":380.109375}",
+      "fit": "fits",
+      "slotSize": "69.55074875207987px",
+      "backgroundFilter": "none",
+      "source": "photo-1",
+      "readiness": "ready",
+      "angle": "351.36°",
+      "scrollY": 712,
+      "layout": [667, 280],
+      "visual": [667, 280],
+      "viewportKind": "reduced-height proxy, not Safari controls",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "retiredSourceRequests": { "photo2": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "recordTapScroll": [],
+  "ownedHeldScroll": {
+    "residueJourney": {
+      "events": [
+        {
+          "type": "scroll",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": null,
+          "top": 5,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "positioning-pickup",
+          "animation": null,
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "positioning-pickup",
+          "animation": null,
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        }
+      ],
+      "stages": [
+        "box",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "positioning-pickup",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "extracting",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "centering",
+        "held"
+      ],
+      "finalHeldTop": 0
+    },
+    "wheel": {
+      "events": [
+        {
+          "type": "wheel",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "extracting",
+          "animation": "paused",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "wheel",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        }
+      ],
+      "top": 0
+    },
+    "touch": {
+      "events": [
+        {
+          "type": "touchmove",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "extracting",
+          "animation": "paused",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "held",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "touchmove",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "held",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        }
+      ],
+      "top": 0
+    },
+    "final": {
+      "events": [
+        {
+          "type": "scroll",
+          "boundary": "before",
+          "trusted": false,
+          "stage": "positioning-pickup",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "after",
+          "trusted": false,
+          "stage": "positioning-pickup",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "before",
+          "trusted": true,
+          "stage": "positioning-pickup",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "after",
+          "trusted": true,
+          "stage": "positioning-pickup",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "before",
+          "trusted": false,
+          "stage": "box",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        },
+        {
+          "type": "scroll",
+          "boundary": "after",
+          "trusted": false,
+          "stage": "box",
+          "animation": "idle",
+          "top": 0,
+          "left": 0,
+          "inside": true,
+          "returning": false
+        }
+      ],
+      "trace": [
+        { "stage": "box", "angle": -1674.9, "wash": 0, "jacket": null, "holder": null },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": -13.444971084594727,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": -13.444971084594727,
+            "right": 390.98760986328125,
+            "bottom": 101.53023338317871,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": -15.5625,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": -15.5625,
+            "right": 394.625,
+            "bottom": 109.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": -13.444971084594727,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": -13.444971084594727,
+            "right": 390.98760986328125,
+            "bottom": 101.53023338317871,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": -15.5625,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": -15.5625,
+            "right": 394.625,
+            "bottom": 109.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 12.555036544799805,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 12.555036544799805,
+            "right": 390.98760986328125,
+            "bottom": 127.53024101257324,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 10.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 10.4375,
+            "right": 394.625,
+            "bottom": 135.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 35.55502700805664,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 35.55502700805664,
+            "right": 390.98760986328125,
+            "bottom": 150.53024673461914,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 33.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 33.4375,
+            "right": 394.625,
+            "bottom": 158.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 56.55502700805664,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 56.55502700805664,
+            "right": 390.98760986328125,
+            "bottom": 171.53024673461914,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 54.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 54.4375,
+            "right": 394.625,
+            "bottom": 179.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 75.55503845214844,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 75.55503845214844,
+            "right": 390.98760986328125,
+            "bottom": 190.53024291992188,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 73.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 73.4375,
+            "right": 394.625,
+            "bottom": 198.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 92.5550308227539,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 92.5550308227539,
+            "right": 390.98760986328125,
+            "bottom": 207.53024291992188,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 90.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 90.4375,
+            "right": 394.625,
+            "bottom": 215.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 107.5550308227539,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 107.5550308227539,
+            "right": 390.98760986328125,
+            "bottom": 222.53024291992188,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 105.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 105.4375,
+            "right": 394.625,
+            "bottom": 230.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 120.5550308227539,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 120.5550308227539,
+            "right": 390.98760986328125,
+            "bottom": 235.53024291992188,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 118.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 118.4375,
+            "right": 394.625,
+            "bottom": 243.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 132.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 132.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 247.53024291992188,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 130.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 130.4375,
+            "right": 394.625,
+            "bottom": 255.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 142.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 142.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 257.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 140.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 140.4375,
+            "right": 394.625,
+            "bottom": 265.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 150.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 150.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 265.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 148.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 148.4375,
+            "right": 394.625,
+            "bottom": 273.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 158.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 158.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 273.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 156.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 156.4375,
+            "right": 394.625,
+            "bottom": 281.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 163.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 163.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 278.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 161.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 161.4375,
+            "right": 394.625,
+            "bottom": 286.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 168.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 168.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 283.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 166.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 166.4375,
+            "right": 394.625,
+            "bottom": 291.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 172.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 172.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 287.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 170.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 170.4375,
+            "right": 394.625,
+            "bottom": 295.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 175.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 175.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 290.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 173.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 173.4375,
+            "right": 394.625,
+            "bottom": 298.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 177.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 177.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 292.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 175.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 175.4375,
+            "right": 394.625,
+            "bottom": 300.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 179.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 179.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 294.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 177.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 177.4375,
+            "right": 394.625,
+            "bottom": 302.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 180.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 180.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 295.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 178.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 178.4375,
+            "right": 394.625,
+            "bottom": 303.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 180.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 180.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 295.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 178.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 178.4375,
+            "right": 394.625,
+            "bottom": 303.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 180.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 180.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 295.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 178.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 178.4375,
+            "right": 394.625,
+            "bottom": 303.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "positioning-pickup",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 181.55502319335938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 181.55502319335938,
+            "right": 390.98760986328125,
+            "bottom": 296.5302429199219,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 181.55499267578125,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 181.55499267578125,
+            "right": 390.98760986328125,
+            "bottom": 296.53021240234375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 181.04656982421875,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 181.04656982421875,
+            "right": 390.98760986328125,
+            "bottom": 296.02178955078125,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 179.350341796875,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 179.350341796875,
+            "right": 390.98760986328125,
+            "bottom": 294.3255615234375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 176.19383239746094,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 176.19383239746094,
+            "right": 390.98760986328125,
+            "bottom": 291.1690368652344,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 171.2986602783203,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 171.2986602783203,
+            "right": 390.98760986328125,
+            "bottom": 286.27386474609375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 164.5354766845703,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 164.5354766845703,
+            "right": 390.98760986328125,
+            "bottom": 279.51068115234375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 155.93734741210938,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 155.93734741210938,
+            "right": 390.98760986328125,
+            "bottom": 270.9125671386719,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 146.0849609375,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 146.0849609375,
+            "right": 390.98760986328125,
+            "bottom": 261.0601806640625,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 135.8751983642578,
+            "width": 114.9752197265625,
+            "height": 114.9752197265625,
+            "top": 135.8751983642578,
+            "right": 390.98760986328125,
+            "bottom": 250.8504180908203,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 125.99645233154297,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 125.99645233154297,
+            "right": 390.98760986328125,
+            "bottom": 240.97166442871094,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 116.8392562866211,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 116.8392562866211,
+            "right": 390.98760986328125,
+            "bottom": 231.81446838378906,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 108.63068389892578,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 108.63068389892578,
+            "right": 390.98760986328125,
+            "bottom": 223.60589599609375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 101.3698501586914,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 101.3698501586914,
+            "right": 390.98760986328125,
+            "bottom": 216.34506225585938,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 94.9837417602539,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 94.9837417602539,
+            "right": 390.98760986328125,
+            "bottom": 209.95895385742188,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 89.40953826904297,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 89.40953826904297,
+            "right": 390.98760986328125,
+            "bottom": 204.38475036621094,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 84.48734283447266,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 84.48734283447266,
+            "right": 390.98760986328125,
+            "bottom": 199.46255493164062,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 80.16908264160156,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 80.16908264160156,
+            "right": 390.98760986328125,
+            "bottom": 195.144287109375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 76.38206481933594,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 76.38206481933594,
+            "right": 390.98760986328125,
+            "bottom": 191.35726928710938,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 73.10150146484375,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 73.10150146484375,
+            "right": 390.98760986328125,
+            "bottom": 188.0767059326172,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 70.17952728271484,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 70.17952728271484,
+            "right": 390.98760986328125,
+            "bottom": 185.1547393798828,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 67.66261291503906,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 67.66261291503906,
+            "right": 390.98760986328125,
+            "bottom": 182.6378173828125,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 65.46398162841797,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 65.46398162841797,
+            "right": 390.98760986328125,
+            "bottom": 180.43919372558594,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 63.56730651855469,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 63.56730651855469,
+            "right": 390.98760986328125,
+            "bottom": 178.54251098632812,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 61.95350646972656,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 61.95350646972656,
+            "right": 390.98760986328125,
+            "bottom": 176.9287109375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 60.58654022216797,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 60.58654022216797,
+            "right": 390.98760986328125,
+            "bottom": 175.56175231933594,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 59.439422607421875,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 59.439422607421875,
+            "right": 390.98760986328125,
+            "bottom": 174.4146270751953,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 58.50263214111328,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 58.50263214111328,
+            "right": 390.98760986328125,
+            "bottom": 173.47784423828125,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 57.76380157470703,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 57.76380157470703,
+            "right": 390.98760986328125,
+            "bottom": 172.739013671875,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 57.19971466064453,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 57.19971466064453,
+            "right": 390.98760986328125,
+            "bottom": 172.1749267578125,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 56.80260467529297,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 56.80260467529297,
+            "right": 390.98760986328125,
+            "bottom": 171.77781677246094,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 56.56108093261719,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 56.56108093261719,
+            "right": 390.98760986328125,
+            "bottom": 171.53628540039062,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "extracting",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 56.46508026123047,
+            "width": 114.9752197265625,
+            "height": 114.97521209716797,
+            "top": 56.46508026123047,
+            "right": 390.98760986328125,
+            "bottom": 171.44029235839844,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0,
+          "jacket": {
+            "x": 276.01239013671875,
+            "y": 56.46229553222656,
+            "width": 114.9752197265625,
+            "height": 114.97520446777344,
+            "top": 56.46229553222656,
+            "right": 390.98760986328125,
+            "bottom": 171.4375,
+            "left": 276.01239013671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.0225179,
+          "jacket": {
+            "x": 275.346435546875,
+            "y": 56.250396728515625,
+            "width": 116.30712890625,
+            "height": 116.30712890625,
+            "top": 56.250396728515625,
+            "right": 391.653564453125,
+            "bottom": 172.55752563476562,
+            "left": 275.346435546875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.0612076,
+          "jacket": {
+            "x": 273.09991455078125,
+            "y": 55.53626251220703,
+            "width": 120.8001708984375,
+            "height": 120.8001937866211,
+            "top": 55.53626251220703,
+            "right": 393.90008544921875,
+            "bottom": 176.33645629882812,
+            "left": 273.09991455078125
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.116882,
+          "jacket": {
+            "x": 268.8895263671875,
+            "y": 54.20063400268555,
+            "width": 129.220947265625,
+            "height": 129.220947265625,
+            "top": 54.20063400268555,
+            "right": 398.1104736328125,
+            "bottom": 183.42158126831055,
+            "left": 268.8895263671875
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.188733,
+          "jacket": {
+            "x": 262.3079528808594,
+            "y": 52.12008285522461,
+            "width": 142.38409423828125,
+            "height": 142.3841094970703,
+            "top": 52.12008285522461,
+            "right": 404.6920471191406,
+            "bottom": 194.50419235229492,
+            "left": 262.3079528808594
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.35753,
+          "jacket": {
+            "x": 242.8925018310547,
+            "y": 46.034912109375,
+            "width": 181.21498107910156,
+            "height": 181.21499633789062,
+            "top": 46.034912109375,
+            "right": 424.10748291015625,
+            "bottom": 227.24990844726562,
+            "left": 242.8925018310547
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.441673,
+          "jacket": {
+            "x": 231.93902587890625,
+            "y": 42.636898040771484,
+            "width": 203.1219482421875,
+            "height": 203.1219482421875,
+            "top": 42.636898040771484,
+            "right": 435.06097412109375,
+            "bottom": 245.75884628295898,
+            "left": 231.93902587890625
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.51911,
+          "jacket": {
+            "x": 221.68569946289062,
+            "y": 39.47932434082031,
+            "width": 223.62860107421875,
+            "height": 223.6285858154297,
+            "top": 39.47932434082031,
+            "right": 445.3143005371094,
+            "bottom": 263.10791015625,
+            "left": 221.68569946289062
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.589206,
+          "jacket": {
+            "x": 212.5030975341797,
+            "y": 36.670814514160156,
+            "width": 241.9938201904297,
+            "height": 241.99383544921875,
+            "top": 36.670814514160156,
+            "right": 454.4969177246094,
+            "bottom": 278.6646499633789,
+            "left": 212.5030975341797
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.705509,
+          "jacket": {
+            "x": 197.75169372558594,
+            "y": 32.19776153564453,
+            "width": 271.49658203125,
+            "height": 271.4966125488281,
+            "top": 32.19776153564453,
+            "right": 469.24827575683594,
+            "bottom": 303.69437408447266,
+            "left": 197.75169372558594
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.753232,
+          "jacket": {
+            "x": 191.90309143066406,
+            "y": 30.437664031982422,
+            "width": 283.19384765625,
+            "height": 283.19384765625,
+            "top": 30.437664031982422,
+            "right": 475.09693908691406,
+            "bottom": 313.6315116882324,
+            "left": 191.90309143066406
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.794611,
+          "jacket": {
+            "x": 186.92864990234375,
+            "y": 28.94668197631836,
+            "width": 293.1427001953125,
+            "height": 293.1427001953125,
+            "top": 28.94668197631836,
+            "right": 480.07135009765625,
+            "bottom": 322.08938217163086,
+            "left": 186.92864990234375
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.862228,
+          "jacket": {
+            "x": 178.9861602783203,
+            "y": 26.577653884887695,
+            "width": 309.02764892578125,
+            "height": 309.02764892578125,
+            "top": 26.577653884887695,
+            "right": 488.01380920410156,
+            "bottom": 335.60530281066895,
+            "left": 178.9861602783203
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.889342,
+          "jacket": {
+            "x": 175.86402893066406,
+            "y": 25.650331497192383,
+            "width": 315.27191162109375,
+            "height": 315.2719421386719,
+            "top": 25.650331497192383,
+            "right": 491.1359405517578,
+            "bottom": 340.92227363586426,
+            "left": 175.86402893066406
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.932365,
+          "jacket": {
+            "x": 170.9822235107422,
+            "y": 24.204833984375,
+            "width": 325.03558349609375,
+            "height": 325.0355529785156,
+            "top": 24.204833984375,
+            "right": 496.01780700683594,
+            "bottom": 349.2403869628906,
+            "left": 170.9822235107422
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.94913,
+          "jacket": {
+            "x": 169.10411071777344,
+            "y": 23.650184631347656,
+            "width": 328.79180908203125,
+            "height": 328.79180908203125,
+            "top": 23.650184631347656,
+            "right": 497.8959197998047,
+            "bottom": 352.4419937133789,
+            "left": 169.10411071777344
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.963009,
+          "jacket": {
+            "x": 167.56002807617188,
+            "y": 23.194786071777344,
+            "width": 331.87994384765625,
+            "height": 331.87994384765625,
+            "top": 23.194786071777344,
+            "right": 499.4399719238281,
+            "bottom": 355.0747299194336,
+            "left": 167.56002807617188
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.983442,
+          "jacket": {
+            "x": 165.30577087402344,
+            "y": 22.530933380126953,
+            "width": 336.388427734375,
+            "height": 336.388427734375,
+            "top": 22.530933380126953,
+            "right": 501.69419860839844,
+            "bottom": 358.91936111450195,
+            "left": 165.30577087402344
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.990377,
+          "jacket": {
+            "x": 164.54661560058594,
+            "y": 22.307636260986328,
+            "width": 337.90673828125,
+            "height": 337.90673828125,
+            "top": 22.307636260986328,
+            "right": 502.45335388183594,
+            "bottom": 360.2143745422363,
+            "left": 164.54661560058594
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.998454,
+          "jacket": {
+            "x": 163.6673126220703,
+            "y": 22.049165725708008,
+            "width": 339.66534423828125,
+            "height": 339.6653747558594,
+            "top": 22.049165725708008,
+            "right": 503.33265686035156,
+            "bottom": 361.7145404815674,
+            "left": 163.6673126220703
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "centering",
+          "angle": -1674.9,
+          "wash": 0.999875,
+          "jacket": {
+            "x": 163.5134735107422,
+            "y": 22.003957748413086,
+            "width": 339.9730224609375,
+            "height": 339.9730224609375,
+            "top": 22.003957748413086,
+            "right": 503.4864959716797,
+            "bottom": 361.9769802093506,
+            "left": 163.5134735107422
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        },
+        {
+          "stage": "held",
+          "angle": -1674.9,
+          "wash": 1,
+          "jacket": {
+            "x": 163.5,
+            "y": 22,
+            "width": 340,
+            "height": 340,
+            "top": 22,
+            "right": 503.5,
+            "bottom": 362,
+            "left": 163.5
+          },
+          "holder": {
+            "x": 272.359375,
+            "y": 179.4375,
+            "width": 122.265625,
+            "height": 125.34375,
+            "top": 179.4375,
+            "right": 394.625,
+            "bottom": 304.78125,
+            "left": 272.359375
+          }
+        }
+      ],
+      "stage": "box",
+      "top": 0,
+      "left": 0,
+      "angle": -2371.14
+    }
+  },
+  "passed": true
+}

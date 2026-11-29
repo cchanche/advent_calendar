@@ -180,9 +180,11 @@ show the target viewports. These are stills, not a normal-speed motion recording
 task by task with subagents. Feature 003 T035 integrated verification/evidence
 reconciliation is complete in the pickup study. [Completion
 and results](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-T036's owner-operated intended-phone verification remains pending because the phone
-is unavailable. T037's formal integrated record can proceed independently.
-[Latest disposition and handoff](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+T036 is now an [owner-reported full V7 phone pass](../record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md),
+with required metadata/console evidence incomplete. T037's [formal review record](../record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md)
+maps existing acceptance and confirmed Photo 1 normal-speed review. The owner
+explicitly retires Photo 2's live option; its assets/history remain preserved.
+[Passing retirement checks and T037 completion](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
 Reuse this material study's recorded regression while its shared runtime remains
 unchanged; its separate S02 phone verification and feature 002's real-scene gates
 remain pending. The earlier dated workflow and acceptance records below are preserved.
@@ -239,7 +241,9 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
 **Current review — 2026-11-29:** open **`/tools/record-pickup-study/`** on the existing
 server, or its local `index.html`. Follow [S03.4's review sequence](../record-pickup-study/README.md#open-and-review)
 for feature 003's **staged pickup/reverse return over the accepted photographic turntable**.
-The owner authorized closer framing and T021–T034 with required checks, then a
+Photo 1 is now the sole live source. The following dated comparison history retains
+the earlier Photo 2 option; [current retirement scope](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+supersedes it. The owner authorized closer framing and T021–T034 with required checks, then a
 stop for another review. The new framing trial enlarges the player assembly 25%.
 Choose Photo 1/Photo 2 in place, scroll down/up to turn
 record/rim, and use **Inspect full turn** for optional manual ±30°/±1° inspection;

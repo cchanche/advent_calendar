@@ -4,9 +4,20 @@
 with subagents. **T035 is complete:** integrated direct-file/server checks each pass
 561/561 and final repository gates pass with one existing warning. [Completion and
 actual outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-Owner-operated T036/V7 remains pending because the phone is unavailable; T037/V8
-can proceed independently after T035. [Latest disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
-Later task/phone outcomes remain pending. The acceptance and delivery checkpoints
+**T036/V7 is checked as OWNER-REPORTED EXECUTION PASS:** the owner confirms full V7
+on the intended iPhone SE, with details unrecorded. [Phone report and evidence gaps](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
+Installed versions, measured viewports/density/zoom, console findings and tested
+revision remain unsupplied; complete SC-005/QR-001 evidence and phase/release closure
+remain pending. T037/V8 review reconciliation is complete independently after T035
+in the [formal owner-review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
+The owner now confirms the earlier live motion observations covered Photo 1 only,
+and selects **“Yes, Photo 1 only”**, explicitly retiring Photo 2's live option and
+authorizing the narrow runtime/document change with affected checks. See the
+[dated supersession and seven-quality mapping](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29).
+T037 joins existing acceptance, that clarification and passing changed-runtime
+verification. No new general approval is needed. T038–T040 remain unchecked for
+task-by-task continuation with their downstream dependencies; no new tuning is requested.
+Later task outcomes and complete phone evidence remain pending. The acceptance and delivery checkpoints
 below retain their historical attribution.
 
 **Accepted baseline:** T001–T034 complete; current background design review closed by the owner
@@ -28,7 +39,7 @@ delivery. The owner subsequently accepted the current quiet/swipe UI, collection
 presentation and full standalone inherited-journey designs, with no adjustment requested.
 [Three-area design acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 No new environment, device or check outcome accompanied that acceptance; it alone
-authorized no checks or other execution. The current T035 instruction is separate.
+authorized no checks or other execution. T035 execution was separately authorized.
 
 Use the [UI contract](contracts/turntable-study.md), [asset contract](contracts/prepared-assets.md)
 and [data model](data-model.md) for detailed state/registration rules. This guide
@@ -73,7 +84,7 @@ on the owner's existing visible server. If a server is needed, ask the owner to 
 `vp dev` in their terminal. Inspect the live baseline before visual implementation.
 The agent has no implicit access to the owner's browser tab/console.
 
-After implementation, repeat initial load and A/B behavior in direct-file and
+After implementation, repeat Photo 1 initial load, retry and absent-chooser checks in direct-file and
 existing static-server modes. Both must load local resources without module/fetch
 origin failures. The study remains a separate review surface; `vp build` verifies
 the application but does not prove this standalone study is deployed in `dist/`.
@@ -118,7 +129,7 @@ owned held-scroll notification handling, causal native-input settlement and retu
 replacement precedence; `staged` and `all` include it. Its controlled-animation and
 synthetic-notification probes are distinguished from unpaused path checks. [Actual
 repair and verification chronology](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t035-r1/README.md).
-`STUDY_GROUP=static` runs V2/V3 choice, manual-turn, readiness/failure and held-control
+`STUDY_GROUP=static` runs V2/V3 sole-source, manual-turn, readiness/failure and held-control
 scenarios. `scroll` runs V4, including native wheel/touch input and separately labelled
 synthetic fractional/elastic samples. `continuity` runs V3/V5/V6 held, lifecycle,
 preference, viewport, readiness and fresh-page entry/failure scenarios; `lifecycle`
@@ -128,15 +139,16 @@ runs pickup/reading/return regressions; `all` combines every group. Each run nee
 a fresh `STUDY_OUTPUT`. To check the owner's
 already-running server, also set `STUDY_URL` to its study URL; omitted means direct
 file. **Inspect full turn** pauses coupling and **Resume scroll coupling** rebases
-at the manual pose. Actual phone elasticity/toolbars/pinch/background-resume and
-formal integrated verification remain pending. Background design questions are closed
+at the manual pose. Full V7 now has an [owner-reported execution pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md);
+detailed phone evidence remains unsupplied. T035 integrated verification retains its recorded pass; the Photo 1-only
+revision has separate affected checks. Background design questions are closed
 by the owner's overall decision. If shared material
 runtime changes are justified, use a fresh `STUDY_OUTPUT` for
 `tools/record-material-study/verify-panel-travel.mjs` too. Repeat passing checks only
 after a subsequent change, failure or unresolved concern.
 
 Expected: successful exits, no skipped failing checks, report naming the actual
-revision/candidates and current console outcomes. Store reviewed evidence under a
+revision/source and current console outcomes. Store reviewed evidence under a
 fresh revision within `tools/record-pickup-study/evidence/s03-macro-vinyl/` and link
 it from the tasks. Historical check/test counts are not fresh results or targets.
 Set `STUDY_REVISION` to the actual tested HEAD plus a concise description of any
@@ -156,38 +168,40 @@ Trace: FR-004–006, SC-001; delivery phase 1.
   exterior/stand removal, documented correction residuals, retained wear and no
   stretched lettering/repeated repair. Compare crop tradeoffs explicitly if used.
 - Inspect rim colour **and luminance**, every repaired sector, dot spacing and
-  metallic detail. Confirm Photo 2 retains exterior alpha and its opaque white label.
+  metallic detail. Preserve Photo 2's exterior alpha and opaque white label in its
+  archived assets; retirement requires neither new preparation nor live Photo 2 review.
 - Record dimensions, export/resampling, tool versions and evidence paths. Missing
   tools, unmeasured geometry or unsatisfactory repair blocks this exit.
 
 Expected: reproducible original-detail assets ready for registered composition;
 source integrity alone does not prove fidelity.
 
-### V2 — Static composition, full turn and in-place choice
+### V2 — Static composition, full turn and sole-source continuity
 
 Trace: FR-001–009, SC-001–002; delivery phase 2.
 
 At **375 × 667** and **667 × 375**, density **2×**, ordinary zoom:
 
-1. Start Photo 1, compare Photo 2 at matching introduction and lower-collection
-   positions. Check heading/date/action contrast, square sleeves and useful exposed
-   vinyl/rim cues without changing collection alignment.
-2. Switch in place. Confirm scroll, lifted sleeve, fixture/wrapping state, common
-   angle, rim and player stay unchanged; only ready record pixels change.
-3. Use **Inspect full turn** and labelled steps across a full revolution for each
-   photo at equal angles. Inspect repaired sectors at source scale too. Look for
+1. Start Photo 1 as the sole current record source at introduction and lower-collection
+   positions. Confirm no Photo 2 option or A/B chooser remains. Check heading/date/action
+   contrast, square sleeves and useful exposed vinyl/rim cues without changing collection alignment.
+2. Verify ready/retried Photo 1 appears in place. Confirm scroll, lifted sleeve,
+   fixture/wrapping state, common angle, rim and player stay unchanged.
+3. Use **Inspect full turn** and labelled steps across a full Photo 1 revolution.
+   Inspect repaired sectors at source scale too. Look for
    wobble, stand/fringe remnants, ghost dots, coloured leaks, mat/logo holes, double
    spindle and moving fixed hardware.
-4. Check both real labels and recorded alignment/crop/orientation differences. The
+4. Check Photo 1's real label and recorded alignment/crop/orientation. The
    finite player blends into a dark base; no blur conceals defects. The owner
    withdrew the 2026-11-29 blur trial and approved the existing reflections; preserve
    that scoped acceptance and the unfiltered source-scale evidence. Stills do not
    establish new motion judgments, and physical-phone verification remains pending.
-5. Exit inspection and pick up. Chooser/lab and their hit targets disappear;
+5. Exit inspection and pick up. The inspection lab and its hit targets disappear;
    inherited actions/outside return remain reachable.
 
-Expected: stable registered scene and fair comparison. Manual-angle steps establish
-geometry, not native-scroll feel. Capture matching photo/pose/view evidence.
+Expected: stable registered Photo 1 scene with no live comparison option. Manual-angle
+steps establish geometry, not native-scroll feel. Capture source/pose/view evidence.
+Earlier matching A/B captures retain their historical attribution.
 
 ### V3 — Delayed, failed and overlapping requests
 
@@ -197,25 +211,30 @@ Use controlled readiness in the driver to release successes/failures in a known
 order without arbitrary network sleeps. A missing local-image fixture can exercise
 failure; restore/reload a clean fixture afterward.
 
-- Initial Photo 1 delayed/fails: dark fallback, clear status, Photo 2/retry and all
+- Initial Photo 1 delayed/fails: dark fallback, clear status, applicable retry and all
   foreground actions remain usable.
-- A displayed, B pending, then A selected: resolve B last; A remains displayed.
-- A pending, B requested, A resolves first: only B may commit. Old failure cannot
-  overwrite current status; retry creates a new owner.
+- Exercise Photo 1 retries with controlled older/newer requests. Only the latest
+  request may commit; release an obsolete success/error after a newer request to
+  confirm it cannot replace current image/status. Retry creates a new owner.
+- Initial loading/error and pre-ready retries keep the assembly hidden over the dark
+  fallback. Once Photo 1 is ready, repeated photo retry is a no-op: the complete scene
+  stays visible and no reload begins. Neither path introduces another photo.
 - Resolve while scrolled, held, reduced-motion and zoomed: current pose survives;
   no request-time angle, resume, fixture reset or pickup occurs.
 - Fail each required shared layer, then all decoration: dark scene and complete
   pickup/unwrap/read/return remain usable; raw coloured rim never leaks.
 - Retry recovered sources: a complete scene returns without page reposition.
 
-Expected: zero stale replacements or stranded actions. Reserved feedback clearly
-distinguishes showing from requested choice.
+Expected: zero stale image/status replacements or stranded actions. **Background inspection**
+retains clear loading/ready/error feedback via `data-state` and shared readiness via
+`data-shared`, with **Retry Photo 1** / **Retry background** as applicable. Current
+checks must not depend on removed `data-requested` / `data-displayed` selectors.
 
 ### V4 — Native browsing, reversals and boundaries
 
 Trace: FR-003/010–011, SC-003; delivery phase 3.
 
-For both photos/orientations, use actual touch/scroll input. Scripted positioning
+For Photo 1 in both orientations, use actual touch/scroll input. Scripted positioning
 can arrange fixtures but does not prove hand coupling.
 
 - Short forward/back movement within the same lifted sleeve updates both moving
@@ -372,7 +391,8 @@ not establish compositor timing or physical Safari behavior.
   owner-approved: affected checks cover its pre-pickup layout, stable relative
   slots through handling, readable dates, ≥44 × 44 targets and retained held-reading
   size. Browser results and scoped owner handling acceptance are recorded in R2;
-  actual phone fit remains pending, and recovery is not a normal full-path visibility pass.
+  full V7 now has an owner-reported execution pass with detailed phone geometry
+  unsupplied, and recovery is not a normal full-path visibility pass.
 - From wrapped/closed hold and either inside panel, return: gather closed first if
   open, position the current selected holder, approach while the veil fades, then
   visibly slide in. Check stable relative neighbors/source gap and retained wrapping.
@@ -393,13 +413,14 @@ not establish compositor timing or physical Safari behavior.
 
 The new `staged` group exercises these affected boundaries using actual rendered
 rectangles, sampled frames and controlled invalidation, with results/limits in R2.
-V7 phone verification and V8 integrated owner review remain separate pending gates.
+V7 has an owner-reported execution pass with evidence gaps; V8/T037 is complete.
+Complete phone evidence and phase/release closure remain pending.
 
 ### V6 — Preferences, lifecycle, restoration and viewport
 
 Trace: FR-014–016, SC-004; delivery phases 3–4.
 
-- Reduced motion at entry: complete static scene/choices. Enable mid-scroll/hold:
+- Reduced motion at entry: complete static Photo 1 scene/controls. Enable mid-scroll/hold:
   freeze displayed pose. Disable: future travel only.
 - Queue work then blur/hide/pagehide; restore focus/visibility/pageshow in varied
   order while also held/reduced/zoomed. A single event cannot clear other reasons;
@@ -420,6 +441,15 @@ supplementary; actual phone background/resume must be recorded separately.
 ### V7 — Intended-phone usability and console record
 
 Trace: QR-001–002, SC-005; delivery phase 4.
+
+**Reported execution, 2026-11-29:** the owner confirms full V7 on the intended
+iPhone SE, including both orientations, reading/touch, zoom, reduced motion,
+rotation and actual background/resume, selecting **“Full V7; details unrecorded”**.
+T036 is checked as **OWNER-REPORTED EXECUTION PASS**. The [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+lists unsupplied installed OS/build/browser versions, measured layout/visual viewports
+and density/zoom, console findings and tested revision. The evidence requirements
+below remain in force; complete SC-005/QR-001 evidence and phase/release closure
+remain pending.
 
 On **A2275 / iOS 27.2.1 / bundled Safari**, repeat critical V2–V6 journeys in both
 orientations, visible controls, long/unbroken text, ordinary/pinch zoom, reduced
@@ -448,20 +478,44 @@ clarification between acceptance and running checks: current quiet/swipe UI, col
 presentation and the full standalone inherited journey are accepted, with no adjustment
 requested. [Attributed three-area acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 This supersedes the quiet/swipe delivery-time pending review, without new environment,
-device/check outcomes or itemized seven-quality judgments. T035–T040, feature 002
-T020/T021 and S02 physical Safari remain pending. The owner's later task-by-task
-instruction authorized T035 integrated verification, now complete; V8's actual
-review outcomes remain a later step after the next owner-operated V7 task.
-Acceptance alone authorizes no execution,
-tests, implementation, phone verification, integration or Git mutations; background
-and staged handling stay closed.
-The procedure below remains the formal review record for later authorized execution.
+device/check outcomes or itemized seven-quality judgments. At that acceptance
+checkpoint, T035–T040 remained pending; the owner's later task-by-task instruction
+authorized T035 integrated verification, now complete. T037/V8 is independent of
+T036/V7 after T035. T036 now has the owner-reported full V7 execution pass above,
+with required phone evidence still incomplete.
+T037 reconciliation is complete in the [formal owner-review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
+The later [Photo 1-only clarification](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29)
+confirms earlier normal-speed observations of short reversals, lower-sleeve rotation
+and pickup/return for Photo 1 only. It supplies no new run or phone/environment result.
+The owner's **“Yes, Photo 1 only”** explicitly retires Photo 2 under former FR-007,
+supersedes both-candidate review and authorizes the narrow runtime/specification
+change with affected checks. Preserve originals, prepared assets and earlier A/B/
+Photo 2 selection evidence. Background, staging, UI, collection and the full standalone
+journey remain accepted, with no new general approval needed.
 
-When separately authorized, review both photos live at normal speed and matching positions. Attribute judgments
-on **recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel,
-lower-gutter visibility, rotating reflections, and pickup/return continuity**.
-Record affirmative acceptance, specific adjustments or pending review, plus final
-photo choice or pending choice. Retain Photo 2 until explicit retirement.
+Complete T037's record by joining:
+
+1. Existing affirmative acceptance mapped across the seven qualities: **recognizable vinyl, photographic
+   fidelity, neutral/clean edges, reversal feel, lower-gutter visibility, rotating
+   reflections and pickup/return continuity**, using the [formal seven-quality matrix](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md#seven-quality-matrix)
+   and its original attributed decisions/tradeoffs. Overall acceptance is not an
+   invented itemized observation.
+2. Attributable normal-speed Photo 1 **live review**, supplied by the owner's clarified
+   earlier motion-observation scope, alongside that affirmative acceptance and explicit
+   sole-source choice. Retain the original emulation attribution rather than inventing
+   a new live run or phone test; no new general reapproval is needed.
+3. Affected verification of the changed Photo 1-only runtime: absent live comparison
+   controls, readiness/loading/retry/fallback and continuous motion/handling under V2–V6,
+   with actual checked revision, results and retained historical evidence identified.
+   These checks are an additional delivery condition, not a replacement for live
+   owner review and affirmative acceptance.
+
+These records are now joined and T037 is complete. T036 is checked as an
+owner-reported full V7 execution pass, with evidence gaps in the [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
+T038–T040 remain unchecked with their downstream dependencies. Feature 002
+T020/T021, S02 physical Safari and production-integration authorization remain separate.
+Any new owner concern can reopen only its affected scope; no repeat A/B or general
+approval session is required for this reconciliation.
 
 Standard tasks link exact variants/recipes/evidence, actual automated/phone outcomes
 and pending gates. The plan defines phase dependencies; study evidence distinguishes

@@ -1,6 +1,8 @@
 # Data model: photographic turntable study
 
-**Status:** Phase 1 design, 2026-11-28. Authority: [spec.md](spec.md).
+**Status:** Phase 1 design, 2026-11-28; current source scope reconciled 2026-11-29
+under the [Photo 1-only authorization](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29).
+Authority: [spec.md](spec.md).
 This is an asset/document and transient UI model, not a database schema.
 All runtime values are visit-local; there is no storage migration or calendar
 progress change. Paths below identify planned outputs unless marked existing.
@@ -11,7 +13,7 @@ progress change. Paths below identify planned outputs unless marked existing.
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`                                      | Exactly `photo-1`, `photo-2` or `player`.                                                                                                                                                                                                                       |
 | `path`                                    | Preserved repository-relative original under `tools/record-pickup-study/assets/turntable/`: `photo-1-source.jpg`, `photo-2-source.png`, `player-source.webp`, respectively. Historical upload-name aliases resolve to these bytes. Never an output destination. |
-| `role`                                    | Preferred record, comparison record or shared stationary-player source.                                                                                                                                                                                         |
+| `role`                                    | Active Photo 1 record, retired Photo 2 record preserved for history, or shared stationary-player source.                                                                                                                                                        |
 | `format`, `width`, `height`, `byteLength` | Measured from source; positive dimensions/length and supported format. Historical dimensions are not fresh calibration.                                                                                                                                         |
 | `integrity`                               | Locally recorded source checksum used to verify an unchanged input before/after preparation.                                                                                                                                                                    |
 | `alphaSummary`, `colourProfile`           | Measured alpha/colour facts needed for export; no arbitrary metadata dump.                                                                                                                                                                                      |
@@ -35,9 +37,10 @@ Trace: FR-004–006, SC-001.
 | `evidence`, `reviewStatus`            | Source-scale before/after, full-turn results and explicit `pending`, `needs-revision` or `reviewed`; owner approval attributed separately.                                                |
 
 Derivative purposes are `record`, `neutral-platter`, `fixed-player`, or
-`fixed-occluder`. Photo 2 may be a byte-identical local copy with runtime registration;
-it still has a recorded source relationship. Preserve its opaque white label and
-transparent exterior. Fixed-player and fixed-occluder use the same player coordinates.
+`fixed-occluder`. Photo 2's historical byte-identical local copy and registration
+retain their recorded source relationship. Preserve its opaque white label,
+transparent exterior and all prepared assets; it is not a current runtime source.
+Fixed-player and fixed-occluder use the same player coordinates.
 One preparation record may produce several related outputs.
 
 Recipe shape and phase exit evidence are in [prepared-assets.md](contracts/prepared-assets.md).
@@ -45,17 +48,17 @@ Trace: FR-003–006, QR-002/004, SC-001/007.
 
 ## 3. Mounted scene configuration
 
-| Field                         | Meaning / validation                                                                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `revision`                    | Exact scene/calibration revision used by evidence.                                                                                          |
-| `playerExtent`, `playerPivot` | Source width/height and measured common spindle.                                                                                            |
-| `platterPlane`                | Canonical circular-plane bounds, neutral rim/mat reference and optional measured projection into player coordinates.                        |
-| `recordMount`                 | Common disc radius and pivot; coherent mat/rim ratio. Both photos use the same mounted diameter.                                            |
-| `candidates`                  | Exactly two entries: IDs, visible labels, local asset paths, prepared pivot/edge, uniform mount scaling and documented orientation offsets. |
-| `fixedOccluders`              | Only measured overlapping stationary hardware or one spindle-cap treatment, registered to the player source.                                |
-| `placement`                   | Uniform scale and translation from source to viewport, with orientation-specific review settings. Finite values and positive scale.         |
-| `gain`                        | Finite degrees per CSS pixel, shared by both photos in a given fit; a design setting, not an acceptance constant.                           |
-| `tonalTreatment`              | Common/minimal initial treatment and any explicitly reviewed source-specific difference.                                                    |
+| Field                         | Meaning / validation                                                                                                                                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `revision`                    | Exact scene/calibration revision used by evidence.                                                                                                                                                                                               |
+| `playerExtent`, `playerPivot` | Source width/height and measured common spindle.                                                                                                                                                                                                 |
+| `platterPlane`                | Canonical circular-plane bounds, neutral rim/mat reference and optional measured projection into player coordinates.                                                                                                                             |
+| `recordMount`                 | Photo 1 disc radius and common pivot; coherent mat/rim ratio. Preserve accepted registration.                                                                                                                                                    |
+| `record`                      | `turntableStudyConfig.record`: single Photo 1 source, local asset path, prepared pivot/edge, uniform mount scaling and documented orientation offset. No active `candidates` collection; historical configuration remains with earlier evidence. |
+| `fixedOccluders`              | Only measured overlapping stationary hardware or one spindle-cap treatment, registered to the player source.                                                                                                                                     |
+| `placement`                   | Uniform scale and translation from source to viewport, with orientation-specific review settings. Finite values and positive scale.                                                                                                              |
+| `gain`                        | Finite degrees per CSS pixel, shared by record/rim in a given fit; a design setting, not an acceptance constant.                                                                                                                                 |
+| `tonalTreatment`              | Accepted unfiltered Photo 1 presentation and documented preparation tradeoffs.                                                                                                                                                                   |
 
 Transform order is prepared record calibration → source-specific orientation →
 common plane rotation → measured plane-to-player projection if required → common
@@ -65,39 +68,49 @@ back locally. Preparation data is not fetched at runtime.
 
 Shared-material readiness is `loading`, `ready` or `failed`, with per-required-layer
 status. A complete assembly requires all configured shared layers and a ready record.
-Initial failure leaves the dark base. Candidate failure later retains the previous
-complete scene. No state permits raw coloured rim leakage.
+Initial loading/error and pre-ready retries keep the assembly hidden over the dark
+base. Once Photo 1 is ready, repeated photo retry is a no-op; a complete scene stays
+complete. No state permits raw coloured rim leakage.
 
 Trace: FR-002–003/005–006/008/017.
 
-## 4. Comparison choice
+<a id="4-comparison-choice"></a>
 
-| Field               | Meaning                                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `requestedId`       | Latest explicit candidate, initially `photo-1`.                                                               |
-| `displayedId`       | Last successfully committed candidate or `null` before readiness.                                             |
-| `requestGeneration` | Monotonic request owner, independent of pickup and pose generations.                                          |
-| `status`            | `loading`, `ready` or `error`. A selected displayed image may coexist with a different loading/error request. |
-| `pendingImage`      | Detached image for the current request; never blank the displayed image first.                                |
-| `errorKind`         | Safe category such as missing, load or decode; no raw exception/URL dump in UI.                               |
-| `chooserVisible`    | Derived from ordinary browsing; false throughout pickup/hold/gather/return.                                   |
+## 4. Photo 1 readiness
 
-### Choice transitions
+The historical `Comparison choice` anchor is retained for completed T016's
+two-source implementation citation; its requested/displayed IDs belonged to that
+superseded interface. The current sole-source model follows below.
 
-| Event                                                       | Result                                                                                                       |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Entry                                                       | Request Photo 1; dark scene until a complete composition is ready. Photo 2 remains usable as an alternative. |
-| Select different candidate                                  | Advance generation, show labelled loading, retain current image and every pose/foreground state.             |
-| Select already displayed candidate while another is pending | Advance generation to invalidate the other request, retain displayed candidate and show ready.               |
-| Current request becomes ready                               | Atomically install only the record at the current shared transform; mark displayed/ready.                    |
-| Old request succeeds/fails                                  | Ignore; no UI or pose write.                                                                                 |
-| Current request fails                                       | Label failed request, retain last image/dark fallback; offer retry and either choice.                        |
-| Retry                                                       | New generation for the failed requested candidate.                                                           |
-| Ready completion while held, zoomed or reduced-motion       | Commit at frozen pose; do not remove any suspension reason or show held chooser.                             |
+| Field                            | Meaning                                                                                                                       |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Active source                    | The single `turntableStudyConfig.record` is Photo 1; readiness does not require requested/displayed source IDs.               |
+| `requestGeneration`              | Monotonic request owner, independent of pickup and pose generations.                                                          |
+| `status` / `data-state`          | `loading`, `ready` or `error`. Initial loading/error and pre-ready retry use the dark fallback; ready photo retry is a no-op. |
+| Shared readiness / `data-shared` | Retained shared-layer state; a complete scene needs Photo 1 and all required shared layers ready.                             |
+| `pendingImage`                   | Detached image for the current pre-ready request; the assembly remains hidden until all required material is ready.           |
+| `errorKind`                      | Safe category such as missing, load or decode; no raw exception/URL dump in UI.                                               |
+| `inspectionVisible`              | Derived from ordinary browsing and lab state; false throughout pickup/hold/gather/return. No photo chooser exists.            |
 
-`requestedId` alone never proves a displayed selection. Text distinguishes “Showing”
-from “Loading”/“Unavailable”. Choice cannot mutate document scroll, lift, wrapping,
-jacket identity or common angle. Trace: FR-007–009, SC-002.
+### Readiness transitions
+
+| Event                                                 | Result                                                                                                              |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Entry                                                 | Request Photo 1; dark scene until a complete composition is ready.                                                  |
+| Current request becomes ready                         | Atomically install only the record at the current shared transform; mark ready.                                     |
+| Old request succeeds/fails                            | Ignore; no UI or pose write.                                                                                        |
+| Current request fails                                 | Label Photo 1 failure; keep the assembly hidden over the dark fallback and offer applicable photo/background retry. |
+| Retry before Photo 1 is ready                         | New request generation; labelled loading and dark fallback, retaining every pose/foreground state.                  |
+| Repeated photo retry after readiness                  | No-op; preserve the ready Photo 1 and complete scene without starting a reload.                                     |
+| Ready completion while held, zoomed or reduced-motion | Commit at frozen pose; do not remove any suspension reason or show held inspection controls.                        |
+
+The delivered UI retains `data-state` and `data-shared`; `data-requested` and
+`data-displayed` are removed. Text distinguishes ready Photo 1 from loading/
+unavailable states. **Background inspection**, **Retry Photo 1** and **Retry background**
+replace source-selection presentation with inspection and recovery only.
+Load/retry cannot mutate document scroll, lift, wrapping,
+jacket identity or common angle. Earlier A/B request races remain historical evidence;
+current generation guarantees apply to overlapping Photo 1 requests. Trace: FR-007–009, SC-002.
 
 ## 5. Browsing pose and geometry epoch
 
@@ -133,7 +146,7 @@ before the first image is ready, so readiness installs at the current pose.
    recovery and final viewport/control layout finish;
    rebase frozen angle at actual final page position; remove held only, then resume
    if other reasons permit. Repeated return/recovery is idempotent.
-6. **Wrapping reset:** retain current browsing position/pose and selection. If held,
+6. **Wrapping reset:** retain current browsing position/pose and source. If held,
    first finish current-slot return; then suspend the reset transaction and rebase
    after resulting layout. Existing reset has no explicit scroll-to-top behavior.
 7. **Suspend:** reduced/hidden/blur/pagehide/zoom changes freeze displayed pose and
@@ -148,8 +161,9 @@ before the first image is ready, so readiness installs at the current pose.
 
 Trace: FR-010–016, SC-003–004.
 The staged-handling ordering is implemented in S03.4 `staged-r1` under the dedicated
-2026-11-29 implementation/check request and owner-accepted as reviewed. Broader integrated
-review and physical-phone acceptance remain pending. See
+2026-11-29 implementation/check request and owner-accepted as reviewed. T035/T037
+integrated verification/review are complete; T036 has an owner-reported full V7
+execution pass with phone evidence gaps recorded below. See
 [contract §4](contracts/turntable-study.md#4-foreground-integration-ordering).
 
 The [fit proposal](design/holder-path-fit.md#4-ownership-invalidation-and-final-position)
@@ -177,6 +191,17 @@ Safari/WebKit version. Each acceptance outcome is pass, fail, pending or blocked
 historical results retain their date/revision and cannot be counted as a fresh pass.
 
 A delivery phase advances only with its dependencies and exit evidence. Phase 4
-visual acceptance needs affirmative owner judgment and physical acceptance needs
-actual phone outcomes. A pending final-photo decision is recorded without retiring
-either candidate. Trace: QR-001–004, SC-005–007.
+visual acceptance uses the [formal seven-quality matrix](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md#seven-quality-matrix)
+and the owner's clarified earlier Photo 1 motion observations. The explicit 2026-11-29
+Photo 1-only authorization retires Photo 2 live use, preserving originals, prepared
+assets and historical evidence. T037 is complete with joined acceptance and passing
+changed-runtime verification recorded; the clarification is not a new phone test.
+T036 is checked as **OWNER-REPORTED EXECUTION PASS**: the owner confirms full V7 on
+the intended iPhone SE, including both orientations, reading/touch, zoom, reduced
+motion, rotation and actual background/resume, with details unrecorded. The [phone record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+retains attribution and unsupplied installed OS/build/browser versions, measured
+layout/visual viewports and density/zoom, console findings and tested revision.
+Complete SC-005/QR-001 evidence and phase/release closure remain pending; the report
+does not waive required evidence. T038–T040 remain unchecked for task-by-task
+continuation with their downstream dependencies; no new tuning is requested.
+Trace: QR-001–004, SC-005–007.

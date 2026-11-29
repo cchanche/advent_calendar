@@ -64,12 +64,18 @@ let sequence = 0;
 let buffer = "";
 const pending = new Map();
 const consoleCounts = { warnings: 0, errors: 0, exceptions: 0 };
+const retiredSourceRequests = { photo2: 0 };
 browser.stdio[4].on("data", (data) => {
   buffer += data;
   let end;
   while ((end = buffer.indexOf("\0")) >= 0) {
     const message = JSON.parse(buffer.slice(0, end));
     buffer = buffer.slice(end + 1);
+    if (
+      message.method === "Network.requestWillBeSent" &&
+      new URL(message.params.request.url).pathname.includes("photo-2")
+    )
+      retiredSourceRequests.photo2 += 1;
     if (message.method === "Runtime.exceptionThrown") consoleCounts.exceptions += 1;
     if (message.method === "Runtime.consoleAPICalled") {
       if (message.params.type === "warning") consoleCounts.warnings += 1;
@@ -97,7 +103,7 @@ function send(method, params = {}, sessionId) {
 const report = {
   revision:
     process.env.STUDY_REVISION ??
-    "S03.4 / swipe-r1 controls over quiet-r1 / tap-r1 input over staged-r1 / scroll-r2-v3-accepted",
+    "S03.4 / photo1-r1 sole source over swipe-r1 / quiet-r1 / tap-r1 / staged-r1 / scroll-r2-v3-accepted",
   group,
   mode: studyURL.startsWith("file:") ? "direct-file" : "existing static server",
   environment: "Supplementary Chromium, local study HTML and artwork; not physical Safari",
@@ -107,6 +113,7 @@ const report = {
   viewports: [],
   captures: [],
   consoleCounts,
+  retiredSourceRequests,
 };
 let passed = false;
 try {
@@ -200,6 +207,7 @@ try {
   await command("Page.addScriptToEvaluateOnNewDocument", { source: frameControl });
   await command("Runtime.enable");
   await command("Log.enable");
+  await command("Network.enable");
   await command("Emulation.setTouchEmulationEnabled", { enabled: true });
   const evaluate = async (expression) => {
     const response = await command("Runtime.evaluate", {
@@ -230,6 +238,9 @@ try {
     if (!passed) {
       report.diagnostic = await evaluate(
         `({heldHidden:held.hidden, heldData:{...held.dataset},pose:pose(),boxTop:box.scrollTop,savedTop:window.savedTop,identityPreserved:study()?.querySelector('.jacket')===window.identity,one:one(),jackets:document.querySelectorAll('.jacket').length,shells:document.querySelectorAll('.travel-shell').length,reading:[...document.querySelectorAll('.held .inside-copy')].map(p=>({bounds:rect(p),scrollTop:p.scrollTop,scrollHeight:p.scrollHeight,clientHeight:p.clientHeight,last:p.lastElementChild?rect(p.lastElementChild):null})),motion:typeof backgroundPose==='function'?{before:window.before,current:backgroundPose()}:undefined})`,
+      );
+      report.turntableDiagnostic = await evaluate(
+        `({state:document.querySelector('[data-turntable]')?.dataset.state,shared:document.querySelector('[data-turntable]')?.dataset.shared,loadingGeometry:window.loadingGeometry,retryGeometry:window.retryGeometry,currentGeometry:window.feedbackGeometry?.(),retry:[...document.querySelectorAll('[data-photo-retry],[data-background-retry]')].map(e=>({hidden:e.hidden,bounds:e.getBoundingClientRect().toJSON()})),layout:[innerWidth,innerHeight]})`,
       );
       if (["swipe", "swipe-diagnostic"].includes(group)) {
         report.swipeEvents = await evaluate(`window.swipeEvents`);
@@ -272,7 +283,7 @@ try {
     report.captures.push({
       name,
       ...(await evaluate(
-        `({sceneRevision:window.turntableStudyConfig.revision,handlingRevision:held.dataset.handlingRevision,inputRevision:held.dataset.inputRevision,stage:held.dataset.stage,pathBounds:held.dataset.pathBounds,fit:held.dataset.fit,slotSize:getComputedStyle(document.documentElement).getPropertyValue('--slot-size'),backgroundFilter:getComputedStyle(document.querySelector('[data-turntable]')).filter,candidate:document.querySelector('[data-turntable]').dataset.displayed,angle:document.querySelector('[data-angle-readout]').textContent,scrollY,layout:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height],viewportKind:[540,280].includes(innerHeight)?'reduced-height proxy, not Safari controls':'target CSS layout',scale:visualViewport.scale,density:devicePixelRatio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches})`,
+        `({sceneRevision:window.turntableStudyConfig.revision,sourceRevision:'photo1-r1',handlingRevision:held.dataset.handlingRevision,inputRevision:held.dataset.inputRevision,stage:held.dataset.stage,pathBounds:held.dataset.pathBounds,fit:held.dataset.fit,slotSize:getComputedStyle(document.documentElement).getPropertyValue('--slot-size'),backgroundFilter:getComputedStyle(document.querySelector('[data-turntable]')).filter,source:window.turntableStudyConfig.record.id,readiness:document.querySelector('[data-turntable]').dataset.state,angle:document.querySelector('[data-angle-readout]').textContent,scrollY,layout:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height],viewportKind:[540,280].includes(innerHeight)?'reduced-height proxy, not Safari controls':'target CSS layout',scale:visualViewport.scale,density:devicePixelRatio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches})`,
       )),
     });
   };
@@ -437,6 +448,7 @@ try {
     tap,
     controlledTravelContact,
     recordTapObservations: (report.recordTapScroll ??= []),
+    readinessGeometry: (report.readinessGeometry ??= []),
     swipePanel,
   };
   if (["all", "scroll", "motion"].includes(group)) await verifyScroll(motionHarness);
@@ -1000,6 +1012,10 @@ try {
   await check(
     "No browser warnings, errors or exceptions",
     `${Object.values(consoleCounts).every((n) => n === 0)}`,
+  );
+  await check(
+    "Photo1-r1: Photo 2 is absent from live controls, configuration and runtime requests",
+    `!document.querySelector('[data-photo]') && !document.body.textContent.includes('Photo 2') && window.turntableStudyConfig.record.id==='photo-1' && !JSON.stringify(window.turntableStudyConfig).includes('photo-2') && ${retiredSourceRequests.photo2 === 0} && performance.getEntriesByType('resource').every(e=>!new URL(e.name).pathname.includes('photo-2'))`,
   );
   passed = true;
 } catch (error) {

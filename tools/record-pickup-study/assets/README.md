@@ -170,7 +170,7 @@ accepted live design.
 
 ## Selected preparation and framing
 
-The live **S03.3 scroll comparison** uses [preparation R2](turntable/preparation-r2.json)
+The live **S03.4 Photo 1 study** uses [preparation R2](turntable/preparation-r2.json)
 and restored unfiltered scene `scroll-r2-v3-accepted` in `../turntable.js`. The
 owner withdrew `scroll-r2-v3-soft-blur-trial` and approved existing reflections.
 S03.2's historical
@@ -184,14 +184,17 @@ S03.2's historical
 | `turntable/platter-neutral-r2.png` | 1300 × 1300 plane, pivot (650,650), 644px aperture, V3 projection and 12 row donors. Owner-accepted remaining tonal patches, shortened/doubled boundary dots and extra polar resampling.                                                                                                                   |
 | `turntable/hardware-r2.png`        | 2000 × 2000 transparent fixed patch containing the original spindle cap (802,965)–(835,1002).                                                                                                                                                                                                              |
 
-Both records mount to canonical radius **575**, with **0°** source orientation and
+Photo 1 mounts to canonical radius **575**, with **0°** source orientation and
 unchanged source colours. One rotating group precedes the measured plane-to-player
 projection; the fixed body/cap receive only common placement. No background blur
 is applied: the owner requested removal of the 0.4px trial and approved the design's
 existing reflections. Prepared pixels remain unfiltered; no new sampling/export
 was performed. Preserve the historical trial evidence and accepted rim tradeoffs.
-The owner approved **Photo 1 as the final source choice** on 2026-11-29; Photo 2
-remains available. [Source approval](../evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29)
+The owner approved **Photo 1 as the final source choice** on 2026-11-29, then
+explicitly [retired Photo 2 from live use](../evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
+Photo 2's asset-table entry, originals, prepared files and historical A/B evidence
+remain preserved; no new preparation or image export is required.
+[Source approval](../evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29)
 was followed by [overall background review closure](../evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29).
 The documented crop/fidelity tradeoff is retained in the accepted presentation;
 no further assessment is requested and no new source-scale inspection is claimed.
@@ -204,10 +207,10 @@ landscape**. This enlarges the whole registered assembly **25%** from S03.2's
 sleeves and gutters. After the authorized trial, the owner confirmed “the framing
 feels great”; see [scoped attribution](../evidence/s03-macro-vinyl/r2/README.md#owner-framing-acceptance--2026-11-29).
 Original source pixels, mounting and tonal
-treatment are unchanged. Photo 1 remains initial; Photo 2 remains available.
+treatment are unchanged. Photo 1 is the sole live source.
 
 **Owner-accepted speed, 2026-11-29:** **0.18° per CSS pixel**, clockwise with downward native document
-travel, shared by both photographs and orientations. A 2000px uninterrupted segment
+travel, shared by both orientations. A 2000px uninterrupted segment
 spans a revolution; the manual ±30°/±1° lab remains available independently. It pauses
 coupling, and **Resume scroll coupling** retains its pose and rebases at the current
 position. Stops have no separate coast; no filter/easing or viewport-dependent gain.

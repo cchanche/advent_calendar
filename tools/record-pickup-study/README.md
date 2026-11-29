@@ -1,18 +1,23 @@
 # S03.4 — Staged handling and direct record taps
 
 **Standalone design study · 2026-11-29 · S03.4 handling `staged-r1` owner-accepted as reviewed.**
-Feature 003 T001–T035 are complete; T036–T040 remain pending.
+Feature 003 T001–T035 are complete; [T037's current disposition](evidence/s03-macro-vinyl/r1/owner-review.md)
+is recorded separately. T036 is now an [owner-reported full V7 pass](evidence/s03-macro-vinyl/r1/phone.md),
+with required metadata/console details unrecorded. T038–T040 remain unchecked.
 **Current execution:** the owner chooses to skip nothing and proceed task by task
 with subagents. T035 integrated verification/evidence reconciliation is complete.
 [Completion and results](evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-The owner has no phone available, so T036 remains pending; T037's formal integrated
-record can proceed independently. [Latest disposition and handoff](evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+The owner confirms the full phone journey passed; complete device evidence remains
+open. T037's [formal review record](evidence/s03-macro-vinyl/r1/owner-review.md)
+maps existing acceptance and the owner's Photo 1 normal-speed review clarification.
+**Photo 2 is retired from live use**; narrow removal and affected checks pass,
+completing T037's joined record. [Current scope](evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29).
 Accepted designs are preserved; no physical verification is inferred.
 **Latest owner acceptance:** the current quiet/swipe UI, collection presentation and
 full standalone inherited journey are accepted as reviewed, with no adjustment requested.
 [Exact feedback, clarified choice and remaining gates](evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
-Owner-approved **Photo 1 · red label** starts on the registered player; **Photo 2 · white
-label** remains available for in-place comparison. **Inspect full turn** turns the
+Owner-approved **Photo 1 · red label** is the sole live source on the registered player;
+Photo 2 assets and historical comparisons are preserved. **Inspect full turn** turns the
 record and dotted rim together using manual steps. Ordinary native page scrolling
 now turns them together, with immediate reversal and a held pose when scrolling
 stops. The registered turntable retains its accepted **25%-larger** framing.
@@ -130,23 +135,21 @@ Open `index.html` directly, keeping this directory beside `record-material-study
 On the owner's existing visible `vp dev` server, open **`/tools/record-pickup-study/`**.
 No server or dependency installation is needed for direct local HTML.
 
-The background steps below document the accepted scene and its operation; their
-design questions are closed unless the owner raises a new concern. Continue with
-inherited handling feedback one observation at a time when requested. Physical
-verification and later-task execution require explicit authorization.
+The steps below document the accepted Photo 1 scene and full standalone journey;
+their design questions are closed unless the owner raises a new concern. Current
+execution is the authorized Photo 2 retirement and T037 evidence reconciliation.
+T036 phone execution is owner-confirmed; its required metadata/console record remains incomplete.
 
-1. Reload: **Photo 1 · red label** appears after all required layers are ready. Compare
-   **Photo 2 · white label** at the introduction and behind dates **11–14**, without
-   changing page position, automatic lift or wrapping state. Feedback identifies the
-   displayed and any loading/unavailable photo; **Retry photo** or **Retry background**
+1. Reload: **Photo 1 · red label** appears after all required layers are ready. Inspect
+   the introduction and behind dates **11–14**. Feedback identifies the
+   displayed or loading/unavailable background; **Retry Photo 1** or **Retry background**
    recovers a failed request. The previous complete scene or dark fallback remains.
 2. First scroll a little down/up, then flick and stop: the record/rim follow actual
    document travel while the player remains fixed. Compare bright/dark poses and
    exposed areas behind dates **11–14**. Owner-accepted gain is **0.18° per CSS pixel**
-   (clockwise downward), shared by both photographs and orientations.
+   (clockwise downward), shared by both orientations.
    Open **Inspect full turn** to pause coupling. Use **+30°** twelve times for a revolution and **−30°**
-   to return; **±1°** permits boundary inspection. Compare both photos at the same
-   angle and page position. The player body, arm and spindle cap stay fixed. Choose
+   to return; **±1°** permits boundary inspection. The player body, arm and spindle cap stay fixed. Choose
    **Resume scroll coupling** to retain the selected pose and follow only subsequent
    scrolling. Pickup also exits inspection at its selected pose.
    Compare the [source-scale preparation and crop tradeoffs](assets/README.md#selected-preparation-and-framing)
@@ -158,7 +161,7 @@ verification and later-task execution require explicit authorization.
 4. **Tap any album once** → inspect its full cover against the light veil → **tap the held cover to open**
    → switch panels and scroll → **tap outside** to gather and return. The inside uses its
    real album/artist/year, with explicitly identified sample reading prose.
-   Photo/inspection controls disappear throughout pickup, reading and return, then
+   Background/inspection controls disappear throughout pickup, reading and return, then
    reappear after the jacket is back. Pickup closes manual inspection at its current pose.
    First watch **position holder → draw upward unveiled → center with veil**.
    Return is **gather closed → position current holder → approach while veil fades → insert**.
@@ -187,7 +190,7 @@ verification and later-task execution require explicit authorization.
 9. Rotate during pickup/reading/return. Under **Return geometry lab**, try **Lab · scroll
    source out of view** and **Lab · lose next return geometry**, then return: a short
    settle/fade finds the selected divider, rather than old coordinates or the box start.
-10. Enable reduced motion: the current background freezes; switching photos and all
+10. Enable reduced motion: the current background freezes; all
     jacket actions still work. Disable it: only future scrolling turns it. Zoom/pan
     natively, return to ordinary scale, rotate and switch away/back: expect one usable
     scene, no catch-up spin and a preserved angle. Toolbar-only visual-area changes
@@ -200,9 +203,9 @@ verification and later-task execution require explicit authorization.
 ## Design decisions and requirement trace
 
 - **Feature 003 scroll scene:** preparation R2 / scene `scroll-r2-v3-accepted` uses
-  one measured plane projection and shared player-space placement. Both candidates
-  mount at radius 575 with zero orientation offset; only the record image changes on
-  choice. Detached readiness and latest-request ownership reject stale successes/errors.
+  one measured plane projection and shared player-space placement. Photo 1
+  mounts at radius 575 with zero orientation offset. Detached readiness and
+  request ownership reject stale successes/errors.
   Shared-layer failure keeps the complete assembly hidden. Source-specific crop,
   original quality, accepted rim defects and accepted framing are documented in the
   [asset record](assets/README.md#selected-preparation-and-framing). Trace: 003
@@ -315,8 +318,9 @@ Primary authority: [active feature](../../.specify/feature.json),
 Accepted designs and remaining verification scope:
 
 The background is accepted as currently presented: Photo 1 with documented trim,
-framing, speed, reflections, V3 rim tradeoffs, lower-sleeve cues and comparison
-controls. The overall closure does not invent separate per-quality observations.
+framing, speed, reflections, V3 rim tradeoffs and lower-sleeve cues. Photo 2's live
+comparison is retired by explicit owner direction. The overall closure does not
+invent separate per-quality observations.
 Earlier palette/Photo 2 realism concerns and the rejected blur trial remain history.
 
 S03.4's staged handling and earlier simplified UI remain accepted. The owner now also
@@ -325,12 +329,15 @@ journey, with no adjustment requested. No environment, screenshot, itemized scen
 phone outcome accompanied that acceptance. The owner subsequently authorizes task-by-task
 execution with no skipped requirements, beginning with [T035 evidence reconciliation/integrated checks](evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
 Do not ask to reapprove these areas. Separate separator/font
-integration still needs authorization. Carry this no-adjustment feedback into eventual
-T038 disposition without completing it now or manufacturing tuning.
+integration still needs authorization. The [current T038 feedback disposition](evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+records no visual tuning needed from available feedback; T036's execution now
+passes by owner report, while missing device metadata remains an evidence gate.
 
 Target: iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. Actual installed
-versions, layout/visual viewports, density/zoom, console and real background/resume outcomes
-have not been supplied for S03. Chromium checks are supplementary.
+versions, layout/visual viewports, density/zoom and console details remain unrecorded.
+The owner confirms full V7 including actual background/resume as a grouped pass;
+the [phone record](evidence/s03-macro-vinyl/r1/phone.md) preserves that attribution.
+Chromium checks are supplementary.
 
 S01 design and phone approval remain [owner-attributed](../record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27),
 with detailed measurements unsupplied. S02 design is owner-approved; its physical Safari
@@ -338,11 +345,13 @@ check remains [pending](../record-material-study/evidence/r3-c8/README.md#owner-
 Feature **002** T020/T021 and production tasks remain incomplete. Feature **003**
 has advanced from its separate T020 static milestone through T034 and the narrowly
 authorized blur trial/removal; the owner has now closed background design review.
-All three current standalone design areas are owner-accepted. T036–T040 remain unchecked
-for their formal integrated records/dependencies and required outcomes; T037 is not
-missing current standalone journey design approval. Acceptance-document validation
-already passed at its recorded checkpoint; current T035 document checks are separate.
-T035's authorized pickup repair and integrated/repository checks pass; actual owner-operated phone outcomes remain pending.
+All three current standalone design areas are owner-accepted. The [formal T037
+record](evidence/s03-macro-vinyl/r1/owner-review.md) maps all seven qualities and the
+confirmed Photo 1-only live review. T036 and T038–T040 retain their device/dependency
+gates. Historical document validations retain their own attribution.
+T035's authorized pickup repair and integrated/repository checks pass; T036's
+owner-reported full V7 pass is recorded, with required device metadata/console
+evidence still incomplete.
 Production integration requires separate
 authorization. No product listening or saved-progress acceptance is claimed. Formal
 performance benchmarks and calibrated timing gates remain retired.

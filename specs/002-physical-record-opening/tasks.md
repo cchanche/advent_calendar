@@ -18,7 +18,9 @@ task-by-task execution and a narrow pickup scroll-ownership repair under feature
 003 T035. [Current verification and outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
 Feature 002's task IDs/checkmarks and real-scene/device/integration boundaries remain unchanged.
 T035 is now [complete](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
-feature 003's remaining range is T036–T040, beginning with owner-operated phone verification.
+feature 003's [current T037 record and Photo 1-only scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+are complete. T036 now has an [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete. T038–T040 retain
+their dependencies. This feature's T020/T021 and application integration remain pending.
 
 **Latest swipe-only direction — 2026-11-29:** the owner removes pickup's left/right
 and overview buttons and approves swipes as the sole panel-switch input. This supersedes

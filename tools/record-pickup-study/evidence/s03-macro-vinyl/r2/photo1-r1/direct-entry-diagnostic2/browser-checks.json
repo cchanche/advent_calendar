@@ -1,0 +1,107 @@
+{
+  "revision": "df86fe9 + uncommitted Photo2 retirement and Photo1-r1 verification drivers",
+  "group": "entry",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "touchHarness": "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
+  "checks": [
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "V6: reduced motion at entry supplies complete static scene", "passed": true },
+    {
+      "name": "V6: reload at browser-restored lower position is settled, without travel from zero",
+      "passed": true
+    },
+    { "name": "V6: restored entry follows only subsequent browsing", "passed": true },
+    {
+      "name": "V3/V4: first image readiness uses logical browsing pose earned while loading",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: loading is labelled, fallback remains and browsing earns pose",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: failure retains fallback and reachable labelled >=44px retry",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: retry readiness uses current frozen pose without changing foreground",
+      "passed": true
+    },
+    { "name": "Photo1-r1 held: retry recovery resumes without catch-up", "passed": true },
+    { "name": "Photo1-r1 held: only subsequent browsing turns after recovery", "passed": true },
+    {
+      "name": "Photo1-r1 zoomed: loading is labelled, fallback remains and browsing earns pose",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 zoomed: failure retains fallback and reachable labelled >=44px retry",
+      "passed": false
+    }
+  ],
+  "viewports": [],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "retiredSourceRequests": { "photo2": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "recordTapScroll": [],
+  "diagnostic": {
+    "heldHidden": true,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "swipe-r1"
+    },
+    "boxTop": 700,
+    "identityPreserved": true,
+    "one": true,
+    "jackets": 10,
+    "shells": 0,
+    "reading": [],
+    "motion": {
+      "current": {
+        "angle": 126,
+        "y": 700,
+        "fit": "translate(-2.57893px, -440.67px) scale(0.647321)",
+        "lift": "13"
+      }
+    }
+  },
+  "turntableDiagnostic": {
+    "state": "error",
+    "shared": "ready",
+    "statusHeight": 34,
+    "previousStatusHeight": 37,
+    "retry": [
+      {
+        "hidden": false,
+        "bounds": {
+          "x": 12,
+          "y": 45,
+          "width": 97.421875,
+          "height": 44,
+          "top": 45,
+          "right": 109.421875,
+          "bottom": 89,
+          "left": 12
+        }
+      },
+      {
+        "hidden": true,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "layout": [667, 375]
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}

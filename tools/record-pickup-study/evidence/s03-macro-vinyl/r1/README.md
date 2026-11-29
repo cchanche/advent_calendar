@@ -5,9 +5,18 @@ handling and all three current standalone designs are accepted. The owner now
 chooses to skip nothing and proceed task by task with subagents. **T035 is complete**;
 [current completion and outcomes](../r2/README.md#t035-completion--2026-11-29)
 are recorded in R2 and linked here for T035's integrated evidence requirement.
-T036–T040 and the separate phone/integration/release gates remain pending. The
+T036 is checked as an [owner-reported full V7 pass](phone.md), with metadata/console
+evidence incomplete. T038–T040 remain unchecked; T037's current disposition is linked
+below. Separate phone/integration/release gates remain pending. The
 dated static checkpoint, phase table and pending decisions below are historical;
 later acceptance and execution do not rewrite their original outcomes.
+
+**T037 complete:** [formal seven-quality owner-review record](owner-review.md).
+The owner confirms Photo 1-only normal-speed review and explicitly retires Photo 2
+from live use. [Retirement delivery/checks and task disposition](../r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+preserve original/prepared assets and all earlier both-photo outcomes. T036's later
+owner-confirmed execution and outstanding evidence are recorded above; no repeat
+general design approval is requested.
 
 ## T035 integrated verification — 2026-11-29
 

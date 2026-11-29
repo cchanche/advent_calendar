@@ -1,10 +1,11 @@
-# Contract: turntable comparison and browsing
+# Contract: Photo 1 turntable and browsing
 
 **Status:** Phase 1 UI/integration contract, 2026-11-28; staged-handling ordering
 reconciled 2026-11-29 and delivered as owner-accepted S03.4 `staged-r1` with affected
 supplementary evidence. Delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI is also
 [owner-accepted as reviewed](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
-Broader integrated and physical-phone gates remain pending.
+T035/T037 integrated verification/review are complete. T036 has the owner-reported
+full V7 execution pass below; complete phone evidence and phase/release closure remain pending.
 The subsequent `quiet-r1` explanatory-text cleanup is delivered with passing affected
 browser checks. Repository/document gates were pending at that historical delivery
 checkpoint; the recorded `swipe-r1` results below supersede that gate status.
@@ -25,51 +26,75 @@ staged handling stay closed. That acceptance alone authorized no later execution
 tests, implementation, phone verification, integration or Git mutations. The owner
 subsequently chooses to skip nothing and proceed task by task with subagents:
 **T035 integrated verification is complete**. [Completion and outcomes](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-The earlier pending-task range describes the acceptance checkpoint; T036–T040
-remain pending. The intended phone is unavailable, so T036 remains unverified;
-T037 can proceed independently. [Latest disposition](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+The earlier pending-task range describes the acceptance checkpoint.
+**T036 is checked as OWNER-REPORTED EXECUTION PASS:** the owner confirms full V7 on
+the intended iPhone SE, including both orientations, reading/touch, zoom, reduced
+motion, rotation and actual background/resume, with details unrecorded. The [phone record](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+lists unsupplied installed OS/build/browser versions, measured layout/visual viewports
+and density/zoom, console findings and tested revision. Complete SC-005/QR-001 evidence
+and phase/release closure remain pending; required evidence is not waived.
+T037 review reconciliation is complete independently after T035 in the [formal owner-review record](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
+The owner now confirms earlier short reversals, rotation behind lower sleeves and
+pickup/return observations concerned Photo 1 only, then selects **“Yes, Photo 1 only”**.
+The [dated supersession](../spec.md#photo-1-only-scope-and-review-clarification--2026-11-29)
+retires live Photo 2/A/B scope and former FR-007 retention, authorizing the narrow
+runtime/specification change and affected checks. Preserve originals, prepared assets
+and historical selection/comparison evidence. Existing acceptance maps to the seven
+qualities; no new general approval or phone test is implied. T037 joins acceptance
+and passing changed-runtime verification in the formal record. T038–T040 remain
+unchecked for task-by-task continuation with downstream dependencies; no new tuning
+is requested. Accepted background, staging, UI, collection and
+full standalone journey remain in force.
 Authority: [feature 003](../spec.md); inherited jacket behavior follows the
 [feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).
 This interface is local/static study UI, not playback, calendar state or a web API.
 
 ## 1. Entry, controls and feedback
 
-Entry selects **Photo 1 — red label**. **Photo 2 — white label** remains available
-until explicit owner retirement. A browsing-only chooser stays reachable at the
-introduction and lower collection, with ≥44 × 44 labelled targets and a selected
-indicator plus text beyond colour. Reserve control/feedback space so loading/error
+Entry loads **Photo 1 — red label**, the sole current record source. Photo 2 and
+the A/B chooser are absent from the live study following explicit owner retirement.
+The control group is labelled **Background inspection**; **Retry Photo 1** and
+**Retry background** identify source and shared-layer recovery. Full-turn inspection
+and applicable retry controls retain ≥44 × 44 labelled targets.
+Reserve control/feedback space so loading/error
 does not shift the collection. Keep centred slot geometry and existing near-divider
 square covers. Verify controls do not cover dates, sleeves or essential actions in
 short landscape viewports; any gutter redistribution needs owner agreement.
 
-| State                         | Visible result                                                           | Allowed actions                                                |
-| ----------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Initial loading               | Dark scene, “Loading Photo 1 — red label”; collection usable             | Choose either photo, browse, pick up                           |
-| Ready                         | Complete registered scene, explicit displayed choice                     | Choose either photo, browse, inspect full turn, pick up        |
-| Loading another choice        | Retain displayed photo; identify both showing and loading choice         | Either choice, browse/pickup                                   |
-| Candidate error               | Retain displayed photo/dark fallback; identify failed choice             | **Retry photo**, either choice, all foreground actions         |
-| Required shared-layer failure | Dark base, concise “Background unavailable”                              | **Retry background**, photo choices and all foreground actions |
-| Pickup through return         | Frozen background; chooser/lab hidden with no active hit targets         | All inherited jacket/reading/outside-return actions            |
-| Reduced motion or native zoom | Static complete scene/current fallback; chooser available while browsing | All choices and foreground actions; native zoom/pan            |
+| State                         | Visible result                                                      | Allowed actions                                       |
+| ----------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------- |
+| Initial loading               | Dark scene, labelled Photo 1 loading; collection usable             | Browse, pick up                                       |
+| Ready                         | Complete registered Photo 1 scene                                   | Browse, inspect full turn, pick up                    |
+| Retrying Photo 1 before ready | Hidden assembly over dark fallback; labelled loading                | Browse/pickup                                         |
+| Photo 1 error                 | Hidden assembly over dark fallback; identify unavailable source     | **Retry Photo 1**, all foreground actions             |
+| Required shared-layer failure | Dark base, concise “Background unavailable”                         | **Retry background**, all foreground actions          |
+| Pickup through return         | Frozen background; inspection lab hidden with no active hit targets | All inherited jacket/reading/outside-return actions   |
+| Reduced motion or native zoom | Static complete scene/current fallback; browsing controls usable    | Foreground actions, applicable retry; native zoom/pan |
 
 No decorative request disables a sleeve, blocks disclosure or substitutes an album.
+The active configuration is the single `turntableStudyConfig.record`, not a
+`candidates` collection. `data-state` remains `loading`, `ready` or `error`, with
+`data-shared` retained for shared-layer readiness. Removed `data-requested` and
+`data-displayed` attributes and source-selection buttons are not current UI contracts.
 No backend, remote listening request, audio or persistence results from this UI.
 Decoration is pointer-transparent, uses empty image alt text and is hidden from
 accessibility output; controls remain separate labelled elements.
 
-## 2. Fair comparison and request ownership
+## 2. Source continuity and request ownership
 
-A choice changes only the mounted record after successful readiness. Keep scroll
+A Photo 1 load/retry commits only after successful readiness. Keep scroll
 position, common angle, rim/player pose, automatic lift, wrapping and collection
-state. Both photos share spindle/diameter, current gain and common initial tonal
-treatment. Document all necessary source-specific preparation/orientation differences.
+state. Preserve accepted spindle/diameter, current gain and unfiltered treatment.
+Document source preparation/orientation; no live source switch is offered.
 
-Each detached load/decode has a request generation. Only the latest requested
-choice can commit. A/B/A must invalidate B even when A is already displayed; an
-older success/error cannot replace text or image. Loading/failure retains the last
-complete image. Ready replacement is direct, at the current transform, without a
-long crossfade. A ready completion while held/reduced/zoomed may change material
-but cannot change angle, remove suspension or expose hidden controls.
+Each detached load/decode has a request generation. Only the latest Photo 1 request
+can commit. A newer retry invalidates old work; an older success/error cannot
+replace text or image. Initial loading/error and pre-ready retries keep the assembly
+hidden over the dark fallback. Once Photo 1 is ready, repeated photo retry is a no-op
+that preserves the complete scene rather than starting a reload. The assembly appears
+directly at the current transform when all required material is ready, without a long
+crossfade. Readiness while held/reduced/zoomed cannot change angle, remove suspension
+or expose hidden controls.
 
 ## 3. Shared rotation and normal browsing
 
@@ -89,7 +114,7 @@ behind lower sleeves as well as at the introduction.
 ## 4. Foreground integration ordering
 
 The background controller exposes narrow operations for initialization,
-eligible browse update, pickup flush/freeze, suspend/rebase/resume, fit and choice.
+eligible browse update, pickup flush/freeze, suspend/rebase/resume, fit and readiness/retry.
 Names may follow surrounding code; the observable ordering below is contractual.
 The inherited controller remains the owner of jacket routes, wrapping and geometry.
 
@@ -101,7 +126,7 @@ The inherited controller remains the owner of jacket routes, wrapping and geomet
 | Wrapped/closed hold, unwrap/fold/panel/held scroll              | Keep held reason and frozen angle throughout; no delayed callback moves it.                                                                                                               |
 | Return intent → gather → position → approach/veil fade → insert | Cancel conflicting work; gather closed first if open; position current selected holder; fade veil while approaching; then visibly insert. Keep held suspension through all stages.        |
 | `completeReturn()` / `locate()`                                 | Finish owned positioning, current-slot insertion or selected-divider recovery and final viewport/control layout; rebase frozen angle at actual final scroll before eligible browsing.     |
-| `resetSamples()`                                                | Preserve existing no-scroll-to-top behavior and current pose/choice. If held, complete return first; suspend reset transaction, preserve final browsing position and rebase after layout. |
+| `resetSamples()`                                                | Preserve existing no-scroll-to-top behavior and current pose/source. If held, complete return first; suspend reset transaction, preserve final browsing position and rebase after layout. |
 | `recover()`                                                     | Suspend decoration first; let existing route/material/viewport recovery finish; rebase last. A visibility notification is not permission to resume every reason.                          |
 
 The same wrapped/unwrapped jacket is reparented and returned, with a measured source
@@ -186,7 +211,7 @@ generation ownership and final return rebase; removal changes no progress bounda
 The material lab retains its independent skip demonstration controls.
 
 - Entry reduced motion is static. Enabling it freezes displayed angle; disabling it
-  rebases and follows only future travel. Choices remain usable.
+  rebases and follows only future travel. Remaining controls stay usable.
 - Hidden/pagehide/blur suspends at the displayed pose and cancels stale writes.
   Visibility/focus/pageshow removes only its own reason after current foreground
   recovery. Add the missing focus path; never integrate hidden elapsed time.
@@ -207,7 +232,7 @@ The material lab retains its independent skip demonstration controls.
 An optional expandable **Inspect full turn** lab provides labelled coarse/fine
 angle steps, an angle readout and **Resume scroll coupling**. It is off at entry
 and hidden during handling. Entering pauses coupling; steps rotate record/rim
-together while player stays fixed. Photo changes retain inspection angle and page
+together while player stays fixed. Photo 1 load/retry retains inspection angle and page
 position. Exiting rebases at that pose; pickup exits inspection then freezes through
 handling. No slider/precision gesture is required and no idle spin is introduced.
 
@@ -218,15 +243,21 @@ of native-scroll reversal or a new product milestone.
 ## 7. Validation obligations
 
 [Quickstart](../quickstart.md) maps runnable scenarios V1–V8 to requirements.
-Use both candidates and both target orientations, intro/lower positions, bright/dark
+Use Photo 1 in both target orientations, intro/lower positions, bright/dark
 poses, failure/race cases and actual current-slot return. Screenshots establish
 composition; normal-speed review establishes reversal/reflective feel. Record actual
 layout/visual viewports, density/zoom, installed phone/browser versions and console
 findings. Physical background/resume and Safari behavior remain phone checks.
 
-Owner feedback covers recognizable vinyl, fidelity, neutral/clean edges, reversal
-feel, lower-gutter visibility, rotating reflections and pickup/return continuity,
-plus final source choice or requested adjustments. Pending review is not acceptance.
+Use the [formal seven-quality matrix](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md#seven-quality-matrix)
+to join existing affirmative acceptance mapped across recognizable vinyl, fidelity, neutral/clean edges,
+reversal feel, lower-gutter visibility, rotating reflections and pickup/return continuity
+with the clarified Photo 1-only motion observations and explicit sole-source choice.
+Retain attributable normal-speed Photo 1 live review and affirmative owner acceptance,
+supplied by the existing decisions and clarification; overall acceptance is distinct
+from itemized quotations. T037 also requires affected verification of the changed runtime;
+those checks supplement rather than replace the owner review and joined record.
+No new general approval or Photo 2 comparison is required. Pending checks remain pending.
 Feature 002's complete demonstration/release and production authorization remain
 separate. Standard task completion links recipes and study evidence with actual
 outcomes and pending checks; no custom per-session report is required.

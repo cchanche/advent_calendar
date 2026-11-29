@@ -19,7 +19,9 @@ owned unchanged-position bookkeeping alone does not invalidate a fresh stationar
 contact. This is clarification of the existing gesture/command distinction, not
 production integration or a new owner design decision.
 T035 is now [complete](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
-feature 003 T036–T040 and this feature's separate gates remain pending.
+feature 003's [T037 review record and Photo 1-only source decision](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+are complete. T036 now has an [owner-reported full V7 pass](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete. T038–T040 and this
+feature's separate real-component/integration gates retain their dependencies.
 
 ## 1. Stable visitor states and actions
 

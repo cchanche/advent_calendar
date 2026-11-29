@@ -248,7 +248,9 @@ feature 003 T035 and its narrow pickup scroll-ownership repair; [current verific
 and outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29)
 do not complete this feature's real-scene or production-integration tasks.
 T035 is now [complete](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
-feature 003 T036–T040 remain pending.
+feature 003's [T037 review record and Photo 1-only scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-only-review-and-retirement--2026-11-29)
+are complete. T036 now has an [owner-reported full V7 pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required metadata/console evidence incomplete. T038–T040 retain
+their dependencies; real-component T020/T021 and broad integration remain pending.
 
 ### External interfaces
 

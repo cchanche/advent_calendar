@@ -1,0 +1,93 @@
+{
+  "revision": "df86fe9 + uncommitted Photo2 retirement and Photo1-r1 verification drivers; corrected accepted-handling footer; observed readiness geometry checks",
+  "group": "entry",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "touchHarness": "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
+  "checks": [
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "V6: reduced motion at entry supplies complete static scene", "passed": true },
+    {
+      "name": "V6: reload at browser-restored lower position is settled, without travel from zero",
+      "passed": true
+    },
+    { "name": "V6: restored entry follows only subsequent browsing", "passed": true },
+    {
+      "name": "V3/V4: first image readiness uses logical browsing pose earned while loading",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: loading is labelled, fallback remains and browsing earns pose",
+      "passed": true
+    },
+    {
+      "name": "Photo1-r1 held: loading-to-failure preserves observed feedback, controls and first-slot geometry",
+      "passed": false
+    }
+  ],
+  "viewports": [],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "retiredSourceRequests": { "photo2": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "recordTapScroll": [],
+  "diagnostic": {
+    "heldHidden": true,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "swipe-r1"
+    },
+    "boxTop": 700,
+    "identityPreserved": true,
+    "one": true,
+    "jackets": 10,
+    "shells": 0,
+    "reading": [],
+    "motion": {
+      "current": {
+        "angle": 126,
+        "y": 700,
+        "fit": "translate(-170.366px, -217.829px) scale(0.575019)",
+        "lift": "08"
+      }
+    }
+  },
+  "turntableDiagnostic": {
+    "state": "error",
+    "shared": "ready",
+    "loadingGeometry": { "statusHeight": 34, "controlsHeight": 96, "firstSlotY": 396.515625 },
+    "currentGeometry": { "statusHeight": 34, "controlsHeight": 140, "firstSlotY": 440.515625 },
+    "retry": [
+      {
+        "hidden": false,
+        "bounds": {
+          "x": 12,
+          "y": 45,
+          "width": 97.421875,
+          "height": 44,
+          "top": 45,
+          "right": 109.421875,
+          "bottom": 89,
+          "left": 12
+        }
+      },
+      {
+        "hidden": true,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "layout": [375, 667]
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}

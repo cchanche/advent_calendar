@@ -6,8 +6,18 @@
 **Status**: T001–T035 complete; background design review closed by the owner on
 2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted` and the
 accepted settings/tradeoffs in the [specification](spec.md#background-design-review-closure--2026-11-29).
-T035 integrated verification and repository gates pass; full seven-quality review
-and intended-phone results remain pending. T036–T040 remain unchecked in [tasks.md](tasks.md).
+T035 integrated verification and repository gates pass for their recorded revision.
+The owner authorizes [Photo 1-only scope](spec.md#photo-1-only-scope-and-review-clarification--2026-11-29),
+retiring live Photo 2 comparison while preserving its assets and evidence.
+T036 is checked as **OWNER-REPORTED EXECUTION PASS** for full V7 on the intended
+iPhone SE; T038–T040 remain unchecked in [tasks.md](tasks.md).
+T037 review reconciliation is complete in the [formal owner-review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md),
+which joins existing seven-quality acceptance and the clarified Photo 1-only motion
+observations with affected runtime verification. No new general approval is needed.
+The [phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md)
+records full V7 with details unrecorded: installed versions, measured viewports/density/zoom,
+console findings and tested revision remain unsupplied. Complete SC-005/QR-001 evidence
+and phase/release closure remain pending; T038–T040 retain downstream dependencies.
 [Current completion and next step](#current-next-step).
 The dedicated
 request authorized narrow staged-handling implementation/checks, then live review.
@@ -19,7 +29,8 @@ historical delivery checkpoint; recorded `swipe-r1` results in Current next step
 supersede that gate status. The owner subsequently accepted the current quiet/swipe UI,
 collection presentation and full standalone inherited-journey designs, with no adjustment
 requested. [Three-area design acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
-Phone acceptance remains pending; no new environment or verification result was supplied.
+That design acceptance supplied no phone result; the later owner-reported V7 pass
+and its evidence gaps are recorded above.
 The preparation/tool availability observations below describe the planning checkpoint.
 
 The active selector resolves this directory while work stays on the single trunk.
@@ -29,7 +40,9 @@ that is the feature identifier, not the actual Git branch. Git was verified as `
 ## Summary
 
 Replace the pickup study's café backdrop with a registered photographic player,
-prepared Photo 1 by default and retained Photo 2 comparison. The neutral dotted rim
+prepared Photo 1 as the sole current record source. Photo 2's live option and the
+A/B chooser are retired; preserve originals, prepared assets and historical evidence.
+The neutral dotted rim
 and mounted record share one native-scroll-driven rotation, while the player stays
 fixed. Prepare source-quality derivatives first, validate static full-turn alignment,
 then add immediate scroll reversal and explicit freeze/rebase boundaries around
@@ -64,7 +77,7 @@ Existing repository checks use pinned **Vite+ 1.6.0**, Tailwind 3.4 and the npm 
 Pillow is an authoring-only dependency for transforms/masks/exports.
 
 **Storage**: local original/derivative files, recipes and evidence; in-memory
-comparison and pose state only. No persisted photo choice or angle and no calendar
+source-readiness and pose state only. No persisted source state or angle and no calendar
 data-model change.
 
 **Testing**: existing Node-built-in CDP pickup driver extended for new observable
@@ -89,8 +102,9 @@ text, source fidelity and untouched originals, local-file compatibility, owner
 review, explicit implementation authorization and sequential phase/task evidence.
 No backend, service worker, playback, haptics or production integration.
 
-**Scale/Scope**: one study, ten inherited fixture jackets, two candidate record
-photographs, one shared player and one intended visitor/owner review surface.
+**Scale/Scope**: one study, ten inherited fixture jackets, one active record photograph
+(Photo 1), preserved historical Photo 2 assets, one shared player and one intended
+visitor/owner review surface.
 
 **Execution prerequisites**: Python exists but Pillow is absent; Chromium/Chrome
 was not found on PATH. Provision an isolated preparation environment and supply an
@@ -145,10 +159,10 @@ specs/003-macro-vinyl-background/
 ```text
 tools/
 ├── record-pickup-study/
-│   ├── index.html              # Registered layers and comparison lab
-│   ├── study.css               # Layer fit, chooser and fallback styles
+│   ├── index.html              # Registered layers and full-turn inspection lab
+│   ├── study.css               # Layer fit, readiness and fallback styles
 │   ├── study.js                # Pickup/return/recovery integration
-│   ├── turntable.js            # Planned classic-script pose/choice owner
+│   ├── turntable.js            # Classic-script pose/source-readiness owner
 │   ├── verify-pickup.mjs       # Existing driver; extend targeted scenarios
 │   ├── prepare-turntable.py    # Planned offline preparation entry point
 │   ├── requirements-preparation.txt # Planned authoring-only pin
@@ -193,8 +207,8 @@ hooks rather than animation attached only to slot selection.
 
 ## Phase 1 — Design and contracts completed
 
-- [data-model.md](data-model.md): source/derivative registration, requested versus
-  displayed choice, common pose, suspension reasons and evidence transitions.
+- [data-model.md](data-model.md): source/derivative registration, Photo 1 request/
+  display readiness, common pose, suspension reasons and evidence transitions.
 - [contracts/prepared-assets.md](contracts/prepared-assets.md): source integrity,
   measured coordinates, reproducible export and full-turn fidelity gates.
 - [contracts/turntable-study.md](contracts/turntable-study.md): controls, loading/
@@ -345,14 +359,20 @@ The planning command's research/design phases above are complete. Delivery phase
 below are the separate multi-session sequence required by QR-004. Generate tasks
 in order; planning does not authorize implementation.
 
-| Delivery phase                | Prerequisites                                                                                     | Durable outputs                                                                                           | Exit evidence / stop rule                                                                                                                                               |
-| ----------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 — Specify, plan, tasks      | Active feature and approved scope                                                                 | Existing spec/checklist, this design set, then phase-scoped tasks                                         | Specification, planning and task generation complete; task-generation validation is recorded in tasks.md. Explicit authorization is required before asset/runtime work. |
-| 1 — Calibrate and prepare     | Plan/tasks, explicit authorization, preparation tools; live baseline review before visual changes | Photo 1 first, then neutral rim; Photo 2/player copies; landmarks, recipe/masks and source-scale evidence | Untouched originals, repeatable full-detail exports and clean full-turn geometry/rim. Unresolved fidelity blocks dependent assembly.                                    |
-| 2 — Static scene and live A/B | Phase 1 assets/calibration                                                                        | Fixed/moving layers, readiness/fallback, chooser, manual-angle lab and phone framing                      | Both candidates align across full turn; no glow/ghost rim or mat/spindle leaks; readable controls and useful lower-gutter exposure.                                     |
-| 3 — Scroll and continuity     | Phase 2 registered scene                                                                          | Anchored coupling, freeze/rebase, lifecycle/zoom/reduced-motion and current-pose image commits            | Input reversals/stops/bounds, held/final-return recovery, queued work and choice races pass targeted checks.                                                            |
-| 4 — Verify and review         | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, matching A/B evidence, live owner review and phone record  | V1–V8 outcomes attributed; seven owner qualities and source choice recorded. Missing owner/device results remain pending.                                               |
-| 5 — Feedback-led tuning       | Actual Phase 4 feedback                                                                           | Attributable source/crop/gain revisions and affected evidence                                             | Repeat affected checks; retain both sources until explicit retirement; record accepted tuning and remaining gates.                                                      |
+| Delivery phase                   | Prerequisites                                                                                     | Durable outputs                                                                                           | Exit evidence / stop rule                                                                                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Specify, plan, tasks         | Active feature and approved scope                                                                 | Existing spec/checklist, this design set, then phase-scoped tasks                                         | Specification, planning and task generation complete; task-generation validation is recorded in tasks.md. Explicit authorization is required before asset/runtime work. |
+| 1 — Calibrate and prepare        | Plan/tasks, explicit authorization, preparation tools; live baseline review before visual changes | Photo 1 first, then neutral rim; Photo 2/player copies; landmarks, recipe/masks and source-scale evidence | Untouched originals, repeatable full-detail exports and clean full-turn geometry/rim. Unresolved fidelity blocks dependent assembly.                                    |
+| 2 — Static scene and live review | Phase 1 assets/calibration                                                                        | Fixed/moving layers, Photo 1 readiness/fallback, manual-angle lab and phone framing                       | Photo 1 aligns across full turn; no live A/B chooser, glow/ghost rim or mat/spindle leaks; readable controls and useful lower-gutter exposure.                          |
+| 3 — Scroll and continuity        | Phase 2 registered scene                                                                          | Anchored coupling, freeze/rebase, lifecycle/zoom/reduced-motion and current-pose image commits            | Input reversals/stops/bounds, held/final-return recovery, queued work and load/retry races pass targeted checks.                                                        |
+| 4 — Verify and review            | Integrated Phase 3 revision                                                                       | Fresh inherited regressions, repository gates, Photo 1 evidence, attributed owner review and phone record | V1–V8 outcomes attributed; seven owner qualities and sole-source choice recorded. Missing runtime/device results remain pending.                                        |
+| 5 — Feedback-led tuning          | Actual Phase 4 feedback                                                                           | Attributable source/crop/gain revisions and affected evidence                                             | Repeat affected checks; Photo 2 live use explicitly retired, originals/prepared assets/history preserved; record accepted tuning and remaining gates.                   |
+
+The 2026-11-29 Photo 1-only authorization supersedes current both-candidate exits
+and FR-007's former retention-until-retirement condition. Earlier completed A/B
+phases and their evidence remain historically attributed, not rewritten or rerun
+as current requirements. The narrow runtime change needs affected checks before
+its results are joined to T037; it changes no accepted handling or collection design.
 
 Track phase completion in the standard task breakdown, linking exact source,
 derivative/recipe/evidence paths and revisions, selected versus proposed decisions,
@@ -363,16 +383,16 @@ document or additional per-session report.
 
 ## Acceptance and verification mapping
 
-| Requirement group      | Design / validation                                                                                                                                                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-001–006; SC-001     | Asset contract; V1 preparation and V2 static/full-turn comparison.                                                                                                                                                                                |
-| FR-007–009; SC-002     | Choice model/UI contract; V2 in-place A/B and V3 delayed/failure/race cases.                                                                                                                                                                      |
-| FR-010–011; SC-003     | Common pose; V4 input-driven reversal, momentum, stops and bounds for both photos/orientations.                                                                                                                                                   |
-| FR-012–013; SC-004     | Freeze before owned positioning; staged hold/final-position rebase: [delivered affected V5/V6 evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#actual-staged-verification). Integrated/phone gates remain pending. |
-| FR-014–016; SC-004     | Suspension/stable fit; V6 reduced motion, focus/visibility/restoration, toolbar, orientation and native zoom.                                                                                                                                     |
-| FR-017–018; SC-004–005 | Dark fallback/inherited staged contract; V3 failures and affected V5/V7 visible extraction/reinsertion, interruption and recovery.                                                                                                                |
-| QR-001–003; SC-005–006 | V7 actual intended-phone touch/long-text/console record and V8 live owner judgment.                                                                                                                                                               |
-| QR-004; SC-007         | Sequential phase exits and task completion linked to recipes/evidence.                                                                                                                                                                            |
+| Requirement group      | Design / validation                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-001–006; SC-001     | Asset contract; V1 preserved preparation and V2 Photo 1 static/full-turn review.                                                                                                                                                                                                                                                                                                                                                       |
+| FR-007–009; SC-002     | Sole-source readiness/UI contract; V2 absent A/B control and in-place continuity; V3 delayed/failure/retry race cases.                                                                                                                                                                                                                                                                                                                 |
+| FR-010–011; SC-003     | Common pose; V4 input-driven reversal, momentum, stops and bounds for Photo 1 in both orientations.                                                                                                                                                                                                                                                                                                                                    |
+| FR-012–013; SC-004     | Freeze before owned positioning; staged hold/final-position rebase: [completed integrated T035 evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t035-r1/README.md) retains its attribution; affected Photo 1 retirement checks are separate. [Full V7 has an owner-reported execution pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md), with required phone metadata still unsupplied. |
+| FR-014–016; SC-004     | Suspension/stable fit; V6 reduced motion, focus/visibility/restoration, toolbar, orientation and native zoom.                                                                                                                                                                                                                                                                                                                          |
+| FR-017–018; SC-004–005 | Dark fallback/inherited staged contract; V3 failures and affected V5/V7 visible extraction/reinsertion, interruption and recovery.                                                                                                                                                                                                                                                                                                     |
+| QR-001–003; SC-005–006 | V7 actual intended-phone touch/long-text/console record; V8 attributable normal-speed Photo 1 live review and existing affirmative acceptance mapped across seven qualities, joined with the clarification and additional affected runtime evidence.                                                                                                                                                                                   |
+| QR-004; SC-007         | Sequential phase exits and task completion linked to recipes/evidence.                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## Complexity Tracking
 
@@ -405,21 +425,36 @@ The owner now chooses to skip nothing and proceed task by task with subagents.
 **T035 is complete:** integrated direct-file and existing-server checks each pass
 561/561, and final repository gates pass with one existing strict-check warning.
 [Completion and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
-The owner has no phone available: T036 remains pending, and T037's formal integrated
-record can proceed independently after T035. [Latest disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+**T036 is checked as OWNER-REPORTED EXECUTION PASS:** the owner confirms full V7 on
+the intended iPhone SE, including both orientations, reading/touch, zoom, reduced
+motion, rotation and actual background/resume, with details unrecorded. [Phone report](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md).
+Installed OS/build/browser versions, measured layout/visual viewports and density/zoom,
+console findings and tested revision remain unsupplied. Complete SC-005/QR-001 evidence
+and phase/release closure remain pending; no requirement is waived.
+T037's formal integrated review reconciliation is complete independently after T035.
+[Formal review record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md).
+The owner confirmed the earlier live short reversals, lower-sleeve rotation and
+pickup/return observations concerned Photo 1 only, then selected **“Yes, Photo 1 only”**.
+This authorizes retiring live Photo 2/A/B controls, the narrow implementation,
+specification/review updates and affected checks. Preserve all originals, prepared
+assets and historical comparison/selection evidence. Existing acceptance maps to
+all seven qualities; no new general design approval or phone result is implied.
+T037 is complete with this attribution and passing affected direct/server and
+repository checks joined. T038–T040 remain unchecked for task-by-task continuation
+with their downstream dependencies; no new tuning is requested.
 Later review outcomes and production
 integration remain pending. Existing requirements and acceptance are preserved.
-The landscape reading-to-next-pickup trace identifies a held-scroller reset event
-settling positioning before extraction/centering. The owner now explicitly selects
-“Repair and verify (Recommended)”, authorizing its narrow repair and remaining
-T035 checks; retain the accepted staging and actual-input interruption contract.
+Historically, the landscape reading-to-next-pickup trace identified a held-scroller
+reset event settling positioning before extraction/centering. The owner's
+“Repair and verify (Recommended)” selection authorized the completed narrow repair
+and T035 checks, preserving accepted staging and actual-input interruption.
 
 The owner explicitly selected **“Accept all three designs”** after clarification between
 design acceptance and running checks: current quiet/swipe UI, collection presentation
 and full standalone inherited journey are accepted, with no adjustment requested.
 [Attributed acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 That acceptance alone granted no execution authority; the later instruction above
-authorizes the current T035 step. Background and staging remain closed.
+authorized the completed T035 step. Background and staging remain closed.
 
 Delivered [swipe-r1](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29)
 has no left/right/overview buttons and uses swipes alone for panel switching,
@@ -435,11 +470,14 @@ Actual content, disabled Listen/study controls, permission/loading/error feedbac
 ≥44 × 44 remaining targets, quiet handling inset, staging and background continuity remain.
 Quiet-r1's 558-check record is pre-swipe evidence; previous UI acceptance is historical.
 No new environment, device or check outcomes, or itemized seven-quality judgments,
-were supplied by that design acceptance. T036–T040, feature 002 T020/T021 and S02 physical Safari remain pending.
+were supplied by that design acceptance. At that checkpoint, T036–T040, feature 002
+T020/T021 and S02 physical Safari remained pending.
 Acceptance authorizes no later execution, tests, implementation, phone verification,
 integration or Git mutations.
-The [latest one-time commit authority](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#accepted-design-commit-and-fresh-session-continuation--2026-11-29)
-was exercised in verified `main` HEAD `828ef2ad2088af3640b6b0d1e452957d51cb8e8d`;
-future Git mutations require new authorization. That documentation commit records
-the owner's acceptance; it does not supply a new runtime/device result. T035 uses
-the existing owner-run server and does not authorize changing its lifecycle.
+The current verified `main` checkpoint is `df86fe9c7843b29464791ae27e155ae6e0b38af2`.
+The [earlier one-time commit authorization](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29)
+is consumed. The later phone-report instruction authorizes one new commit without
+push and a fresh-session prompt. T035 runtime evidence remains attributed
+to `828ef2ad2088af3640b6b0d1e452957d51cb8e8d` plus the then-uncommitted repair and
+verification-driver changes, not a fresh run at this checkpoint. T035 used the
+existing owner-run server; its lifecycle remains owner-controlled.
