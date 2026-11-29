@@ -4,6 +4,15 @@
 with inherited calendar behavior except for explicitly approved D1–D3 changes. All music
 types use the same construction; this is a gift metaphor, not a vinyl-release claim.
 
+**Current standalone design acceptance — 2026-11-29:** the owner explicitly clarified
+**“Accept all three designs”**: current quiet/swipe UI, collection presentation and
+the full standalone inherited journey are accepted, with no adjustment requested.
+[Three-area acceptance](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+This supersedes their pending owner design review without new environment/device/check
+outcomes or further execution authorization. Real-scene T020/T021, S02 physical Safari,
+feature 003 T035–T040 and production/release gates, including their formal verification,
+remain pending. Historical delivery checkpoints below retain their attribution.
+
 ## 1. Stable visitor states and actions
 
 | State                              | Visible content / labelled actions                                                                                                     | Successful action result                                                                                      |
@@ -69,14 +78,15 @@ with affected checks and scoped owner acceptance as part of the simplified UI ab
 buttons; swipes are its sole user-facing panel switch. This explicitly supersedes
 the previous labelled alternatives/optional-swipe contract for pickup, not the independent
 material demo. Direction is approved; `swipe-r1` has passing affected/inherited/material
-browser, repository and document checks, with owner review pending.
+browser, repository and document checks, with owner review pending at delivery;
+the later three-area acceptance above supplies current standalone design status.
 [Delivery and attribution](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
 Earlier quiet/skip inventories below describe their pre-swipe revisions.
 
 **Later quiet-UI direction, 2026-11-29:** routine pickup/held banners, pose/current-side
 labels, object-action/gesture instructions and the backdrop-return hint are removed
 in `quiet-r1`, with passing affected browser checks; repository/document gates and
-renewed scoped owner review are pending. Keep actual
+renewed scoped owner review were pending at that delivery checkpoint. Keep actual
 album/artist/credit/note content, labelled panel/overview/disabled sample Listen and study
 controls, actual permission/loading/error feedback and ≥44 × 44 targets. Outside return
 remains reachable independently of veil opacity, with no replacement instruction/gesture
@@ -167,8 +177,8 @@ fallback serves song, album, live-performance and custom-labelled other selectio
 
 R3.C6's existing material/reading/unwrap/fold/handling is owner-accepted on 2026-11-27.
 Keep paper exit and opening pacing. [S01–S03](../design/study-follow-ups.md) specify
-later animated panel travel, optional swipe and a separate pickup/return study; complete
-integrated-journey review remains pending.
+later animated panel travel, optional swipe and a separate pickup/return study. The current
+standalone journey is accepted above; T020/T021's integrated real-scene review remains pending.
 
 The 2026-11-29 owner-confirmed staged sequence above reconciles FR-001/004/009/014/015
 and [S03](../design/study-follow-ups.md#s03--separate-pickup-and-return-study).
@@ -206,7 +216,8 @@ settles opening. The existing reading-touch settling during panel travel remains
 This is ordinary-input preservation, not a new special gesture or forced wait. Return
 gathering must never reopen. The narrow pickup opt-in shared-controller accommodation
 has passing affected checks, a fresh independent material regression and repository
-gates and document validation; owner review remains pending.
+gates and document validation. The current standalone design is included in the
+three-area owner acceptance above; real-scene and physical-phone gates remain pending.
 
 Before a first opening can establish O, the left is successfully committed/readable and
 all right content has successfully prepared/rendered and is reachable through its working

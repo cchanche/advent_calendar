@@ -6,14 +6,18 @@
 **Status**: T001–T034 complete; background design review closed by the owner on
 2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted` and the
 accepted settings/tradeoffs in the [specification](spec.md#background-design-review-closure--2026-11-29).
-Broader integrated review, full seven-quality review and intended-phone results
+Formal integrated verification, full seven-quality review and intended-phone results
 remain pending. T035–T040 remain unchecked in [tasks.md](tasks.md). The dedicated
 request authorized narrow staged-handling implementation/checks, then live review.
 S03.4 `staged-r1` and delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI are
 owner-accepted as reviewed; [latest scoped acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 The later narrowly authorized `quiet-r1` explanatory-text cleanup is implemented,
-with passing affected browser checks; repository/document gates and renewed scoped
-owner review remain pending. Phone acceptance stays pending.
+with passing affected browser checks. Repository/document gates were pending at that
+historical delivery checkpoint; recorded `swipe-r1` results in Current next step below
+supersede that gate status. The owner subsequently accepted the current quiet/swipe UI,
+collection presentation and full standalone inherited-journey designs, with no adjustment
+requested. [Three-area design acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+Phone acceptance remains pending; no new environment or verification result was supplied.
 The preparation/tool availability observations below describe the planning checkpoint.
 
 The active selector resolves this directory while work stays on the single trunk.
@@ -281,6 +285,8 @@ and [S03](../002-physical-record-opening/design/study-follow-ups.md#s03--separat
 **Historical delivery checkpoints:** the then-pending tap/close UI review below is
 superseded by [combined simplified UI acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 Their affected checks retain their original revision attribution.
+The hint guidance and next-review wording below describe those delivery checkpoints;
+later quiet/swipe direction and three-area acceptance govern the current study.
 
 The owner requests removing the dedicated unwrap/open buttons: a fresh tap/click
 on the held wrapped record invokes unwrap, then a separate fresh tap/click on the
@@ -393,11 +399,18 @@ or application/toolchain replacement is planned.
 
 ## Current next step
 
-Review delivered [swipe-r1](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29) with the owner:
-pickup has no left/right/overview buttons and uses swipes alone for panel switching,
+The owner explicitly selected **“Accept all three designs”** after clarification between
+design acceptance and running checks: current quiet/swipe UI, collection presentation
+and full standalone inherited journey are accepted, with no adjustment requested.
+[Attributed acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+Await explicit next execution scope or a new owner concern; background and staging remain closed.
+
+Delivered [swipe-r1](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29)
+has no left/right/overview buttons and uses swipes alone for panel switching,
 under the owner's explicit supersession of labelled alternatives. Real touch/native
 guard/offset/return checks, fresh material regression, repository gates and final document
-validation pass; renewed scoped owner review remains pending. [Delivery results](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+validation pass as recorded at delivery; its then-pending owner review is superseded
+by the acceptance above. [Delivery results](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
 The pickup-only opening-settle
 option preserves immediate reading: fresh reading contact or wheel settles left;
 the contact cannot also switch, and a subsequent fresh swipe can. Return gathering
@@ -405,7 +418,11 @@ cannot reopen; the default independent material demonstration retains its contro
 Actual content, disabled Listen/study controls, permission/loading/error feedback,
 ≥44 × 44 remaining targets, quiet handling inset, staging and background continuity remain.
 Quiet-r1's 558-check record is pre-swipe evidence; previous UI acceptance is historical.
-T035–T040, feature 002's gates, phone verification and integration remain pending.
+No new environment, device or check outcomes, or itemized seven-quality judgments,
+were supplied. T035–T040, feature 002 T020/T021 and S02 physical Safari remain pending.
+Acceptance authorizes no later execution, tests, implementation, phone verification,
+integration or Git mutations.
 The [latest one-time commit authority](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-authorization-and-fresh-session-continuation--2026-11-29)
-permits the accumulated commit without push; future Git mutations require new authorization.
+was exercised in verified `main` HEAD `4dcd532d2b82fceaeab563974c7996d9dfd963a6`;
+future Git mutations require new authorization. That commit supplies no design acceptance.
 No server or phone permission is supplied.

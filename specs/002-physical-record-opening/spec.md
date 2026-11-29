@@ -203,22 +203,39 @@ content, labelled essential controls, actual permission/loading/error feedback a
 No replacement instructions/gestures or change to immediate input, gathering, staging,
 permissions or progress is requested. `quiet-r1` implementation/affected checks are
 authorized and delivered with passing affected browser checks; repository/document
-gates and renewed scoped owner review remain pending. Earlier acceptance
-remains historical; broader owner/phone gates remain pending.
+gates and renewed scoped owner review were pending at that delivery checkpoint.
+The later three-area acceptance below supplies the current standalone design status;
+earlier checks retain their attribution and real-scene/phone gates remain pending.
 
 **Subsequent swipe-only direction — 2026-11-29:** the owner instructs 'remove the
 "view left inside" and "view right inside" buttons. Swiping is enough. use subagents',
 following removal of See both halves. This explicitly supersedes mandatory labelled
 panel alternatives and optional-swipe presentation for the pickup experience. `swipe-r1`
 combines those removals and has passing affected/inherited/material browser checks;
-repository/document gates pass; renewed scoped owner review remains pending.
+repository/document gates pass; renewed scoped owner review was pending at delivery.
 [Attributed direction](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
-This approves direction, not the implemented design or physical Safari. Keep internal
+That request approved direction; the later three-area acceptance below accepts the
+current standalone design. Physical Safari remains pending. Keep internal
 spread/fold construction, actual content, disabled sample Listen and study controls;
 independent material-lab buttons remain. Native vertical scroll, selection, pinch and
 Safari-edge protection, forgiving untimed swipes, offsets, immediate settling/latest
 intent and outside return remain mandatory. Remaining controls retain clear labels/states
 and ≥44 × 44 targets; constitution is unchanged.
+
+### Session 2026-11-29 — three-area standalone design acceptance
+
+After being asked for the next observation across the current quiet/swipe UI,
+collection presentation and full standalone inherited journey, the owner first said
+“you can validate all 3 already”, then explicitly clarified **“Accept all three designs”**.
+All three current standalone design areas are accepted, with no adjustment requested.
+This supersedes their pending owner design review, including `quiet-r1` / `swipe-r1`.
+[Attributed acceptance and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+
+No new environment, device measurements or check outcomes were supplied. The acceptance
+does not claim formal integrated-task quality/per-scenario verification or complete the
+real-scene T020/T021 demonstration/review, S02 physical Safari, feature 003 T035–T040,
+production or release gates. It grants no further execution, implementation, phone,
+integration or Git authorization. Historical delivery checkpoints retain their attribution.
 
 ## User Scenarios & Testing _(mandatory)_
 
@@ -273,7 +290,7 @@ As the visitor, I want to handle opened records and read their notes comfortably
 2. **Given** previously unwrapped or opened content is edited, deleted, or restored in a later loaded deployment, **When** the visitor returns, **Then** its dated identity and each earned milestone remain, with current content when present or unavailable/retry feedback when absent. An unwrapped-but-unopened record does not gain an opened marking from a content change.
 3. **Given** long titles, credits, paragraphs, or unbroken text at every target viewport, **When** the sleeve is open, **Then** each inside panel's complete text is readable by ordinary vertical scrolling, with a deliberate horizontal swipe to view the other panel. Reading within a panel does not require horizontal scrolling or precision dragging. The selected panel and essential actions remain usable with Safari controls visible and after rotation; swipe access remains available after the initial opening animation.
 4. **Given** missing, delayed, failed, or non-square artwork, **When** a permitted cover or discovery is shown, **Then** the jacket keeps its shape and readable content/actions remain usable; supplied artwork keeps its proportions and meaningful edges through a complementary border or generic fallback as needed.
-5. **Given** pickup, unwrapping, folding, a left/right panel transition, or return is in progress, **When** the visitor repeats actions, closes, returns, uses Back/Forward, rotates, or backgrounds/resumes, **Then** there is one usable scene, at most one visible active record, correct authorization, no duplicate unwrapping/opening event, and a return to the selected date. Rotation/resume preserves the selected inside panel when continuing to read. If spatial return is impossible, a coherent short settle/fade locates the divider.
+5. **Given** pickup, unwrapping, folding, a left/right panel transition, or return is in progress, **When** the visitor repeats actions, invokes outside return, uses Back/Forward, rotates, or backgrounds/resumes, **Then** there is one usable scene, at most one visible active record, correct authorization, no duplicate unwrapping/opening event, and a return to the selected date. Rotation/resume preserves the selected inside panel when continuing to read. If spatial return is impossible, a coherent short settle/fade locates the divider.
 6. **Given** reduced motion, **When** the same journey is completed, **Then** every state, explicit action, both inside panels, content item, and return destination remains available through instant placement or restrained fades rather than required spatial movement. The inside opens on the left with swipe access to the right; reaching the second panel never depends on seeing a moving two-panel preview.
 7. **Given** readable content, **When** **Listen** is selected, **Then** only that explicit choice follows the existing external destination; service failure leaves the discovery readable and return usable.
 8. **Given** a song, album, live performance, or another supported selection including a custom type label, **When** the visitor picks it up, unwraps it if needed, opens the sleeve, and views either inside panel, **Then** it uses the same jacket, wrapping, labelled actions, and two-panel transitions as every other type. Its supplied artwork or fallback, authored type, and complete discovery content remain available, without presenting the jacket as evidence of a vinyl release.
@@ -294,7 +311,7 @@ As the visitor, I want to handle opened records and read their notes comfortably
 - **Midnight, catch-up, and year boundaries**: Earlier discoveries do not expire while held/read. December 25 and later years retain catch-up/revisit behavior. Handling never advances or restarts the schedule.
 - **Mid-journey motion preference or artwork changes**: The current object remains identifiable and usable. Loading does not resize or duplicate it. Each date's wrapping and generic cover fallback remain stable across visits. Reduced motion preserves the explicit unwrapping step through instant removal or a restrained fade.
 - **Selection types**: Songs, albums, live performances, other supported selections, and custom type labels use the same wrapped jacket and two-panel experience. Authored type labels remain readable; missing artwork uses the shared fallback, not a type-specific physical design. The jacket never implies that the selection was released on vinyl.
-- **Swipe arbitration**: Reading scroll, ambiguous/diagonal motion, text selection, multi-touch and browser-edge gestures must not be mistaken for panel intent. Swipes never cycle beyond the two panels. A cancelled gesture cannot cause a late switch; taps, close and return supersede travel through the same latest-intent rules.
+- **Swipe arbitration**: Reading scroll, ambiguous/diagonal motion, text selection, multi-touch and browser-edge gestures must not be mistaken for panel intent. Swipes never cycle beyond the two panels. A cancelled gesture cannot cause a late switch; ordinary reading input and outside return supersede travel through the same latest-intent rules.
 
 ## Requirements _(mandatory)_
 
@@ -357,7 +374,7 @@ D1 resolves wrapping/artwork, the separate progress milestones, and their return
 
 **Approved choreography**: The front cover turns away like a book, hiding its outward-facing artwork. The opening motion briefly reveals content on both inside halves, then centers the left inside panel for reading. Under the later 2026-11-29 input direction, leftward/rightward swipes move to the right/left panel through the same commands. The jacket stays open and spatially continuous while the view moves. This replaces the earlier single-panel/spread alternatives.
 
-**Reading guarantees**: Both panels contain discovery content, each supports full readable text, and the route to the other remains visible after the initial animation. **Listen** and outside-tap **Put back** remain reachable from either panel. Left-first opening and both-panel access also apply with reduced motion and after orientation changes; decorative movement cannot block reading or actions.
+**Reading guarantees**: Both panels contain discovery content, each supports full readable text, and swipe access to the other remains usable after the initial animation. **Listen** and outside-tap **Put back** remain reachable from either panel. Left-first opening and both-panel access also apply with reduced motion and after orientation changes; decorative movement cannot block reading or actions.
 
 **Decision — resolved, follow-up option A**: Save opened progress once the left inside panel is successfully readable and all right-panel content is ready and reachable by the current panel input (swipe under the later 2026-11-29 direction). Visiting the right panel is optional; opened means successfully opening a complete discovery, not completing a reading sequence. Returning after only the left retains opened progress. Missing, failed, or incomplete right-panel content prevents new opened progress. The brief spread preview and decorative motion completion establish no milestone.
 

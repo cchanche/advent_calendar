@@ -2,13 +2,17 @@
 
 **Standalone design study · 2026-11-29 · S03.4 handling `staged-r1` owner-accepted as reviewed.**
 Feature 003 T001–T034 retain their historical completion; T035–T040 remain pending.
+**Latest owner acceptance:** the current quiet/swipe UI, collection presentation and
+full standalone inherited journey are accepted as reviewed, with no adjustment requested.
+[Exact feedback, clarified choice and remaining gates](evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 Owner-approved **Photo 1 · red label** starts on the registered player; **Photo 2 · white
 label** remains available for in-place comparison. **Inspect full turn** turns the
 record and dotted rim together using manual steps. Ordinary native page scrolling
 now turns them together, with immediate reversal and a held pose when scrolling
 stops. The registered turntable retains its accepted **25%-larger** framing.
 Pickup/reading/return, reduced motion, focus/visibility, restoration and zoom preserve
-the angle and resume only future browsing. Broader integrated review and phone acceptance remain pending.
+the angle and resume only future browsing. Formal integrated task records/required
+outcomes and phone acceptance remain pending.
 
 **Current decision:** the owner considers the background covered and closes its
 design review with no further adjustment requested. Preserve unfiltered scene
@@ -41,8 +45,8 @@ The current revision implements compact browsing before pickup, nearest-feasible
 positioning and source-scale release with continuous next-holder occlusion.
 [Implementation, actual checks and limitations](evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
 [Scoped acceptance and fresh-session next scope](evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
-Continue remaining review intake/documentation; physical-phone and broader integrated
-acceptance remain pending. Do not reopen the accepted handling without a new concern.
+Further verification needs explicit authorization; physical-phone acceptance and formal
+integrated records remain pending. Do not reopen accepted designs without a new concern.
 
 **Pre-quiet controls — `tap-r1` / `close-r1` / `skip-r1`, owner-accepted as reviewed:** tap/click
 the held wrapped record to unwrap it, then make a separate fresh tap/click on its
@@ -62,19 +66,20 @@ no further adjustment requested. [Attribution and next scope](evidence/s03-macro
 That pre-quiet revision's held reading controls were View left/right inside, See both halves and disabled
 sample Listen. Accepted pickup, reverse return and background choices remain the baseline.
 
-**Pre-swipe `quiet-r1` cleanup — delivered, owner review pending:** the owner requests
+**Pre-swipe `quiet-r1` cleanup — historical delivery checkpoint:** the owner requests
 less explanatory text during pickup and held presentation. Removed the held-status/
 return-hint header, pose/scroll/reading captions, redundant end labels and the right
 eyebrow's “Right inside” suffix while retaining its date. Actual album/artist/credit/
 note/story content, labelled panel/overview/disabled Listen and study controls remain.
 Fresh taps and outside return still act immediately, without replacement instructions
 or gestures. [Attributed direction and current scope](evidence/s03-macro-vinyl/r2/README.md#quiet-ui-intake-and-authorization--2026-11-29).
-Affected browser checks pass; repository/document gates and renewed scoped owner review
-remain pending. [Delivery and actual evidence](evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+Affected browser checks pass; repository/document gates were pending at this pre-swipe
+checkpoint, superseded by the passing swipe-r1 gates below. Its then-pending owner review
+is superseded by the latest three-area acceptance. [Delivery and actual evidence](evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
 The earlier UI acceptance applies to the pre-quiet baseline. Invisible 52/44px handling
 insets retain extraction clearance without a rendered header or blank UI spacer.
 
-**Current `swipe-r1` — delivered, owner review pending:** the owner subsequently
+**Current `swipe-r1` — delivered and owner design-accepted:** the owner subsequently
 removes See both halves and both View left/right buttons: swipes alone switch panels.
 The empty panel row is removed; disabled Listen, actual content and other study controls
 remain. Fresh reading contact during opening settles left only, then a fresh swipe
@@ -83,7 +88,7 @@ immediate reading with the existing touch interaction. Internal spread/fold cons
 and independent material-lab controls remain. [Latest direction and scope](evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
 Affected/inherited/material browser checks pass: **396 checks / 28 final PNGs**, zero
 console findings. Repository/document gates pass with the recorded existing strict-check
-warning; renewed owner review remains pending.
+warning; the current quiet/swipe design is now owner-accepted.
 [Delivery and diagnostic attribution](evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
 Quiet-r1's 558-check record predates these removals.
 
@@ -93,8 +98,8 @@ The owner accepted the current closer framing on 2026-11-29: “the framing feel
 The owner subsequently approved **Photo 1 as the final source choice**;
 [source selection and fresh-session handoff](evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29).
 The documented Photo 1 trim remains part of the accepted background presentation.
-The broader inherited journey, full seven-quality review and physical Safari
-acceptance remain pending. Ten real reference covers, centered square dated sleeves,
+The full current standalone inherited journey is design-accepted; formal integrated
+task evidence and physical Safari acceptance remain pending. Ten real reference covers, centered square dated sleeves,
 bold staggered tabs, automatic lift, light veil and accepted pickup/reading/return
 remain the foreground. Dates and reading notes are study fixtures.
 
@@ -217,7 +222,8 @@ verification and later-task execution require explicit authorization.
   Native **page scrolling** browses a viewport-filling collection; no nested scroller. A sleeve near the upper third
   of the viewport gets a 12px lift, with no click-selected outline or action row.
   The final fullscreen browsing requirement is recorded in FR-001 and the interaction contract.
-  Lift position/size are study design values awaiting review, not owner-approved measurements.
+  Lift position/size remain study settings within the accepted collection presentation,
+  not separately owner-approved numeric thresholds.
   Trace: S03; FR-001–004; US1.1–2; interaction contract §§1, 3.
 - Each date has one mounted jacket. Pickup reparents that same study/jacket; no snapshot,
   duplicate cover or replacement article. A dedicated outer travel wrapper samples the
@@ -281,8 +287,10 @@ input/staged/inherited/background/shared-material results. The later combined si
 UI acceptance is [recorded separately](evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29)
 from the original tap/close/skip delivery checkpoints and their checks.
 The subsequent `quiet-r1` cleanup has [passing affected browser evidence](evidence/s03-macro-vinyl/r2/quiet-r1/README.md):
-558 checks, 78 final PNGs and zero console findings. Repository/document gates and renewed
-scoped owner review remain pending in the [current R2 record](evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+558 checks, 78 final PNGs and zero console findings. Repository/document gates were
+pending at that checkpoint; [current swipe-r1 gates](evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29)
+pass. The later [three-area acceptance](evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29)
+accepts the current quiet/swipe UI, collection and full standalone inherited journey.
 [Static milestone evidence](evidence/s03-macro-vinyl/r1/README.md)
 preserves T001–T020, selected V3 acceptance, V1–V3 outcomes and first owner feedback.
 [Previous proportions/date refinement and verification](evidence/s03-proportions/README.md).
@@ -298,24 +306,21 @@ Primary authority: [active feature](../../.specify/feature.json),
 [constitution 3.0.0](../../.specify/memory/constitution.md),
 [current acceptance scope](../../specs/acceptance-scope.md). Trace also QR-005 / SC-001/006.
 
-Remaining owner review questions, one observation at a time:
+Accepted designs and remaining verification scope:
 
 The background is accepted as currently presented: Photo 1 with documented trim,
 framing, speed, reflections, V3 rim tradeoffs, lower-sleeve cues and comparison
 controls. The overall closure does not invent separate per-quality observations.
 Earlier palette/Photo 2 realism concerns and the rejected blur trial remain history.
 
-S03.4's staged extraction/return and `tap-r1` / `close-r1` / `skip-r1` simplified UI
-are owner-accepted as reviewed; `quiet-r1` is a later cleanup requiring renewed scoped
-owner review; its affected browser checks pass, while the later implemented `swipe-r1`
-has passing affected/inherited/material, repository and document checks, with
-owner review pending. No new owner
-environment, itemized scenario or phone outcome is inferred. Continue with the next
-owner observation about the remaining
-collection presentation or full inherited unwrap/hold/read/panel journey. General
-collection/date typography and automatic lift remain possible review topics; the
-separate separator/font proposals need explicit integration authorization. Later
-authorized integrated/device checks retain their functional coverage.
+S03.4's staged handling and earlier simplified UI remain accepted. The owner now also
+accepts the current quiet/swipe UI, collection presentation and full standalone inherited
+journey, with no adjustment requested. No environment, screenshot, itemized scenario or
+phone outcome accompanied that acceptance. Next obtain explicit authorization for broader
+verification beginning with T035 evidence reconciliation/integrated checks, or record a
+later new observation; do not ask to reapprove these areas. Separate separator/font
+integration still needs authorization. Carry this no-adjustment feedback into eventual
+T038 disposition without completing it now or manufacturing tuning.
 
 Target: iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. Actual installed
 versions, layout/visual viewports, density/zoom, console and real background/resume outcomes
@@ -327,9 +332,10 @@ check remains [pending](../record-material-study/evidence/r3-c8/README.md#owner-
 Feature **002** T020/T021 and production tasks remain incomplete. Feature **003**
 has advanced from its separate T020 static milestone through T034 and the narrowly
 authorized blur trial/removal; the owner has now closed background design review.
-Staged handling and simplified UI are owner-accepted; broader integrated journey and full seven-quality
-review remain pending. T035–T040 remain unchecked; current narrow scope is `swipe-r1`
-owner review. Further implementation and physical verification need authorization.
+All three current standalone design areas are owner-accepted. T035–T040 remain unchecked
+for their formal integrated records/dependencies and required outcomes; T037 is not
+missing current standalone journey design approval. Fresh acceptance-document validation
+is pending. Further implementation and physical verification need authorization.
 Production integration requires separate
 authorization. No product listening or saved-progress acceptance is claimed. Formal
 performance benchmarks and calibrated timing gates remain retired.

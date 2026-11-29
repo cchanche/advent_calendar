@@ -12,17 +12,68 @@ description: "Executable, story-organized delivery tasks for the photographic tu
 Background design review is closed. S03.4 `staged-r1` implements the separately
 authorized narrow pickup/reverse-return scope with affected checks and is now
 owner-accepted as reviewed on 2026-11-29. [R2 implementation, decisions and actual checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
-preserves the accepted unfiltered background and rejected blur history. Full integrated
-seven-quality review and intended-phone acceptance remain pending. The selected V3
+preserves the accepted unfiltered background and rejected blur history. Formal integrated
+task records/required outcomes and intended-phone acceptance remain pending. The selected V3
 rim's [acceptance](spec.md#owner-visual-acceptance--2026-11-28) and
 [historical T020 checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#static-handoff-and-final-checks--t020)
 retain their original attribution. The delivered simplified UI's acceptance is preserved
 below; the later narrowly authorized explanatory-text cleanup is delivered with passing
 browser checks. The subsequent `swipe-r1` removal of overview and panel buttons is
 narrowly authorized and delivered with passing browser/material and repository checks;
-final document validation passes; renewed owner review remains pending.
+delivery document validation passes. The owner now accepts the current quiet/swipe UI,
+collection presentation and full standalone inherited journey; see the attributed decision below.
 Dated records preserve earlier checkpoints; their then-next review
 and Git directions are historical and superseded by the current scope.
+
+### Accepted-design commit and fresh-session continuation — 2026-11-29
+
+The owner's new instruction authorizes one coordinator-performed commit on `main` of
+the accumulated 15-document reconciliation and three-area acceptance update, plus a
+fresh-session continuation prompt; no push was requested. [Exact authority, delegation and handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#accepted-design-commit-and-fresh-session-continuation--2026-11-29).
+All three designs remain accepted with no adjustment requested. T035–T040 stay unchecked;
+no task execution, implementation, phone work or integration is authorized. Recheck the
+actual committed HEAD from the continuation prompt, preserve newer work and delegate
+extensively with disjoint owners, one shared-document writer and serial heavy checks.
+Future Git mutations need new permission. Existing documentation results are reused;
+scoped checks for this new entry pass; see evidence linked above.
+
+### Three-area owner design acceptance — 2026-11-29
+
+The owner replied “you can validate all 3 already” and clarified **“Accept all three
+designs”**: affirmative acceptance of the current standalone quiet/swipe UI, collection
+presentation and full inherited journey as reviewed, with no adjustment requested.
+[Exact attribution and acceptance boundary](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+No environment, screenshot or device result accompanies this approval; no tests,
+implementation, phone work, integration or Git mutation were authorized by that approval.
+The later one-time documentation commit authority is recorded above.
+
+**Concrete disposition:** preserve all three accepted areas. Next obtain explicit
+authorization for broader verification, beginning with T035 evidence reconciliation/
+integrated checks, or intake a later new observation; do not repeat the acceptance question.
+T001–T034 remain complete and T035–T040 unchecked. T037 still needs its formal integrated
+record/dependencies and required outcomes, not a missing current standalone design approval.
+Carry the no-adjustment feedback into T038 when its applicable feedback/dependencies and
+execution are authorized, without manufacturing tuning or completing it now. Feature 002
+real-scene T020/T021, S02 phone and other device/integration/release gates remain separate.
+Fresh documentation verification passes; see the acceptance record linked above.
+
+### Current recovery and continuation — 2026-11-29
+
+**Historical recovery scope:** the later three-area acceptance above supersedes the
+then-pending review and next-observation scope; checkpoint facts remain historical.
+
+Recovered `main` at `4dcd532d2b82fceaeab563974c7996d9dfd963a6`, with a clean
+index/tree, one worktree and active selector `specs/003-macro-vinyl-background`.
+The preceding one-time commit authorization is consumed; no new Git mutation is
+authorized. [Committed checkpoint and current scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#current-recovery-and-continuation--2026-11-29).
+
+At recovery, owner instructions authorize continued review documentation and extensive
+meaningful delegation; they supply no new visual observation, design acceptance or
+device evidence. **Concrete next follow-up:** intake one owner observation about the
+latest quiet/swipe UI, remaining collection or inherited journey, then record its
+attribution and disposition. Reuse recorded evidence with its original revision
+attribution. T001–T034 remain checked; T035–T040 remain unchecked. Further
+implementation, later-task execution, phone work or integration needs explicit permission.
 
 ### Commit authorization and fresh-session continuation — 2026-11-29
 
@@ -50,9 +101,13 @@ evidence where applicable, without implying fresh checks or owner/phone approval
 
 ### Swipe-only panel follow-up — 2026-11-29
 
+**Historical intake/delivery checkpoint:** pending review below is superseded by the
+three-area owner acceptance above; recorded checks retain their original attribution.
+
 **Owner instruction:** 'remove the "view left inside" and "view right inside" buttons.
 Swiping is enough. use subagents'. [Attributed direction and supersession](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
-Unused `swipe-r1` combines this with overview removal; it approves the direction only.
+At intake, `swipe-r1` was unused and reserved for the combined overview/panel removal;
+the instruction approved the direction only. The revision is now delivered.
 Implementation, affected/inherited/material browser checks and repository gates pass;
 final document validation passes; renewed scoped review remains pending. [Delivery evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
 Pickup opts into ordinary reading-contact/wheel settling during opening;

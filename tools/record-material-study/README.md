@@ -201,8 +201,10 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   pickup/return study](../../specs/002-physical-record-opening/design/study-follow-ups.md).
   S01/S02 designs are accepted; S02 phone verification remains pending. **S03.4 staged
   handling and simplified UI are implemented and owner-accepted as reviewed** in the
-  [separate pickup/return study](../record-pickup-study/README.md), with broader integrated
-  review and physical Safari verification pending. [Latest scoped acceptance](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
+  [separate pickup/return study](../record-pickup-study/README.md). Its current quiet/swipe
+  UI, collection and full standalone inherited journey are now also design-accepted;
+  formal integrated task records and physical Safari verification remain pending.
+  [Latest three-area acceptance](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
   The lab still does not exercise product
   listening, permission or progress behavior.
 - **Evidence:** [R3.C8](evidence/r3-c8/README.md) records this iteration's supplementary
@@ -216,8 +218,9 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   then follow the approved specification, constitution 3.0.0 and
   [current acceptance scope](../../specs/acceptance-scope.md). The
   [study brief](../../specs/002-physical-record-opening/design/3d-study-brief.md) maps
-  the exploration to them. T020's real-scene demonstration and T021/QR-005/SC-006
-  complete-journey owner approval remain pending. Device acceptance now targets
+  the exploration to them. Feature 002's T020 real-scene demonstration and
+  T021/QR-005/SC-006 real-scene complete-journey gate remain pending, separately from
+  the accepted standalone journey. Device acceptance now targets
   iPhone SE (2nd generation, A2275), iOS 27.2.1 bundled Safari, 375 × 667 / 667 × 375
   at 2× plus actual visible-controls viewports. Formal performance gates are retired.
   Production integration needs explicit authorization.
@@ -245,10 +248,12 @@ are claimed. [Attributed closure and next scope](../record-pickup-study/evidence
 You can validate.” It positions → extracts unveiled → centers with veil; return gathers
 → positions → approaches while veil fades → inserts, with compact browsing and final-position
 background rebase. [Acceptance, evidence and fresh-session scope](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
-Broader integrated journey, full seven-quality review and physical Safari acceptance
-remain pending. T035–T040 stay unchecked. Current review is the verified pickup-only
-`swipe-r1` delivery below; owner design acceptance remains pending. Further implementation,
-later-task execution and phone verification need authorization.
+The owner now accepts the current quiet/swipe UI, collection presentation and full
+standalone inherited journey, with no adjustment requested. [Clarified acceptance](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+T035–T040's formal integrated records/dependencies and required outcomes, and physical
+Safari acceptance, remain pending. Next obtain explicit authorization for broader
+verification beginning with T035, or record a later new observation. Further implementation,
+later-task execution, phone work and integration need permission.
 **Latest input revision:** the separately authorized `tap-r1` now replaces the pickup
 study's unwrap/open buttons with fresh taps on the held wrapped record and then its
 revealed closed cover. [Delivery and affected evidence](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
@@ -263,8 +268,8 @@ this material lab retains its independent demonstration controls. [Current deliv
 The owner subsequently accepts the delivered `tap-r1` / `close-r1` / `skip-r1` UI:
 "the simplified ui is good enough". No further UI adjustment is requested; no new
 environment or verification outcome was supplied. [Acceptance and next scope](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
-Continue remaining collection/full inherited-journey feedback one observation at a
-time, documenting attributable follow-ups; broader integrated and phone gates stay pending.
+That checkpoint's next-review scope is superseded by the later three-area acceptance;
+formal integrated task records and phone gates remain pending.
 **Later `quiet-r1` cleanup:** the owner requests removing pickup/held explanatory
 banners and redundant state/side/gesture/return text. The authorized pickup-only revision
 was delivered with passing affected browser checks; repository/document gates and
@@ -277,7 +282,7 @@ Earlier simplified UI acceptance applies to the pre-quiet presentation.
 **Latest pickup-only `swipe-r1`:** the owner removes See both halves and both panel
 buttons, approving swipes alone as pickup's panel input. Its affected/inherited browser
 checks, fresh 149-check material regression and repository/document gates pass;
-owner review remains pending. The narrow shared
+the current quiet/swipe design is now owner-accepted. The narrow shared
 opening-settle option is enabled only by pickup; this material lab's default controls
 and behavior remain. [Latest direction](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
 [Actual delivery evidence](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).

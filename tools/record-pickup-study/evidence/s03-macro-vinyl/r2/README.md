@@ -1,10 +1,12 @@
 # Feature 003 · R2 closer framing and scroll continuity
 
 **2026-11-29 · S03.4 / `staged-r1` / `tap-r1` / `close-r1` / `skip-r1` · T001–T034 complete; background design review closed.**
-**Current direction:** remove pickup's overview and left/right buttons, using swipes
-alone for panel switching under the [latest narrow authorization](#swipe-only-panel-direction--2026-11-29).
+**Current acceptance:** the delivered quiet/swipe UI, collection presentation and full
+current standalone inherited journey are now [owner design-accepted](#three-area-owner-design-acceptance--2026-11-29).
 Earlier [simplified UI owner acceptance](#simplified-ui-owner-acceptance--2026-11-29)
 remains a valid scoped historical decision.
+[Committed recovery checkpoint](#current-recovery-and-continuation--2026-11-29):
+`swipe-r1` is delivered and verified; the later acceptance below supersedes pending review.
 [Background review closure](#background-design-review-closure--2026-11-29)
 and staged-handling acceptance remain in force.
 Unfiltered `scroll-r2-v3-accepted` and final-source **Photo 1** remain selected;
@@ -14,7 +16,7 @@ The rejected trial and its checks remain historical evidence below.
 Baseline `38969cf`; [static evidence and first owner feedback](../r1/README.md#static-review-intake--2026-11-29).
 [Authorization and tasks](../../../../../specs/003-macro-vinyl-background/tasks.md#execution-authorization--2026-11-29).
 
-The owner authorizes enlarging the registered turntable behind unchanged sleeves,
+**Historical T021–T034 context:** the owner authorizes enlarging the registered turntable behind unchanged sleeves,
 plus T021–T034's native-scroll coupling and pickup/return continuity, with required
 checks. Preparation R2 / accepted V3 material remains selected. Both candidates
 remain: Photo 1's label palette was criticized; Photo 2's palette fits better but
@@ -22,6 +24,128 @@ its disc feels less natural. Realism received positive feedback. The owner accep
 the closer framing, current rotation speed, existing reflections and Photo 1 below,
 then closed the remaining background design review. Inherited integrated handling,
 the full seven-quality review and intended-phone results remain pending.
+
+## Accepted-design commit and fresh-session continuation — 2026-11-29
+
+**New owner instruction:** “commit changes, and craft a prompt i can iterate on what's
+left with in a fresh session. In that prompt, insist on using as much subagents as
+possible to split and parallelize whetever needs to be dones”. This authorizes one
+coordinator-performed commit on `main` of the accumulated 15-document reconciliation
+and three-area acceptance update; no push was requested. At this intake, HEAD is
+`4dcd532d2b82fceaeab563974c7996d9dfd963a6`, with one worktree, exactly the expected
+15 Markdown files modified, and zero staged, untracked or unmerged files. Earlier
+no-Git statements describe their checkpoints; this new one-time authority supersedes
+the current commit prohibition only. Future Git mutations need fresh authorization.
+
+**Accepted baseline and next scope:** current quiet/swipe UI, collection presentation
+and full standalone inherited journey are explicitly design-accepted, with no adjustment
+requested; background and staged-handling review remain closed. No new phone/check
+outcome accompanies this request. T001–T034 remain complete and T035–T040 unchecked;
+this does not authorize T035 execution or complete any remaining gate. In the fresh
+session, recheck the actual committed HEAD supplied by the coordinator's continuation
+prompt and preserve any newer work. Obtain explicit permission before later-task
+execution, implementation, phone work or integration, or record a later new observation.
+
+**Delegation:** use as many meaningfully useful subagents as the scoped work supports,
+with disjoint ownership and one writer for shared tasks/R2/handoffs. Parallelize
+independent work, join dependencies and reconcile results; keep resource-heavy browser
+checks and application tests serial. No arbitrary agent cap or duplicative busywork;
+delegate only minimum sanitized context. Delegation preference does not expand scope.
+
+**Evidence:** reuse the recorded 15-document semantic/format/preservation results and
+559-link/335-anchor validation as pre-entry evidence, preserving all earlier attribution.
+Precommit semantic review and scoped documentation checks pass: R2/tasks have 207 local
+links including 159 anchors with zero failures; the overall inventory is now 561 links /
+337 anchors. Scoped `vp fmt --check` and whitespace checks pass on Node 24.22.3. The
+prior 559-link/335-anchor result remains historical. No source, application, browser
+or phone checks were run for this entry.
+
+## Three-area owner design acceptance — 2026-11-29
+
+**Direct owner feedback:** asked which area to review next—quiet/swipe UI, collection
+presentation or the full inherited journey—the owner replied exactly “you can validate
+all 3 already”. Asked to distinguish design acceptance from authorization to execute
+checks, the owner explicitly selected **“Accept all three designs”**, meaning affirmative
+design acceptance of the current standalone study in all three areas.
+
+**Accepted as reviewed:** the current `quiet-r1` / `swipe-r1` UI, collection presentation
+and full standalone inherited pickup/unwrap/hold/read/panel/return journey. No adjustment
+is requested. This is new affirmative owner acceptance, beyond the pre-quiet simplified
+UI approval; background closure and staged-handling acceptance remain in force. Earlier
+delivery-time pending-review statements retain their historical attribution and are
+superseded for these three design areas. Do not ask the owner to accept them again.
+
+**Evidence and limits:** no environment, screenshot, measurement, itemized scenario or
+device outcome was supplied. Existing evidence, including `f5487b1` plus uncommitted
+changes, retains its original attribution; no application/browser/phone checks were rerun.
+T001–T034 remain complete; T035–T040 remain unchecked. The formal integrated task record,
+dependencies and required outcomes remain outstanding, including T037's full actual
+evidence; the current standalone journey's design acceptance is no longer missing.
+Feature 002's real-scene T020/T021, S02 physical Safari and intended-phone/integration/
+release gates remain separate. No checks, implementation, phone work, integration or
+Git mutation are authorized by this acceptance.
+
+**Next:** obtain explicit authorization for broader verification, beginning with T035
+evidence reconciliation/integrated checks, or record a later new owner observation.
+Carry this no-adjustment feedback into T038 when its applicable feedback/dependencies
+and execution are authorized; do not manufacture tuning or complete that task now.
+This update records the acceptance only.
+
+**Documentation verification:** independent semantic review found no blockers across
+15 documents. Mechanical validation passed for 559 local links including 335 anchors,
+with zero failures and one unchanged external-checkout prerequisite. Task IDs, checkbox
+states and requirement inventories across 24 feature documents remain preserved, as do
+protected history/assets/checklists and out-of-scope files. HEAD/main/index are unchanged;
+all 15 changed files are unstaged Markdown, with no new files. On Node 24.22.3, scoped
+format checks passed after two formatting-only corrections; the broad `git diff --check`
+passed. No application, browser or phone checks were rerun. The earlier 12-document
+recovery validation remains a separate historical checkpoint.
+
+## Current recovery and continuation — 2026-11-29
+
+**Historical recovery checkpoint:** the later [three-area acceptance](#three-area-owner-design-acceptance--2026-11-29)
+supersedes the then-pending design review and next-observation scope below. The recovery
+state and documentation-validation results retain their original attribution.
+
+**Verified recovery checkpoint:** `main` at
+`4dcd532d2b82fceaeab563974c7996d9dfd963a6` — **Simplify pickup presentation and switch
+panel navigation to swipes** — with a clean index/tree and one worktree at recovery.
+The active selector is `specs/003-macro-vinyl-background`. The preceding one-time
+accumulated-commit authorization is consumed; no new Git mutation is authorized.
+Earlier commit instructions and working-tree descriptions retain their dated context.
+
+**Owner direction at recovery:** continue Spec Kit review documentation, using extensive
+meaningful delegation with disjoint ownership and one writer for shared records.
+No new visual observation, design acceptance or device evidence accompanies these
+instructions. Background closure and `staged-r1` acceptance remain in force;
+“the simplified ui is good enough” accepts only `tap-r1` / `close-r1` / `skip-r1`.
+The later `quiet-r1` / `swipe-r1` directions, delivery and commit do not establish
+affirmative design acceptance.
+
+**Next at recovery:** intake one owner observation about the latest quiet/swipe UI, remaining
+collection or inherited journey, then record attributable feedback and its disposition.
+Further implementation, later-task execution, phone work or integration needs explicit
+permission. T001–T034 remain complete; T035–T040 and the existing broader gates remain
+pending. This is a review/documentation follow-up, not a new implementation task.
+
+**Evidence:** reuse the [recorded swipe delivery and gates](#swipe-only-delivery-and-verification--2026-11-29)
+and preserve every prior checkpoint, including `f5487b1` plus uncommitted changes as
+the original quiet/swipe test-revision attribution. This documentation-only reconciliation
+qualifies historical quiet-gate status, records consumed commit authority and aligns the
+inherited walkthrough/D2 wording with the already approved staged handling, fresh input
+and swipe direction. It records no new visual feedback, dissatisfaction or implementation
+request. Independent semantic review found no blockers across 12 modified documents.
+Mechanical validation passed: all 12 are within the allowlist; 458 local links including
+275 anchors have zero failures, excluding one pre-existing external homelab-checkout link.
+Feature 002's 52 task IDs/55 checkbox states and feature 003's 40 IDs/40 states
+(34 checked, 6 unchecked) are preserved, as are requirement inventories across 24 feature
+documents, protected separator/marker excerpts, prior evidence/assets/checklists and
+out-of-scope files. No new files; HEAD/main/index remain unchanged with one worktree.
+On Node 24.22.3, scoped `vp fmt --check` for all 12 documents and `git diff --check`
+passed. Documentation-only validation is appropriate because runtime/behavior are unchanged;
+the recorded 396 browser checks and 329 application tests are reused, not rerun. No
+application, browser or phone checks were rerun. A HEAD request to the existing study URL
+returned HTTP 200 only; no live interaction inspection or server lifecycle action occurred.
 
 ## Execution and evidence
 
@@ -1493,12 +1617,15 @@ distinct from supplementary instrumented Chromium evidence.
 
 **Current:** `swipe-r1` combines removal of See both halves and both panel buttons,
 with swipes alone for panel switching. Affected/inherited/material browser checks pass;
-repository gates and document validation pass with the recorded existing strict-check
-warning. Renewed owner review remains pending. [Current delivery](#swipe-only-delivery-and-verification--2026-11-29).
+recorded repository gates and delivery-document validation pass with the existing strict-check
+warning. The [three-area owner acceptance](#three-area-owner-design-acceptance--2026-11-29)
+now accepts the current quiet/swipe UI, collection and full standalone inherited journey.
+[Current delivery](#swipe-only-delivery-and-verification--2026-11-29).
 Quiet-r1's passing browser record describes the prior revision retaining those controls.
 The prior `tap-r1` / `close-r1` / `skip-r1` acceptance remains historical and scoped;
-accepted staged handling and closed background review remain the baseline. Broader
-integrated review, physical-phone acceptance and later-task execution remain pending.
+accepted staged handling and closed background review remain the baseline. Formal
+integrated task records/required outcomes, physical-phone acceptance and later-task
+execution remain pending; fresh acceptance-document verification is pending.
 The following delivery-phase-3 summary preserves its pre-staging historical checkpoint,
 including then-pending implementation and Git status; it is not current authorization.
 
@@ -1537,15 +1664,17 @@ absent at the final check, so no hooks were dispatched.
 
 ## Remaining gate
 
-Background design review is closed; S03.4 staged handling and the delivered simplified
-UI retain their scoped acceptance; the new `swipe-r1` control removal awaits
-renewed review after passing browser/material, repository and document checks,
-with the recorded existing strict-check warning.
-Quiet-r1 evidence is preserved.
-T035–T040, broader integrated seven-quality review,
-002 T020/T021, S02 physical Safari and actual A2275/iOS 27.2.1 Safari verification remain
-pending. Production/integration/release gates remain separate. The
-[latest commit and continuation authority](#commit-authorization-and-fresh-session-continuation--2026-11-29)
-permits the accumulated commit without push, then review intake/documentation. That
-request supplies no new design acceptance; further execution and future Git mutations
-need explicit authorization.
+Background design review and staged handling remain accepted. The current quiet/swipe
+UI, collection presentation and full standalone inherited journey are now
+[affirmatively design-accepted](#three-area-owner-design-acceptance--2026-11-29), with no
+adjustment requested. Recorded browser/material, repository and document evidence,
+including the existing strict-check warning and quiet-r1 history, retain their attribution.
+T035–T040's formal integrated records/dependencies/required outcomes, 002 real-scene
+T020/T021, S02 physical Safari and actual A2275/iOS 27.2.1 Safari verification remain
+pending. Production/integration/release gates remain separate. Next is explicit
+authorization for broader verification beginning with T035, or a later new observation;
+no repeat acceptance request or automatic task execution follows. The prior commit
+authorization is consumed; the later [one-time commit and continuation authority](#accepted-design-commit-and-fresh-session-continuation--2026-11-29)
+now permits the coordinator's accumulated documentation commit, with no push requested.
+Future Git mutations need fresh permission. Documentation verification for the acceptance
+update and scoped checks for the new commit/handoff entry pass as recorded above.

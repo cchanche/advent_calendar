@@ -33,8 +33,9 @@ All work stays on that trunk.
 ## Summary
 
 Replace the iteration-one discovery presentation with one continuously handled Christmas
-gift/jacket: inspect, pick up, explicitly unwrap, hold closed, open left-first, optionally
-view the right inside, close, and return to the same dated slot. Use source-owned React
+gift/jacket: browse with automatic lift, tap once to pick up, freshly tap to unwrap,
+hold closed, freshly tap to open left-first, optionally swipe to the right inside,
+then tap outside to gather and return to the same dated slot. Use source-owned React
 components, CSS materials and cancellable basic native Web Animations API (WAAPI), with
 semantic state and authorization independent of decorative movement.
 
@@ -144,7 +145,7 @@ src/
 │   └── useRecordSceneMotion.ts    # Proposed cancellable scene/geometry adapter
 ├── app/
 │   ├── CalendarApp.tsx            # Orchestrate collection and active scene
-│   ├── useCalendarSession.ts      # Guarded pickup/unwrap/open/close/panel actions
+│   ├── useCalendarSession.ts      # Guarded pickup/unwrap/open/panel/outside-return actions
 │   ├── record-handling.ts         # Proposed pure semantic transition reducer
 │   ├── ReadableDiscovery.tsx      # Left-readability + complete-right acknowledgement
 │   └── DiscoveryBoundary.tsx      # Recoverable content/render failures
@@ -207,16 +208,23 @@ candidate. Error boundaries cover both panels so failed right rendering prevents
 
 ### Geometry and reading
 
-Measure the actual in-slot pose before changing layout/scroll locks. Transfer rendering
-ownership in one paint, leaving a gap/divider. Keep one scene through wrapped hold, paper
-removal, closed cover, hinge and both reading positions. Use separate transforms for travel,
-tilt and fold. Bound detailed layers to the active jacket; collection scrolling remains
-native. Controls stay outside scaled surfaces and readable text can grow vertically.
+Measure the actual in-slot pose before changing layout/scroll locks. Position the selected
+holder and extraction path fully in the usable viewport, remeasure current geometry,
+extract the same jacket with the collection unveiled, then center it as the cream veil
+appears. Transfer rendering ownership in one paint, leaving a gap/divider; relative
+neighboring-slot positions stay stable through page movement. Keep one scene through
+wrapped hold, paper removal, closed cover, hinge and both reading positions. Use separate
+transforms for travel, tilt and fold. Bound detailed layers to the active jacket; collection
+scrolling remains native. Controls stay outside scaled surfaces and readable text can grow vertically.
 
 Immediately usable reading must coexist with the brief connected two-panel cue. The live
 limited review must verify this tension rather than treating a mounted hidden panel as
-success. Panel action and exit can supersede decoration immediately. On return, remeasure
-the current source; use the specified coherent settle/fade if the route is impossible.
+success. Panel action and exit can supersede decoration immediately. Outside return gathers
+closed first if open, positions the current selected holder, approaches as the veil fades,
+then visibly inserts. Remeasure after owned positioning or viewport changes and resume
+browsing at the final selected-holder position, without restoring an obsolete pickup offset.
+The outside target stays reachable throughout; repeated outside return can settle immediately.
+Use the specified coherent settle/fade and selected-divider recovery if the route is impossible.
 Viewport/lifecycle changes rebase motion and retain the selected readable panel.
 
 The owner accepted R3.C6's existing material/reading/unwrap/fold/handling on 2026-11-27.
@@ -228,7 +236,13 @@ scroll/selection/pinch/Safari-edge protections. Pickup's ordinary reading input 
 opening immediately; a fresh contact is needed to switch afterward. Independent material
 controls remain. These explorations do not implement storage/routing or complete T020/T021;
 affected/inherited/material `swipe-r1` browser, repository and document checks pass,
-with scoped owner review pending. [Delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+with owner review pending at delivery. [Delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+The owner subsequently clarified **“Accept all three designs”**: current quiet/swipe
+UI, collection presentation and the full standalone inherited journey are accepted,
+with no adjustment requested. [Three-area acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+No new environment/device/check outcomes or further execution authorization follow.
+Real-scene T020/T021, S02 physical Safari, feature 003 T035–T040 and production/release
+gates remain pending; standalone acceptance does not establish their formal verification.
 
 ### External interfaces
 

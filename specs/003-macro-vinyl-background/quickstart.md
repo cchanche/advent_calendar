@@ -5,15 +5,21 @@ on 2026-11-29. The live S03.4 revision uses accepted `staged-r1` handling plus
 owner-accepted `tap-r1` / `close-r1` / `skip-r1` simplified UI, preparation R2 / accepted V3,
 unfiltered Photo 1, native-scroll coupling and freeze/rebase integration. See
 [scoped UI acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29)
-for actual outcomes and attributed closure. Inherited integrated handling, the full
+for actual outcomes and attributed closure. Formal integrated verification, the full
 seven-quality review and intended-phone acceptance remain pending. T035–T040 remain
 unchecked; running the later scenarios requires explicit authorization.
 Subsequent `quiet-r1` explanatory-text cleanup and affected checks are narrowly
 authorized and delivered with passing affected browser checks. Repository/document
-gates and renewed scoped owner review remain pending. [Current delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+gates were pending at that historical delivery checkpoint; the recorded `swipe-r1`
+results below supersede that gate status. Owner acceptance was pending at delivery;
+the later three-area acceptance supersedes that review status. [Quiet delivery checkpoint](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
 Latest `swipe-r1` removes pickup's left/right/overview buttons and uses swipes alone.
-Affected/inherited/material browser, repository and document checks pass; owner review
-remains pending. [Current delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+Affected/inherited/material browser, repository and document checks pass as recorded at
+delivery. The owner subsequently accepted the current quiet/swipe UI, collection
+presentation and full standalone inherited-journey designs, with no adjustment requested.
+[Three-area design acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+No new environment, device or check outcome was supplied. Await explicit next execution
+scope or a new owner concern; acceptance authorizes no checks or other execution.
 
 Use the [UI contract](contracts/turntable-study.md), [asset contract](contracts/prepared-assets.md)
 and [data model](data-model.md) for detailed state/registration rules. This guide
@@ -109,7 +115,7 @@ a fresh `STUDY_OUTPUT`. To check the owner's
 already-running server, also set `STUDY_URL` to its study URL; omitted means direct
 file. **Inspect full turn** pauses coupling and **Resume scroll coupling** rebases
 at the manual pose. Actual phone elasticity/toolbars/pinch/background-resume and
-integrated handling review remain pending. Background design questions are closed
+formal integrated verification remain pending. Background design questions are closed
 by the owner's overall decision. If shared material
 runtime changes are justified, use a fresh `STUDY_OUTPUT` for
 `tools/record-material-study/verify-panel-travel.mjs` too. Repeat passing checks only
@@ -276,8 +282,10 @@ Owner review and phone acceptance remain pending; this does not complete T035–
 
 **Historical pre-swipe quiet-UI coverage:** affected browser checks pass in
 [quiet-r1 evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/quiet-r1/README.md);
-repository/document gates and renewed owner review remain pending. For an authorized
-rerun, after the Node/`CHROME_BIN` preamble, use fresh output:
+repository/document gates were pending at that checkpoint. Current swipe-only verification
+below records passing gates; its delivery-time pending owner review is superseded by
+the later three-area design acceptance.
+For an authorized rerun, after the Node/`CHROME_BIN` preamble, use fresh output:
 
 ```bash
 STUDY_OUTPUT="$(mktemp -d /tmp/opencode/quiet-ui-checks.XXXXXX)" \
@@ -309,7 +317,8 @@ Do not substitute removed buttons in inherited checks. Shared standalone materia
 regression still exercises its own skips. [Current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/skip-r1/README.md).
 
 **Current swipe-only verification:** [396 browser checks pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/swipe-r1/README.md),
-with repository/document gates passed and owner review pending. Use actual touch swipes left/right,
+with repository/document gates passed. Owner review was pending at delivery; the later
+three-area acceptance supersedes that status. For authorized checks, use actual touch swipes left/right,
 not removed buttons or direct command calls as evidence of user navigation. Check
 both target orientations, retained long content/offsets, native vertical/ambiguous
 scrolling, selection, pinch/edge protection, short/cancelled/outward contacts and
@@ -416,16 +425,18 @@ the current result accepted and no further tuning requested. Carry the
 into the eventual integrated record; do not repeat background-only questions absent
 a new concern or present this overall decision as individual test results. Carry
 accepted staged handling and the [accepted `tap-r1` / `close-r1` / `skip-r1` simplified UI](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29)
-forward too. Intake remaining collection/full inherited-journey observations one at
-a time and document attributable follow-ups. Broader integrated review, full T037
-completion and actual phone acceptance remain pending. The procedure below still
-defines the complete review record; this update does not execute it or authorize
-implementation, later-task execution, phone work or integration.
-The subsequent quiet-UI request separately authorizes only explanatory-text cleanup
-and affected checks, followed by renewed scoped owner review. Earlier acceptance does
-not pre-accept that new presentation or complete these broader gates.
+forward too. The owner subsequently selected **“Accept all three designs”** after explicit
+clarification between acceptance and running checks: current quiet/swipe UI, collection
+presentation and the full standalone inherited journey are accepted, with no adjustment
+requested. [Attributed three-area acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+This supersedes the quiet/swipe delivery-time pending review, without new environment,
+device/check outcomes or itemized seven-quality judgments. T035–T040, feature 002
+T020/T021 and S02 physical Safari remain pending. Await explicit next execution scope
+or a new owner concern. Acceptance authorizes no later execution, tests, implementation,
+phone verification, integration or Git mutations; background and staged handling stay closed.
+The procedure below remains the formal review record for later authorized execution.
 
-Review both photos live at normal speed and matching positions. Attribute judgments
+When separately authorized, review both photos live at normal speed and matching positions. Attribute judgments
 on **recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel,
 lower-gutter visibility, rotating reflections, and pickup/return continuity**.
 Record affirmative acceptance, specific adjustments or pending review, plus final

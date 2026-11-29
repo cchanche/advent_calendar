@@ -11,7 +11,13 @@ and [progress contract](contracts/record-progress.md) for expected behavior.
 buttons and selects swipes alone for panel switching, superseding labelled alternatives.
 The independent material lab retains its historical buttons/optional swipe. Standalone
 `swipe-r1` has passing affected/inherited/material browser, repository and document
-checks; owner review remains pending. [Delivery and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+checks. [Delivery and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+The owner subsequently clarified **“Accept all three designs”**, accepting the current
+quiet/swipe UI, collection presentation and full standalone inherited journey, with
+no adjustment requested. [Three-area acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+No new environment/device/check outcome or execution authorization is supplied.
+Real-scene T020/T021, S02 physical Safari, feature 003 T035–T040 and production/release
+gates remain pending; this standalone design acceptance does not establish their verification.
 This guide states current procedures, not production implementation or phone acceptance.
 
 - Work on `main`. Select the exact Node version from `.nvmrc` in every new shell.
@@ -120,14 +126,27 @@ cannot satisfy it.
 
 At each target size, start with a scrolled collection and demonstrate:
 
-1. Tap to lift modestly with fixed divider/neighbors and no full-cover-height action row.
-2. Pick up the same wrapped object from its actual slot, leaving a recognizable gap.
-3. Hold wrapped for at least 10 seconds, unwrap deliberately, then hold closed for at
-   least 10 seconds with a studyable cover. Both states must persist indefinitely.
-4. Open book-like: cover faces away, both content-bearing insides briefly appear,
-   left is readable; swipe left to right inside, then swipe right back left, preserving
-   the same connected-jacket travel without panel/overview buttons.
-5. Tap outside to gather/return; pick up again and open left. Return from each stable and moving state.
+1. Browse by native page scrolling: a nearby sleeve lifts modestly automatically and
+   the prior lift settles, with fixed dividers/relative neighbors and no full-cover-height
+   action row. Scrolling never picks up a record; no inspection tap is required.
+2. Tap an eligible sleeve once to pick up only. Position its dated holder and extraction
+   path fully in the usable viewport, visibly extract the same wrapped object with the
+   collection unveiled, then center it as the cream veil appears. Leave a recognizable
+   gap and preserve relative neighboring-slot positions through page movement.
+3. Hold wrapped for at least 10 seconds, make a separate fresh record tap to unwrap,
+   then hold closed for at least 10 seconds with a studyable cover. Both states persist
+   indefinitely without input. Pickup/unwrap contacts and their synthesized clicks
+   cannot carry through into another command; fresh input remains usable during decoration.
+4. Make another fresh tap on the closed cover to open book-like: cover faces away,
+   both content-bearing insides briefly appear, left is readable; swipe left to right
+   inside, then swipe right back left, preserving the same connected-jacket travel
+   without panel/overview buttons.
+5. Tap outside to return: gather closed first if open, position the current selected
+   holder using current geometry, approach as the veil fades, then visibly insert.
+   Resume browsing at the final selected-holder position, not an obsolete pickup offset.
+   Return stays reachable throughout; a repeated outside tap can settle it immediately.
+   Return from each stable and moving state, then pick up again and freshly tap the
+   unwrapped closed cover to open left.
 6. Repeat an already unwrapped record and every supported type, including a custom label.
 
 Owner review must explicitly cover all five qualities: cardboard/lighting, visible paper
@@ -146,8 +165,12 @@ Use a synthetic edition with controlled date and progress. Do not overwrite the 
 edition to create failure cases; use an isolated validation directory.
 
 - Complete the journey in section 3 by touch. Record zero duplicates, teleports,
-  wrong-slot returns or rewrapping; return restores the selected divider and browsing
-  position. Rotate mid-return to exercise fresh geometry and the coherent settle fallback.
+  wrong-slot returns or rewrapping. Check positioned unveiled extraction before
+  centering/veil, gather-first reverse return and stable relative neighboring slots.
+  Remeasure the current holder/path after owned page movement and viewport changes;
+  return resumes at the final selected-holder position without restoring an obsolete
+  pickup offset. Repeat outside return during motion to settle immediately, and rotate
+  mid-return to exercise fresh geometry and the coherent selected-divider fallback.
 - On both panels read long title/creator, long paragraphs and unbroken text. Scroll to
   every passage. Confirm no ordinary horizontal scrolling within a panel and remaining
   control/object/return targets ≥44 × 44 CSS pixels even while scaled/moving.
@@ -161,8 +184,8 @@ edition to create failure cases; use an isolated validation directory.
 - Move the clock backward. Unwrapped-only supplied cover can be picked up but opening
   is disabled with date/midnight label. Legacy/new opened supplied content stays readable.
 - Exercise reduced motion, mid-journey preference change, background/resume, repeated
-  actions and browser Back/Forward during every motion. Right-panel discoverability is
-  explicit even without the spread preview. Rotation/resume while reading keeps its panel.
+  actions and browser Back/Forward during every motion. Swipe access to the other panel
+  remains usable without the spread preview. Rotation/resume while reading keeps its panel.
 - Test missing/delayed/failed/non-square artwork and missing content; distinguish load
   failure, invalid date, known unavailable date and future locked feedback/retry rules.
 - Confirm explicit **Listen** from either panel and return from the external service;

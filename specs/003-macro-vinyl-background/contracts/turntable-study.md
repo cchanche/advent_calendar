@@ -6,12 +6,24 @@ supplementary evidence. Delivered `tap-r1` / `close-r1` / `skip-r1` simplified U
 [owner-accepted as reviewed](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 Broader integrated and physical-phone gates remain pending.
 The subsequent `quiet-r1` explanatory-text cleanup is delivered with passing affected
-browser checks; repository/document gates and renewed scoped owner review remain pending.
-[Current delivery](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+browser checks. Repository/document gates were pending at that historical delivery
+checkpoint; the recorded `swipe-r1` results below supersede that gate status.
+Owner acceptance was pending at delivery and is superseded by the later acceptance below.
+[Quiet delivery checkpoint](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
 The later `swipe-r1` direction removes pickup's overview and left/right buttons, making
 swipes the sole panel-switch input. Affected/inherited/material browser checks pass;
-repository/document gates pass; owner review remains pending.
+repository/document gates pass as recorded at delivery; its pending owner review is
+superseded by the later three-area acceptance.
 [Latest scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
+The owner explicitly selected **“Accept all three designs”** after clarification between
+design acceptance and running checks: current quiet/swipe UI, collection presentation
+and the full standalone inherited journey are accepted, with no adjustment requested.
+[Attributed acceptance](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
+No new environment, device/check outcomes or itemized seven-quality judgments were supplied.
+T035–T040, feature 002 T020/T021 and S02 physical Safari remain pending. Background and
+staged handling stay closed. Await explicit next execution scope or a new owner concern;
+acceptance authorizes no later execution, tests, implementation, phone verification,
+integration or Git mutations.
 Authority: [feature 003](../spec.md); inherited jacket behavior follows the
 [feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).
 This interface is local/static study UI, not playback, calendar state or a web API.
@@ -114,7 +126,8 @@ and immediate ordinary-input settling. The narrow pickup opt-in opening-settle a
 preserves immediate reading after button removal; fresh reading contact settles left
 without also switching, then a subsequent fresh swipe switches. Wheel input can settle
 opening too; return gathering cannot reopen. Affected and fresh material regressions pass;
-repository/document gates pass; scoped owner review remains pending.
+repository/document gates pass as recorded at delivery; the then-pending scoped owner
+review is superseded by the three-area acceptance above.
 
 Trace: 003 FR-012/013/018; 002 FR-001/004/009/014/015 and interaction §§3/7.
 The owner confirmed this sequence, then authorized narrow implementation/checks in
@@ -155,11 +168,13 @@ labels, gesture hints and the outside-return hint without replacement instructio
 Keep actual album/artist/credit/note content, labelled panel/overview/disabled sample
 Listen controls and study controls. Target reachability, immediate ordinary commands
 and independent material-lab presentation remain; `quiet-r1` has passing affected browser
-evidence, with repository/document gates and owner review pending.
+evidence. Repository/document gates were pending at that historical checkpoint;
+the recorded `swipe-r1` results above supersede that gate status. The later three-area
+acceptance supersedes the delivery-time pending quiet/swipe review.
 This is the pre-swipe inventory; latest `swipe-r1` removes only the pickup panel/overview
 buttons while retaining disabled Listen/content/other study controls and material-lab UI.
 
-**Pickup animation-only UI removed, `skip-r1`:** no See cover now or Read left/right
+**Historical pre-swipe `skip-r1` control inventory:** no See cover now or Read left/right
 now buttons, skip-promoting captions or replacement special gesture. Fresh object
 intent, labelled panel commands, existing reading-touch-to-settle and outside return
 still supersede motion immediately. These ordinary commands preserve held suspension,
