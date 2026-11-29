@@ -51,7 +51,7 @@ def quantile(values, fraction):
 def assess(output):
     output.mkdir(parents=True, exist_ok=False)
     calibration = module("calibration", HERE.parent / "player-fit-v2/calibrate-player.py")
-    source = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGB")
+    source = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGB")
     previous = json.loads((HERE.parent / "player-fit-v2/fit.json").read_text())
     inverse = previous["inversePlaneToSource"]
     strip = polar(source, lambda x, y: calibration.point(inverse, x, y))

@@ -23,8 +23,9 @@ class PreparationContract(unittest.TestCase):
         self.root_patch = patch.object(PREP, "ROOT", self.root)
         self.root_patch.start()
         sources = []
-        for sid, name in PREP.ORIGINALS.items():
+        for sid, name in PREP.SOURCE_PATHS.items():
             path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
             Image.new("RGB", (16,16), (70,90,110)).save(path)
             with Image.open(path) as image:
                 sources.append({"id": sid, "path": name, "width": 16, "height": 16, "format": image.format,
@@ -62,7 +63,7 @@ class PreparationContract(unittest.TestCase):
         self.rejects("geometry.unknown", lambda r: r["preparations"][0]["fit"].update(kind="unknown"))
 
     def test_missing_and_changed_source(self):
-        original = self.root / PREP.ORIGINALS["photo-1"]
+        original = self.root / PREP.SOURCE_PATHS["photo-1"]
         original.unlink()
         self.rejects("source.missing", lambda r: None)
         Image.new("RGB", (16,16), "red").save(original)
@@ -83,7 +84,7 @@ class PreparationContract(unittest.TestCase):
         self.assertEqual(list(self.root.glob(".turntable-stage-*")), [])
 
     def test_repeatability_and_nonfresh_output(self):
-        originals = {n: (self.root/n).read_bytes() for n in PREP.ORIGINALS.values()}
+        originals = {n: (self.root/n).read_bytes() for n in PREP.SOURCE_PATHS.values()}
         self.run_recipe(output="first")
         self.run_recipe(output="second")
         self.assertEqual((self.root/"first/record.png").read_bytes(), (self.root/"second/record.png").read_bytes())
@@ -95,6 +96,23 @@ class PreparationContract(unittest.TestCase):
         self.rejects("neutralization.rows", lambda r: r["preparations"][0].update(neutralization={
             "kind": "rim-polar-rows", "innerRadius": 6, "polarWidth": 4050, "polarInner": 565,
             "polarHeight": 95, "rows": []}))
+
+    def test_historical_recipe_uses_relocated_sources(self):
+        legacy = copy.deepcopy(self.recipe)
+        for source in legacy["sources"]:
+            source["path"] = PREP.ORIGINALS[source["id"]]
+            self.assertFalse((self.root / source["path"]).exists())
+        self.run_recipe(output="current")
+        self.run_recipe(legacy, output="historical")
+        self.assertEqual((self.root/"current/record.png").read_bytes(),
+                         (self.root/"historical/record.png").read_bytes())
+
+    def test_source_aliases_and_original_destination(self):
+        self.rejects("source.path", lambda r: r["sources"][0].update(path="other/photo.jpg"))
+        original = self.root / PREP.SOURCE_PATHS["photo-1"]
+        with self.assertRaisesRegex(PREP.PreparationError, "destination.unsafe"):
+            self.run_recipe(output=PREP.SOURCE_PATHS["photo-1"])
+        self.assertEqual(PREP.digest(original), self.recipe["sources"][0]["integrity"]["value"])
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 """Continue T009: continuous row coverage with seams between photographic dots.
 
 This is an offline candidate, not an accepted preparation. Parameters from the
-saved seam assessment are explicit input. Every donor samples the root original;
+saved seam assessment are explicit input. Every donor samples the preserved original;
 the polar strip is an inspection/measurement reference only.
 """
 
@@ -25,7 +25,7 @@ def main(recipe_dir, output, normalize=False, right_donors=False):
     sampling = module("sampling", prior / "assess-retouch.py")
     fit = json.loads((prior / "fit.json").read_text())
     rows = json.loads((recipe_dir / "seam-retouch.json").read_text())["patches"]
-    player = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+    player = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
     source = player.load()
     # Boundaries measured in dark inter-row gaps. The full angular mask continues
     # across every radial seam, so no illuminated source pixels survive there.

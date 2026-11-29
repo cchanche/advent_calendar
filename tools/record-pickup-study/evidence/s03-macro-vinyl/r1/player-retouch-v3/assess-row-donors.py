@@ -86,7 +86,7 @@ def assess(source_dir, output):
     # Sampling a diagnostic polar strip adds a resample; not a production export.
     prep = module("prep", ROOT / "tools/record-pickup-study/prepare-turntable.py")
     fit = json.loads((source_dir / "fit.json").read_text())
-    player = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+    player = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
     plane = prep.transform(player, (1300, 1300), fit["inversePlaneToSource"])
     polar_pixels = result.load()
     pixels = plane.load()

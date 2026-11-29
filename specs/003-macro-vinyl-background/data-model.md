@@ -7,15 +7,15 @@ progress change. Paths below identify planned outputs unless marked existing.
 
 ## 1. Source photograph
 
-| Field                                     | Meaning / validation                                                                                                                      |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`                                      | Exactly `photo-1`, `photo-2` or `player`.                                                                                                 |
-| `path`                                    | Existing repository-relative original: `record_1.jpg`, `record_2.png`, `at-lp120xusb_04.webp`, respectively. Never an output destination. |
-| `role`                                    | Preferred record, comparison record or shared stationary-player source.                                                                   |
-| `format`, `width`, `height`, `byteLength` | Measured from source; positive dimensions/length and supported format. Historical dimensions are not fresh calibration.                   |
-| `integrity`                               | Locally recorded source checksum used to verify an unchanged input before/after preparation.                                              |
-| `alphaSummary`, `colourProfile`           | Measured alpha/colour facts needed for export; no arbitrary metadata dump.                                                                |
-| `provenance`                              | Owner-supplied; licence/creator unknown unless later supplied.                                                                            |
+| Field                                     | Meaning / validation                                                                                                                                                                                                                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                      | Exactly `photo-1`, `photo-2` or `player`.                                                                                                                                                                                                                       |
+| `path`                                    | Preserved repository-relative original under `tools/record-pickup-study/assets/turntable/`: `photo-1-source.jpg`, `photo-2-source.png`, `player-source.webp`, respectively. Historical upload-name aliases resolve to these bytes. Never an output destination. |
+| `role`                                    | Preferred record, comparison record or shared stationary-player source.                                                                                                                                                                                         |
+| `format`, `width`, `height`, `byteLength` | Measured from source; positive dimensions/length and supported format. Historical dimensions are not fresh calibration.                                                                                                                                         |
+| `integrity`                               | Locally recorded source checksum used to verify an unchanged input before/after preparation.                                                                                                                                                                    |
+| `alphaSummary`, `colourProfile`           | Measured alpha/colour facts needed for export; no arbitrary metadata dump.                                                                                                                                                                                      |
+| `provenance`                              | Owner-supplied; licence/creator unknown unless later supplied.                                                                                                                                                                                                  |
 
 A source has one or more derivative revisions and preparation records. All three
 originals survive every phase. Source identity is independent of the held album.

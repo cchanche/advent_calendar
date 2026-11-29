@@ -6,13 +6,22 @@ Consumer: static scene/comparison phase. This contract does not claim assets exi
 
 ## 1. Source and output boundary
 
-Existing root originals remain untouched:
+Original bytes remain untouched. The owner's 2026-11-29 cleanup relocates/removes
+root uploads only after byte-identical preservation in the study assets:
 
 | Source                 | Role                       | Planned first-review output                                                                                                    |
 | ---------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `record_1.jpg`         | Preferred red-label record | `tools/record-pickup-study/assets/turntable/photo-1-r1.png`                                                                    |
 | `record_2.png`         | White-label comparison     | `tools/record-pickup-study/assets/turntable/photo-2-source.png` (byte-identical copy unless correction is documented)          |
 | `at-lp120xusb_04.webp` | Shared player              | `tools/record-pickup-study/assets/turntable/player-source.webp`, `platter-neutral-r1.png` and only necessary `hardware-r1.png` |
+
+These source names identify historical uploads. Current originals are
+`assets/turntable/photo-1-source.jpg`, `photo-2-source.png` and `player-source.webp`
+under `tools/record-pickup-study/`. The latter two already were byte-identical source
+copies and also remain live assets. Photo 1's prepared PNG is a distinct, trimmed
+derivative. [Canonical paths and cleanup verification](../../../tools/record-pickup-study/assets/README.md#original-upload-cleanup--2026-11-29).
+Historical recipes retain their identity/integrity values; the preparation tool
+resolves their explicit original-name aliases to the current protected sources.
 
 Use later revision suffixes rather than silently replacing reviewed derivatives.
 Optional hardware output is omitted when no visible overlap requires it. Preserve

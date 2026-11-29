@@ -54,7 +54,7 @@ Local numeral-only WOFF2s, provenance and licences live in
 [`marker-fonts/`](marker-fonts/README.md). **Permanent Marker selected 2026-11-29;
 integration awaits the owner's later signal.**
 
-The owner's repository-root `separator.png` is prepared into five transparent,
+The owner's [original separator photograph](separators/separator-source.png) is prepared into five transparent,
 small-radius **left / center-left / center / center-right / right** tab variants in
 [`separators/`](separators/README.md).
 The [live comparison](../separators.html) supplies date labels and a static album
@@ -119,6 +119,9 @@ Git `HEAD` byte-for-byte. [Preparation R1](turntable/preparation-r1.json) retain
 local integrity values, source relationships, alpha counts and profile handling.
 Creator/licence information was not supplied; no provenance is inferred.
 
+The filenames below are the historical upload names. Following the owner's
+2026-11-29 cleanup request, use the preserved locations in the next section.
+
 | Source                 | Role                                                 | Dimensions  | Bytes     | Alpha / profile                                                  |
 | ---------------------- | ---------------------------------------------------- | ----------- | --------- | ---------------------------------------------------------------- |
 | `record_1.jpg`         | Preferred red-label record                           | 3000 × 2318 | 742,281   | Opaque RGB; embedded ICC retained on export                      |
@@ -131,6 +134,39 @@ was resolved by the owner's revision-specific acceptance of the V3 row-donor res
 [Preparation exit and attribution](../evidence/s03-macro-vinyl/r1/README.md#owner-acceptance-and-preparation-exit)
 preserve the measured defects and completed T009–T011 checks. Original R1 and rejected
 alternatives remain historical evidence.
+
+## Original upload cleanup — 2026-11-29
+
+The owner requested removal of manually supplied top-level images after confirming
+that the originals exist elsewhere. Only `separator.png` was uncommitted before
+cleanup. All four original byte streams are now preserved in the study asset folders:
+
+| Removed root upload    | Preserved original                                                 | Disposition                                                                      |
+| ---------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `record_1.jpg`         | [turntable/photo-1-source.jpg](turntable/photo-1-source.jpg)       | Byte-identical original relocated; the trimmed prepared PNG is not a substitute. |
+| `record_2.png`         | [turntable/photo-2-source.png](turntable/photo-2-source.png)       | Reused the existing byte-identical copy.                                         |
+| `at-lp120xusb_04.webp` | [turntable/player-source.webp](turntable/player-source.webp)       | Reused the existing byte-identical copy.                                         |
+| `separator.png`        | [separators/separator-source.png](separators/separator-source.png) | Previously untracked original preserved and tracked here before root removal.    |
+
+This explicit cleanup supersedes earlier instructions to keep these files at the
+repository root and `separator.png` untracked. Source pixels, dimensions, profiles,
+accepted derivatives and prior evidence are retained. Preparation R1/R2 now point
+to the asset locations; historical recipe upload-name aliases resolve to those same
+bytes with the original integrity checks. Diagnostic scripts and the separator
+source-comparison link use the preserved paths. Exporting copies with the same filename
+into a fresh output directory remains supported; source files cannot be overwritten.
+
+**Cleanup verification:** all four preserved originals match their pre-cleanup bytes;
+all root uploads are absent. Eight synthetic preparation checks pass, including
+historical-name resolution without root files and rejection of source overwrite.
+All five current/historical recipe inventories resolve and pass original integrity
+checks. Fresh R2 preparation reproduces all five selected turntable exports exactly;
+separator preparation reproduces all five variants plus the contact sheet exactly.
+Fifteen affected Python scripts parse. Pinned Node 24.22.3: formatting, 329 application
+tests and build pass; `vp check` has zero errors and the existing protected marker-font
+floating-promise warning. No visual/browser/phone review was rerun for path-only
+relocation. This cleanup does not authorize separator/font integration or change the
+accepted live design.
 
 ## Selected preparation and framing
 

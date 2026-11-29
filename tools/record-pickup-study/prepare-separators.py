@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
+SOURCE = HERE / "assets/separators/separator-source.png"
 WIDTH, BODY_HEIGHT, TAB_HEIGHT = 600, 636, 86
 HEIGHT = BODY_HEIGHT + TAB_HEIGHT
 TAB_WIDTH, RADIUS = 160, 6
@@ -101,7 +101,7 @@ def variant(source, face, tab_x):
 
 def prepare(output):
     output.mkdir(parents=True, exist_ok=True)
-    with Image.open(ROOT / "separator.png") as original:
+    with Image.open(SOURCE) as original:
         if original.size != (1024, 1024) or original.mode != "RGB":
             raise ValueError("The recipe requires the original 1024 x 1024 RGB separator.png")
         source = original.copy()

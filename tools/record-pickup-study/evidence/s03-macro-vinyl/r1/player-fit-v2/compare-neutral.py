@@ -20,14 +20,14 @@ item["crop"]["radius"] = 645
 item["repairMasks"] = []
 item["repairDonors"] = []
 
-source = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+source = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
 base = prep.transform(source, (1300, 1300), fit["inversePlaneToSource"])
 compare = Image.new("RGB", (1000, 690), "#191919")
 draw = ImageDraw.Draw(compare)
 for col, gain in enumerate([1.4, 1.65, 1.85, 2.1, 2.4]):
     item["neutralization"]["sectors"][1]["gain"] = gain
     target = HERE / f"channel-{gain}.png"
-    prep.prepare(item, ROOT / "at-lp120xusb_04.webp", target)
+    prep.prepare(item, ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp", target)
     result = Image.open(target)
     # Canonical red sector (~144 degrees), inner to outer rail.
     compare.paste(result.crop((95, 925, 295, 1155)), (col*200, 20))

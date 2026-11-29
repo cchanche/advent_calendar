@@ -20,6 +20,11 @@ ORIGINALS = {
     "photo-2": "record_2.png",
     "player": "at-lp120xusb_04.webp",
 }
+SOURCE_PATHS = {
+    "photo-1": "tools/record-pickup-study/assets/turntable/photo-1-source.jpg",
+    "photo-2": "tools/record-pickup-study/assets/turntable/photo-2-source.png",
+    "player": "tools/record-pickup-study/assets/turntable/player-source.webp",
+}
 
 
 class PreparationError(Exception):
@@ -55,8 +60,10 @@ def digest(path):
 
 def source_path(record):
     require(record.get("id") in ORIGINALS, "source.identity")
-    require(record.get("path") == ORIGINALS[record["id"]], "source.path")
-    path = ROOT / record["path"]
+    # Historical recipes retain the original upload names; both explicit aliases
+    # resolve to the preserved asset bytes, never a removed repository-root file.
+    require(record.get("path") in {ORIGINALS[record["id"]], SOURCE_PATHS[record["id"]]}, "source.path")
+    path = ROOT / SOURCE_PATHS[record["id"]]
     require(path.is_file() and not path.is_symlink(), "source.missing")
     require(record.get("integrity", {}).get("algorithm") == "sha256", "source.integrity")
     require(digest(path) == record["integrity"].get("value"), "source.integrity")

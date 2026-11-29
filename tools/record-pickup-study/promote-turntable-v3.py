@@ -51,7 +51,7 @@ def promote(output):
 
     # Independently measure the opaque perimeter in Photo 2 about its visible
     # spindle aperture; retain every ray and the actual transparent exterior.
-    photo2 = Image.open(ROOT / "record_2.png").convert("RGBA")
+    photo2 = Image.open(ASSETS / "photo-2-source.png").convert("RGBA")
     pivot = [499, 501]
     alpha = photo2.getchannel("A")
     measurements = []

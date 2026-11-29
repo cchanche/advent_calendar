@@ -101,7 +101,7 @@ def main(output):
               "withheldRms": math.sqrt(statistics.mean(r*r for r in checks)),
               "method": "Spindle-constrained conic, even samples fit with 3-MAD rejection; all odd samples withheld, including suspected rail misidentifications."}
     (output / "fit.json").write_text(json.dumps(report, indent=2)+"\n")
-    source = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+    source = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
     plane = source.convert("RGBa").transform((1300, 1300), Image.Transform.PERSPECTIVE,
         backward[:8], Image.Resampling.BICUBIC).convert("RGBA")
     plane.save(output / "plane.png")

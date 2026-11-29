@@ -18,6 +18,17 @@ rim's [acceptance](spec.md#owner-visual-acceptance--2026-11-28) and
 [historical T020 checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#static-handoff-and-final-checks--t020)
 retain their original attribution. Dated records below preserve earlier checkpoints.
 
+### Root-image cleanup authorization — 2026-11-29
+
+After committing the study work, the owner explicitly requested removal of manually
+supplied top-level images once preserved elsewhere, in a dedicated cleanup commit.
+This supersedes the earlier root-location and untracked-separator preservation
+instruction for that relocation only. All four originals retain their exact bytes
+at the [canonical asset paths](../../tools/record-pickup-study/assets/README.md#original-upload-cleanup--2026-11-29);
+recipes, preparation/diagnostic scripts and source links follow those locations.
+Accepted derivatives/designs, historical evidence, reviewer checklists and task states
+remain preserved. No later feature task or integration is authorized by this cleanup.
+
 ### Staged-handling owner acceptance — 2026-11-29
 
 **Owner decision:** “that's perfect. You can validate.” This accepts implemented

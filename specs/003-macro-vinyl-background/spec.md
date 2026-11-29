@@ -547,7 +547,9 @@ above; integrated handling and physical-phone acceptance remain separate.
   S03 design/phone review and the complete 002 demonstration remain pending. These
   statuses do not establish results for this background revision.
 - **Available inputs:** The owner-supplied `record_1.jpg`, `record_2.png` and
-  `at-lp120xusb_04.webp` are local inputs; provenance/licence has not been supplied
+  `at-lp120xusb_04.webp` identify the original uploads. After authorized root cleanup,
+  their exact bytes are preserved under the [canonical study asset paths](../../tools/record-pickup-study/assets/README.md#original-upload-cleanup--2026-11-29).
+  Provenance/licence has not been supplied
   and must not be invented. Preparation and quality tradeoffs will be documented
   against those originals.
 - **Open design tuning:** Measurement determines whether and how geometry needs

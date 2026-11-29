@@ -853,6 +853,17 @@ owner-owned `separator.png` remains untouched and untracked. Constitution II and
 §4 permit document validation for this approval/handoff-only update. No runtime tests/build,
 live browser review or phone verification was rerun; no staging or commit occurred.
 
+## Source-file cleanup — 2026-11-29
+
+After the local study commits, the owner explicitly authorized removing the four
+manually supplied root images once their originals were preserved elsewhere, in a
+dedicated cleanup commit. `separator.png` was the only uncommitted image. All four
+byte-identical originals are now in the study asset folders; current recipes, source
+links and diagnostic scripts follow those locations. Historical upload-name aliases
+still resolve to intact bytes. [Exact mapping and cleanup verification](../../../assets/README.md#original-upload-cleanup--2026-11-29).
+This supersedes earlier root-location/untracked-separator instructions for relocation
+only; accepted visuals, prepared assets, prior evidence and pending feature gates remain.
+
 ## Completion and next review
 
 **Current:** staged handling is implemented and **owner-accepted as reviewed**, per

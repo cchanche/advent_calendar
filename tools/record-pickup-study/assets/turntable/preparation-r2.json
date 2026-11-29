@@ -4,7 +4,7 @@
   "sources": [
     {
       "id": "photo-1",
-      "path": "record_1.jpg",
+      "path": "tools/record-pickup-study/assets/turntable/photo-1-source.jpg",
       "role": "preferred-record",
       "format": "JPEG",
       "width": 3000,
@@ -28,7 +28,7 @@
     },
     {
       "id": "photo-2",
-      "path": "record_2.png",
+      "path": "tools/record-pickup-study/assets/turntable/photo-2-source.png",
       "role": "comparison-record",
       "format": "PNG",
       "width": 1000,
@@ -52,7 +52,7 @@
     },
     {
       "id": "player",
-      "path": "at-lp120xusb_04.webp",
+      "path": "tools/record-pickup-study/assets/turntable/player-source.webp",
       "role": "stationary-player",
       "format": "WEBP",
       "width": 2000,

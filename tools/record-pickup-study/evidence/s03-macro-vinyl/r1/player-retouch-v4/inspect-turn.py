@@ -15,7 +15,7 @@ def inspect(candidate, output):
     output.mkdir(parents=True, exist_ok=False)
     prep = module("prep", ROOT / "tools/record-pickup-study/prepare-turntable.py")
     fit = json.loads((HERE.parent / "player-retouch-v3/fit.json").read_text())
-    player = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+    player = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
     plane = Image.open(candidate).convert("RGBA")
     record = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/photo-1-r1.png").convert("RGBA")
     factor = 1024 / 575

@@ -143,7 +143,7 @@ def main(output):
     calibration = module("calibration", HERE.parent / "player-fit-v2/calibrate-player.py")
     sampling = module("sampling", prior / "assess-retouch.py")
     fit = json.loads((prior / "fit.json").read_text())
-    player = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+    player = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
     source = player.load()
     plane = prep.transform(player, (1300, 1300), fit["inversePlaneToSource"])
     dst = plane.load()

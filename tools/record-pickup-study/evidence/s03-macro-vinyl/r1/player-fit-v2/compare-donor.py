@@ -62,7 +62,7 @@ for name, lo, hi in [("red", 137, 150), ("blue", 58, 68)]:
         item["repairMasks"] = [{"kind": "annular-sector", "angles": [lo-1, hi+1], "radii": [573, 646], "featherPx": 2}]
         item["repairDonors"] = [{"kind": "rotated-source", "angleOffset": offset}]
         filename = f"donor-{name}-{index}.png"
-        prep.prepare(item, ROOT / "at-lp120xusb_04.webp", HERE / filename)
+        prep.prepare(item, ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp", HERE / filename)
         result = Image.open(HERE / filename)
         bounds = (95, 925, 295, 1155) if name == "red" else (835, 1110, 1035, 1340)
         board.paste(result.crop(bounds), (index*200, 25))

@@ -1,7 +1,7 @@
 # Photographic dated-sleeve templates — R2
 
 **2026-11-29 · asset proposal for owner review.** The owner supplied
-[`separator.png`](../../../../separator.png) and requested reusable left, center and
+[`separator.png`, preserved as `separator-source.png`](separator-source.png) and requested reusable left, center and
 right date-tab variants, with rounding consistent with the pickup study. After
 positive R1 feedback, the owner requested **five positions**, permitting horizontal
 overlap. R2 adds **center-left** and **center-right** at equal intervals.
@@ -40,10 +40,13 @@ static five-album arrangement. [Blank-template contact sheet](contact-sheet.png)
 
 ## Preparation and fidelity
 
-The repository-root original remains the source of truth: **1024 × 1024 RGB PNG**,
+The byte-identical `separator-source.png` is the preserved original: **1024 × 1024 RGB PNG**,
 with a white studio background and a centered tab. Its photographed body occupies
 approximately (193, 220)–(832, 902). Source/provenance beyond the owner's supplied
 image was not provided.
+
+The owner authorized moving the formerly untracked root upload into this asset
+directory and removing the root file on 2026-11-29. [Cleanup mapping and verification](../README.md#original-upload-cleanup--2026-11-29).
 
 `../../prepare-separators.py` performs deterministic local preparation with the
 existing pinned Pillow authoring environment:

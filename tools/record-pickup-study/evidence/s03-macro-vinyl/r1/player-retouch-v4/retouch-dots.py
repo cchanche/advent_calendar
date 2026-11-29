@@ -50,7 +50,7 @@ def main(output):
     calibration = module("calibration", HERE.parent / "player-fit-v2/calibrate-player.py")
     prep = module("preparation", ROOT / "tools/record-pickup-study/prepare-turntable.py")
     fit = json.loads((old / "fit.json").read_text())
-    source_image = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+    source_image = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
     original = source_image.load()
 
     def sample(column, radius):

@@ -66,7 +66,7 @@ def main(recipe_dir, output):
                 bias = statistics.mean(target)-gain*statistics.mean(donor)
                 endpoint.update({"shift": shift, "radialShift": dy, "gain": gain,
                                  "bias": bias, "correlation": score})
-    player = Image.open(ROOT / "at-lp120xusb_04.webp").convert("RGBA")
+    player = Image.open(ROOT / "tools/record-pickup-study/assets/turntable/player-source.webp").convert("RGBA")
     source = player.load()
 
     def sample(column, radius):
