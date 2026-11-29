@@ -1,5 +1,36 @@
 # Feature 003 · R1 preparation and static comparison
 
+**Current continuation — 2026-11-29:** T001–T035 are complete; background, staged
+handling and all three current standalone designs are accepted. The owner now
+chooses to skip nothing and proceed task by task with subagents. **T035 is complete**;
+[current completion and outcomes](../r2/README.md#t035-completion--2026-11-29)
+are recorded in R2 and linked here for T035's integrated evidence requirement.
+T036–T040 and the separate phone/integration/release gates remain pending. The
+dated static checkpoint, phase table and pending decisions below are historical;
+later acceptance and execution do not rewrite their original outcomes.
+
+## T035 integrated verification — 2026-11-29
+
+**Complete.** Runtime revision `828ef2a` plus the explicitly
+authorized, uncommitted owned-scroll repair and verification/documentation changes.
+[T035-r1 reports, diagnostics and captures](../r2/t035-r1/README.md)
+preserve a landscape pickup interruption: a programmatic held-scroller reset
+settles positioning before extraction/centering. The original unpaused close group
+passes 83/83, and the matching two-photo/two-orientation matrix passes 74/74 with
+48 captures; these retain pre-repair attribution. The repaired runtime passes
+27/27 focused owned-scroll checks, 144/144 combined staged checks and final
+**561/561 integrated direct-file plus 561/561 existing-server checks**, with zero
+console findings and 87 unique captures per final mode. Fresh repository gates pass:
+329 tests/14 files, format/strict/build, 12 syntax checks and whitespace; strict
+checking retains one existing warning. [Final outcomes and reuse boundaries](../r2/README.md#t035-completion--2026-11-29).
+T036/T037 and delivery phase 4 completion remain pending; no physical-phone or new
+itemized owner-review outcome is claimed.
+The owner subsequently reports the phone unavailable and asks to count T036 as
+verified. Record the request but keep T036 unchecked without actual device evidence;
+T037 is independently actionable. [Latest disposition and commit authority](../r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+
+## Historical static checkpoint
+
 **2026-11-28 · coordinator-owned evidence index · implementation through T020 only.**
 Authority: [tasks](../../../../../specs/003-macro-vinyl-background/tasks.md),
 [specification](../../../../../specs/003-macro-vinyl-background/spec.md),

@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { join } from "node:path";
 import { readinessControl, verifyTurntable } from "./verify-turntable.mjs";
-import { verifyStagedHandling } from "./verify-staged-handling.mjs";
+import { verifyStagedHandling, verifyOwnedHeldScroll } from "./verify-staged-handling.mjs";
 import { verifyRecordTap } from "./verify-record-tap.mjs";
 import { verifyOutsideReturn } from "./verify-outside-return.mjs";
 import { verifySkipControls } from "./verify-skip-controls.mjs";
@@ -28,6 +28,7 @@ if (
     "static",
     "inherited",
     "staged",
+    "staged-owned",
     "tap",
     "close",
     "skip",
@@ -283,6 +284,68 @@ try {
     await command("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
     await command("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   };
+  // Explicit interrupted-travel checks only. Ordinary taps keep their unpaused path.
+  const controlledTravelContact = async (selector, destination) => {
+    const outside = selector === "[data-return]";
+    if (!outside && ![".held .left-copy", ".held .right-copy"].includes(selector))
+      throw new Error("Unsupported controlled-travel target");
+    await check(
+      `Controlled ${destination}: interrupted contact requires active panel travel`,
+      `study()?.dataset.travelling===${JSON.stringify(destination)}&&study().querySelector('.object-position').getAnimations().some(a=>a.playState==='running')`,
+    );
+    await evaluate(`
+      window.controlledTravel=study().querySelector('.object-position').getAnimations().find(a=>a.playState==='running');
+      controlledTravel.pause();controlledTravel.currentTime=controlledTravel.effect.getComputedTiming().duration*.5;
+      window.controlledContact=[];
+      window.controlledTarget=document.querySelector(${JSON.stringify(selector)});
+      window.observeControlledContact=e=>{
+        const p=e.changedTouches?.[0]??e,t=e.target;
+        controlledContact.push({type:e.type,trusted:e.isTrusted,detail:e.detail??0,
+          travel:study()?.dataset.travelling??'',animation:controlledTravel.playState,
+          target:t.closest?.('[data-return]')?'return':t.closest?.('.inside-copy')&&!t.closest('button,label,a,input,summary')?'reading':'other',
+          hit:document.elementFromPoint(p.clientX,p.clientY)===t,
+          requestedTarget:controlledTarget.contains(t),
+          x:p.clientX,y:p.clientY,width:innerWidth,height:innerHeight,scale:visualViewport.scale,
+          active:e.touches?.length??null});
+      };
+      ['pointerdown','touchend','click'].forEach(type=>document.addEventListener(type,observeControlledContact,{capture:true,passive:true}));
+    `);
+    try {
+      await painted();
+      const point = await evaluate(`(()=>{
+        if(study().dataset.travelling!==${JSON.stringify(destination)}||controlledTravel.playState!=='paused')throw new Error('Travel expired before contact');
+        const e=document.querySelector(${JSON.stringify(selector)});
+        if(${outside}){const p=outsidePoint();if(p&&document.elementFromPoint(p.x,p.y)===e)return p;}
+        else {
+          const r=e.getBoundingClientRect(),left=Math.max(29,r.left+2),right=Math.min(innerWidth-29,r.right-2),top=Math.max(24,r.top+2),bottom=Math.min(innerHeight-24,r.bottom-2);
+          for(const fy of [.5,.25,.75])for(const fx of [.5,.25,.75]){
+            const x=left+(right-left)*fx,y=top+(bottom-top)*fy,t=document.elementFromPoint(x,y);
+            if(left<right&&top<bottom&&e.contains(t)&&!t.closest('button,label,a,input,summary'))return {x,y};
+          }
+        }
+        throw new Error('No visible controlled-travel target');
+      })()`);
+      await command("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+      await command("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      if (outside)
+        await wait(
+          `controlledContact.some(e=>e.type==='click'&&e.trusted&&e.target==='return'&&e.detail>0&&e.travel===${JSON.stringify(destination)}&&e.animation==='paused'&&e.hit&&e.requestedTarget)`,
+        );
+      await check(
+        `Controlled ${destination}: trusted ${outside ? "outside return" : "reading"} contact reaches active paused travel`,
+        `(()=>{const events=controlledContact,down=events.find(e=>e.type==='pointerdown');return !!down&&down.trusted&&down.hit&&down.requestedTarget&&down.travel===${JSON.stringify(destination)}&&down.animation==='paused'&&down.target===${JSON.stringify(outside ? "return" : "reading")}&&down.x>=0&&down.x<down.width&&down.y>=0&&down.y<down.height&&down.scale===1&&events.some(e=>e.type==='touchend'&&e.trusted&&e.active===0)&&${outside ? `events.some(e=>e.type==='click'&&e.trusted&&e.target==='return'&&e.detail>0&&e.travel===${JSON.stringify(destination)}&&e.animation==='paused'&&e.hit&&e.requestedTarget)` : "true"};})()`,
+      );
+    } finally {
+      (report.controlledContacts ??= []).push({
+        selector,
+        destination,
+        events: await evaluate("controlledContact"),
+      });
+      await evaluate(
+        `['pointerdown','touchend','click'].forEach(type=>document.removeEventListener(type,observeControlledContact,true))`,
+      );
+    }
+  };
   const path = async (point, dx, dy) => {
     await command("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
     for (let n = 1; n <= 4; n++) {
@@ -372,6 +435,8 @@ try {
     command,
     path,
     tap,
+    controlledTravelContact,
+    recordTapObservations: (report.recordTapScroll ??= []),
     swipePanel,
   };
   if (["all", "scroll", "motion"].includes(group)) await verifyScroll(motionHarness);
@@ -384,6 +449,10 @@ try {
   if (["all", "tap", "close", "skip", "quiet"].includes(group))
     await verifyRecordTap(motionHarness);
   if (["all", "staged"].includes(group)) await verifyStagedHandling(motionHarness);
+  if (["all", "staged", "staged-owned"].includes(group)) {
+    report.ownedHeldScroll = {};
+    await verifyOwnedHeldScroll({ ...motionHarness, observations: report.ownedHeldScroll });
+  }
   if (["all", "continuity", "motion"].includes(group)) await verifyContinuity(motionHarness);
   if (group === "lifecycle") await verifyContinuity({ ...motionHarness, lifecycleOnly: true });
   if (["all", "inherited"].includes(group)) {

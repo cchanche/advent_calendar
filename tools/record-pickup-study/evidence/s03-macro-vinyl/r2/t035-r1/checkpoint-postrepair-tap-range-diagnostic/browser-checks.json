@@ -1,0 +1,145 @@
+{
+  "revision": "828ef2ad2088af3640b6b0d1e452957d51cb8e8d plus uncommitted owned-held-scroll runtime repair and five verification drivers: pickup/contact harness, skip, outside-return, staged-owned regressions, three-way record-tap scroll fixtures / T035-r1 postrepair; canonical driver",
+  "group": "tap",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "touchHarness": "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
+  "checks": [
+    { "name": "tap: collection contact only picks up the wrapped record", "passed": true },
+    { "name": "tap: fresh held-record touch unwraps without opening", "passed": true },
+    { "name": "tap: dedicated unwrap/open buttons are absent", "passed": true },
+    { "name": "tap: fresh contact opens left before paper decoration finishes", "passed": true },
+    { "name": "tap: stale paper completion cannot close the opened sleeve", "passed": true },
+    {
+      "name": "tap 375x667: wrapped object is reachable without caption or dedicated action",
+      "passed": true
+    },
+    { "name": "tap 375x667: drag contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: release-moved contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: native-drag contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: cancel contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: pinch contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: selection contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: existing expanded lab supplies settled scroll range", "passed": false }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "wrapped-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "119.34°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "recordTapScroll": [
+    {
+      "viewport": [375, 667],
+      "kind": "expanded-lab range precondition",
+      "state": {
+        "open": true,
+        "top": 0,
+        "scrollHeight": 667,
+        "clientHeight": 667,
+        "stage": "held",
+        "pose": "wrapped"
+      }
+    }
+  ],
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "swipe-r1",
+      "stage": "held",
+      "usableTop": "60",
+      "usableBottom": "607",
+      "fit": "fits",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}"
+    },
+    "pose": "wrapped",
+    "boxTop": 415,
+    "identityPreserved": false,
+    "one": true,
+    "jackets": 10,
+    "shells": 0,
+    "reading": [
+      {
+        "bounds": {
+          "x": 34.10956573486328,
+          "y": 24.095888137817383,
+          "width": 306.7808837890625,
+          "height": 306.7808837890625,
+          "top": 24.095888137817383,
+          "right": 340.8904495239258,
+          "bottom": 330.8767719268799,
+          "left": 34.10956573486328
+        },
+        "scrollTop": 0,
+        "scrollHeight": 835,
+        "clientHeight": 307,
+        "last": {
+          "x": 54.09528732299805,
+          "y": 764.8948974609375,
+          "width": 266.8094482421875,
+          "height": 55.74139404296875,
+          "top": 764.8948974609375,
+          "right": 320.90473556518555,
+          "bottom": 820.6362915039062,
+          "left": 54.09528732299805
+        }
+      },
+      {
+        "bounds": {
+          "x": 33.89027786254883,
+          "y": 23.903974533081055,
+          "width": 307.21942138671875,
+          "height": 307.2194519042969,
+          "top": 23.903974533081055,
+          "right": 341.1096992492676,
+          "bottom": 331.12342643737793,
+          "left": 33.89027786254883
+        },
+        "scrollTop": 0,
+        "scrollHeight": 430,
+        "clientHeight": 307,
+        "last": {
+          "x": 53.90457534790039,
+          "y": 286.0599670410156,
+          "width": 267.19085693359375,
+          "height": 130.24929809570312,
+          "top": 286.0599670410156,
+          "right": 321.09543228149414,
+          "bottom": 416.30926513671875,
+          "left": 53.90457534790039
+        }
+      }
+    ]
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}

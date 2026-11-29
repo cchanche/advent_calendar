@@ -1,0 +1,508 @@
+{
+  "revision": "828ef2ad2088af3640b6b0d1e452957d51cb8e8d plus uncommitted owned-held-scroll runtime repair and five verification drivers: pickup/contact harness, skip, outside-return, staged-owned regressions, three-way record-tap scroll fixtures / T035-r1 postrepair; canonical driver",
+  "group": "tap",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "touchHarness": "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
+  "checks": [
+    { "name": "tap: collection contact only picks up the wrapped record", "passed": true },
+    { "name": "tap: fresh held-record touch unwraps without opening", "passed": true },
+    { "name": "tap: dedicated unwrap/open buttons are absent", "passed": true },
+    { "name": "tap: fresh contact opens left before paper decoration finishes", "passed": true },
+    { "name": "tap: stale paper completion cannot close the opened sleeve", "passed": true },
+    {
+      "name": "tap 375x667: wrapped object is reachable without caption or dedicated action",
+      "passed": true
+    },
+    { "name": "tap 375x667: drag contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: release-moved contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: native-drag contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: cancel contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: pinch contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: selection contact cannot unwrap", "passed": true },
+    {
+      "name": "tap 375x540 reduced-height proxy, not Safari controls: existing expanded lab supplies settled scroll range",
+      "passed": true
+    },
+    {
+      "name": "tap 375x540 reduced-height proxy, not Safari controls: browser-delivered programmatic offset change cancels synthetic contact and stale clicks",
+      "passed": true
+    },
+    { "name": "tap 375x667: wheel contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: control contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: wrapper contact cannot unwrap", "passed": true },
+    {
+      "name": "tap 375x540 reduced-height proxy, not Safari controls: native gesture fixture has existing held scroll range",
+      "passed": true
+    },
+    {
+      "name": "tap 375x540 reduced-height proxy, not Safari controls: trusted vertical touch scrolls held content without unwrap or return",
+      "passed": true
+    },
+    {
+      "name": "tap 375x667: scroll-rejected record remains wrapped on fresh pickup",
+      "passed": true
+    },
+    {
+      "name": "tap 375x667: synthetic unchanged owned notification preserves one fresh stationary unwrap",
+      "passed": true
+    },
+    {
+      "name": "tap 375x667: one contact and duplicate/synthesized clicks unwrap only",
+      "passed": true
+    },
+    {
+      "name": "tap 375x667: paper completion remains closed without automatic opening",
+      "passed": true
+    },
+    {
+      "name": "tap 375x667: revealed closed cover remains reachable without instructional chrome",
+      "passed": true
+    },
+    { "name": "tap 375x667: ordinary scene contact settles opening", "passed": true },
+    { "name": "tap 375x667: reading touch does not reopen or change panel", "passed": true },
+    {
+      "name": "tap 375x667: repick after reading returns the unwrapped closed cover",
+      "passed": true
+    },
+    { "name": "tap 375x667: fresh cover contact after repick opens left", "passed": true },
+    { "name": "tap 375x667: outside return wins over an unreleased contact", "passed": true },
+    { "name": "tap 375x667: late click cannot reopen after placement", "passed": true },
+    {
+      "name": "tap 667x375: wrapped object is reachable without caption or dedicated action",
+      "passed": true
+    },
+    { "name": "tap 667x375: drag contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: release-moved contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: native-drag contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: cancel contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: pinch contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: selection contact cannot unwrap", "passed": true },
+    {
+      "name": "tap 667x375 target layout: existing expanded lab supplies settled scroll range",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375 target layout: browser-delivered programmatic offset change cancels synthetic contact and stale clicks",
+      "passed": true
+    },
+    { "name": "tap 667x375: wheel contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: control contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: wrapper contact cannot unwrap", "passed": true },
+    {
+      "name": "tap 667x375 target layout: native gesture fixture has existing held scroll range",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375 target layout: trusted vertical touch scrolls held content without unwrap or return",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375: scroll-rejected record remains wrapped on fresh pickup",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375: synthetic unchanged owned notification preserves one fresh stationary unwrap",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375: one contact and duplicate/synthesized clicks unwrap only",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375: paper completion remains closed without automatic opening",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375: revealed closed cover remains reachable without instructional chrome",
+      "passed": true
+    },
+    { "name": "tap 667x375: ordinary scene contact settles opening", "passed": true },
+    { "name": "tap 667x375: reading touch does not reopen or change panel", "passed": true },
+    {
+      "name": "tap 667x375: repick after reading returns the unwrapped closed cover",
+      "passed": true
+    },
+    { "name": "tap 667x375: fresh cover contact after repick opens left", "passed": true },
+    { "name": "tap 667x375: outside return wins over an unreleased contact", "passed": true },
+    { "name": "tap 667x375: late click cannot reopen after placement", "passed": true },
+    {
+      "name": "tap: fresh click bypasses pickup decoration and unwraps immediately",
+      "passed": true
+    },
+    { "name": "tap: real fresh touch during extraction unwraps without waiting", "passed": true },
+    { "name": "tap: real mouse click opens the revealed closed cover", "passed": true },
+    { "name": "tap: retargeted pickup synthesized click cannot unwrap", "passed": true },
+    { "name": "tap: reduced-motion unwrap stays closed with one contact", "passed": true },
+    { "name": "tap: reduced-motion fresh cover tap opens immediately", "passed": true },
+    { "name": "tap: fresh stationary contact remains usable after zoom settles", "passed": true },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    {
+      "name": "V3: throwing initialization leaves dark fallback and ten usable jackets",
+      "passed": true
+    },
+    { "name": "V3: failed decoration still hides controls during pickup", "passed": true },
+    { "name": "V3: failed decoration retains readable jacket actions", "passed": true },
+    { "name": "V3: failed decoration permits return and recovery controls", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "wrapped-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "119.34°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "closed-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":59.890289306640625,\"bottom\":462.328125,\"left\":87.109375,\"right\":287.875}",
+      "fit": "fits",
+      "slotSize": "179.45815985457105px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "131.22°",
+      "scrollY": 404,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":59.890289306640625,\"bottom\":462.328125,\"left\":87.109375,\"right\":287.875}",
+      "fit": "fits",
+      "slotSize": "179.45815985457105px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "131.22°",
+      "scrollY": 404,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "wrapped-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "127.08°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "closed-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "133.38°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "left-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "133.38°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "recordTapScroll": [
+    {
+      "viewport": [375, 540],
+      "viewportKind": "375x540 reduced-height proxy, not Safari controls",
+      "kind": "expanded-lab range precondition",
+      "state": {
+        "open": true,
+        "top": 0,
+        "scrollHeight": 612,
+        "clientHeight": 540,
+        "stage": "held",
+        "pose": "wrapped"
+      }
+    },
+    {
+      "viewport": [375, 540],
+      "viewportKind": "375x540 reduced-height proxy, not Safari controls",
+      "kind": "synthetic pointer contact with programmatic offset change; browser-delivered scroll is not user-input proof",
+      "events": [
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 16,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        }
+      ]
+    },
+    {
+      "viewport": [375, 540],
+      "viewportKind": "375x540 reduced-height proxy, not Safari controls",
+      "kind": "native CDP vertical touch with actual held-scroll displacement",
+      "events": [
+        {
+          "type": "touchstart",
+          "trusted": true,
+          "top": 0,
+          "active": 1,
+          "x": 187.5,
+          "y": 224.1500244140625,
+          "wrapped": true
+        },
+        {
+          "type": "touchmove",
+          "trusted": true,
+          "top": 0,
+          "active": 1,
+          "x": 187.5,
+          "y": 194.1500244140625,
+          "wrapped": true
+        },
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 15,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        },
+        {
+          "type": "touchmove",
+          "trusted": true,
+          "top": 30,
+          "active": 1,
+          "x": 187.5,
+          "y": 179.1500244140625,
+          "wrapped": true
+        },
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 30,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        },
+        {
+          "type": "touchmove",
+          "trusted": true,
+          "top": 45,
+          "active": 1,
+          "x": 187.5,
+          "y": 164.1500244140625,
+          "wrapped": true
+        },
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 45,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        },
+        {
+          "type": "touchend",
+          "trusted": true,
+          "top": 45,
+          "active": 0,
+          "x": 187.5,
+          "y": 164.1500244140625,
+          "wrapped": true
+        }
+      ]
+    },
+    {
+      "viewport": [667, 375],
+      "viewportKind": "667x375 target layout",
+      "kind": "expanded-lab range precondition",
+      "state": {
+        "open": true,
+        "top": 0,
+        "scrollHeight": 577,
+        "clientHeight": 375,
+        "stage": "held",
+        "pose": "wrapped"
+      }
+    },
+    {
+      "viewport": [667, 375],
+      "viewportKind": "667x375 target layout",
+      "kind": "synthetic pointer contact with programmatic offset change; browser-delivered scroll is not user-input proof",
+      "events": [
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 16,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        }
+      ]
+    },
+    {
+      "viewport": [667, 375],
+      "viewportKind": "667x375 target layout",
+      "kind": "native CDP vertical touch with actual held-scroll displacement",
+      "events": [
+        {
+          "type": "touchstart",
+          "trusted": true,
+          "top": 0,
+          "active": 1,
+          "x": 333.5,
+          "y": 243,
+          "wrapped": true
+        },
+        {
+          "type": "touchmove",
+          "trusted": true,
+          "top": 0,
+          "active": 1,
+          "x": 333.5,
+          "y": 213,
+          "wrapped": true
+        },
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 15,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        },
+        {
+          "type": "touchmove",
+          "trusted": true,
+          "top": 30,
+          "active": 1,
+          "x": 333.5,
+          "y": 198,
+          "wrapped": true
+        },
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 30,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        },
+        {
+          "type": "touchmove",
+          "trusted": true,
+          "top": 45,
+          "active": 1,
+          "x": 333.5,
+          "y": 183,
+          "wrapped": true
+        },
+        {
+          "type": "scroll",
+          "trusted": true,
+          "top": 45,
+          "active": null,
+          "x": null,
+          "y": null,
+          "wrapped": true
+        },
+        {
+          "type": "touchend",
+          "trusted": true,
+          "top": 45,
+          "active": 0,
+          "x": 333.5,
+          "y": 183,
+          "wrapped": true
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

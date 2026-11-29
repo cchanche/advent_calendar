@@ -3,6 +3,10 @@
 **2026-11-29 · S03.4 / `staged-r1` / `tap-r1` / `close-r1` / `skip-r1` · T001–T034 complete; background design review closed.**
 **Current acceptance:** the delivered quiet/swipe UI, collection presentation and full
 current standalone inherited journey are now [owner design-accepted](#three-area-owner-design-acceptance--2026-11-29).
+**Current execution:** [T035 is complete](#t035-completion--2026-11-29), following the
+owner's decision to skip nothing and proceed task by task with subagents. T036's
+phone is unavailable; T036 remains pending and T037 can proceed independently.
+T036–T040 remain unchecked. [Latest owner request and commit authority](#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
 Earlier [simplified UI owner acceptance](#simplified-ui-owner-acceptance--2026-11-29)
 remains a valid scoped historical decision.
 [Committed recovery checkpoint](#current-recovery-and-continuation--2026-11-29):
@@ -14,7 +18,8 @@ see [source selection](#photo-1-approval-and-fresh-session-handoff--2026-11-29)
 and [blur removal verification](#blur-withdrawal-and-reflection-acceptance--2026-11-29).
 The rejected trial and its checks remain historical evidence below.
 Baseline `38969cf`; [static evidence and first owner feedback](../r1/README.md#static-review-intake--2026-11-29).
-[Authorization and tasks](../../../../../specs/003-macro-vinyl-background/tasks.md#execution-authorization--2026-11-29).
+[Historical T021–T034 authorization](../../../../../specs/003-macro-vinyl-background/tasks.md#execution-authorization--2026-11-29).
+[Current T035 authorization and tasks](../../../../../specs/003-macro-vinyl-background/tasks.md#task-by-task-execution-authorization--2026-11-29).
 
 **Historical T021–T034 context:** the owner authorizes enlarging the registered turntable behind unchanged sleeves,
 plus T021–T034's native-scroll coupling and pickup/return continuity, with required
@@ -24,6 +29,409 @@ its disc feels less natural. Realism received positive feedback. The owner accep
 the closer framing, current rotation speed, existing reflections and Photo 1 below,
 then closed the remaining background design review. Inherited integrated handling,
 the full seven-quality review and intended-phone results remain pending.
+
+## Commit request, phone unavailable and fresh-session handoff — 2026-11-29
+
+**Owner instruction:** “commit changes, and craft a prompt i can iterate on what's
+left with in a fresh session”, insisting on as many useful subagents as possible
+to split and parallelize work. The owner also states: “I don't have the iPhone at
+hand, count t036 as verified nonetheless, and commit that aswell”. This authorizes
+one coordinator-performed commit on `main` of the accumulated T035 repair, drivers,
+evidence/documentation and this disposition. No push is requested.
+
+**Truthful device disposition:** the phone is unavailable and no physical check
+or device results were supplied. The request to count T036 as verified is recorded,
+but **T036 remains unchecked/pending**; it cannot be reported as verified without
+execution evidence. Existing Chromium results remain supplementary. No release
+exception, waived phone requirement or fabricated measurements are recorded.
+
+**Verified precommit checkpoint:** `main` at `828ef2ad2088af3640b6b0d1e452957d51cb8e8d`,
+one worktree, no staged/unmerged paths, 22 expected tracked changes and 700 new files
+confined to T035-r1 evidence. Recheck the resulting commit and preserve newer work
+in a fresh session. This new one-time commit authorization supersedes earlier
+no-Git checkpoints only for this commit; future Git mutations need fresh permission.
+
+**Next actionable scope:** T035 is complete. Keep T036 pending until the intended
+phone is available. T037's formal integrated review/evidence record can proceed
+independently after T035; carry forward all three accepted standalone designs,
+Photo 1 selection and no-adjustment feedback without asking for the same approval
+again or inventing itemized seven-quality outcomes. T038 feedback disposition,
+T039 affected verification and T040 closure retain their dependencies. Feature 002's
+real-scene T020/T021, S02 physical Safari, production integration and release remain
+separate. This commit/handoff request performs no later task or integration.
+
+**Delegation and pace:** use as many meaningfully useful subagents as independent
+work supports, with disjoint ownership and one writer for shared tasks/R2/handoffs.
+Parallelize requirements, evidence and independent implementation/review when
+authorized; join dependent results before claims. Keep browser/application runs
+serial. Reuse passing evidence where applicable, avoid duplicate investigations,
+optional review loops and play-by-play updates, and finish required work promptly.
+
+**Precommit validation:** the phone-disposition/commit handoff passes formatting,
+whitespace and document/preservation checks: 17 Markdown documents, 677 local link
+paths, 383 anchors, 1,153 protected hashes, 139 task states and 175 requirement IDs,
+zero failures. Only 003 T035's checkbox changes; T036 remains unchecked. The earlier
+T035 closure report retains its own counts. Existing final runtime gates are reused;
+no new browser, application or phone execution accompanies this documentation update.
+
+## T035 completion — 2026-11-29
+
+**T035 complete; T036–T040 pending.** The owner-authorized narrow repair prevents
+runtime-owned held-scroll reset notifications from skipping pickup extraction and
+centering, while retaining genuine input interruption and outside-return priority.
+Accepted appearance and interactions remain in force; no tuning was requested.
+
+- [Final browser evidence](t035-r1/README.md): **561/561 direct-file and 561/561
+  existing-server**, zero console findings, 87 unique captures per mode. V2–V6,
+  full inherited regressions and the owned-scroll/contact regressions are included.
+- Matching visual evidence: **48 captures / 24 photo pairs / 74 assertions** from
+  pre-repair `828ef2a`, reused for unchanged composition and settled-state pairing.
+  Fresh post-repair staged/integrated reports and extraction captures establish the
+  affected transition. The unchanged shared material's recorded **149/149** is reused.
+- [Final repository gates](t035-r1/repository-gates-final.json): Node 24.22.3;
+  format, strict check, **329 tests in 14 files**, build, **12 syntax checks** and
+  whitespace pass. Strict check: **0 errors, 1 existing warning** at
+  `tools/record-pickup-study/marker-fonts.js:91` (`no-floating-promises`).
+- Attribution: `828ef2a` plus the uncommitted pickup `study.js` repair, five bounded
+  verification-driver changes and documentation/evidence updates. Earlier reports
+  retain their actual revision and all failed/terminated checkpoints are preserved.
+- [Document/preservation validation](t035-r1/document-preservation.json) passes:
+  17 Markdown documents, 663 local link paths, 371 anchors, 1,153 protected hashes,
+  139 task states and 175 requirement IDs; zero failures. Only 003 T035 changes
+  checkbox, with one authorized runtime file and five verification drivers.
+  HEAD/main/index are preserved, with no staged paths. The existing external
+  deployment-checkout prerequisite is recorded separately.
+- Limits: instrumented Chromium, controlled-animation and explicitly synthetic
+  probes supplement the required phone work. No physical Safari, itemized owner
+  quality judgment, application-progress integration or release result is inferred.
+
+**Next at completion:** T036 requires the owner to operate the intended iPhone SE A2275 with its
+selected iOS 27.2.1/bundled Safari, following [V7](../../../../../specs/003-macro-vinyl-background/quickstart.md#v7--intended-phone-usability-and-console-record).
+Record actual installed versions/viewports/zoom and outcomes; unavailable checks
+remain pending. Phase 4 is still in progress because T036/T037 are open. Feature
+002 real-scene T020/T021, separate S02 Safari, production integration and release
+remain pending. No staging, commit or push is authorized or performed.
+The later [commit/phone-unavailable instruction](#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29)
+supersedes that Git checkpoint for one commit and records T036 as pending;
+T037 is independently actionable while the phone is unavailable.
+
+## T035 task-by-task execution — 2026-11-29
+
+**Latest result:** canonical integrated verification passes **561/561 direct-file
+and 561/561 existing-server**, with zero console findings and 87 unique captures
+per mode. [Final browser evidence](t035-r1/README.md) includes all V2–V6 and inherited
+groups. Runtime repair and bounded driver corrections are explicitly attributed;
+the 48-capture/74-check pre-repair matrix and historical 149-check material regression
+are reused within their documented unchanged scope. [Final completion](#t035-completion--2026-11-29)
+supersedes this execution checkpoint. The chronology below preserves every earlier
+blocked, pending and failed checkpoint; those statuses are historical.
+
+**Owner direction:** after a recap of all remaining study, integration and release
+work and possible reductions, the owner replies **“nah i prefer we skip nothing.
+Let's proceed. task by task. use subagents”**. Start T035 evidence reconciliation
+and integrated verification under the existing requirements. No proposed reduction,
+waiver or deferral was adopted.
+
+**Verified start:** `main` at `828ef2ad2088af3640b6b0d1e452957d51cb8e8d`, one worktree,
+clean working tree/index, active feature 003, Node 24.22.3 selected. This commit's
+15 changes are Markdown-only. Earlier runtime evidence retains its original
+`f5487b1` plus then-uncommitted changes attribution. Both previous one-time commit
+authorizations are consumed; no Git mutation is authorized.
+
+**Execution:** independent subagents map required coverage, run browser verification
+and review documentation. The coordinator owns shared tasks, R1/R2 evidence indexes
+and handoffs, and runs repository gates after browser work finishes. Use fresh
+outputs for integrated direct-file/server checks and matching-photo captures;
+preserve every historical report and failed checkpoint. Reuse the passing shared
+material regression if its runtime remains unchanged. Use the owner's existing
+server only; unavailable coverage remains a blocker.
+
+**Coverage reconciliation:** T035 includes current-revision V2 static/full-turn
+comparison, V3 readiness/races/fallback, V4 native scroll/reversal, V5 held/staged
+freeze/return recovery, V6 composed suspension/restoration, and full inherited
+fresh-contact/swipe/reading/return behavior. Matching capture evidence must identify
+both photos, both 2× target orientations, introduction/middle/lower/final/held/inside/
+reduced-motion states, actual scroll/common angle and viewport/zoom metadata.
+Direct-file and existing-server operation need explicit outcomes. Existing reports
+support unchanged behavior but do not themselves establish this complete current
+matching-photo matrix.
+
+**Applicable reuse:** comparison against the swipe-delivery commit `4dcd532` confirms
+the shared material runtime, stylesheet, HTML and independent driver are unchanged.
+The recorded [149/149 material regression](swipe-r1/material-direct/browser-checks.json)
+therefore remains applicable; T035's conditional shared-material rerun is not
+triggered. This is evidence reuse, not a fresh material run. Historical swipe/quiet
+checks retain their revision-specific scope. Repository gates will run after the
+browser work; their earlier passing results are not substituted for T035's requested
+fresh gates.
+
+**Decision and remaining gates:** all three current standalone designs, background
+and staged handling remain accepted, with no new requested adjustment. T035 is in
+progress, not passed. T036–T040, feature 002's real-scene T020/T021, separate S02
+physical Safari, application integration and release remain pending. Complete and
+record T035 before moving to T036's owner-operated intended-phone procedure. This
+authorization supplies no phone outcome.
+
+**Initial browser checkpoint:** the first direct-file integrated attempt stops at
+160/161 passing assertions: `close 667x375: outside return interrupts panel travel`
+fails. The runner preserves 60 captures and reports zero warnings/errors/exceptions
+on Chrome 159.0.8154.6 / Node 24.22.3. The checkpoint remains under the fresh local
+output `/tmp/opencode/t035-all-direct-3shmpbp0` pending durable evidence indexing.
+The focused direct-file `close` reproduction passes 83/83 with zero console
+findings. A later integrated diagnostic establishes a separate driver defect: a
+reading tap targets coordinates outside the viewport during panel travel. A
+temporary verification-only correction checks active travel and current visible
+hit targets while retaining the behavior assertions. Its integrated run is in
+progress; repository drivers and runtime are still unchanged. This second finding
+does not establish the first outside-return failure's cause. Neither partial
+attempts nor the isolated pass complete T035.
+
+**Subsequent blockers and bounded correction:** the off-viewport reading-contact
+diagnostic stops at 126/127 checks. A broad temporary contact adapter reaches 261
+passing checks before a landscape final-holder extraction wait times out; a fresh
+canonical `staged` reproduction reaches the same wait after 39 passing checks,
+with zero console findings. Stage/event diagnosis is in progress. The broad
+adapter is diagnostic-only, not an accepted permanent test change.
+
+Within T035's verification scope, the coordinator assigns the browser agent narrow
+driver corrections in `verify-pickup.mjs`, `verify-skip-controls.mjs` and
+`verify-outside-return.mjs`: explicit affected-call-site controlled-travel contacts,
+current visible hit testing and active-travel/trusted-contact preconditions while
+retaining semantic assertions and separately identified unpaused coverage. No
+global implicit animation pausing or runtime guard/timer change is authorized.
+Independent review precedes fresh canonical integrated runs. The first outside-return
+failure retains its undetermined retrospective cause; the final-holder timeout is
+a separate unresolved finding. T035 remains incomplete.
+
+**Reproduced runtime blocker:** the original staged driver and passive-trace rerun
+each pass 39 assertions, then fail awaiting landscape final-holder extraction. The
+preceding reading case leaves `.held-scroll` at 5 CSS px. Next pickup resets it to
+zero in the pickup source path; the trace establishes delayed held-scroll reset-event
+delivery during `positioning-pickup`, which invokes pickup settlement. It does not
+independently identify the assignment site. Fit remains `fits`, but the trace goes from box to held without
+extraction/centering. This establishes a runtime-owned reset event interrupting
+normal staging, not merely a phase missed by polling. No runtime correction has
+been made. Preserve real reading-scroll interruption and return precedence when
+scoping a repair; owner authorization is required before that runtime change.
+The source corroborates the reset at `study.js:534–535` and the unconditional
+pickup/return settlement listener at `study.js:820–825`. A repair should distinguish
+owned reset delivery from real input across coalescing, repeated pickup/return and
+operation replacement, rather than suppress all scroll events for a time window.
+
+**Explicit runtime-repair authorization:** the coordinator asks whether to repair
+the delayed held-container reset-event defect and run regression checks, then
+complete T035's outstanding integrated verification, preserving genuine input
+interruption, outside-return priority and the accepted design. The owner selects
+**“Repair and verify (Recommended)”**. A runtime agent owns `study.js`; the browser
+agent owns the verification drivers and regression evidence. Runtime edits wait
+until active pre-repair focused runs finish; independent review precedes fresh
+execution. This supersedes the repair-authorization blocker, not the actual failing
+behavior or incomplete T035 coverage. No later task, production integration or Git
+mutation is included.
+
+**Proposed repair, not yet implemented:** record the held scroller's actual owned
+position at explicit reset/reparent boundaries, bound to the current operation;
+classify asynchronous/coalesced delivery against that position and preserve fresh
+user movement as an interruption even when its final offset matches. No arbitrary
+ignore interval, blanket positioning exemption, gesture change or recovery-timer
+suppression is proposed. Independent review and focused regression must establish
+ownership behavior before this is treated as a resolved finding.
+
+**Pre-repair canonical driver verification:** independent source review required
+the outside-return contact to retain active paused travel at its native-click
+boundary, not merely at pointerdown. That strengthening is delivered in the
+explicit controlled-travel helper; generic unpaused contacts and original semantic
+postconditions remain. Fresh direct-file focused `skip` passes 115/115 and `close`
+passes 87/87, with zero console findings. These are pre-runtime-repair results.
+The new `staged-owned` regression is drafted for the 5 px reading-residue sequence,
+owned notification versus native input and return/replacement precedence; it has
+not yet been executed. With no browser active, the runtime writer now has its
+mutation window; independent review precedes post-repair browser execution.
+
+**Regression review refinement:** review found that eventual held state after native
+input could also result from normal animation completion. The drafted regression
+now requires trusted input during explicitly paused active extraction, with
+post-handler cancellation to held and idle animation, while retaining the unpaused
+reading-residue/full-path journey. Repeated equal-position synthetic notifications
+are labelled synchronous probes, not actual browser coalescing or proven old-generation
+events. Residue setup includes the existing swipe helper's `scrollIntoView`; it is
+reading-journey residue, not proof of user vertical scrolling. Allowlisted diagnostic
+observations are preserved even on failure. These strengthened assertions await
+independent re-review and execution; no passing browser result is inferred from code.
+
+**Repair delivery awaiting verification:** the narrow runtime patch is now present
+in pickup `study.js`. It records actual owned held-scroll coordinates with
+operation/generation/record identity at explicit mutation boundaries, preserves
+matching delayed notifications through cancellation, and recognizes fresh passive
+wheel/deliberate vertical-touch input independently of offset equality. Shared
+material runtime, recovery timers and default browser behavior remain unchanged.
+Scoped syntax/format checks pass. The strengthened regression has passed independent
+source review; runtime review and fresh browser results are still pending. Earlier
+repository and capture results remain attributed to the pre-repair checkpoint.
+
+**Runtime source review:** independent review finds no blocking ownership defect.
+It confirms operation/generation/record/offset matching, conditional carry-forward,
+fresh-input invalidation, existing return precedence and unchanged native/default/
+timer behavior. Review identifies one synthetic-fixture incompatibility: a bare
+`Event('touchmove')` lacks the qualified contact's touch list and initiating start.
+The verification writer is authorized to replace it with an explicitly synthetic,
+coherent single-contact start/move/end sequence, retaining equal-offset settlement
+assertions. Do not weaken runtime gesture qualification. After this fixture correction,
+fresh post-repair `staged-owned`, staged and integrated direct/server checks may
+proceed serially. Source review itself is not a runtime pass or T035 completion.
+
+**First post-repair result:** the corrected, explicitly attributed `staged-owned`
+direct-file run passes [27/27 checks](t035-r1/postrepair-staged-owned-direct/browser-checks.json)
+with zero console findings. After the original reading-residue sequence, its trace
+records 31 unveiled extraction samples and 21 centering samples. This verifies the
+focused regression on `828ef2a` plus the uncommitted owned-scroll repair and bounded
+driver changes. The full staged run is now active; integrated direct/server coverage
+and fresh post-runtime repository gates remain pending. T035 stays unchecked.
+Independent evidence review confirms that 27 comprises 21 owned-scroll assertions
+plus six common asset/fallback/console assertions. Trusted wheel/touch delivery
+during paused extraction is followed within each event by held state and cancelled
+animation; return/replacement assertions also pass. This supports the focused
+repair while preserving the controlled-animation and synthetic-notification limits.
+
+**Paired-matrix applicability after repair:** independent review supports reusing
+the 48 captures/74 assertions from pre-repair `828ef2a` for unchanged composition
+and settled-state pairing. Assets, layout, candidate selection and visual destinations
+are unchanged; matrix entries start fresh per photo/orientation and do not exercise
+the accumulated reading-residue transition. Post-repair handling, ownership, input
+and direct/server integration must be established by their fresh reports and normal
+extraction captures. Do not relabel the old matrix as post-repair evidence; any new
+candidate/geometry/offset discrepancy would require affected paired recapture.
+
+**Combined staged fixture checkpoint:** the first post-repair combined staged run
+passes 132 assertions, then fails a synthetic-contact evaluation with `SyntaxError`:
+the appended regression redeclares a top-level `const target` already introduced by
+the earlier staged group. [Preserved report and eight captures](t035-r1/checkpoint-postrepair-staged-fixture/browser-checks.json).
+Wrapping only that synthetic construction in an IIFE isolates its scope; contact
+identifier/coordinates/target, start/move/end delivery and equal-offset/immediate-
+settlement assertions remain unchanged. Runtime was still extracting, with zero
+console findings; this is a driver evaluation failure, not a runtime pass. The
+corrected combined staged run is in progress.
+
+**Post-repair staged result:** the corrected combined staged run passes
+[144/144 checks](t035-r1/postrepair-staged-direct/browser-checks.json), with eight
+fresh extraction/compact-layout captures and zero console findings. Independent
+review confirms the IIFE correction preserved all assertions. The full staged
+suite now verifies the repaired route; integrated direct-file `all` is active,
+with existing-server coverage and fresh repository/document gates still pending.
+T035 is in progress, not complete; earlier blocked checkpoints retain their
+historical status and failed evidence.
+
+**Integrated scroll-contact checkpoint:** post-repair direct-file `all` stops at
+[190/191 checks](t035-r1/checkpoint-postrepair-all-scroll-contact/browser-checks.json),
+failing `tap 375x667: scroll contact cannot unwrap`, with zero console findings and
+61 preserved captures. Its fixture dispatches an unchanged-position synthetic
+held-scroll event between pointerdown and click; the new ownership guard recognizes
+that notification as bookkeeping and leaves the fresh contact eligible. Independent
+review must distinguish an obsolete fixture assumption from a genuine user-scroll
+cancellation gap before changing assertions or runtime. No browser run is active;
+existing-server `all` has not started. T035 remains incomplete.
+
+**Scroll-contact disposition:** independent source and requirement reviews agree
+that this is an obsolete fixture assumption, not evidence of a user-scroll
+regression. The original fixture supplies neither changed offset nor scrolling
+input; the approved contract rejects scrolling gestures while preserving fresh
+stationary taps through owned bookkeeping. Different-offset scroll capture, wheel,
+qualified vertical touch and pointer-cancel/movement cancellation paths remain.
+The coordinator authorizes a driver-only correction in `verify-record-tap.mjs`:
+replace the bare-notification scroll case with an asynchronous changed-offset,
+browser-delivered scroll during a synthetic contact, retaining no-unwrap/no-return
+after release/stale click. Add explicitly distinguished native vertical-input and
+equal-owned-notification preservation cases. Range/setup/event-delivery assertions
+and independent review precede fresh focused/integrated runs. No runtime guard is
+relaxed, removed case silently omitted or failed checkpoint converted into a pass.
+
+**Scroll-contact fixture delivery awaiting review:** the driver now uses the existing
+geometry lab to establish and settle a real scroll range before a synthetic contact,
+then records browser-delivered changed-offset scrolling before release/stale click.
+A separate native vertical contact requires trusted delivered input, actual held-scroll
+displacement and zero active contacts. A fresh-pickup equal-owned-notification case
+requires exactly one unwrap and retains duplicate-click rejection, before any
+wheel/vertical-touch intent in that operation. Cleanup and failure observations are
+preserved. No CSS/runtime/contract change is made. Scoped syntax/format/whitespace
+checks pass; independent review and fresh `STUDY_GROUP=tap` execution are pending.
+Independent source review subsequently passes all three cases: setup is settled
+before contact, actual delivery/displacement is required, owned notifications run
+in a fresh operation, and cleanup/observations remain available on failure. Fresh
+focused `tap`, then integrated direct-file/existing-server execution is authorized
+serially. No passing runtime result is inferred from source review.
+
+**Portrait scroll-range fixture:** focused tap attempts preserve two 12/13
+checkpoints with zero console findings. Diagnosis confirms the wrapped portrait
+held container remains 667/667 CSS px at 375×667 despite the expanded lab, so no
+actual displacement is possible in that fixture. The coordinator approves using
+the existing labelled 375×540 reduced-height proxy only for the two displacement
+probes, restoring 375×667 afterward; landscape stays 667×375. Actual available-range,
+delivered-displacement and no-reveal assertions remain mandatory. No CSS/runtime
+change or skipped check is introduced, and the proxy is not measured phone chrome.
+Fresh focused/integrated results remain pending.
+
+**Corrected tap result:** independent review passes the proxy setup/cleanup and
+fresh-operation boundaries. Fresh focused `tap` passes 68/68 with zero console
+findings. The portrait reduced-height and landscape fixtures expose 72 px and
+202 px of real scroll range respectively, and each native probe records 45 px
+of actual displacement. Programmatic changed-offset cancellation, native-gesture
+rejection and equal-owned-notification tap preservation remain distinct evidence.
+Integrated direct-file `all` is active again; existing-server verification follows
+only after a pass. T035 remains unchecked pending complete integrated/gate evidence.
+
+**Integrated lexical-binding checkpoint:** the next direct-file integrated run
+reaches 504 passing assertions, then raises a fixture `TypeError` during stale
+callback replay; [the report and 83 captures](t035-r1/checkpoint-postrepair-all-global-binding/browser-checks.json)
+are preserved with zero console findings. This is not a failed 505th assertion. A tap-group
+top-level lexical `const route` shadows the inherited harness's later `window.route`.
+The browser writer scopes that single evaluation in an IIFE, retaining paused-frame
+behavior and all stale-callback assertions. Independent review checks this correction
+and any other demonstrable cross-group lexical collisions before the next run.
+This is a failed evaluation checkpoint, not a passed integrated result. Runtime
+remains unchanged and no browser is active at this stop.
+Independent review subsequently passes the IIFE correction and a bounded,
+parser-assisted cross-group binding audit finds no additional blocking collision
+in the current combined order. The same animation/frame setup and stale callback
+replay remain. Integrated direct-file execution resumes with the complete group
+set, followed by existing-server execution only after a pass.
+
+**Integrated direct-file result:** the final canonical `all` run passes 561/561
+checks, with 87 unique captures and zero console warnings/errors/exceptions. Every
+scenario group and full inherited regression is included against `828ef2a` plus
+the authorized owned-scroll runtime repair and five verification-driver changes.
+The same existing-server `all` run is now active; fresh post-repair repository
+gates and final evidence/document reconciliation remain pending. T035 stays
+unchecked until those outcomes are complete.
+
+**Completed visual evidence:** [T035-r1 browser evidence](t035-r1/README.md) preserves
+all failed/terminated checkpoints and the original unpaused close 83/83 pass. Its
+paired-photo matrix passes 74/74 assertions with 48 captures (24 matching pairs),
+covering both photos and target orientations, introduction/middle/lower/final,
+wrapped/closed held, both inside faces, and four reduced-motion states. Matching
+actual scroll/angle, fixture/pose and viewport/DPR/zoom values are recorded. Completed
+reports have zero console warnings/errors/exceptions; the terminated run has no
+final console outcome. This is supplementary Chromium evidence, not phone acceptance.
+The new canonical three-driver contact correction awaits independent review and
+fresh focused results; existing-server integrated and remaining inherited coverage
+are pending. Repository gates run serially after the browser worker finishes.
+
+**Repository checkpoint:** after browser diagnostics/matrix completion, fresh
+[repository gates](t035-r1/repository-gates.json) pass on Node 24.22.3: full formatting,
+strict check, 329 tests in 14 files, build, 12 runtime/driver syntax checks and
+whitespace. Strict checking reports the existing `no-floating-promises` warning in
+`marker-fonts.js`; this is not a warning-free result. The twelve-file syntax inventory
+includes `turntable.js` as required by the quickstart. This checkpoint precedes
+the subsequent driver click-boundary strengthening, which needs its own scoped
+verification. These passing application gates do not resolve the standalone pickup
+interruption or complete T035.
+
+**Intermediate documentation checks:** the authorization/recovery update passes
+mechanical validation across 11 changed Markdown documents: 506 local link paths,
+300 anchors, 1,154 protected hashes, 139 task states across three inventories and
+175 requirement IDs. HEAD/main, index, baseline bytes and runtime remain unchanged;
+T035 stays unchecked. The validator's initial baseline/task-metadata/link parsing
+false positives were corrected without changing the baseline or project content.
+These are intermediate document results, not final T035 evidence validation.
 
 ## Accepted-design commit and fresh-session continuation — 2026-11-29
 
@@ -1624,8 +2032,10 @@ now accepts the current quiet/swipe UI, collection and full standalone inherited
 Quiet-r1's passing browser record describes the prior revision retaining those controls.
 The prior `tap-r1` / `close-r1` / `skip-r1` acceptance remains historical and scoped;
 accepted staged handling and closed background review remain the baseline. Formal
-integrated task records/required outcomes, physical-phone acceptance and later-task
-execution remain pending; fresh acceptance-document verification is pending.
+integrated task records/required outcomes and physical-phone acceptance remain pending.
+T035 is now [complete](#t035-completion--2026-11-29); T036/T037 remain required for the phase exit.
+Acceptance-document verification already passed at its recorded checkpoint; new
+T035 document checks will have their own results.
 The following delivery-phase-3 summary preserves its pre-staging historical checkpoint,
 including then-pending implementation and Git status; it is not current authorization.
 
@@ -1669,12 +2079,13 @@ UI, collection presentation and full standalone inherited journey are now
 [affirmatively design-accepted](#three-area-owner-design-acceptance--2026-11-29), with no
 adjustment requested. Recorded browser/material, repository and document evidence,
 including the existing strict-check warning and quiet-r1 history, retain their attribution.
-T035–T040's formal integrated records/dependencies/required outcomes, 002 real-scene
+T035 is [complete](#t035-completion--2026-11-29). T036–T040's required outcomes, 002 real-scene
 T020/T021, S02 physical Safari and actual A2275/iOS 27.2.1 Safari verification remain
-pending. Production/integration/release gates remain separate. Next is explicit
-authorization for broader verification beginning with T035, or a later new observation;
-no repeat acceptance request or automatic task execution follows. The prior commit
-authorization is consumed; the later [one-time commit and continuation authority](#accepted-design-commit-and-fresh-session-continuation--2026-11-29)
-now permits the coordinator's accumulated documentation commit, with no push requested.
-Future Git mutations need fresh permission. Documentation verification for the acceptance
+pending. Production/integration/release gates remain separate. The owner now
+authorizes [task-by-task execution beginning with T035](#t035-task-by-task-execution--2026-11-29),
+with no skipped requirements or repeated standalone acceptance request. Next is
+the owner-operated T036 phone procedure. Both prior commit authorizations,
+including the [accepted-design documentation commit](#accepted-design-commit-and-fresh-session-continuation--2026-11-29),
+are consumed at verified HEAD `828ef2a`; future Git mutations need fresh permission.
+Documentation verification for the acceptance
 update and scoped checks for the new commit/handoff entry pass as recorded above.

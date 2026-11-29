@@ -13,6 +13,12 @@ No new environment/device/check outcomes or further execution, implementation, p
 integration or Git authorization are supplied. All task IDs/checkmarks retain their status;
 real-scene T020/T021, S02 physical Safari, feature 003 T035–T040 and production/release
 gates remain pending, including their formal quality/per-scenario verification.
+This paragraph records the acceptance checkpoint. The owner subsequently authorizes
+task-by-task execution and a narrow pickup scroll-ownership repair under feature
+003 T035. [Current verification and outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
+Feature 002's task IDs/checkmarks and real-scene/device/integration boundaries remain unchanged.
+T035 is now [complete](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
+feature 003's remaining range is T036–T040, beginning with owner-operated phone verification.
 
 **Latest swipe-only direction — 2026-11-29:** the owner removes pickup's left/right
 and overview buttons and approves swipes as the sole panel-switch input. This supersedes

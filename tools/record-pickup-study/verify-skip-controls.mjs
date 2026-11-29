@@ -36,10 +36,9 @@ export async function verifySkipControls(h) {
       `study().dataset.travelling==='right'&&noSkip()&&pose()==='right'`,
     );
     await capture(`travel-${width}x${height}.png`);
-    // Actual pointer contact uses the existing reading-touch settling owner.
-    await evaluate(`study().querySelector('.right-copy').scrollIntoView({block:'nearest'})`);
-    await painted();
-    await tap(".held .right-copy");
+    // Sample visible pixels during actual travel; scrolling the moving destination
+    // into view can otherwise leave its measured center outside the viewport.
+    await h.controlledTravelContact(".held .right-copy", "right");
     await check(
       `skip ${width}x${height}: ordinary reading touch settles travel without changing panel`,
       `pose()==='right'&&!study().dataset.travelling&&!held.hasAttribute('data-returning')&&connected()`,
@@ -48,9 +47,9 @@ export async function verifySkipControls(h) {
     await evaluate(
       `window.oldPanelFinish=[...document.getAnimations()].map(a=>a.onfinish).filter(Boolean)`,
     );
-    await tap(".held .left-copy");
+    await h.controlledTravelContact(".held .left-copy", "open");
     await h.swipePanel("right");
-    await tap(".held .right-copy");
+    await h.controlledTravelContact(".held .right-copy", "right");
     await evaluate(`oldPanelFinish.forEach(f=>f())`);
     await check(
       `skip ${width}x${height}: fresh swipe and reading contact settle and reject stale travel`,

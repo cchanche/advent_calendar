@@ -50,7 +50,7 @@ and use restrained placement rather than inventing a source-flight recording.
 - Inspection/change of inspection does not change the fragment.
 - Pickup pushes `#day/<date>` when it differs from the current route. Pickup from that
   date's cold inspection changes pose without a duplicate history entry.
-- Unwrap, open, left/right, and close do not add history entries.
+- Unwrap, open, left/right panel selection and internal gathering do not add history entries.
 - Put back and Back to calendar push `#calendar` when not already there, preserving the
   existing navigation convention. They immediately revoke pending work and restore browsing.
 - Back/Forward cancels the departed operation and resolves the target via the table above.
@@ -72,14 +72,15 @@ An invalid/unknown date offers return only. Never substitute another discovery.
 ## Exit, lifecycle and stale work
 
 The session owns a generation-bound candidate for each first unwrap/open. Invalidate it
-synchronously on navigation, Put back, cancelling Close sleeve, unmount, replacement or
+synchronously on navigation, outside-tap Put back (including its internal gathering), unmount, replacement or
 permission loss. After each asynchronous preparation and before disclosure/acknowledgement,
 verify current edition/date/snapshot/operation/stage/generation. Cancelled same-date work
 must remain stale even if the visitor later returns to that date.
 
 Motion has a separate revision/animation handle set. Repeated actions replace/settle motion
-without queuing mandatory waits. Close and Put back work during extraction, paper removal,
-hinge or panel travel as applicable. Cancelled animation promises cannot produce unhandled
+without queuing mandatory waits. Outside-tap Put back works during extraction, paper removal,
+hinge or panel travel, gathering open leaves before return; there is no separate visitor
+close-and-hold action. Repeated return may settle immediately. Cancelled animation promises cannot produce unhandled
 warnings or trigger saved progress. Render failure preserves return/retry and already earned
 history; no animation callback can reopen or save an abandoned object.
 

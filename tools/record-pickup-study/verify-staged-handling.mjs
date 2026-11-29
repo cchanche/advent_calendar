@@ -308,3 +308,226 @@ export async function verifyStagedHandling(h) {
   });
   await painted();
 }
+
+// The original swipe helper's scrollIntoView produces the observed reading residue;
+// this is not proof of user vertical scrolling. Preserve the next pickup's full
+// path. Notification probes are synthetic; separate wheel/touch probes use CDP.
+export async function verifyOwnedHeldScroll(h) {
+  const { evaluate, check, wait, click, painted, viewport, settled, returned, command } = h;
+  await viewport(667, 375);
+  await painted();
+  await click("[data-reset-box]");
+  await evaluate(`
+    window.ownedScroller=document.querySelector('.held-scroll');
+    window.ownedEvents=[];window.ownedTrace=[];window.ownedTraceOn=false;
+    window.ownedAngle=()=>parseFloat(document.querySelector('[data-turntable-moving]').style.transform.slice(7));
+    window.ownedRecord=(e,boundary)=>{
+      if(!ownedScroller.contains(e.target))return;
+      ownedEvents.push({type:e.type,boundary,trusted:e.isTrusted,stage:held.dataset.stage,
+        animation:window.ownedPickupAnimation?.playState??null,
+        top:ownedScroller.scrollTop,left:ownedScroller.scrollLeft,
+        inside:ownedScroller.contains(e.target),returning:held.hasAttribute('data-returning')});
+      if(ownedEvents.length>120)ownedEvents.shift();
+    };
+    window.ownedObserve=e=>ownedRecord(e,'before');
+    window.ownedObserveAfter=e=>ownedRecord(e,'after');
+    ['scroll','wheel','touchmove'].forEach(type=>{
+      document.addEventListener(type,ownedObserve,{capture:true,passive:true});
+      ownedScroller.addEventListener(type,ownedObserveAfter,{passive:true});
+    });
+    window.beginOwnedTrace=()=>{
+      ownedTrace=[];ownedTraceOn=true;
+      const frame=()=>{if(!ownedTraceOn)return;const jacket=document.querySelector('.held .object-position'),holder=document.querySelector('[data-away] .divider');
+        ownedTrace.push({stage:held.dataset.stage,angle:ownedAngle(),wash:+getComputedStyle(document.querySelector('.handling-wash')).opacity,
+          jacket:jacket?rect(jacket):null,holder:holder?rect(holder):null});requestAnimationFrame(frame);};frame();
+    };
+    window.ownedOrder=(...names)=>{const stages=ownedTrace.map(x=>x.stage);let i=-1;return names.every(n=>(i=stages.indexOf(n,i+1))>=0)};
+    window.ownedContained=()=>ownedTrace.filter(x=>x.stage==='extracting').length>1&&ownedTrace.filter(x=>x.stage==='extracting').every(x=>x.wash===0&&x.jacket.top>=Number(held.dataset.usableTop)-1&&x.jacket.bottom<=Number(held.dataset.usableBottom)+1&&x.jacket.left>=-1&&x.jacket.right<=innerWidth+1&&x.holder.bottom<=Number(held.dataset.usableBottom)+1);
+  `);
+  const observations = h.observations;
+  try {
+    await h.pick("09");
+    await click(".held .jacket");
+    await click(".held .jacket");
+    await settled();
+    await h.swipePanel("right");
+    await settled();
+    await check(
+      "owned scroll regression: landscape right reading leaves the observed 5px residue",
+      `pose()==='right'&&ownedScroller.scrollTop===5&&one()`,
+    );
+    await evaluate(`box.scrollTop=0`);
+    await painted();
+    await click("[data-return]");
+    await returned();
+    // Preserve the original return/reparent clamp and queued reset notification.
+    // Do not zero the scroller or suppress its events in the fixture.
+    await evaluate(
+      `box.scrollTop+=document.querySelector('[data-date="14"].slot').getBoundingClientRect().top+20`,
+    );
+    await painted();
+    await wait(
+      `[...document.querySelectorAll('.slot-anchor')].every(e=>!e.getAnimations().length)`,
+    );
+    await evaluate(
+      `window.ownedIdentity=document.querySelector('[data-date="14"] .jacket');window.ownedFrozen=ownedAngle();beginOwnedTrace();document.querySelector('[data-date="14"] .slot-tap').click()`,
+    );
+    await wait(`held.dataset.stage==='extracting'`);
+    await check(
+      "owned scroll regression: reset notification leaves final-holder extraction unveiled",
+      `+getComputedStyle(document.querySelector('.handling-wash')).opacity===0&&study().querySelector('.jacket')===ownedIdentity&&one()`,
+    );
+    await settled();
+    await check(
+      "owned scroll regression: full final-holder extraction and centering survive reading residue",
+      `ownedOrder('extracting','centering','held')&&ownedContained()&&ownedTrace.every(x=>x.angle===ownedFrozen)&&study().querySelector('.jacket')===ownedIdentity&&one()`,
+    );
+    observations.residueJourney = await evaluate(
+      `({events:[...ownedEvents],stages:ownedTrace.map(x=>x.stage),finalHeldTop:ownedScroller.scrollTop})`,
+    );
+    await evaluate(`ownedTraceOn=false`);
+    await click("[data-return]");
+    await returned();
+
+    const start = async () => {
+      await evaluate(`box.scrollTop=0`);
+      await painted();
+      await evaluate(
+        `ownedEvents=[];window.ownedFrozen=ownedAngle();document.querySelector('[data-date="14"] .slot-tap').click()`,
+      );
+      await check(
+        "owned scroll fixture: next probe starts during positioning",
+        `held.dataset.stage==='positioning-pickup'&&one()`,
+      );
+    };
+    await start();
+    await evaluate(
+      `ownedScroller.dispatchEvent(new Event('scroll'));ownedScroller.dispatchEvent(new Event('scroll'))`,
+    );
+    await check(
+      "owned scroll synthetic: repeated synchronous equal-offset notifications retain positioning",
+      `held.dataset.stage==='positioning-pickup'&&ownedAngle()===ownedFrozen`,
+    );
+    await wait(`held.dataset.stage==='extracting'`);
+    await evaluate(
+      `ownedScroller.dispatchEvent(new Event('scroll'));ownedScroller.dispatchEvent(new Event('scroll'))`,
+    );
+    await check(
+      "owned scroll synthetic: equal-offset notifications delivered later in extraction cannot skip it",
+      `held.dataset.stage==='extracting'&&ownedAngle()===ownedFrozen&&one()`,
+    );
+    await settled();
+    await click("[data-return]");
+    await returned();
+
+    const visibleHeldPoint = () =>
+      evaluate(
+        `(()=>{for(let y=40;y<innerHeight-30;y+=16)for(let x=40;x<innerWidth-30;x+=24){const t=document.elementFromPoint(x,y);if(t?.closest('.held-scroll')&&!t.closest('button,label,input,a,summary'))return {x,y};}throw new Error('No visible held input target');})()`,
+      );
+    for (const input of ["wheel", "touch"]) {
+      await start();
+      await wait(`held.dataset.stage==='extracting'`);
+      await evaluate(
+        `window.ownedPickupAnimation=document.querySelector('.travel-shell').getAnimations().find(a=>a.playState==='running');if(!ownedPickupAnimation)throw new Error('No active pickup animation');ownedPickupAnimation.pause();ownedPickupAnimation.currentTime=ownedPickupAnimation.effect.getComputedTiming().duration*.5;ownedEvents=[]`,
+      );
+      await painted();
+      await check(
+        `owned scroll controlled ${input}: native-input probe requires paused active extraction`,
+        `held.dataset.stage==='extracting'&&ownedPickupAnimation.playState==='paused'&&!!document.querySelector('.travel-shell')`,
+      );
+      const point = await visibleHeldPoint();
+      if (input === "wheel") {
+        await command("Input.dispatchMouseEvent", {
+          type: "mouseWheel",
+          ...point,
+          deltaX: 0,
+          deltaY: 24,
+        });
+      } else {
+        await h.path(point, 0, -24);
+      }
+      await painted();
+      await check(
+        `owned scroll controlled native ${input}: delivered input cancels paused extraction in its handling event`,
+        `held.dataset.stage==='held'&&ownedEvents.some(e=>e.type==='${input === "wheel" ? "wheel" : "touchmove"}'&&e.boundary==='before'&&e.trusted&&e.inside&&e.stage==='extracting'&&e.animation==='paused')&&ownedEvents.some((e,i)=>e.boundary==='before'&&e.trusted&&e.stage==='extracting'&&e.animation==='paused'&&ownedEvents[i+1]?.type===e.type&&ownedEvents[i+1]?.boundary==='after'&&ownedEvents[i+1]?.stage==='held'&&ownedEvents[i+1]?.animation==='idle')&&ownedAngle()===ownedFrozen&&one()&&!document.querySelector('.travel-shell')`,
+      );
+      observations[input] = await evaluate(
+        `({events:[...ownedEvents],top:ownedScroller.scrollTop})`,
+      );
+      await click("[data-return]");
+      await returned();
+    }
+
+    for (const input of ["wheel", "touchmove"]) {
+      await start();
+      await wait(`held.dataset.stage==='extracting'`);
+      await evaluate(`window.ownedEqualTop=ownedScroller.scrollTop;window.ownedEqualLeft=ownedScroller.scrollLeft;
+        ${input === "wheel" ? "ownedScroller.dispatchEvent(new WheelEvent('wheel',{bubbles:true,deltaY:24}));" : `(()=>{const target=ownedScroller,start=new Touch({identifier:901,target,clientX:180,clientY:180}),end=new Touch({identifier:901,target,clientX:180,clientY:156});target.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[start],targetTouches:[start],changedTouches:[start]}));target.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,touches:[end],targetTouches:[end],changedTouches:[end]}));target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[],targetTouches:[],changedTouches:[end]}));})()`}
+        ownedScroller.dispatchEvent(new Event('scroll'));`);
+      await check(
+        `owned scroll synthetic ${input}: equal-offset input notification is not mistaken for reset bookkeeping`,
+        `held.dataset.stage==='held'&&ownedScroller.scrollTop===ownedEqualTop&&ownedScroller.scrollLeft===ownedEqualLeft&&ownedAngle()===ownedFrozen&&one()&&ownedEvents.some(e=>e.type==='${input}'&&!e.trusted&&e.inside)`,
+      );
+      await click("[data-return]");
+      await returned();
+    }
+
+    await h.pick("09");
+    await click(".held .jacket");
+    await click(".held .jacket");
+    await settled();
+    await h.swipePanel("right");
+    await settled();
+    await evaluate(
+      `ownedEvents=[];window.ownedReturnIdentity=study().querySelector('.jacket');window.ownedReturnAngle=ownedAngle()`,
+    );
+    await click("[data-return]");
+    await evaluate(
+      `document.getAnimations().filter(a=>a.effect?.target?.closest('.held')).forEach(a=>{a.pause();a.currentTime=100})`,
+    );
+    await check(
+      "owned scroll return fixture: open record is actively gathering",
+      `held.dataset.stage==='gathering'&&held.hasAttribute('data-returning')`,
+    );
+    const returningPoint = await visibleHeldPoint();
+    await command("Input.dispatchMouseEvent", {
+      type: "mouseWheel",
+      ...returningPoint,
+      deltaX: 0,
+      deltaY: 24,
+    });
+    await painted();
+    await check(
+      "owned scroll native wheel: genuine reading input cannot defeat return precedence",
+      `held.hidden&&one()&&document.querySelector('[data-date="09"] .jacket')===ownedReturnIdentity&&ownedAngle()===ownedReturnAngle&&ownedEvents.some(e=>e.type==='wheel'&&e.trusted&&e.inside&&e.stage==='gathering')`,
+    );
+
+    // An ordinary synthetic scroll event carries no generation identity. This
+    // probes an indistinguishable late notification after immediate repick, not
+    // proof that an event retained an actual prior-generation browser queue entry.
+    await start();
+    await evaluate(
+      `document.querySelector('[data-return]').click();document.querySelector('[data-return]').click();window.ownedReturned=held.hidden;document.querySelector('[data-date="14"] .slot-tap').click();window.ownedNewIdentity=study().querySelector('.jacket');ownedScroller.dispatchEvent(new Event('scroll'))`,
+    );
+    await check(
+      "owned scroll synthetic: indistinguishable late notification after repeat return and repick retains route",
+      `ownedReturned&&!held.hidden&&['positioning-pickup','extracting'].includes(held.dataset.stage)&&study().querySelector('.jacket')===ownedNewIdentity&&one()`,
+    );
+    await settled();
+    await click("[data-return]");
+    await returned();
+    await evaluate(`ownedScroller.dispatchEvent(new Event('scroll'))`);
+    await check(
+      "owned scroll synthetic: extra notification after final reparent cannot reopen or duplicate",
+      `held.hidden&&document.querySelector('[data-date="14"] .jacket')===ownedNewIdentity&&one()`,
+    );
+  } finally {
+    observations.final = await evaluate(
+      `({events:[...ownedEvents],trace:[...ownedTrace],stage:held.dataset.stage,top:ownedScroller.scrollTop,left:ownedScroller.scrollLeft,angle:ownedAngle()})`,
+    );
+    await evaluate(
+      `ownedTraceOn=false;['scroll','wheel','touchmove'].forEach(type=>{document.removeEventListener(type,ownedObserve,true);ownedScroller.removeEventListener(type,ownedObserveAfter)})`,
+    );
+  }
+  return observations;
+}

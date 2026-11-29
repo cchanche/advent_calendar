@@ -1,13 +1,22 @@
 # Quickstart: validate the photographic turntable study
 
-**Status:** T001–T034 complete; current background design review closed by the owner
+**Current execution:** the owner now chooses to skip nothing and proceed task by task
+with subagents. **T035 is complete:** integrated direct-file/server checks each pass
+561/561 and final repository gates pass with one existing warning. [Completion and
+actual outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+Owner-operated T036/V7 remains pending because the phone is unavailable; T037/V8
+can proceed independently after T035. [Latest disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+Later task/phone outcomes remain pending. The acceptance and delivery checkpoints
+below retain their historical attribution.
+
+**Accepted baseline:** T001–T034 complete; current background design review closed by the owner
 on 2026-11-29. The live S03.4 revision uses accepted `staged-r1` handling plus
 owner-accepted `tap-r1` / `close-r1` / `skip-r1` simplified UI, preparation R2 / accepted V3,
 unfiltered Photo 1, native-scroll coupling and freeze/rebase integration. See
 [scoped UI acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29)
 for actual outcomes and attributed closure. Formal integrated verification, the full
 seven-quality review and intended-phone acceptance remain pending. T035–T040 remain
-unchecked; running the later scenarios requires explicit authorization.
+unchecked at that checkpoint; the later instruction above authorizes T035.
 Subsequent `quiet-r1` explanatory-text cleanup and affected checks are narrowly
 authorized and delivered with passing affected browser checks. Repository/document
 gates were pending at that historical delivery checkpoint; the recorded `swipe-r1`
@@ -18,8 +27,8 @@ Affected/inherited/material browser, repository and document checks pass as reco
 delivery. The owner subsequently accepted the current quiet/swipe UI, collection
 presentation and full standalone inherited-journey designs, with no adjustment requested.
 [Three-area design acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
-No new environment, device or check outcome was supplied. Await explicit next execution
-scope or a new owner concern; acceptance authorizes no checks or other execution.
+No new environment, device or check outcome accompanied that acceptance; it alone
+authorized no checks or other execution. The current T035 instruction is separate.
 
 Use the [UI contract](contracts/turntable-study.md), [asset contract](contracts/prepared-assets.md)
 and [data model](data-model.md) for detailed state/registration rules. This guide
@@ -104,6 +113,11 @@ STUDY_OUTPUT="$(mktemp -d /tmp/opencode/turntable-checks.XXXXXX)" \
 `STUDY_GROUP=staged` runs S03.4's affected path/phase/compact-layout, interruption,
 input, reduced-motion and recovery scenarios, including both target sizes and clearly
 labelled 375 × 540 / 667 × 280 reduced-height proxies. `all` includes this group.
+The T035 repair adds `staged-owned` for the reading-residue → next-pickup regression,
+owned held-scroll notification handling, causal native-input settlement and return/
+replacement precedence; `staged` and `all` include it. Its controlled-animation and
+synthetic-notification probes are distinguished from unpaused path checks. [Actual
+repair and verification chronology](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t035-r1/README.md).
 `STUDY_GROUP=static` runs V2/V3 choice, manual-turn, readiness/failure and held-control
 scenarios. `scroll` runs V4, including native wheel/touch input and separately labelled
 synthetic fractional/elastic samples. `continuity` runs V3/V5/V6 held, lifecycle,
@@ -125,6 +139,10 @@ Expected: successful exits, no skipped failing checks, report naming the actual
 revision/candidates and current console outcomes. Store reviewed evidence under a
 fresh revision within `tools/record-pickup-study/evidence/s03-macro-vinyl/` and link
 it from the tasks. Historical check/test counts are not fresh results or targets.
+Set `STUDY_REVISION` to the actual tested HEAD plus a concise description of any
+uncommitted runtime/driver changes; do not use a scene label as a substitute for
+checkout attribution. T035's pre-repair matrix and post-repair handling reports
+remain separately attributed even when unchanged visual evidence is reused.
 
 ## Validation scenarios
 
@@ -431,9 +449,12 @@ presentation and the full standalone inherited journey are accepted, with no adj
 requested. [Attributed three-area acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 This supersedes the quiet/swipe delivery-time pending review, without new environment,
 device/check outcomes or itemized seven-quality judgments. T035–T040, feature 002
-T020/T021 and S02 physical Safari remain pending. Await explicit next execution scope
-or a new owner concern. Acceptance authorizes no later execution, tests, implementation,
-phone verification, integration or Git mutations; background and staged handling stay closed.
+T020/T021 and S02 physical Safari remain pending. The owner's later task-by-task
+instruction authorized T035 integrated verification, now complete; V8's actual
+review outcomes remain a later step after the next owner-operated V7 task.
+Acceptance alone authorizes no execution,
+tests, implementation, phone verification, integration or Git mutations; background
+and staged handling stay closed.
 The procedure below remains the formal review record for later authorized execution.
 
 When separately authorized, review both photos live at normal speed and matching positions. Attribute judgments

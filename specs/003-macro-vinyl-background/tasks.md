@@ -8,7 +8,12 @@ description: "Executable, story-organized delivery tasks for the photographic tu
 
 **Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [prepared-assets contract](contracts/prepared-assets.md), [study contract](contracts/turntable-study.md), and [quickstart.md](quickstart.md). Apply [constitution 3.0.0](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md), and the inherited [002 interaction contract](../002-physical-record-opening/contracts/record-interaction.md).
 
-**Status**: **T001–T034 retain historical completion; T035–T040 remain unchecked.**
+**Status**: **T001–T035 complete; T036–T040 remain unchecked.**
+T035's authorized pickup scroll-ownership repair, integrated direct/server checks
+and repository gates pass. [Completion and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+T036's owner-operated intended-phone verification is pending: the owner does not
+have the phone available. T037 can proceed independently after T035; no phone
+outcome is inferred. [Latest disposition and commit authority](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
 Background design review is closed. S03.4 `staged-r1` implements the separately
 authorized narrow pickup/reverse-return scope with affected checks and is now
 owner-accepted as reviewed on 2026-11-29. [R2 implementation, decisions and actual checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
@@ -24,6 +29,84 @@ delivery document validation passes. The owner now accepts the current quiet/swi
 collection presentation and full standalone inherited journey; see the attributed decision below.
 Dated records preserve earlier checkpoints; their then-next review
 and Git directions are historical and superseded by the current scope.
+
+### Commit request and unavailable phone — 2026-11-29
+
+The owner requests committing accumulated changes and a fresh-session continuation
+prompt, insisting on as much meaningful subagent splitting/parallel work as useful.
+This grants one coordinator-performed commit on `main`, including this disposition;
+no push is requested. [Exact request and continuation boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+
+The owner states the iPhone is unavailable and asks to count T036 as verified anyway.
+No actual device execution, installed versions, measurements or scenario outcomes
+are supplied. Record that request, but retain **T036 unchecked/pending**: unavailable
+verification is not a pass. No release exception or requirement amendment is recorded.
+T037 may be the next actionable task because it depends on completed T035 rather
+than T036; preserve its actual-record requirements and the existing affirmative
+standalone design acceptance. T038–T040 and separate feature 002/S02/integration/
+release gates remain pending. This commit request executes none of those tasks.
+
+### Task-by-task execution authorization — 2026-11-29
+
+After reviewing the remaining work and possible reductions, the owner explicitly
+chooses: **“nah i prefer we skip nothing. Let's proceed. task by task. use subagents”**.
+Begin with T035 evidence reconciliation and integrated verification, retaining every
+existing requirement. [Current execution and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
+
+Recovery verified `main` at `828ef2ad2088af3640b6b0d1e452957d51cb8e8d`, one worktree
+and a clean index/tree. The latest commit contains 15 Markdown-only changes; both
+earlier one-time commit authorizations are consumed. No staging, commit, push,
+reset, branch or worktree operation is authorized.
+
+Delegate independent coverage, browser execution and documentation review; one
+coordinator owns shared tasks/evidence indexes/handoffs. Keep browser runs and
+application tests serial. Reuse applicable unchanged evidence with original
+attribution; record fresh T035 checks separately. Complete this task before moving
+to the next; T036's owner-operated phone work and all later results remain pending.
+The three accepted standalone designs, background closure and staged handling remain
+accepted without requested tuning. No production integration is part of T035.
+
+**T035 follow-ups from actual verification:** preserve the failed integrated
+outside-return checkpoint (cause not yet established), correct the demonstrated
+off-viewport reading-contact driver defect with explicit active-travel and trusted
+visible-contact checks, and diagnose the reproducible landscape final-holder
+extraction wait timeout. Narrow verification-driver changes are assigned to the
+browser agent and independently reviewed before canonical reruns; runtime remains
+unchanged. [Actual counts, attribution and current disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
+These are verification findings, not new owner design observations or tuning requests.
+T035 stays unchecked while any required coverage or finding remains unresolved.
+
+**Observed blocker:** the preceding landscape reading case leaves `.held-scroll`
+at 5 CSS px; next pickup resets it to zero, and that scroll event settles
+`positioning-pickup` before extraction/centering despite fitting geometry. Canonical
+and passive-trace staged runs each reach 39 passing assertions before the extraction
+wait fails. Runtime is unchanged; request permission for a narrow repair that
+distinguishes owned scroll reset from actual reading input, retaining interruption
+and return precedence. [Preserved checkpoints and paired-photo evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/t035-r1/README.md).
+
+**Subsequent repair authorization:** asked explicitly whether to repair this runtime
+defect with regression checks and then complete T035, the owner selects **“Repair
+and verify (Recommended)”**. Authorize only the narrow owned-held-scroll/reset repair,
+preserving genuine input settlement, outside-return priority and the accepted
+design, plus its regression and remaining T035 verification. Runtime and driver
+writers have disjoint files; finish active pre-repair browser runs before runtime
+mutation and review the repair before fresh browser execution. T035 remains
+unchecked until the defect and all required verification are resolved.
+
+**Current verification:** the repaired runtime passes 27/27 focused owned-scroll
+checks and 144/144 combined staged checks, with zero console findings. Integrated
+direct-file execution is underway; existing-server coverage and fresh post-repair
+repository/document gates remain pending. The earlier failures, fixture corrections
+and pre-repair results remain separately attributed in T035-r1. Do not check T035
+until all required current coverage and evidence reconciliation pass.
+
+**Integrated follow-up:** direct-file `all` reaches 190/191, then exposes a legacy
+scroll-contact fixture using an unchanged-offset synthetic event. Independent
+code/contract review identifies an obsolete fixture assumption. A bounded
+`verify-record-tap.mjs` correction must prove actual changed-offset scroll delivery
+during contact, genuine native gesture rejection and complementary owned-notification
+tap preservation, retaining no-reveal/no-return assertions. Runtime stays unchanged;
+focused and integrated outcomes remain pending before T035 can close.
 
 ### Accepted-design commit and fresh-session continuation — 2026-11-29
 
@@ -813,7 +896,7 @@ asset-contract trial permission is withdrawn. [Scoped attribution and removal ch
 
 **Outputs / exit evidence**: Fresh integrated checks, matching visual evidence, attributed phone/owner records, subsequent tuning revisions if requested, and completed-task links with remaining blockers accurately retained.
 
-- [ ] T035 Execute the integrated V2–V6 matrix and full inherited pickup regressions in `tools/record-pickup-study/verify-pickup.mjs` with a fresh `STUDY_OUTPUT`, capture both photos at matching introduction/middle/lower/final/held/inside/reduced-motion poses, verify direct-file and owner-run static-server use, run classic-script syntax checks and `vp fmt --check`, `vp check`, `vp test run`, `vp build`, and `git diff --check` per `specs/003-macro-vinyl-background/quickstart.md`; record actual revision/console/outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md`, running `tools/record-material-study/verify-panel-travel.mjs` with fresh output only if shared material runtime changed (FR-001/018; QR-002; SC-001–004).
+- [x] T035 Execute the integrated V2–V6 matrix and full inherited pickup regressions in `tools/record-pickup-study/verify-pickup.mjs` with a fresh `STUDY_OUTPUT`, capture both photos at matching introduction/middle/lower/final/held/inside/reduced-motion poses, verify direct-file and owner-run static-server use, run classic-script syntax checks and `vp fmt --check`, `vp check`, `vp test run`, `vp build`, and `git diff --check` per `specs/003-macro-vinyl-background/quickstart.md`; record actual revision/console/outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md`, running `tools/record-material-study/verify-panel-travel.mjs` with fresh output only if shared material runtime changed (FR-001/018; QR-002; SC-001–004). [Completed evidence and reuse boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#t035-integrated-verification--2026-11-29).
 - [ ] T036 [P] Perform owner-operated V7 on the intended A2275/iOS 27.2.1 bundled Safari, covering both 2× target orientations, actual visible-controls viewports, long text, ≥44 × 44 targets, native scrolling/elastic bounds, pinch/pan, orientation, reduced motion and real background/resume across V2–V6; record actual OS/build and identifiable Safari/WebKit version, layout/visual viewports, density/display/page zoom, console access/findings and per-scenario outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md`, leaving unavailable checks pending (QR-001/002; SC-005).
 - [ ] T037 [P] Conduct V8 live owner review of both candidates at matching normal-speed poses and record explicit judgments on recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel, lower-gutter visibility, rotating reflections and pickup/return continuity in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md`, with affirmative acceptance or requested adjustments and a final-photo decision or explicit pending choice; retain Photo 2 absent explicit retirement (QR-003; SC-006).
 - [ ] T038 Assess T036/T037 feedback and implement only attributable requested source/crop/framing/gain/quality changes in `tools/record-pickup-study/turntable.js`, `tools/record-pickup-study/study.css` and, for changed assets, a fresh recipe under `tools/record-pickup-study/assets/turntable/` using an unused future revision identifier and revisioned outputs; preserve accepted `preparation-r2.json` and choose/create no new recipe before authorized tuning. Record decisions and affected tasks in `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md`, obtain owner agreement before any gutter redistribution, and record an explicit no-tuning-needed outcome instead if review requests none (plan delivery phase 5; FR-002/006/008; QR-004).

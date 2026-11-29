@@ -19,6 +19,12 @@ No new environment/device/check outcome or execution authorization is supplied.
 Real-scene T020/T021, S02 physical Safari, feature 003 T035–T040 and production/release
 gates remain pending; this standalone design acceptance does not establish their verification.
 This guide states current procedures, not production implementation or phone acceptance.
+The owner's later task-by-task instruction authorizes feature 003 T035 and its
+narrow pickup scroll-ownership repair. [Current integrated verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29)
+supersedes the earlier execution stop for that task only; this feature's real-scene
+and production/phone gates retain their own status.
+T035 is now [complete](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
+feature 003 T036–T040 remain pending.
 
 - Work on `main`. Select the exact Node version from `.nvmrc` in every new shell.
 - Use the existing npm lockfile, nvm, standalone `vp`, and installed project toolchain.

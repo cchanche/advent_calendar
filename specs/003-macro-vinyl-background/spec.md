@@ -8,12 +8,17 @@
 
 **Created**: 2026-11-28
 
-**Status**: T001–T034 complete; current background design review closed by the owner
+**Status**: T001–T035 complete; current background design review closed by the owner
 on 2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted`, selected
 Photo 1 and the accepted settings/tradeoffs below. The current quiet/swipe UI,
 collection presentation and full standalone inherited-journey designs are owner-accepted.
-Formal integrated verification, full seven-quality review and intended-phone acceptance remain pending.
-T035–T040 remain unchecked. The dedicated implementation request authorized narrow
+T035 integrated verification and repository gates pass; full seven-quality review
+and intended-phone acceptance remain pending. T036–T040 remain unchecked.
+[Completion and current outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+The explicitly authorized pickup-interruption repair preserves the accepted design;
+T036 remains pending while the owner's phone is unavailable; T037 can proceed
+independently. [Latest disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+No requirement is waived. The dedicated implementation request authorized narrow
 staged-handling implementation/checks, then a stop for owner review. S03.4 `staged-r1`
 implements that sequence with supplementary browser evidence and is now owner-accepted
 as reviewed. Exact values remain study settings, not separately approved thresholds.

@@ -88,7 +88,7 @@ export async function verifyOutsideReturn(h) {
     await tap(".held .jacket");
     await settled();
     await h.swipePanel("right");
-    await tap("[data-return]");
+    await h.controlledTravelContact("[data-return]", "right");
     await check(
       `close ${width}x${height}: outside return interrupts panel travel`,
       `held.hasAttribute('data-returning')&&study().dataset.folding==='closed'&&!study().dataset.travelling`,

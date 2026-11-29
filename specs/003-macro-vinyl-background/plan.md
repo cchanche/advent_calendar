@@ -3,11 +3,13 @@
 **Branch**: `main` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
 
 **Input**: `specs/003-macro-vinyl-background/spec.md` and [preparation research](research.md).
-**Status**: T001–T034 complete; background design review closed by the owner on
+**Status**: T001–T035 complete; background design review closed by the owner on
 2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted` and the
 accepted settings/tradeoffs in the [specification](spec.md#background-design-review-closure--2026-11-29).
-Formal integrated verification, full seven-quality review and intended-phone results
-remain pending. T035–T040 remain unchecked in [tasks.md](tasks.md). The dedicated
+T035 integrated verification and repository gates pass; full seven-quality review
+and intended-phone results remain pending. T036–T040 remain unchecked in [tasks.md](tasks.md).
+[Current completion and next step](#current-next-step).
+The dedicated
 request authorized narrow staged-handling implementation/checks, then live review.
 S03.4 `staged-r1` and delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI are
 owner-accepted as reviewed; [latest scoped acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
@@ -399,11 +401,25 @@ or application/toolchain replacement is planned.
 
 ## Current next step
 
+The owner now chooses to skip nothing and proceed task by task with subagents.
+**T035 is complete:** integrated direct-file and existing-server checks each pass
+561/561, and final repository gates pass with one existing strict-check warning.
+[Completion and evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+The owner has no phone available: T036 remains pending, and T037's formal integrated
+record can proceed independently after T035. [Latest disposition](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+Later review outcomes and production
+integration remain pending. Existing requirements and acceptance are preserved.
+The landscape reading-to-next-pickup trace identifies a held-scroller reset event
+settling positioning before extraction/centering. The owner now explicitly selects
+“Repair and verify (Recommended)”, authorizing its narrow repair and remaining
+T035 checks; retain the accepted staging and actual-input interruption contract.
+
 The owner explicitly selected **“Accept all three designs”** after clarification between
 design acceptance and running checks: current quiet/swipe UI, collection presentation
 and full standalone inherited journey are accepted, with no adjustment requested.
 [Attributed acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
-Await explicit next execution scope or a new owner concern; background and staging remain closed.
+That acceptance alone granted no execution authority; the later instruction above
+authorizes the current T035 step. Background and staging remain closed.
 
 Delivered [swipe-r1](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29)
 has no left/right/overview buttons and uses swipes alone for panel switching,
@@ -419,10 +435,11 @@ Actual content, disabled Listen/study controls, permission/loading/error feedbac
 ≥44 × 44 remaining targets, quiet handling inset, staging and background continuity remain.
 Quiet-r1's 558-check record is pre-swipe evidence; previous UI acceptance is historical.
 No new environment, device or check outcomes, or itemized seven-quality judgments,
-were supplied. T035–T040, feature 002 T020/T021 and S02 physical Safari remain pending.
+were supplied by that design acceptance. T036–T040, feature 002 T020/T021 and S02 physical Safari remain pending.
 Acceptance authorizes no later execution, tests, implementation, phone verification,
 integration or Git mutations.
-The [latest one-time commit authority](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-authorization-and-fresh-session-continuation--2026-11-29)
-was exercised in verified `main` HEAD `4dcd532d2b82fceaeab563974c7996d9dfd963a6`;
-future Git mutations require new authorization. That commit supplies no design acceptance.
-No server or phone permission is supplied.
+The [latest one-time commit authority](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#accepted-design-commit-and-fresh-session-continuation--2026-11-29)
+was exercised in verified `main` HEAD `828ef2ad2088af3640b6b0d1e452957d51cb8e8d`;
+future Git mutations require new authorization. That documentation commit records
+the owner's acceptance; it does not supply a new runtime/device result. T035 uses
+the existing owner-run server and does not authorize changing its lifecycle.

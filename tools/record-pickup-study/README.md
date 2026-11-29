@@ -1,7 +1,13 @@
 # S03.4 — Staged handling and direct record taps
 
 **Standalone design study · 2026-11-29 · S03.4 handling `staged-r1` owner-accepted as reviewed.**
-Feature 003 T001–T034 retain their historical completion; T035–T040 remain pending.
+Feature 003 T001–T035 are complete; T036–T040 remain pending.
+**Current execution:** the owner chooses to skip nothing and proceed task by task
+with subagents. T035 integrated verification/evidence reconciliation is complete.
+[Completion and results](evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+The owner has no phone available, so T036 remains pending; T037's formal integrated
+record can proceed independently. [Latest disposition and handoff](evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+Accepted designs are preserved; no physical verification is inferred.
 **Latest owner acceptance:** the current quiet/swipe UI, collection presentation and
 full standalone inherited journey are accepted as reviewed, with no adjustment requested.
 [Exact feedback, clarified choice and remaining gates](evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
@@ -45,8 +51,8 @@ The current revision implements compact browsing before pickup, nearest-feasible
 positioning and source-scale release with continuous next-holder occlusion.
 [Implementation, actual checks and limitations](evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
 [Scoped acceptance and fresh-session next scope](evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
-Further verification needs explicit authorization; physical-phone acceptance and formal
-integrated records remain pending. Do not reopen accepted designs without a new concern.
+T035 integrated verification is complete; physical-phone acceptance
+and formal integrated records remain pending. Do not reopen accepted designs without a new concern.
 
 **Pre-quiet controls — `tap-r1` / `close-r1` / `skip-r1`, owner-accepted as reviewed:** tap/click
 the held wrapped record to unwrap it, then make a separate fresh tap/click on its
@@ -316,9 +322,9 @@ Earlier palette/Photo 2 realism concerns and the rejected blur trial remain hist
 S03.4's staged handling and earlier simplified UI remain accepted. The owner now also
 accepts the current quiet/swipe UI, collection presentation and full standalone inherited
 journey, with no adjustment requested. No environment, screenshot, itemized scenario or
-phone outcome accompanied that acceptance. Next obtain explicit authorization for broader
-verification beginning with T035 evidence reconciliation/integrated checks, or record a
-later new observation; do not ask to reapprove these areas. Separate separator/font
+phone outcome accompanied that acceptance. The owner subsequently authorizes task-by-task
+execution with no skipped requirements, beginning with [T035 evidence reconciliation/integrated checks](evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
+Do not ask to reapprove these areas. Separate separator/font
 integration still needs authorization. Carry this no-adjustment feedback into eventual
 T038 disposition without completing it now or manufacturing tuning.
 
@@ -332,10 +338,11 @@ check remains [pending](../record-material-study/evidence/r3-c8/README.md#owner-
 Feature **002** T020/T021 and production tasks remain incomplete. Feature **003**
 has advanced from its separate T020 static milestone through T034 and the narrowly
 authorized blur trial/removal; the owner has now closed background design review.
-All three current standalone design areas are owner-accepted. T035–T040 remain unchecked
+All three current standalone design areas are owner-accepted. T036–T040 remain unchecked
 for their formal integrated records/dependencies and required outcomes; T037 is not
-missing current standalone journey design approval. Fresh acceptance-document validation
-is pending. Further implementation and physical verification need authorization.
+missing current standalone journey design approval. Acceptance-document validation
+already passed at its recorded checkpoint; current T035 document checks are separate.
+T035's authorized pickup repair and integrated/repository checks pass; actual owner-operated phone outcomes remain pending.
 Production integration requires separate
 authorization. No product listening or saved-progress acceptance is claimed. Formal
 performance benchmarks and calibrated timing gates remain retired.

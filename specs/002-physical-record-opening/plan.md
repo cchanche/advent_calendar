@@ -243,6 +243,12 @@ with no adjustment requested. [Three-area acceptance](../../tools/record-pickup-
 No new environment/device/check outcomes or further execution authorization follow.
 Real-scene T020/T021, S02 physical Safari, feature 003 T035–T040 and production/release
 gates remain pending; standalone acceptance does not establish their formal verification.
+That paragraph records the acceptance checkpoint. Later owner authority starts
+feature 003 T035 and its narrow pickup scroll-ownership repair; [current verification
+and outcomes](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29)
+do not complete this feature's real-scene or production-integration tasks.
+T035 is now [complete](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
+feature 003 T036–T040 remain pending.
 
 ### External interfaces
 

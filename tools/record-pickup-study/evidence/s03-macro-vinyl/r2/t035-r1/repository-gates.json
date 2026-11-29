@@ -1,0 +1,53 @@
+{
+  "task": "003 T035",
+  "revision": "828ef2ad2088af3640b6b0d1e452957d51cb8e8d",
+  "node": "v24.22.3",
+  "execution": "Serial; after browser verification finished. Raw output not retained.",
+  "workingTreeScope": "See document-preservation report for exact changes.",
+  "gates": [
+    { "gate": "format", "command": "vp fmt --check", "exit": 0 },
+    {
+      "gate": "strict",
+      "command": "vp check",
+      "exit": 0,
+      "recordedExistingWarningObserved": true,
+      "existingWarning": {
+        "rule": "no-floating-promises",
+        "file": "tools/record-pickup-study/marker-fonts.js",
+        "previouslyRecordedLine": 91
+      }
+    },
+    { "gate": "tests", "command": "vp test run", "exit": 0, "filesPassed": 14, "testsPassed": 329 },
+    { "gate": "build", "command": "vp build", "exit": 0 },
+    {
+      "gate": "syntax",
+      "command": "node --check <each listed source>",
+      "files": [
+        { "file": "tools/record-pickup-study/study.js", "exit": 0 },
+        { "file": "tools/record-pickup-study/turntable.js", "exit": 0 },
+        { "file": "tools/record-material-study/study.js", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-outside-return.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-pickup.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-quiet-ui.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-record-tap.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-skip-controls.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-staged-handling.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-swipe-only.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-turntable-motion.mjs", "exit": 0 },
+        { "file": "tools/record-pickup-study/verify-turntable.mjs", "exit": 0 }
+      ],
+      "exit": 0,
+      "filesPassed": 12
+    },
+    { "gate": "whitespace", "command": "git diff --check", "exit": 0 }
+  ],
+  "sharedMaterial": {
+    "unchangedSinceSwipeDeliveryCommit": true,
+    "freshRunConditionTriggered": false,
+    "reusedReport": "../swipe-r1/material-direct/browser-checks.json",
+    "recordedChecks": 149
+  },
+  "status": "passed",
+  "scope": "Repository gates only; no physical-phone, owner-review or production-integration result.",
+  "checkpoint": "After initial canonical driver patch and browser diagnostics/matrix; before later click-boundary strengthening. Later driver changes require scoped checks."
+}

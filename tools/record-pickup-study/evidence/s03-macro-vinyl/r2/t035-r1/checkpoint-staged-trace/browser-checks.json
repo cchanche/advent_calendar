@@ -1,0 +1,735 @@
+{
+  "revision": "828ef2ad2088af3640b6b0d1e452957d51cb8e8d / T035-r1; unchanged swipe-r1 runtime; temporary verification-only adapter",
+  "group": "staged",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "touchHarness": "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
+  "checks": [
+    {
+      "name": "staged 375x667 05 high: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 05 high: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: open leaves gather before return page positioning",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 09 low: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    { "name": "staged 375x667 09 low: only subsequent browsing changes the angle", "passed": true },
+    {
+      "name": "staged 375x667 14 clipped: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 375x667 14 clipped: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    { "name": "staged 375x667: compact dates and touch areas remain legible", "passed": true },
+    {
+      "name": "staged 667x375 05 high: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 05 high: only subsequent browsing changes the angle",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: extraction precedes veil and retains one wrapped/unwrapped object",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: full measured extraction sweep fits the usable area",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: held size stays readable and background froze before movement",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: approach fades first, then unveiled insertion to the same current holder",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: open leaves gather before return page positioning",
+      "passed": true
+    },
+    {
+      "name": "staged 667x375 09 low: final restoration retains selected holder and frozen angle",
+      "passed": true
+    },
+    { "name": "staged 667x375 09 low: only subsequent browsing changes the angle", "passed": true },
+    {
+      "name": "staged 667x375 14 clipped: pickup starts unveiled with a reachable outside target",
+      "passed": true
+    }
+  ],
+  "viewports": [],
+  "captures": [
+    {
+      "name": "extraction-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "extracting",
+      "pathBounds": "{\"top\":59.67254638671875,\"bottom\":584.859375,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "276.12°",
+      "scrollY": 1418,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "compact-browsing-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "box",
+      "pathBounds": "{\"top\":59.67254638671875,\"bottom\":584.859375,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "277.02°",
+      "scrollY": 1423,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "evaluationError": "Error",
+  "t035StageEvents": [
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 161,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 160,
+      "heldY": 0,
+      "scale": 1
+    },
+    { "type": "scroll", "target": "document", "stage": "box", "y": 165, "heldY": 0, "scale": 1 },
+    { "type": "scroll", "target": "document", "stage": "box", "y": 269, "heldY": 0, "scale": 1 },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 285,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 313,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 335,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 352,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 366,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 376,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 382,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 385,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 386,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 388,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 389,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-pickup",
+      "y": 390,
+      "heldY": 0,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "held-scroll",
+      "stage": "held",
+      "y": 390,
+      "heldY": 5,
+      "scale": 1
+    },
+    { "type": "scroll", "target": "document", "stage": "held", "y": 0, "heldY": 5, "scale": 1 },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 52,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 99,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 141,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 179,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 213,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 269,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 293,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 329,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 344,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 365,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 379,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 383,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 388,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 389,
+      "heldY": 5,
+      "scale": 1
+    },
+    {
+      "type": "scroll",
+      "target": "document",
+      "stage": "positioning-return",
+      "y": 390,
+      "heldY": 5,
+      "scale": 1
+    },
+    { "type": "scroll", "target": "document", "stage": "box", "y": 395, "heldY": 0, "scale": 1 },
+    { "type": "scroll", "target": "document", "stage": "box", "y": 895, "heldY": 0, "scale": 1 },
+    {
+      "type": "scroll",
+      "target": "held-scroll",
+      "stage": "positioning-pickup",
+      "y": 895,
+      "heldY": 0,
+      "scale": 1
+    }
+  ],
+  "t035StageTrace": [
+    { "stage": "box", "y": 895, "wash": 0, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 },
+    { "stage": "held", "y": 895, "wash": 1, "angle": 267.66 }
+  ],
+  "evaluationState": "{\"stage\":\"held\",\"fit\":\"fits\",\"animations\":[],\"scrollY\":895}",
+  "pathDiagnostic": "{\"handlingRevision\":\"staged-r1\",\"inputRevision\":\"tap-r1\",\"controlsRevision\":\"swipe-r1\",\"stage\":\"held\",\"usableTop\":\"52\",\"usableBottom\":\"315\",\"fit\":\"fits\",\"pathBounds\":\"{\\\"top\\\":-142.53770446777344,\\\"bottom\\\":109.78125,\\\"left\\\":272.01239013671875,\\\"right\\\":394.98760986328125}\"}",
+  "failureCategory": "Synthetic evaluation failed",
+  "passed": false
+}

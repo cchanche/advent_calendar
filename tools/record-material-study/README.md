@@ -176,6 +176,17 @@ show the target viewports. These are stills, not a normal-speed motion recording
 
 ## Current handoff
 
+**2026-11-29 — current execution:** the owner chooses to skip nothing and proceed
+task by task with subagents. Feature 003 T035 integrated verification/evidence
+reconciliation is complete in the pickup study. [Completion
+and results](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+T036's owner-operated intended-phone verification remains pending because the phone
+is unavailable. T037's formal integrated record can proceed independently.
+[Latest disposition and handoff](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+Reuse this material study's recorded regression while its shared runtime remains
+unchanged; its separate S02 phone verification and feature 002's real-scene gates
+remain pending. The earlier dated workflow and acceptance records below are preserved.
+
 **2026-11-27 — owner workflow decision.** This live study is the default design-review
 surface and this README is the current continuation entry point. The owner reviews
 the study directly. Routine iterations do not require or automatically perform
@@ -251,9 +262,9 @@ background rebase. [Acceptance, evidence and fresh-session scope](../record-pick
 The owner now accepts the current quiet/swipe UI, collection presentation and full
 standalone inherited journey, with no adjustment requested. [Clarified acceptance](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 T035–T040's formal integrated records/dependencies and required outcomes, and physical
-Safari acceptance, remain pending. Next obtain explicit authorization for broader
-verification beginning with T035, or record a later new observation. Further implementation,
-later-task execution, phone work and integration need permission.
+Safari acceptance, remain pending. The owner subsequently authorizes task-by-task
+execution with no skipped requirements, beginning with [T035 integrated verification](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
+Complete that step before the owner-operated phone task; production integration remains separate.
 **Latest input revision:** the separately authorized `tap-r1` now replaces the pickup
 study's unwrap/open buttons with fresh taps on the held wrapped record and then its
 revealed closed cover. [Delivery and affected evidence](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).

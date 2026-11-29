@@ -1,0 +1,13 @@
+{
+  "revision": "828ef2ad2088af3640b6b0d1e452957d51cb8e8d / T035-r1; unchanged swipe-r1 runtime; temporary verification-only adapter",
+  "group": "all",
+  "mode": "direct-file",
+  "outcome": "infrastructure timeout; no final browser report",
+  "failureCategory": "Background shell terminated at 120-second limit (SIGTERM)",
+  "output": "/tmp/opencode/t035-all-direct-l0nbd7up",
+  "partialCaptureCount": 63,
+  "checks": null,
+  "consoleCounts": null,
+  "orphanedDriverOrBrowserAfterTermination": false,
+  "rerunReason": "Use explicit 900000 ms shell timeout; preserve visible collection-tap positioning in temporary helper"
+}

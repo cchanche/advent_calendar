@@ -12,6 +12,14 @@ This supersedes their pending owner design review without new environment/device
 outcomes or further execution authorization. Real-scene T020/T021, S02 physical Safari,
 feature 003 T035–T040 and production/release gates, including their formal verification,
 remain pending. Historical delivery checkpoints below retain their attribution.
+The owner later authorizes feature 003 T035 and its narrow pickup scroll-ownership
+repair. [Current verification](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29)
+preserves this contract: actual scrolling/dragging cannot activate a record, while
+owned unchanged-position bookkeeping alone does not invalidate a fresh stationary
+contact. This is clarification of the existing gesture/command distinction, not
+production integration or a new owner design decision.
+T035 is now [complete](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
+feature 003 T036–T040 and this feature's separate gates remain pending.
 
 ## 1. Stable visitor states and actions
 

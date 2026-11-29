@@ -38,11 +38,15 @@ export async function verifyRecordTap(h) {
     window.contact=(target,kind='pointerdown',extra={})=>target.dispatchEvent(new PointerEvent(kind,{bubbles:true,pointerId:71,pointerType:'touch',isPrimary:true,clientX:180,clientY:220,...extra}));
     window.contactClick=target=>target.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1}));
     window.syntheticTap=target=>{contact(target);contact(target,'pointerup');contactClick(target)};
+    window.tapScrollEvents=[];
+    window.observeTapScroll=e=>{const s=document.querySelector('.held-scroll');if(!s.contains(e.target))return;const p=e.changedTouches?.[0]??e;tapScrollEvents.push({type:e.type,trusted:e.isTrusted,top:s.scrollTop,active:e.touches?.length??null,x:p.clientX??null,y:p.clientY??null,wrapped:pose()==='wrapped'});};
   `);
   for (const [width, height] of [
     [375, 667],
     [667, 375],
   ]) {
+    const scrollHeight = height === 667 ? 540 : height;
+    const scrollLabel = `${width}x${scrollHeight}${height === 667 ? " reduced-height proxy, not Safari controls" : " target layout"}`;
     await h.viewport(width, height);
     await painted();
     await h.recordViewport();
@@ -65,6 +69,62 @@ export async function verifyRecordTap(h) {
       "control",
       "wrapper",
     ]) {
+      if (rejected === "scroll") {
+        // Expand the existing lab to expose real scroll range; no synthetic CSS.
+        try {
+          if (scrollHeight !== height) await h.viewport(width, scrollHeight);
+          await painted();
+          await click(".held-lab summary");
+          await evaluate(`document.querySelector('.held-scroll').scrollTop=0`);
+          await painted();
+          h.recordTapObservations.push({
+            viewport: [width, scrollHeight],
+            viewportKind: scrollLabel,
+            kind: "expanded-lab range precondition",
+            state: await evaluate(
+              `(()=>{const s=document.querySelector('.held-scroll');return {open:document.querySelector('.held-lab').open,top:s.scrollTop,scrollHeight:s.scrollHeight,clientHeight:s.clientHeight,stage:held.dataset.stage,pose:pose()}})()`,
+            ),
+          });
+          await check(
+            `tap ${scrollLabel}: existing expanded lab supplies settled scroll range`,
+            `document.querySelector('.held-lab').open&&document.querySelector('.held-scroll').scrollTop===0&&document.querySelector('.held-scroll').scrollHeight-document.querySelector('.held-scroll').clientHeight>=16&&held.dataset.stage==='held'&&pose()==='wrapped'`,
+          );
+          await evaluate(
+            `tapScrollEvents=[];document.querySelector('.held-scroll').addEventListener('scroll',observeTapScroll,{capture:true,passive:true});window.target=study().querySelector('.jacket');window.tapScrollStart=document.querySelector('.held-scroll').scrollTop;contact(target);document.querySelector('.held-scroll').scrollTop=tapScrollStart+16`,
+          );
+          try {
+            await h.wait(
+              `tapScrollEvents.some(e=>e.type==='scroll'&&e.top!==tapScrollStart)&&document.querySelector('.held-scroll').scrollTop!==tapScrollStart`,
+            );
+            await evaluate(`contact(target,'pointerup');contactClick(target);contactClick(target)`);
+            await check(
+              `tap ${scrollLabel}: browser-delivered programmatic offset change cancels synthetic contact and stale clicks`,
+              `tapScrollEvents.some(e=>e.type==='scroll'&&e.top!==tapScrollStart)&&document.querySelector('.held-scroll').scrollTop!==tapScrollStart&&pose()==='wrapped'&&!held.hasAttribute('data-returning')&&one()`,
+            );
+          } finally {
+            h.recordTapObservations.push({
+              viewport: [width, scrollHeight],
+              viewportKind: scrollLabel,
+              kind: "synthetic pointer contact with programmatic offset change; browser-delivered scroll is not user-input proof",
+              events: await evaluate(`tapScrollEvents`),
+            });
+            await evaluate(
+              `document.querySelector('.held-scroll').removeEventListener('scroll',observeTapScroll,true)`,
+            );
+            await evaluate(
+              `document.querySelector('.held-lab').open=false;document.querySelector('.held-scroll').scrollTop=0`,
+            );
+            await painted();
+          }
+        } finally {
+          await evaluate(
+            `document.querySelector('.held-lab').open=false;document.querySelector('.held-scroll').scrollTop=0`,
+          );
+          if (scrollHeight !== height) await h.viewport(width, height);
+          await painted();
+        }
+        continue;
+      }
       await evaluate(`
         window.target=study().querySelector('.jacket');
         contact(target);
@@ -73,7 +133,6 @@ export async function verifyRecordTap(h) {
         ${rejected === "cancel" ? "contact(target,'pointercancel');" : ""}
         ${rejected === "pinch" ? "contact(document.querySelector('[data-return]'),'pointerdown',{isPrimary:false,pointerId:72});contact(document.querySelector('[data-return]'),'pointerup',{isPrimary:false,pointerId:72});" : ""}
         ${rejected === "selection" ? "getSelection().selectAllChildren(study().querySelector('.gift-tag'));document.dispatchEvent(new Event('selectionchange'));getSelection().removeAllRanges();" : ""}
-        ${rejected === "scroll" ? "document.querySelector('.held-scroll').dispatchEvent(new Event('scroll'));" : ""}
         ${rejected === "wheel" ? "target.dispatchEvent(new WheelEvent('wheel',{bubbles:true,deltaY:20}));" : ""}
         ${rejected === "control" ? "contact(document.querySelector('.held-lab summary'));" : ""}
         ${rejected === "wrapper" ? "contact(study().querySelector('.scene-window'));" : ""}
@@ -84,8 +143,66 @@ export async function verifyRecordTap(h) {
         `pose()==='wrapped'&&!held.hasAttribute('data-returning')`,
       );
     }
+    try {
+      if (scrollHeight !== height) await h.viewport(width, scrollHeight);
+      await painted();
+      await click(".held-lab summary");
+      await evaluate(`document.querySelector('.held-scroll').scrollTop=0`);
+      await painted();
+      await check(
+        `tap ${scrollLabel}: native gesture fixture has existing held scroll range`,
+        `document.querySelector('.held-lab').open&&document.querySelector('.held-scroll').scrollTop===0&&document.querySelector('.held-scroll').scrollHeight-document.querySelector('.held-scroll').clientHeight>=16&&pose()==='wrapped'`,
+      );
+      const scrollPoint = await evaluate(
+        `(()=>{const e=study().querySelector('.jacket'),r=rect(e);for(const f of [.65,.5,.35]){const x=Math.max(40,Math.min(innerWidth-40,r.x+r.width*.5)),y=Math.max(100,Math.min(innerHeight-40,r.y+r.height*f));if(e.contains(document.elementFromPoint(x,y)))return {x,y};}throw new Error('No visible wrapped scrolling target')})()`,
+      );
+      await evaluate(
+        `tapScrollEvents=[];window.tapScrollStart=document.querySelector('.held-scroll').scrollTop;['touchstart','touchmove','touchend','scroll'].forEach(type=>document.querySelector('.held-scroll').addEventListener(type,observeTapScroll,{capture:true,passive:true}))`,
+      );
+      try {
+        await h.path(scrollPoint, 0, -60);
+        await h.wait(`tapScrollEvents.some(e=>e.type==='scroll'&&e.top>tapScrollStart)`);
+        await check(
+          `tap ${scrollLabel}: trusted vertical touch scrolls held content without unwrap or return`,
+          `tapScrollEvents.some(e=>e.type==='touchstart'&&e.trusted&&e.active===1)&&tapScrollEvents.some(e=>e.type==='touchmove'&&e.trusted&&e.active===1)&&tapScrollEvents.some(e=>e.type==='scroll'&&e.top>tapScrollStart)&&tapScrollEvents.some(e=>e.type==='touchend'&&e.trusted&&e.active===0)&&window.touchDelivery.active.length===0&&pose()==='wrapped'&&!held.hasAttribute('data-returning')&&one()`,
+        );
+      } finally {
+        h.recordTapObservations.push({
+          viewport: [width, scrollHeight],
+          viewportKind: scrollLabel,
+          kind: "native CDP vertical touch with actual held-scroll displacement",
+          events: await evaluate(`tapScrollEvents`),
+        });
+        await evaluate(
+          `['touchstart','touchmove','touchend','scroll'].forEach(type=>document.querySelector('.held-scroll').removeEventListener(type,observeTapScroll,true))`,
+        );
+        await evaluate(`document.querySelector('.held-lab').open=false`);
+      }
+    } finally {
+      await evaluate(
+        `document.querySelector('.held-lab').open=false;document.querySelector('.held-scroll').scrollTop=0`,
+      );
+      if (scrollHeight !== height) await h.viewport(width, height);
+      await painted();
+    }
+    await click("[data-return]");
+    await returned();
+    await pick("07");
+    // A genuinely new pickup owns its reset offsets and clears the previous
+    // operation's wheel/touch intent. No input probe precedes this fresh contact.
+    await check(
+      `tap ${width}x${height}: scroll-rejected record remains wrapped on fresh pickup`,
+      `pose()==='wrapped'&&held.dataset.stage==='held'&&one()`,
+    );
     await evaluate(
-      `syntheticTap(target);contactClick(target);target.dispatchEvent(new PointerEvent('click',{bubbles:true,pointerType:'touch',pointerId:71,detail:0}))`,
+      `window.target=study().querySelector('.jacket');window.tapOwnedTop=document.querySelector('.held-scroll').scrollTop;window.tapOwnedLeft=document.querySelector('.held-scroll').scrollLeft;contact(target);document.querySelector('.held-scroll').dispatchEvent(new Event('scroll'));contact(target,'pointerup');contactClick(target)`,
+    );
+    await check(
+      `tap ${width}x${height}: synthetic unchanged owned notification preserves one fresh stationary unwrap`,
+      `document.querySelector('.held-scroll').scrollTop===tapOwnedTop&&document.querySelector('.held-scroll').scrollLeft===tapOwnedLeft&&pose()==='closed'&&!study().dataset.folding&&!held.hasAttribute('data-returning')&&one()`,
+    );
+    await evaluate(
+      `contactClick(target);target.dispatchEvent(new PointerEvent('click',{bubbles:true,pointerType:'touch',pointerId:71,detail:0}))`,
     );
     await check(
       `tap ${width}x${height}: one contact and duplicate/synthesized clicks unwrap only`,
@@ -168,7 +285,7 @@ export async function verifyRecordTap(h) {
   await evaluate(`document.querySelector('[data-date="07"] .slot-tap').click()`);
   await h.wait(`held.dataset.stage==='extracting'`);
   await evaluate(
-    `const route=document.querySelector('.travel-shell').getAnimations()[0];route.pause();route.currentTime=route.effect.getTiming().duration*.8`,
+    `(()=>{const route=document.querySelector('.travel-shell').getAnimations()[0];route.pause();route.currentTime=route.effect.getTiming().duration*.8})()`,
   );
   await painted();
   const earlyPoint = await evaluate(

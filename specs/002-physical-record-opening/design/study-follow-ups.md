@@ -149,6 +149,12 @@ the full standalone journey design without claiming formal integrated-task quali
 per-scenario verification. Real-scene T020/T021, S02 physical Safari, feature 003
 T035–T040 and production/release remain pending. No further execution, implementation,
 phone, integration or Git authorization is granted.
+The later task-by-task instruction separately authorizes feature 003 T035 and its
+narrow pickup scroll-ownership repair. [Current verification and outcomes](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29)
+supersede that earlier execution stop for T035; accepted designs and separate
+real-scene, phone and integration gates remain in force.
+T035 is now [complete](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29);
+feature 003 T036–T040 remain pending. No feature 002 checkbox changes follow.
 
 - Use a small viewport-filling collection with native page scrolling and stable study dates,
   **Subsequent input revision, 2026-11-29 — `tap-r1` implemented:** replace dedicated

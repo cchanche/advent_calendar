@@ -79,6 +79,14 @@ questions. The [geometry-first brief](specs/002-physical-record-opening/design/3
 connects the exploration to feature requirements and acceptance gates.
 
 **Current review: [S03.4 staged pickup and reverse return](tools/record-pickup-study/README.md)**.
+The owner now chooses to skip nothing and proceed task by task with subagents:
+**feature 003 T035 integrated verification/evidence reconciliation is complete**.
+[Completion and outcomes](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+T036's owner-operated intended-phone verification remains pending because the
+phone is unavailable; T037's formal integrated record is independently actionable.
+[Latest disposition and handoff](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
+This supersedes the earlier stop-for-authorization checkpoints below for T035;
+later phone, real-scene integration and release outcomes remain pending.
 Open `tools/record-pickup-study/index.html` directly or `/tools/record-pickup-study/`
 on the owner's existing server. Feature 003 replaces the blurred record-shop backdrop
 with a registered player and **Photo 1 / Photo 2** choice plus **Inspect full turn**
@@ -102,7 +110,7 @@ covers, floating dated sleeves, automatic lift, direct pickup/outside return and
 accepted unwrap/fold/reading remain study fixtures. Follow the
 [current evidence and review](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
 for feature 003's completed T034 scope, narrow S03.4 delivery and attributed decisions.
-T035–T040 remain unchecked; further execution needs explicit permission. Feature 002's
+T036–T040 remain unchecked; T035 is complete as recorded above. Feature 002's
 real-scene complete-journey gates remain separate.
 
 **Latest study input revision:** separately authorized `tap-r1` implements direct
@@ -145,9 +153,9 @@ Quiet-r1 checks and earlier acceptance retain their pre-swipe attribution.
 by **“Accept all three designs”**, accepts the current standalone quiet/swipe UI,
 collection presentation and full inherited journey as reviewed. No adjustment is
 requested and no environment/device outcome was supplied. [Attribution and remaining scope](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
-Next obtain explicit authorization for broader verification beginning with T035 evidence
-reconciliation/integrated checks, or record a later new observation. No task execution,
-implementation, phone work, integration or Git mutation is authorized by this acceptance.
+That acceptance alone authorized no task execution, implementation, phone work,
+integration or Git mutation. The owner's later instruction now authorizes task-by-task
+execution with no skipped requirements, beginning with [T035 evidence reconciliation/integrated checks](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29).
 
 As of 2026-11-27, routine design iterations use concise repository decisions and
 evidence, without Penpot connection, uploads, boards, audits or exports. The

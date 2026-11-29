@@ -21,9 +21,13 @@ and the full standalone inherited journey are accepted, with no adjustment reque
 [Attributed acceptance](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
 No new environment, device/check outcomes or itemized seven-quality judgments were supplied.
 T035–T040, feature 002 T020/T021 and S02 physical Safari remain pending. Background and
-staged handling stay closed. Await explicit next execution scope or a new owner concern;
-acceptance authorizes no later execution, tests, implementation, phone verification,
-integration or Git mutations.
+staged handling stay closed. That acceptance alone authorized no later execution,
+tests, implementation, phone verification, integration or Git mutations. The owner
+subsequently chooses to skip nothing and proceed task by task with subagents:
+**T035 integrated verification is complete**. [Completion and outcomes](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-completion--2026-11-29).
+The earlier pending-task range describes the acceptance checkpoint; T036–T040
+remain pending. The intended phone is unavailable, so T036 remains unverified;
+T037 can proceed independently. [Latest disposition](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-request-phone-unavailable-and-fresh-session-handoff--2026-11-29).
 Authority: [feature 003](../spec.md); inherited jacket behavior follows the
 [feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).
 This interface is local/static study UI, not playback, calendar state or a web API.

@@ -30,6 +30,11 @@
   let gatherObserver;
   let browseFrame;
   let recordContact;
+  let heldScrollOperation = 0;
+  let heldScrollOwner;
+  let heldScrollTouch;
+  let heldScrollWheelIntent = false;
+  let heldScrollTouchIntent = false;
   const pointers = new Set();
   const wash = document.createElement("div");
   wash.className = "handling-wash";
@@ -88,8 +93,46 @@
   }
   viewport();
 
+  function beginHeldScrollOperation() {
+    heldScrollOperation += 1;
+    heldScrollOwner = undefined;
+    heldScrollTouch = undefined;
+    heldScrollWheelIntent = false;
+    heldScrollTouchIntent = false;
+  }
+
+  function rememberHeldScroll() {
+    // Read after our DOM/reset transaction so layout clamping is included. Keep
+    // this position through delayed/coalesced notifications, not just one event.
+    if (heldScrollWheelIntent || heldScrollTouchIntent) return;
+    heldScrollOwner = {
+      operation: heldScrollOperation,
+      generation,
+      record: active,
+      left: heldScroll.scrollLeft,
+      top: heldScroll.scrollTop,
+    };
+  }
+
+  function ownsHeldScroll() {
+    return (
+      !heldScrollWheelIntent &&
+      !heldScrollTouchIntent &&
+      heldScrollOwner?.operation === heldScrollOperation &&
+      heldScrollOwner.generation === generation &&
+      heldScrollOwner.record === active &&
+      heldScrollOwner.left === heldScroll.scrollLeft &&
+      heldScrollOwner.top === heldScroll.scrollTop
+    );
+  }
+
   function invalidate() {
+    const ownedHeldScroll = ownsHeldScroll();
     generation += 1;
+    // Cancellation may precede the notification from an earlier owned reset.
+    // Carry only an unchanged, uninterrupted position into the replacement route.
+    if (ownedHeldScroll) heldScrollOwner.generation = generation;
+    else heldScrollOwner = undefined;
     clearTimeout(timer);
     gatherObserver?.disconnect();
     gatherObserver = undefined;
@@ -247,7 +290,11 @@
     { capture: true, passive: true },
   );
   document.addEventListener("selectionchange", () => {
-    if (getSelection()?.toString()) cancelRecordContact();
+    if (getSelection()?.toString()) {
+      heldScrollTouch = undefined;
+      heldScrollTouchIntent = false;
+      cancelRecordContact();
+    }
   });
   document.addEventListener("wheel", cancelRecordContact, { capture: true, passive: true });
   document.addEventListener("dragstart", cancelRecordContact, true);
@@ -256,6 +303,7 @@
     (event) => {
       // Owned holder positioning may pass beneath a stationary fresh contact.
       if (event.target === document && picking()) return;
+      if (event.target === heldScroll && ownsHeldScroll()) return;
       cancelRecordContact();
     },
     { capture: true, passive: true },
@@ -509,6 +557,7 @@
     stage("held");
     wash.style.opacity = "1";
     delete held.dataset.route;
+    rememberHeldScroll();
   }
 
   function pickup(record) {
@@ -517,6 +566,7 @@
       settlePickup();
       return;
     }
+    beginHeldScrollOperation();
     invalidate();
     const sourceTransform = getComputedStyle(record.anchor).transform;
     background?.hold(true);
@@ -555,6 +605,7 @@
       });
       dimensions.forEach(({ node }) => layoutObserver.observe(node));
     }
+    rememberHeldScroll();
     positionHolder(false, reduced.matches ? () => settlePickup(true) : extract);
   }
 
@@ -585,6 +636,7 @@
     background?.hold(false);
     locate(recordForPlacement);
     background.resume?.("placement");
+    rememberHeldScroll();
     scheduleBrowse();
   }
 
@@ -598,6 +650,7 @@
     if (shell) initial = shell.style.transform || "none";
     else createShell();
     shell.style.transform = initial;
+    rememberHeldScroll();
     positionHolder(true, () => {
       if (reduced.matches) return completeReturn();
       if (earlyReturn) {
@@ -646,6 +699,7 @@
     // Capture the route before cancellation; preserve the existing object's pose.
     const sampled = shell ? getComputedStyle(shell).transform : undefined;
     earlyReturn = ["positioning-pickup", "extracting"].includes(phase);
+    beginHeldScrollOperation();
     invalidate();
     if (shell && sampled) shell.style.transform = sampled;
     active.controller.cancelSwipe();
@@ -658,6 +712,7 @@
       // The accepted close samples panel travel / the hinge mid-fold. Its own
       // recovery timer settles even if the browser loses the completion event.
       active.controller.gather();
+      rememberHeldScroll();
       const gathered = () => {
         if (generation === own && active?.study.dataset.folding === undefined) routeReturn();
       };
@@ -794,6 +849,7 @@
       active.anchor.style.transform = getComputedStyle(active.anchor).transform;
     }
     if (returnedRecord) locate(returnedRecord);
+    rememberHeldScroll();
     background.endRecovery?.();
     scheduleBrowse();
   }
@@ -804,6 +860,77 @@
   }
   returnVeil.addEventListener("wheel", userTravel, { passive: true });
   returnVeil.addEventListener("touchmove", userTravel, { passive: true });
+  // Fresh reading travel supersedes decoration even at a scroll boundary. These
+  // passive observers leave scrolling, zoom, selection and edge gestures native.
+  const ordinaryHeldScale = () => Math.abs((window.visualViewport?.scale ?? 1) - 1) < 0.01;
+  function interruptHeldTravel() {
+    heldScrollOwner = undefined;
+    cancelRecordContact();
+    if (returning()) completeReturn();
+    else if (picking()) settlePickup();
+  }
+  heldScroll.addEventListener(
+    "wheel",
+    (event) => {
+      if (!event.ctrlKey && ordinaryHeldScale() && (event.deltaX || event.deltaY)) {
+        heldScrollWheelIntent = true;
+        interruptHeldTravel();
+      }
+    },
+    { passive: true },
+  );
+  heldScroll.addEventListener(
+    "touchstart",
+    (event) => {
+      const touch = event.touches[0];
+      if (
+        event.touches.length !== 1 ||
+        !ordinaryHeldScale() ||
+        getSelection()?.toString() ||
+        touch.clientX < 28 ||
+        touch.clientX > innerWidth - 28
+      ) {
+        heldScrollTouch = undefined;
+        heldScrollTouchIntent = false;
+        return;
+      }
+      heldScrollTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+    },
+    { passive: true },
+  );
+  heldScroll.addEventListener(
+    "touchmove",
+    (event) => {
+      const touch = [...event.touches].find((item) => item.identifier === heldScrollTouch?.id);
+      if (
+        !touch ||
+        event.touches.length !== 1 ||
+        event.defaultPrevented ||
+        !ordinaryHeldScale() ||
+        getSelection()?.toString()
+      ) {
+        heldScrollTouch = undefined;
+        heldScrollTouchIntent = false;
+        return;
+      }
+      const dx = touch.clientX - heldScrollTouch.x;
+      const dy = touch.clientY - heldScrollTouch.y;
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        heldScrollTouchIntent = true;
+        interruptHeldTravel();
+      }
+    },
+    { passive: true },
+  );
+  heldScroll.addEventListener("touchend", () => (heldScrollTouch = undefined), { passive: true });
+  heldScroll.addEventListener(
+    "touchcancel",
+    () => {
+      heldScrollTouch = undefined;
+      heldScrollTouchIntent = false;
+    },
+    { passive: true },
+  );
   window.addEventListener(
     "scroll",
     () => {
@@ -820,6 +947,8 @@
   heldScroll.addEventListener(
     "scroll",
     () => {
+      if (ownsHeldScroll()) return;
+      heldScrollOwner = undefined;
       if (picking()) settlePickup();
       if (returning()) completeReturn();
     },
