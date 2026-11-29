@@ -27,3 +27,16 @@ __pycache__/
 
 # Keep this machine's tool permissions out of shared project history.
 .claude/settings.local.json
+
+# Terraform state, local backend settings, and variable values.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.json.example
+*.tfbackend
+crash.log
+crash.*.log

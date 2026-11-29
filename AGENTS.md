@@ -20,7 +20,7 @@ Work directly on `main` as the single trunk; do not create feature branches.
 
 ## Deployment
 
-The app is accessible on home Wi-Fi at `https://advent.home/`. GitHub Actions produces the build artifact, and releases are deployed manually with Ansible. See the [local homelab README](/Users/cchanche/Desktop/dev/debugged-cloud/README.md) for deployment instructions.
+The app is accessible on home Wi-Fi at `https://advent.home/`; that separate deployment remains manual via Ansible. See the [local homelab README](/Users/cchanche/Desktop/dev/debugged-cloud/README.md). The owner also authorized a public AWS custom-domain deployment: after AWS setup, successful pushes to `main` apply `infra/` and publish the CI build automatically. See the project README for bootstrap, secrets, and risks. Do not request or print access keys in chat.
 
 ## Scope
 

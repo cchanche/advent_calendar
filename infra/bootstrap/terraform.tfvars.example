@@ -1,0 +1,2 @@
+aws_region        = "eu-west-3"
+state_bucket_name = "example-calendar-terraform-state-unique-name"

@@ -1,0 +1,5 @@
+aws_region       = "eu-west-3"
+domain_name      = "calendar.example.com"
+# From a hosted-zone ARN, use only its final ID, e.g. Z123EXAMPLE, not the ARN or /hostedzone/ prefix.
+hosted_zone_id   = "Z123EXAMPLE"
+site_bucket_name = "example-calendar-site-unique-name"

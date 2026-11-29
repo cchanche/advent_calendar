@@ -1,0 +1,3 @@
+bucket = "example-calendar-terraform-state-unique-name"
+region = "eu-west-1"
+key    = "advent-calendar/terraform.tfstate"

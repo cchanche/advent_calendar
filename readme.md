@@ -209,9 +209,83 @@ The action is pinned to commit `c1991dc2a5eab50aeb12828bbe2d3f3924fe665d` from u
 
 ## CI and deployment
 
-The app is already accessible over HTTPS on the owner's home Wi-Fi. GitHub Actions runs `vp pm ci`, `vp check`, `vp test run`, and `vp build` on pull requests and pushes to `main`. A successful `main` push uploads **`advent-calendar-dist`**, containing `dist/` contents at the archive root, retained for 30 days. Choose a successful workflow **run ID**, not an arbitrary latest artifact; a rerun can produce a new artifact ID. Keep the CI Vite+ version aligned with the project pin.
+GitHub Actions runs the app checks, build, and offline Terraform/deployment tests on pull requests and pushes to `main`. After a successful `main` build, it applies the AWS Terraform configuration and publishes that run's **`advent-calendar-dist`** artifact. Deployments are serialized; a run checks that its commit is still the tip of `main` before publishing. The artifact is also retained for 30 days. Keep the CI Vite+ version aligned with the project pin.
 
-Releases are deployed manually with Ansible using the existing [homelab README](../debugged-cloud/README.md) in the owner's adjacent checkout (also identified in `AGENTS.md`). That external checkout is required to open the procedure. Hosting and deployment infrastructure remain owned there.
+AWS hosting is a **public** custom-domain site: Route 53 DNS and an ACM certificate point to CloudFront, which reads a private S3 bucket. HTTPS is required. This publishes the current development examples; anyone with the URL can view the site and bundled content. The existing home-Wi-Fi deployment and its [Ansible procedure](../debugged-cloud/README.md) remain separate. Content approval and intended-phone release checks are still pending.
+
+### AWS setup
+
+Prerequisites: Terraform 1.10.5, AWS CLI, `jq` for deployment-script tests, an AWS account, and an existing **public Route 53 hosted zone** for an already registered domain. The configuration creates DNS records and a certificate; it does not register or purchase a domain. Choose a website name in that zone and two different globally unique S3 bucket names. ACM uses `us-east-1` for the CloudFront certificate; the site and state buckets use your chosen AWS region. AWS resources incur charges; review current CloudFront, S3, and Route 53 pricing before applying.
+
+Use the same Terraform version locally and in CI: a newer local version can write state that the older CI version cannot read. Upgrade them together rather than changing your global Terraform installation automatically.
+
+Use a hostname without existing conflicting DNS records. Terraform does not automatically take over existing website or certificate-validation records; review and import existing resources deliberately before applying. The public domain must delegate DNS to the selected hosted zone for certificate validation to succeed.
+
+Use an AWS IAM principal authorized to manage the site and state buckets, CloudFront, ACM certificates in `us-east-1`, and records in the selected Route 53 zone. The GitHub key must also be able to read/write the state object and create/delete its S3 lock file. Restrict its permissions to what you can; automatic Terraform applies have broader privileges than a site-only upload. Do not use root credentials. A change to `main` can alter or remove infrastructure, so protect `main` and limit repository and secret access. Long-lived access keys carry additional risk; rotate them and revoke them if exposed. Never paste them into chat or put them in Terraform variables, state, or Git.
+
+1. Configure local AWS credentials outside this repository and select the intended profile with `AWS_PROFILE` if needed. If you use `aws login`, set up the separate process profile described below. Verify the intended account with `aws sts get-caller-identity`. Install Terraform 1.10.5 and AWS CLI locally.
+2. Copy `infra/bootstrap/terraform.tfvars.example` to `infra/bootstrap/terraform.tfvars` and set your region and **state** bucket name. These `tfvars` files are Terraform's values files; they are ignored by Git. Run:
+
+   ```bash
+   terraform -chdir=infra/bootstrap init
+   terraform -chdir=infra/bootstrap plan
+   terraform -chdir=infra/bootstrap apply
+   ```
+
+   This one-time bootstrap creates a private, encrypted, versioned state bucket. Its own state is local in `infra/bootstrap/terraform.tfstate`: back it up securely outside the checkout, and retain the backup and values file. Do not delete the state bucket or lose this bootstrap state. Terraform's `prevent_destroy` helps prevent accidental bucket removal, but does not replace backups or account access controls.
+
+3. Copy `infra/terraform.tfvars.example` to `infra/terraform.tfvars`. Set the same region, your website domain, the **hosted-zone ID** (the final part of its ARN, without `/hostedzone/`), and the separate **site** bucket name. Both bucket names must be globally unique.
+4. Copy `infra/backend.s3.tfbackend.example` to `infra/backend.s3.tfbackend` and set the same state bucket name and region used in step 2. Keep the state key unless you deliberately migrate the backend. Encryption and state locking are enabled in the Terraform configuration. The backend file is ignored by Git; do not put credentials in it. Initialize the shared backend and inspect the site plan:
+
+   ```bash
+   terraform -chdir=infra init -backend-config=backend.s3.tfbackend
+   terraform -chdir=infra plan
+   ```
+
+   Local `terraform -chdir=infra apply` is optional; GitHub applies the same configuration on successful `main` pushes. Local and GitHub runs must use the **same backend values**. State locking prevents simultaneous applies. The state bucket and backend region/key must remain stable. To move existing state, back it up and use `terraform -chdir=infra init -migrate-state -backend-config=backend.s3.tfbackend`, with access to both old and new backends; review Terraform's migration prompt.
+
+5. In GitHub **Settings → Secrets and variables → Actions → Secrets**, add these repository secrets before pushing the deployment workflow:
+
+   | Secret                                       | Value                                                                  |
+   | -------------------------------------------- | ---------------------------------------------------------------------- |
+   | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Long-lived IAM access key pair for the authorized deployment principal |
+   | `AWS_REGION`                                 | Region of the state and site buckets                                   |
+   | `TF_STATE_BUCKET`                            | State bucket from `infra/backend.s3.tfbackend`                         |
+   | `TF_STATE_KEY`                               | State key from `infra/backend.s3.tfbackend`                            |
+   | `DOMAIN_NAME`                                | Website domain from `infra/terraform.tfvars`                           |
+   | `HOSTED_ZONE_ID`                             | Public Route 53 hosted-zone ID from `infra/terraform.tfvars`           |
+   | `SITE_BUCKET_NAME`                           | Site bucket name from `infra/terraform.tfvars`                         |
+
+   Create the access key outside Terraform so its secret is not recorded in state. Set secrets directly in GitHub, not in this repository or conversation. CI constructs a temporary backend file from `TF_STATE_BUCKET`, `AWS_REGION`, and `TF_STATE_KEY`, then removes it after deployment. Each must match the corresponding value in your local backend file; `TF_BACKEND_CONFIG` is no longer used. Subsequent successful pushes to `main` apply infrastructure changes and deploy automatically. Certificate validation, CloudFront provisioning, and DNS propagation can take time. Confirm the GitHub run succeeds and visit the HTTPS domain.
+
+### Local `aws login` credentials
+
+The pinned AWS provider 5.100.0 cannot directly read credentials from `aws login` profiles. If you use one, create a **separate, unused** profile that obtains its temporary credentials through the AWS CLI. This example uses the `default` login profile; replace `default` if you signed in with another profile:
+
+```bash
+aws configure set credential_process 'aws configure export-credentials --profile default --format process' --profile advent-terraform-process
+export AWS_PROFILE=advent-terraform-process
+aws sts get-caller-identity
+```
+
+Confirm the account and identity before running Terraform. The process profile must differ from the login profile to avoid recursion. No keys are stored in the repository or printed by these commands; the login session still needs to be refreshed when it expires. AWS IAM Identity Center (`aws sso login`) profiles use a different credential mechanism and do not need this bridge.
+
+For credential-free local infrastructure checks, with Terraform 1.10.5 installed:
+
+```bash
+terraform -chdir=infra fmt -check -recursive
+terraform -chdir=infra init -backend=false -lockfile=readonly
+terraform -chdir=infra validate
+terraform -chdir=infra test
+terraform -chdir=infra/bootstrap init -backend=false -lockfile=readonly
+terraform -chdir=infra/bootstrap validate
+terraform -chdir=infra/bootstrap test
+bash tests/deploy.test.sh
+```
+
+These mock tests do not create AWS resources or verify IAM, DNS, TLS, or a real deployment. CI uses `-lockfile=readonly` so it cannot change the committed provider lock files; normal local initialization can update them if needed. If Terraform asks to reinitialize the **same** backend after an earlier initialization or offline checks, use `terraform -chdir=infra init -reconfigure -backend-config=backend.s3.tfbackend`. `-reconfigure` forgets the previous local backend configuration; it does not migrate state. If the bucket, region, or key changes, follow the state migration procedure above instead of using it blindly.
+
+The deployment uploads non-HTML files before switching `index.html` and retains old files rather than deleting them, so already-open builds can still fetch their hashed assets. AWS disables CloudFront caching and asks browsers to revalidate files. Retained files remain publicly retrievable and accumulate in S3; removing sensitive content requires an explicit S3 cleanup and verification. Do not reuse a previously built artifact after a failed build.
 
 Serve the **whole artifact** as static files; no application server or serving-time Node runtime is needed. Publish it as one unit or retain prior hashed assets during replacement. Revalidate HTML normally and allow immutable caching for hashed assets. Serve HTML, JavaScript, CSS, JSON, images, and the manifest with appropriate content types.
 
