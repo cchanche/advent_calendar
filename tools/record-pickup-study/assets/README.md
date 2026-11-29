@@ -47,6 +47,15 @@ source could not be downloaded, so this is a record-store photograph, not a caf√
 the reading/body stack retains the first draft's system sans-serif. Font and images load
 locally, including when opening `index.html` directly. No third-party runtime requests.
 
+## Photographic sleeve templates
+
+The owner's repository-root `separator.png` is prepared into five transparent,
+small-radius **left / center-left / center / center-right / right** tab variants in
+[`separators/`](separators/README.md).
+The [live comparison](../separators.html) supplies date labels and a static album
+arrangement. See the asset handoff for geometry, source treatment, rebuild commands
+and verification. This is the 2026-11-29 asset proposal for later pickup-scene use.
+
 ## Feature 003 preparation setup
 
 **Actual setup observations, 2026-11-28.** The owner authorized feature 003 through

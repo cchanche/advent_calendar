@@ -12,6 +12,15 @@ review remain pending. Ten real reference covers, centered square dated sleeves,
 bold staggered tabs, automatic lift, light veil and accepted pickup/reading/return
 remain the foreground. Dates and reading notes are study fixtures.
 
+**Photographic sleeve templates · 2026-11-29:** review the new
+[five evenly spaced tab variants](separators.html), prepared from the owner's
+`separator.png`. The comparison shows transparent photographic stock, smaller
+corners, live date labels and a static five-album arrangement. Center-left and
+center-right extend the original set following positive owner feedback. Downloadable PNGs,
+geometry, reproducible preparation and actual checks are in the
+[asset handoff](assets/separators/README.md). This asset proposal is ready for
+review before later pickup-scene integration.
+
 ## Open and review
 
 Open `index.html` directly, keeping this directory beside `record-material-study/`.

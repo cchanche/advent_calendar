@@ -1,0 +1,26 @@
+{
+  "browser": "Chrome/159.0.8154.6",
+  "checks": [
+    { "name": "All local preview assets load", "passed": true },
+    { "name": "No horizontal overflow at 375x667", "passed": true },
+    { "name": "All links and radio labels are touch sized at 375x667", "passed": true },
+    { "name": "Dates fit within the tabs at 375x667", "passed": true },
+    { "name": "Light surface switches by touch at 375x667", "passed": true },
+    { "name": "No horizontal overflow at 667x375", "passed": true },
+    { "name": "All links and radio labels are touch sized at 667x375", "passed": true },
+    { "name": "Dates fit within the tabs at 667x375", "passed": true },
+    { "name": "Light surface switches by touch at 667x375", "passed": true },
+    { "name": "No horizontal overflow at 375x667", "passed": true },
+    { "name": "All links and radio labels are touch sized at 375x667", "passed": true },
+    { "name": "Dates fit within the tabs at 375x667", "passed": true },
+    { "name": "Light surface switches by touch at 375x667", "passed": true },
+    { "name": "Native zoom remains available", "passed": true },
+    { "name": "Console remains clear", "passed": true }
+  ],
+  "findings": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "viewports": [
+    { "layout": [375, 667], "visual": [375, 667], "zoom": 1, "density": 2 },
+    { "layout": [667, 375], "visual": [667, 375], "zoom": 1, "density": 2 },
+    { "layout": [375, 667], "visual": [375, 667], "zoom": 1, "density": 2 }
+  ]
+}
