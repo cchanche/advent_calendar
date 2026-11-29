@@ -88,15 +88,15 @@ later review gates rather than assumed outcomes.
 
 Updated for owner-approved constitution 3.0.0 on 2026-11-27. Re-evaluate before implementation.
 
-| Principle / constraint      | Pre-research                                                       | Post-design assessment and evidence obligation                                                                                                                                            |
-| --------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I — Maintainable quality    | PASS: existing strict stack and module boundaries fit              | PASS: pure permission/progress logic, small session reducer, browser motion/storage adapters, source-owned scene; no new dependency; runtime changes require format/lint/types/build      |
-| II — Behavior-focused tests | PASS: acceptance and failure boundaries identified                 | PASS: deterministic matrix in quickstart covers migration, both presentation acknowledgements, dates, content changes, stale work and navigation; visual checks cover physical appearance |
-| III — Touch-first SE        | PASS: confirmed A2275, two orientations at 2× and explicit actions | PASS for planning: vertical reading, labelled taps plus optional swipe, reduced motion and viewport recovery; actual selected-phone verification remains pending                          |
-| Retired performance scope   | Owner removed formal benchmark gates                               | No required size/Lighthouse/trace/timing evidence; functional motion-independent usability remains required                                                                               |
-| Static platform/toolchain   | PASS: reuse React/Vite+/npm lockfile and nvm                       | PASS: no runtime server, hosting change or service-worker dependency; existing static/edition/listening contracts retained                                                                |
-| Scope and authority         | PASS: D1–D3 resolved in current canonical spec                     | PASS: only the explicit 002 changes supersede 001; authored schema stays sufficient; historical drafts do not prescribe implementation                                                    |
-| Design/release gates        | PASS: QR-005/SC-006 and device gates identified                    | R3.C6 baseline accepted; full real-scene owner approval precedes broad integration; selected-phone and publication evidence precede release                                               |
+| Principle / constraint      | Pre-research                                                       | Post-design assessment and evidence obligation                                                                                                                                                                                                                 |
+| --------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I — Maintainable quality    | PASS: existing strict stack and module boundaries fit              | PASS: pure permission/progress logic, small session reducer, browser motion/storage adapters, source-owned scene; no new dependency; runtime changes require format/lint/types/build                                                                           |
+| II — Behavior-focused tests | PASS: acceptance and failure boundaries identified                 | PASS: deterministic matrix in quickstart covers migration, both presentation acknowledgements, dates, content changes, stale work and navigation; visual checks cover physical appearance                                                                      |
+| III — Touch-first SE        | PASS: confirmed A2275, two orientations at 2× and explicit actions | Current 2026-11-29 owner direction supersedes pickup labelled panel alternatives with forgiving swipe-only switching; vertical reading/native gesture protections, reduced motion and viewport recovery remain. Actual selected-phone verification is pending. |
+| Retired performance scope   | Owner removed formal benchmark gates                               | No required size/Lighthouse/trace/timing evidence; functional motion-independent usability remains required                                                                                                                                                    |
+| Static platform/toolchain   | PASS: reuse React/Vite+/npm lockfile and nvm                       | PASS: no runtime server, hosting change or service-worker dependency; existing static/edition/listening contracts retained                                                                                                                                     |
+| Scope and authority         | PASS: D1–D3 resolved in current canonical spec                     | PASS: only the explicit 002 changes supersede 001; authored schema stays sufficient; historical drafts do not prescribe implementation                                                                                                                         |
+| Design/release gates        | PASS: QR-005/SC-006 and device gates identified                    | R3.C6 baseline accepted; full real-scene owner approval precedes broad integration; selected-phone and publication evidence precede release                                                                                                                    |
 
 **Result:** Both planning reviews PASS, with no unjustified violation or exception.
 These results assess the design, not delivered behavior. Before implementation begins,
@@ -220,11 +220,15 @@ the current source; use the specified coherent settle/fade if the route is impos
 Viewport/lifecycle changes rebase motion and retain the selected readable panel.
 
 The owner accepted R3.C6's existing material/reading/unwrap/fold/handling on 2026-11-27.
-Retain paper exit and opening pacing. Follow [S01–S03](design/study-follow-ups.md) in
-later sessions: animated panel travel within the current study; optional horizontal
-swipe routed through the same panel intent; and a separate synthetic pickup/return
-study. Gesture arbitration preserves vertical scrolling, controls and Safari edge
-navigation. These explorations do not implement storage/routing or complete T020/T021.
+Retain paper exit and opening pacing. [S01–S03](design/study-follow-ups.md) records the
+earlier material study's labelled panel travel/optional swipe and separate pickup study.
+The later 2026-11-29 owner direction makes swipe the sole pickup panel input, removing
+left/right/overview buttons while preserving the same commands and native vertical
+scroll/selection/pinch/Safari-edge protections. Pickup's ordinary reading input settles
+opening immediately; a fresh contact is needed to switch afterward. Independent material
+controls remain. These explorations do not implement storage/routing or complete T020/T021;
+affected/inherited/material `swipe-r1` browser, repository and document checks pass,
+with scoped owner review pending. [Delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
 
 ### External interfaces
 

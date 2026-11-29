@@ -1,7 +1,17 @@
 # Contract: turntable comparison and browsing
 
 **Status:** Phase 1 UI/integration contract, 2026-11-28; staged-handling ordering
-reconciled 2026-11-29. The new stages are agreed, not implemented or verified.
+reconciled 2026-11-29 and delivered as owner-accepted S03.4 `staged-r1` with affected
+supplementary evidence. Delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI is also
+[owner-accepted as reviewed](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
+Broader integrated and physical-phone gates remain pending.
+The subsequent `quiet-r1` explanatory-text cleanup is delivered with passing affected
+browser checks; repository/document gates and renewed scoped owner review remain pending.
+[Current delivery](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+The later `swipe-r1` direction removes pickup's overview and left/right buttons, making
+swipes the sole panel-switch input. Affected/inherited/material browser checks pass;
+repository/document gates pass; owner review remains pending.
+[Latest scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
 Authority: [feature 003](../spec.md); inherited jacket behavior follows the
 [feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).
 This interface is local/static study UI, not playback, calendar state or a web API.
@@ -90,7 +100,7 @@ settings; the delivered S03.4 handling result is owner-accepted as reviewed. Its
 supplementary short-viewport/document-end outcomes are recorded
 separately from phone acceptance.
 
-Preserve the outside-return hint and ≥44 × 44 reachable hit area throughout, including
+Preserve the ≥44 × 44 reachable outside-return hit area throughout, including
 when veil opacity is zero. Its transparency must not enable accidental other-jacket
 pickup; ordinary scrolling, selection, jacket/control taps and non-tap gestures must
 not return. Return intent supersedes pickup/open/panel work; a repeated outside tap
@@ -98,9 +108,13 @@ may settle immediately. Obsolete scroll/animation callbacks cannot restart posit
 reopen the jacket or overwrite the final position. Reduced motion and interruptions
 may settle directly to the current usable destination without waiting for decorative
 stages. Preserve square covers,
-accepted unwrap/fold pacing, left-first reading, labelled panel travel, optional
-swipe and per-panel offsets. No shared material-runtime rewrite is expected; if
-required later, justify it and run affected material regressions.
+accepted unwrap/fold pacing, left-first reading, swipe-only panel travel and per-panel
+offsets. Preserve native scroll/selection/pinch/edge arbitration, no precision/timed flick
+and immediate ordinary-input settling. The narrow pickup opt-in opening-settle adjustment
+preserves immediate reading after button removal; fresh reading contact settles left
+without also switching, then a subsequent fresh swipe switches. Wheel input can settle
+opening too; return gathering cannot reopen. Affected and fresh material regressions pass;
+repository/document gates pass; scoped owner review remains pending.
 
 Trace: 003 FR-012/013/018; 002 FR-001/004/009/014/015 and interaction §§3/7.
 The owner confirmed this sequence, then authorized narrow implementation/checks in
@@ -121,19 +135,29 @@ wrapped record and then its revealed closed cover invoke unwrap and open respect
 without dedicated buttons. Follow [inherited input arbitration](../../002-physical-record-opening/contracts/record-interaction.md#1-stable-visitor-states-and-actions):
 one command per contact, no pickup/unwrap click-through, non-tap/cancel rejection,
 immediate fresh-input actions and return precedence. These commands retain held
-suspension and use the existing material journey. Clear minimal non-button guidance
-and ≥44 × 44 object targets remain required. Input `tap-r1` implements this revision
-with affected evidence; owner review remains pending. [Delivery and follow-ups](../tasks.md#direct-record-tap-delivery--2026-11-29).
+suspension and use the existing material journey. The subsequent quiet-UI direction
+removes routine object-action/state instructions; ≥44 × 44 object targets and actual
+permission/loading/error feedback remain required. Input `tap-r1` implements this revision
+with affected evidence and is included in the scoped UI acceptance above. [Delivery history](../tasks.md#direct-record-tap-delivery--2026-11-29).
 
 **Close-and-hold removal, 2026-11-29:** outside return gathers the open jacket and
 puts it back; no dedicated Close sleeve control or replacement close gesture remains
 in the intended pickup UI. Preserve internal gather/fold cancellation, panel reading,
 return priority and held suspension through final insertion/layout/rebase. A fresh
 pickup retains the unwrapped closed cover and fresh opening starts left. The narrow
-revision is implemented as `close-r1` with affected checks; owner review remains
-pending. [Decision and scope](../spec.md#outside-return-replaces-close-and-hold--2026-11-29).
+revision is implemented as `close-r1` with affected checks and is included in the
+scoped UI acceptance above. [Decision and scope](../spec.md#outside-return-replaces-close-and-hold--2026-11-29).
 
 ## 5. Lifecycle, reduced motion and viewport
+
+**Quiet-UI direction:** remove pickup/held explanatory banners, routine pose/current-side
+labels, gesture hints and the outside-return hint without replacement instructions.
+Keep actual album/artist/credit/note content, labelled panel/overview/disabled sample
+Listen controls and study controls. Target reachability, immediate ordinary commands
+and independent material-lab presentation remain; `quiet-r1` has passing affected browser
+evidence, with repository/document gates and owner review pending.
+This is the pre-swipe inventory; latest `swipe-r1` removes only the pickup panel/overview
+buttons while retaining disabled Listen/content/other study controls and material-lab UI.
 
 **Pickup animation-only UI removed, `skip-r1`:** no See cover now or Read left/right
 now buttons, skip-promoting captions or replacement special gesture. Fresh object

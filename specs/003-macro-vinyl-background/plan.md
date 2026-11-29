@@ -9,8 +9,11 @@ accepted settings/tradeoffs in the [specification](spec.md#background-design-rev
 Broader integrated review, full seven-quality review and intended-phone results
 remain pending. T035–T040 remain unchecked in [tasks.md](tasks.md). The dedicated
 request authorized narrow staged-handling implementation/checks, then live review.
-S03.4 `staged-r1` is delivered with affected evidence and owner-accepted as reviewed;
-current scope is remaining review intake/documentation. Phone acceptance stays pending.
+S03.4 `staged-r1` and delivered `tap-r1` / `close-r1` / `skip-r1` simplified UI are
+owner-accepted as reviewed; [latest scoped acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
+The later narrowly authorized `quiet-r1` explanatory-text cleanup is implemented,
+with passing affected browser checks; repository/document gates and renewed scoped
+owner review remain pending. Phone acceptance stays pending.
 The preparation/tool availability observations below describe the planning checkpoint.
 
 The active selector resolves this directory while work stays on the single trunk.
@@ -231,7 +234,7 @@ partly on screen does not establish room for extraction/reinsertion. Lost/invali
 geometry still uses coherent short settle/fade and selected-divider recovery.
 
 **Input/recovery:** the visible veil and outside-return hit area have separate
-responsibilities. A labelled, reachable outside target must work during positioning
+responsibilities. A reachable outside target must work during positioning
 and unveiled extraction, through veil fade and insertion. Jacket/control touches,
 scroll/pan/pinch and cancelled contacts never count as outside taps. A repeated
 outside tap may settle return immediately; stale positioning/open/panel completions
@@ -275,6 +278,10 @@ and [S03](../002-physical-record-opening/design/study-follow-ups.md#s03--separat
 
 ## Direct record activation follow-up — 2026-11-29
 
+**Historical delivery checkpoints:** the then-pending tap/close UI review below is
+superseded by [combined simplified UI acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
+Their affected checks retain their original revision attribution.
+
 The owner requests removing the dedicated unwrap/open buttons: a fresh tap/click
 on the held wrapped record invokes unwrap, then a separate fresh tap/click on the
 closed revealed cover invokes open. [Direction and scope](spec.md#direct-record-taps-for-unwrap-and-open--2026-11-29).
@@ -316,14 +323,15 @@ material regression. Evidence stays separate from tap-r1; owner review is next.
 
 ## Sequential delivery plan for task generation
 
-**Latest narrow controls revision, `skip-r1`:** the owner explicitly authorizes the
-subagent alone to remove pickup animation-only skips and perform all documentation
-and checks. Remove See cover now, Read left/right now and empty rows/promotional
+**Historical narrow controls authorization and delivery, `skip-r1`:** the owner authorized
+the subagent alone to remove pickup animation-only skips and perform documentation
+and checks. The revision removes See cover now, Read left/right now and empty rows/promotional
 hints; retain existing semantic commands, ordinary immediate intent and reading-touch
 settling. Shared references to optional controls must be guarded at every use, while
-the standalone material lab keeps them. Run fresh affected groups and meaningful
-test-first absence/interruption checks, then owner review; no later-task batch.
-[Current evidence and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+the standalone material lab keeps them. The delivery records affected groups and
+test-first absence/interruption checks, followed by the later scoped UI acceptance.
+[Delivery evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+No later-task batch is completed or authorized by that acceptance.
 
 The planning command's research/design phases above are complete. Delivery phases
 below are the separate multi-session sequence required by QR-004. Generate tasks
@@ -347,16 +355,16 @@ document or additional per-session report.
 
 ## Acceptance and verification mapping
 
-| Requirement group      | Design / validation                                                                                                                |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| FR-001–006; SC-001     | Asset contract; V1 preparation and V2 static/full-turn comparison.                                                                 |
-| FR-007–009; SC-002     | Choice model/UI contract; V2 in-place A/B and V3 delayed/failure/race cases.                                                       |
-| FR-010–011; SC-003     | Common pose; V4 input-driven reversal, momentum, stops and bounds for both photos/orientations.                                    |
-| FR-012–013; SC-004     | Freeze before owned positioning; hold through staged handling; final-position rebase; affected V5/V6 checks pending authorization. |
-| FR-014–016; SC-004     | Suspension/stable fit; V6 reduced motion, focus/visibility/restoration, toolbar, orientation and native zoom.                      |
-| FR-017–018; SC-004–005 | Dark fallback/inherited staged contract; V3 failures and affected V5/V7 visible extraction/reinsertion, interruption and recovery. |
-| QR-001–003; SC-005–006 | V7 actual intended-phone touch/long-text/console record and V8 live owner judgment.                                                |
-| QR-004; SC-007         | Sequential phase exits and task completion linked to recipes/evidence.                                                             |
+| Requirement group      | Design / validation                                                                                                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-001–006; SC-001     | Asset contract; V1 preparation and V2 static/full-turn comparison.                                                                                                                                                                                |
+| FR-007–009; SC-002     | Choice model/UI contract; V2 in-place A/B and V3 delayed/failure/race cases.                                                                                                                                                                      |
+| FR-010–011; SC-003     | Common pose; V4 input-driven reversal, momentum, stops and bounds for both photos/orientations.                                                                                                                                                   |
+| FR-012–013; SC-004     | Freeze before owned positioning; staged hold/final-position rebase: [delivered affected V5/V6 evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#actual-staged-verification). Integrated/phone gates remain pending. |
+| FR-014–016; SC-004     | Suspension/stable fit; V6 reduced motion, focus/visibility/restoration, toolbar, orientation and native zoom.                                                                                                                                     |
+| FR-017–018; SC-004–005 | Dark fallback/inherited staged contract; V3 failures and affected V5/V7 visible extraction/reinsertion, interruption and recovery.                                                                                                                |
+| QR-001–003; SC-005–006 | V7 actual intended-phone touch/long-text/console record and V8 live owner judgment.                                                                                                                                                               |
+| QR-004; SC-007         | Sequential phase exits and task completion linked to recipes/evidence.                                                                                                                                                                            |
 
 ## Complexity Tracking
 
@@ -385,8 +393,19 @@ or application/toolchain replacement is planned.
 
 ## Current next step
 
-Preserve [owner-accepted S03.4](../../tools/record-pickup-study/README.md) and the closed
-background review. Continue new collection/full inherited-journey feedback one observation
-at a time and update Spec Kit/study records. Carry accepted decisions into later integrated
-review without repeat approval prompts. T035–T040, feature 002's gates, physical-phone
-verification and further implementation require explicit authorization. Commit only on request.
+Review delivered [swipe-r1](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29) with the owner:
+pickup has no left/right/overview buttons and uses swipes alone for panel switching,
+under the owner's explicit supersession of labelled alternatives. Real touch/native
+guard/offset/return checks, fresh material regression, repository gates and final document
+validation pass; renewed scoped owner review remains pending. [Delivery results](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+The pickup-only opening-settle
+option preserves immediate reading: fresh reading contact or wheel settles left;
+the contact cannot also switch, and a subsequent fresh swipe can. Return gathering
+cannot reopen; the default independent material demonstration retains its controls.
+Actual content, disabled Listen/study controls, permission/loading/error feedback,
+≥44 × 44 remaining targets, quiet handling inset, staging and background continuity remain.
+Quiet-r1's 558-check record is pre-swipe evidence; previous UI acceptance is historical.
+T035–T040, feature 002's gates, phone verification and integration remain pending.
+The [latest one-time commit authority](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-authorization-and-fresh-session-continuation--2026-11-29)
+permits the accumulated commit without push; future Git mutations require new authorization.
+No server or phone permission is supplied.

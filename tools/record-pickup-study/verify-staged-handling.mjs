@@ -53,7 +53,7 @@ export async function verifyStagedHandling(h) {
       );
       await check(
         `${label}: pickup starts unveiled with a reachable outside target`,
-        `!held.hidden&&wash()===0&&document.elementFromPoint(20,24).matches('[data-return]')&&neighborsStable()`,
+        `!held.hidden&&wash()===0&&outsidePoint()!==null&&neighborsStable()`,
       );
       await wait(`stage()==='extracting'`);
       await check(
@@ -75,7 +75,7 @@ export async function verifyStagedHandling(h) {
         await click(".held .jacket");
         await click(".held .jacket");
         await settled();
-        await click('.held [data-panel="right"]');
+        await h.swipePanel("right");
         await settled();
         await evaluate(`box.scrollTop=0`);
         await painted();
@@ -223,7 +223,7 @@ export async function verifyStagedHandling(h) {
   await wait(`stage()==='positioning-pickup'`);
   await command("Input.dispatchTouchEvent", {
     type: "touchStart",
-    touchPoints: [{ x: 20, y: 24 }],
+    touchPoints: [await evaluate(`outsidePoint()`)],
   });
   await wait(`stage()==='extracting'`);
   await command("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });

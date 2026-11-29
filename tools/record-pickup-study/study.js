@@ -5,7 +5,6 @@
   const held = document.querySelector(".held");
   const mount = document.querySelector(".held-mount");
   const heldScroll = document.querySelector(".held-scroll");
-  const heldStatus = document.querySelector("[data-held-status]");
   const returnVeil = document.querySelector("[data-return]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const albums = window.pickupStudyAlbums;
@@ -37,7 +36,7 @@
   held.prepend(wash);
   held.dataset.handlingRevision = "staged-r1";
   held.dataset.inputRevision = "tap-r1";
-  held.dataset.controlsRevision = "skip-r1";
+  held.dataset.controlsRevision = "swipe-r1";
   let background = {
     hold(value) {
       document.querySelector("[data-turntable-controls]").hidden = value;
@@ -353,10 +352,9 @@
 
   const returning = () => held.hasAttribute("data-returning");
   const picking = () => ["positioning-pickup", "extracting", "centering"].includes(phase);
-  function stage(value, message) {
+  function stage(value) {
     phase = value;
     held.dataset.stage = value;
-    heldStatus.textContent = `${active.date} December · ${message}`;
   }
   function writeScroll(y) {
     // Our own rAF scroll, not uncancellable browser smooth scrolling.
@@ -366,7 +364,8 @@
   function measurePath() {
     const source = slotGeometry(active);
     const view = window.visualViewport;
-    const top = (view?.offsetTop ?? 0) + document.querySelector(".held-heading").offsetHeight + 8;
+    const inset = parseFloat(getComputedStyle(held).getPropertyValue("--handling-top-inset"));
+    const top = (view?.offsetTop ?? 0) + inset + 8;
     const bottom = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) - 60;
     const left = view?.offsetLeft ?? 0;
     const right = left + (view?.width ?? innerWidth);
@@ -479,13 +478,13 @@
     scrollFrame = requestAnimationFrame(frame);
   }
   function recovery(forReturn) {
-    stage("recovery", "locating divider (short settle)");
+    stage("recovery");
     held.dataset.fit = "recovery";
     if (forReturn) animate(shell, [{ opacity: 1 }, { opacity: 0 }], 180, completeReturn);
     else animate(shell, [{ opacity: 1 }, { opacity: 0 }], 160, () => settlePickup(true));
   }
   function extract() {
-    stage("extracting", "drawing out of its holder");
+    stage("extracting");
     alignSource();
     animate(
       shell,
@@ -494,7 +493,7 @@
       () => {
         if (!active.anchor.isConnected) return recovery(false);
         clip.style.clipPath = "none";
-        stage("centering", "bringing into your hands");
+        stage("centering");
         fadeVeil(1, 440);
         animate(shell, [{ transform: shell.style.transform }, { transform: "none" }], 440, () =>
           settlePickup(true),
@@ -507,10 +506,9 @@
     if (!active || returning() || (!picking() && !force)) return;
     invalidate();
     removeShell();
-    stage("held", "in your hands");
+    stage("held");
     wash.style.opacity = "1";
     delete held.dataset.route;
-    heldStatus.textContent = `${active.date} December · in your hands`;
   }
 
   function pickup(record) {
@@ -532,10 +530,9 @@
     document.body.dataset.holding = "";
     held.dataset.route = "pickup";
     wash.style.opacity = "0";
-    stage("positioning-pickup", "positioning its holder");
+    stage("positioning-pickup");
     mount.append(active.study); // Same mounted jacket and reading containers.
     heldScroll.scrollTop = 0;
-    heldStatus.textContent = `${active.date} December · picking up`;
     createShell();
     alignSource();
     if (typeof ResizeObserver === "function") {
@@ -594,9 +591,8 @@
   function routeReturn() {
     if (!active) return;
     invalidate();
-    stage("positioning-return", "positioning its holder for return");
+    stage("positioning-return");
     held.dataset.route = "return";
-    heldStatus.textContent = `${active.date} December · returning to its divider`;
     // During pickup this shell is already at its sampled instantaneous position.
     let initial = "none";
     if (shell) initial = shell.style.transform || "none";
@@ -605,7 +601,7 @@
     positionHolder(true, () => {
       if (reduced.matches) return completeReturn();
       if (earlyReturn) {
-        stage("inserting", "sliding back into its holder");
+        stage("inserting");
         occlude();
         return animate(
           shell,
@@ -614,7 +610,7 @@
           completeReturn,
         );
       }
-      stage("approaching", "approaching its holder");
+      stage("approaching");
       clip.style.clipPath = "none";
       fadeVeil(0, 440);
       animate(
@@ -627,7 +623,7 @@
             veilAnimation = undefined;
           }
           wash.style.opacity = "0";
-          stage("inserting", "sliding into its holder");
+          stage("inserting");
           occlude();
           animate(
             shell,
@@ -657,8 +653,7 @@
     const pose = active.controller.currentPose();
     const folding = active.study.dataset.folding !== undefined;
     if (["open", "right", "spread"].includes(pose) || folding) {
-      stage("gathering", "gathering open leaves");
-      heldStatus.textContent = `${active.date} December · gathering open leaves`;
+      stage("gathering");
       const own = generation;
       // The accepted close samples panel travel / the hinge mid-fold. Its own
       // recovery timer settles even if the browser loses the completion event.
@@ -706,9 +701,6 @@
     form.hidden = true;
     document.body.append(form);
     study.querySelectorAll("[data-pose]").forEach((input) => input.setAttribute("form", form.id));
-    study
-      .querySelectorAll("[data-panel]")
-      .forEach((label) => (label.htmlFor = `sample-${date}-${label.dataset.panel}`));
     const anchor = slot.querySelector(".slot-anchor");
     anchor.append(study);
     list.append(slot);
@@ -726,6 +718,7 @@
       position: study.querySelector(".object-position"),
     };
     record.controller = window.createRecordMaterialStudy(study, {
+      settleOpeningOnRead: true,
       onUnwrap: () => {
         record.unwrapped = true;
         record.loadCover();
@@ -784,7 +777,6 @@
   });
   document.querySelector("[data-lose-geometry]").addEventListener("click", () => {
     loseGeometry = true;
-    heldStatus.textContent = `${active.date} December · next return uses lab short settle`;
   });
 
   function recover(event) {

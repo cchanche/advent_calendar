@@ -44,10 +44,10 @@ positioning and source-scale release with continuous next-holder occlusion.
 Continue remaining review intake/documentation; physical-phone and broader integrated
 acceptance remain pending. Do not reopen the accepted handling without a new concern.
 
-**Latest controls — `skip-r1` over `tap-r1`, implemented; owner review pending:** tap/click
+**Pre-quiet controls — `tap-r1` / `close-r1` / `skip-r1`, owner-accepted as reviewed:** tap/click
 the held wrapped record to unwrap it, then make a separate fresh tap/click on its
 revealed closed cover to open the sleeve. Both dedicated buttons and empty stable
-action rows are removed. Concise guidance identifies the current action; outside
+action rows are removed. This baseline included concise action guidance; outside
 return and ordinary panel controls remain. Close sleeve, its obsolete reopen
 hint and empty reading action rows are now removed too. Outside tap gathers and
 returns; there is no separate close-and-hold action or replacement gesture. Fresh
@@ -56,8 +56,36 @@ steps. Dedicated **See cover now** and **Read left/right now** controls and thei
 action row are now removed too. Ordinary fresh cover/panel input, reading-touch
 settling during panel travel and outside return remain available during motion;
 there is no special replacement skip gesture or animation lockout.
-[Delivery, affected checks and next review](evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
-Accepted pickup, reverse return and background choices remain the baseline.
+[Delivery and affected checks](evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+The owner's later "the simplified ui is good enough" accepts this delivered UI, with
+no further adjustment requested. [Attribution and next scope](evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
+That pre-quiet revision's held reading controls were View left/right inside, See both halves and disabled
+sample Listen. Accepted pickup, reverse return and background choices remain the baseline.
+
+**Pre-swipe `quiet-r1` cleanup — delivered, owner review pending:** the owner requests
+less explanatory text during pickup and held presentation. Removed the held-status/
+return-hint header, pose/scroll/reading captions, redundant end labels and the right
+eyebrow's “Right inside” suffix while retaining its date. Actual album/artist/credit/
+note/story content, labelled panel/overview/disabled Listen and study controls remain.
+Fresh taps and outside return still act immediately, without replacement instructions
+or gestures. [Attributed direction and current scope](evidence/s03-macro-vinyl/r2/README.md#quiet-ui-intake-and-authorization--2026-11-29).
+Affected browser checks pass; repository/document gates and renewed scoped owner review
+remain pending. [Delivery and actual evidence](evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+The earlier UI acceptance applies to the pre-quiet baseline. Invisible 52/44px handling
+insets retain extraction clearance without a rendered header or blank UI spacer.
+
+**Current `swipe-r1` — delivered, owner review pending:** the owner subsequently
+removes See both halves and both View left/right buttons: swipes alone switch panels.
+The empty panel row is removed; disabled Listen, actual content and other study controls
+remain. Fresh reading contact during opening settles left only, then a fresh swipe
+can switch; wheel reading settles too. Outside return wins over gathering. This preserves
+immediate reading with the existing touch interaction. Internal spread/fold construction
+and independent material-lab controls remain. [Latest direction and scope](evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
+Affected/inherited/material browser checks pass: **396 checks / 28 final PNGs**, zero
+console findings. Repository/document gates pass with the recorded existing strict-check
+warning; renewed owner review remains pending.
+[Delivery and diagnostic attribution](evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+Quiet-r1's 558-check record predates these removals.
 
 The owner accepted the selected V3 rim's documented dot/tonal/resampling tradeoffs.
 The owner accepted the current closer framing on 2026-11-29: “the framing feels great.”
@@ -129,16 +157,17 @@ verification and later-task execution require explicit authorization.
 5. At the top, choose **Try gift wrapping** for the alternating wrapped/unwrapped lab.
    **Tap 07's record once** to pick it up. Watch the same wrapped jacket leave its measured
    slot with a source gap and stable neighbors, then settle against the light veil. Pause.
-   **Tap the veil outside the jacket** (including the top hint area) to put it back, still wrapped.
+   **Tap outside the jacket** to put it back, still wrapped; no instructional banner appears.
 6. Tap 07 again → **tap the held wrapped record** to reveal Mezzanine. Pause at the closed cover → **tap outside**.
    Tap 07 once more: the cover stays unwrapped throughout this page visit. Tapping the cover
    itself does not put it back; a fresh **tap on the held cover** opens it to read.
-7. **Tap the held cover → View right inside → View left inside**. Scroll each face partway;
-   optional swipes use the accepted panel travel and retain offsets. From **left inside**,
+7. **Tap the held cover → swipe left to right inside → swipe right back left**. Scroll each face partway;
+   swipes use the accepted panel travel and retain offsets. From **left inside**,
    **tap outside** and watch the leaves gather before the return. Repeat from **right**.
-   During opening, either panel action immediately selects readable content. During
-   panel travel, reading touch or repeating the selected panel settles it; a fresh
-   swipe can then switch. No animation-only buttons appear.
+   During opening, a fresh reading contact settles left without switching on that
+   contact; a subsequent fresh swipe switches. Wheel reading also settles opening.
+   During panel travel, reading touch settles it; a fresh swipe can then switch.
+   No panel, overview or animation-only buttons appear.
 8. Tap **06 or 08** (unwrapped in gift mode), including a sleeve that is not automatically
    lifted, and the lower **13/14** slots. Tap outside during pickup, paper removal, opening,
    closing and panel travel. **Tap outside again** during return to settle immediately;
@@ -227,18 +256,18 @@ verification and later-task execution require explicit authorization.
   unveiled → centers with veil; return gathers closed if open → positions → approaches
   while veil fades → visibly inserts. Deliberate page movement moves the collection
   together, preserving relative slots and the source gap; browsing resumes at the final
-  selected-holder position, without restoring the old offset. Outside return and its
-  hint remain reachable independently of veil opacity. Preserve repeated-tap/return
+  selected-holder position, without restoring the old offset. Outside return remains
+  reachable independently of veil opacity or a visible hint. Preserve repeated-tap/return
   precedence, current geometry, reduced motion and understandable lost-geometry recovery.
   Freeze background before owned page movement through final placement/layout, then
   rebase without catch-up. Trace: 003 FR-012/013/018; 002 FR-001/004/009/014/015,
   interaction §§3/7 and S03. Earlier reports cover the historical direct route;
   `staged-r1` has its own affected evidence.
-- The full-viewport veil receives outside taps, with a visible **Tap outside to put back**
-  hint in its fixed unscaled header, even on short landscape screens. There is no dedicated
+- The full-viewport outside area receives return taps independently of veil opacity;
+  `quiet-r1` removes its instructional header while retaining the target. There is no dedicated
   pickup or return button. Cover/reading/control surfaces intercept their own touches;
   pointer cancellation/movement rejects pan/pinch contacts rather than turning them into taps.
-  Held content scrolls natively; ordinary panel controls are reachable by scrolling.
+  Held content scrolls natively; panel switching uses deliberate horizontal swipes.
   Surrounding intro/lab/end-of-collection copy is hidden while holding to avoid ghost text; the stack
   remains recognizable under a quiet wash. Trace: QR-001, SC-003/004; contract §9.
 
@@ -248,7 +277,12 @@ verification and later-task execution require explicit authorization.
 records the authorized T021–T034 revision and its actual verification status.
 [Direct object-input evidence](evidence/s03-macro-vinyl/r2/tap-r1/README.md) records
 the separately authorized unwrap/open tap revision, its test-first failure and fresh
-input/staged/inherited/background/shared-material results. Owner review remains pending.
+input/staged/inherited/background/shared-material results. The later combined simplified
+UI acceptance is [recorded separately](evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29)
+from the original tap/close/skip delivery checkpoints and their checks.
+The subsequent `quiet-r1` cleanup has [passing affected browser evidence](evidence/s03-macro-vinyl/r2/quiet-r1/README.md):
+558 checks, 78 final PNGs and zero console findings. Repository/document gates and renewed
+scoped owner review remain pending in the [current R2 record](evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
 [Static milestone evidence](evidence/s03-macro-vinyl/r1/README.md)
 preserves T001–T020, selected V3 acceptance, V1–V3 outcomes and first owner feedback.
 [Previous proportions/date refinement and verification](evidence/s03-proportions/README.md).
@@ -271,9 +305,13 @@ framing, speed, reflections, V3 rim tradeoffs, lower-sleeve cues and comparison
 controls. The overall closure does not invent separate per-quality observations.
 Earlier palette/Photo 2 realism concerns and the rejected blur trial remain history.
 
-S03.4's staged extraction/return result is also owner-accepted; its former visual
-approval prompts are closed. No itemized orientation, interruption or recovery
-outcome is inferred. Continue with a new owner observation about the remaining
+S03.4's staged extraction/return and `tap-r1` / `close-r1` / `skip-r1` simplified UI
+are owner-accepted as reviewed; `quiet-r1` is a later cleanup requiring renewed scoped
+owner review; its affected browser checks pass, while the later implemented `swipe-r1`
+has passing affected/inherited/material, repository and document checks, with
+owner review pending. No new owner
+environment, itemized scenario or phone outcome is inferred. Continue with the next
+owner observation about the remaining
 collection presentation or full inherited unwrap/hold/read/panel journey. General
 collection/date typography and automatic lift remain possible review topics; the
 separate separator/font proposals need explicit integration authorization. Later
@@ -289,9 +327,9 @@ check remains [pending](../record-material-study/evidence/r3-c8/README.md#owner-
 Feature **002** T020/T021 and production tasks remain incomplete. Feature **003**
 has advanced from its separate T020 static milestone through T034 and the narrowly
 authorized blur trial/removal; the owner has now closed background design review.
-Staged handling is owner-accepted; broader integrated journey and full seven-quality
-review remain pending. T035–T040 remain unchecked; current scope is iterative review
-intake and documentation. Further implementation and physical verification need authorization.
+Staged handling and simplified UI are owner-accepted; broader integrated journey and full seven-quality
+review remain pending. T035–T040 remain unchecked; current narrow scope is `swipe-r1`
+owner review. Further implementation and physical verification need authorization.
 Production integration requires separate
 authorization. No product listening or saved-progress acceptance is claimed. Formal
 performance benchmarks and calibrated timing gates remain retired.

@@ -386,6 +386,8 @@ button:disabled {
   color: #f1b29e;
 }
 .held {
+  /* Keep the accepted extraction clearance independent of presentation chrome. */
+  --handling-top-inset: 52px;
   position: fixed;
   z-index: 20;
   left: var(--view-left, 0px);
@@ -405,25 +407,6 @@ button:disabled {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.held-heading {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 12px;
-  min-height: 52px;
-  flex: none;
-  background: #f4f3ed;
-}
-.held-heading p {
-  font-size: 12px;
-  margin: 0;
-}
-.return-hint {
-  text-align: right;
-  color: #686255;
-}
 .held-scroll {
   position: relative;
   overflow: auto;
@@ -437,17 +420,12 @@ button:disabled {
   margin: auto;
 }
 .held button,
-.held label,
 .held summary,
 .held .jacket {
   pointer-events: auto;
 }
 .held .study:has(:is([data-pose="wrapped"], [data-pose="closed"]):checked) .jacket {
   cursor: pointer;
-}
-.held .pose-caption {
-  margin-top: 6px;
-  min-height: 28px;
 }
 .held .stage {
   height: calc(var(--size) + 66px);
@@ -458,20 +436,12 @@ button:disabled {
 .held .object-position {
   top: 22px;
 }
-.held .scroll-hint {
-  margin: 0 0 10px;
-}
 .held .held-actions {
   margin-bottom: 12px;
 }
 .held-lab {
   max-width: 510px;
   margin: auto;
-}
-.held [data-pose="open"]:checked ~ .panel-controls [data-panel="open"],
-.held [data-pose="right"]:checked ~ .panel-controls [data-panel="right"] {
-  color: #9b432e;
-  border-bottom-color: #9b432e;
 }
 /* The travel wrapper keeps perspective local to the same square and its center.
    All utility controls remain outside it. No opacity in the preserve-3d chain. */
@@ -504,16 +474,7 @@ button:disabled {
   opacity: 0;
   pointer-events: none;
 }
-.held[data-route="pickup"] .pose-caption {
-  position: fixed;
-  bottom: 0;
-  left: var(--view-left, 0px);
-  width: var(--view-width, 100%);
-  margin: 0;
-  padding: 12px;
-  background: #f4f3ed;
-}
-.held[data-route="pickup"] :is(.held-lab, .held-actions, .scroll-hint) {
+.held[data-route="pickup"] :is(.held-lab, .held-actions) {
   visibility: hidden;
 }
 .held[data-route] {
@@ -527,9 +488,6 @@ button:disabled {
 }
 .held[data-returning] .held-lab {
   visibility: hidden;
-}
-.held[data-returning] .held-heading {
-  background: #f4f3edef;
 }
 .held[data-returning] .study {
   pointer-events: none;
@@ -592,9 +550,7 @@ body[data-holding] .lab-notes {
   letter-spacing: 0;
 }
 .inside-copy .eyebrow,
-.inside-copy .sample-credit,
-.inside-copy .end-mark,
-.inside-copy .reading-hint {
+.inside-copy .sample-credit {
   color: #62675b;
 }
 .inside-copy .eyebrow {
@@ -634,8 +590,8 @@ body[data-holding] .lab-notes {
   .intro h1 br {
     display: none;
   }
-  .held-heading {
-    min-height: 44px;
+  .held {
+    --handling-top-inset: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

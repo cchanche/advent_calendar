@@ -1,6 +1,9 @@
 // Standalone synthetic study only: pose state is neither permission nor saved progress.
 // Shared with the separate S03 lab. Each instance owns its existing jacket DOM.
-window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
+window.createRecordMaterialStudy = (
+  study,
+  { onUnwrap = () => {}, settleOpeningOnRead = false } = {},
+) => {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const poses = [...study.querySelectorAll('input[name="pose"]')];
   const poseId = (pose) => pose.dataset.pose ?? pose.id;
@@ -319,8 +322,12 @@ window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
   });
   poses.forEach((pose) => pose.addEventListener("change", cancelMotion));
   // S01's immediate reading shortcut wins over S02 for the whole settling contact.
+  // Swipe-only pickup also settles opening; the material lab keeps its default.
+  const readingMotion = () =>
+    study.dataset.travelling !== undefined ||
+    (settleOpeningOnRead && study.dataset.folding === "open");
   function settleTravel() {
-    if (study.dataset.travelling !== undefined) {
+    if (readingMotion()) {
       selectPose(currentPose());
     }
   }
@@ -328,7 +335,7 @@ window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
     "pointerdown",
     (event) => {
       if (event.pointerType === "touch") {
-        settlingTouch = study.dataset.travelling !== undefined;
+        settlingTouch = readingMotion();
       }
       settleTravel();
     },
@@ -360,7 +367,7 @@ window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
   function startSwipe(event) {
     cancelSwipe();
     // Also cover a Touch Events-only browser's reading shortcut.
-    if (scene.contains(event.target) && study.dataset.travelling !== undefined) {
+    if (scene.contains(event.target) && readingMotion()) {
       settlingTouch = true;
       settleTravel();
     }
@@ -447,10 +454,11 @@ window.createRecordMaterialStudy = (study, { onUnwrap = () => {} } = {}) => {
   );
   document.addEventListener(
     "touchcancel",
-    () => {
+    (event) => {
       settlingTouch = false;
       cancelSwipe();
-      settleTravel();
+      // An unrelated cancelled contact must not settle pickup's opening fold.
+      if (study.dataset.travelling !== undefined || scene.contains(event.target)) settleTravel();
     },
     { passive: true },
   );

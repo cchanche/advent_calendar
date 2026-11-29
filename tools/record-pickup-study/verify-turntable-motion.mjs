@@ -187,11 +187,11 @@ export async function verifyContinuity(h) {
       "V5: panel, held-container and programmatic document travel cannot turn held background",
       `turn()===frozen && pose()==='open' && one()`,
     );
-    await click('.held [data-panel="right"]');
+    await h.swipePanel("right");
     await check("V5: panel travel retains background pose", `turn()===frozen`);
     await settled();
     await evaluate(`study().querySelector('.right-copy').scrollTop=180`);
-    await click('.held [data-panel="open"]');
+    await h.swipePanel("open");
     await click("[data-return]");
     await check(
       "V5: interrupted panel travel gathers with frozen background",
@@ -490,7 +490,7 @@ export async function verifyEntry(h, url) {
     await settled();
     await click(".held .jacket");
     await settled();
-    await click('.held [data-panel="right"]');
+    await h.swipePanel("right");
     await settled();
     await check(
       `V3/V5: ${layer} failure keeps unwrap and both-panel reading usable`,

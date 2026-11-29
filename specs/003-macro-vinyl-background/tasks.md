@@ -16,9 +16,135 @@ preserves the accepted unfiltered background and rejected blur history. Full int
 seven-quality review and intended-phone acceptance remain pending. The selected V3
 rim's [acceptance](spec.md#owner-visual-acceptance--2026-11-28) and
 [historical T020 checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#static-handoff-and-final-checks--t020)
-retain their original attribution. Dated records below preserve earlier checkpoints.
+retain their original attribution. The delivered simplified UI's acceptance is preserved
+below; the later narrowly authorized explanatory-text cleanup is delivered with passing
+browser checks. The subsequent `swipe-r1` removal of overview and panel buttons is
+narrowly authorized and delivered with passing browser/material and repository checks;
+final document validation passes; renewed owner review remains pending.
+Dated records preserve earlier checkpoints; their then-next review
+and Git directions are historical and superseded by the current scope.
+
+### Commit authorization and fresh-session continuation — 2026-11-29
+
+The owner now requests committing accumulated changes and a fresh-session prompt,
+insisting on as much meaningful subagent splitting/parallel work as possible. This
+authorizes one cohesive commit on `main`, **no push**, covering prior acceptance-doc
+reconciliation, quiet text/banner cleanup, overview/panel-button removal with swipe-only
+navigation, the minimal opening-read-settle opt-in and their checks/docs/evidence.
+The coordinator commits; use the forthcoming commit containing this section until its
+actual hash is known. Earlier Git ceilings below are historical; future mutations need
+new authorization. [Durable scope, evidence and delegation handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#commit-authorization-and-fresh-session-continuation--2026-11-29).
+
+This is not design acceptance: the earlier quote accepts tap/close/skip only;
+quiet-r1/swipe-r1 review remains pending. Next is one owner observation at a time on
+the latest UI, remaining collection or full inherited journey. Preserve accepted
+staging/background and all historical failed evidence/assets/checklists. T001–T034
+stay complete; T035–T040, 002 T020/T021, S02 phone and broader gates stay pending.
+Ask before further implementation, later batches, phone work or integration.
+
+Use as many useful subagents as the work supports, with disjoint investigation/
+implementation/docs/check ownership and coordinator-led dependency joins. Shared R2/
+tasks/handoffs have one writer; no arbitrary agent cap or duplicate busywork. Keep
+resource-heavy browser and application-test work serial. Reuse attributed passing
+evidence where applicable, without implying fresh checks or owner/phone approval.
+
+### Swipe-only panel follow-up — 2026-11-29
+
+**Owner instruction:** 'remove the "view left inside" and "view right inside" buttons.
+Swiping is enough. use subagents'. [Attributed direction and supersession](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-panel-direction--2026-11-29).
+Unused `swipe-r1` combines this with overview removal; it approves the direction only.
+Implementation, affected/inherited/material browser checks and repository gates pass;
+final document validation passes; renewed scoped review remains pending. [Delivery evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+Pickup opts into ordinary reading-contact/wheel settling during opening;
+that contact settles left only, and a fresh swipe switches. This preserves existing
+motion-independent reading; the material default remains unchanged and its fresh regression passes.
+
+- Reconcile inherited labelled alternatives/optional-swipe obligations under the explicit
+  new owner direction, preserving native scroll/selection/pinch/edge protections, no
+  precision or timed flick, offsets, immediate settling/latest intent and outside return.
+- Remove only pickup's left/right/overview UI, retaining disabled Listen/content/study
+  controls and the independent material lab. Preserve actual overview intermediate work
+  and quiet-r1's 558-check evidence with exact revision attribution.
+- Recorded focused direct/server 62/62 each, material 149/149 and inherited 123/123:
+  396 checks, 28 final PNGs and zero console findings. Failed CDP contact-delivery
+  diagnostics remain preserved with corrected driver attribution, not a runtime bug claim.
+- Fresh repository formatting/strict check, 329 tests, build, 10 syntax checks and
+  whitespace pass, with one existing marker-font warning. Final document validation
+  passes. Next is owner review of `swipe-r1`, one observation at a time. Passing checks
+  do not imply new design acceptance.
+  All task/phone/integrated gates remain pending; no Git mutation, server or integration.
+
+### Overview control removal follow-up — 2026-11-29
+
+**Intermediate authorization:** the later swipe-only request above extends this scope;
+the original retained-button inventory below belongs to this intake only.
+
+**Owner instruction:** "remove the see both halves button. use subagents".
+[Attributed scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#overview-control-removal-intake--2026-11-29).
+Unused `overview-r1` is reserved for this narrow pickup-only revision; delivery,
+affected verification and renewed scoped owner review remain pending.
+
+- Remove only the pickup `data-panel="spread"` control. Retain labelled left/right
+  actions, disabled sample Listen, actual content, internal spread/fold construction
+  and independent material-lab overview. No replacement gesture or other control removal.
+- Reconcile current pickup inventories/validation with ordinary left/right reading;
+  preserve quiet-r1's historical overview inventory and 558-check evidence. Record fresh
+  absence/retained-input/content/return checks and applicable repository gates.
+- Stop for owner review after delivery/checks, one observation at a time. This is
+  not quiet-r1 acceptance. Accepted staging/background and all pending task/phone/
+  integrated gates remain unchanged; no Git mutation, server or integration authorization.
+
+### Quiet UI cleanup follow-ups — 2026-11-29
+
+**Historical pre-overview delivery:** controls/results below describe quiet-r1;
+the next control-removal authorization above supersedes its immediate next scope.
+
+**Owner direction and narrow authorization:** remove transient pickup top/bottom
+banners and redundant held-view open/side/action/gesture explanations, including the
+backdrop-return hint; use subagents for delivery and checks. [Exact attributed intake](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-intake-and-authorization--2026-11-29).
+`quiet-r1` was unused at intake; implementation and affected browser checks are complete.
+Repository/document gates and renewed scoped owner review remain pending. [Delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+
+- Reconciled routine hint/current-side-label obligations with this direction while
+  retaining labelled essential controls, actual permission/loading/error feedback,
+  ≥44 × 44 targets and outside-return reachability independently of veil opacity.
+- Implementation covers only the authorized explanatory-text removal. Preserve album/artist/credit/
+  note/story content, panel/overview/disabled Listen and study controls, independent
+  material lab, fresh-input arbitration, immediate interruption, staging and background
+  continuity. Exact element inventory belongs to the delivery record; no replacement hints.
+- Recorded browser evidence: focused direct/server 135/135 each, inherited/staged
+  123/123 each and presentation 42/42; 558 checks, 78 final PNGs, zero console findings.
+  Failed driver checkpoints/capture limitations are preserved; no runtime correction.
+  Applicable shared-material/background results are reused. Repository gates remain pending.
+- **Concrete next action:** owner review of `quiet-r1` after those gates, one observation
+  at a time; record attributable feedback without inferring acceptance from automated checks.
+  T001–T034 stay checked; T035–T040 and 002/S02/phone/integration/release gates stay
+  pending. No Git mutation, server change, physical-phone work or integration is authorized.
+
+### Simplified UI acceptance and next scope — 2026-11-29
+
+**Historical acceptance/checkpoint:** the new cleanup authorization above supersedes
+its documentation-only next scope, without invalidating this scoped approval.
+
+**Direct owner feedback:** "the simplified ui is good enough" affirmatively accepts
+S03.4 `tap-r1` / `close-r1` / `skip-r1` as reviewed, with no further UI adjustment
+requested. [Attribution, accepted controls and evidence boundary](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
+No new environment, measurements, scenario results or verification were supplied.
+Background review stays closed and staged handling stays accepted.
+
+**Concrete follow-up:** intake the next owner observation on remaining collection
+presentation or the full inherited journey one at a time, then record the attributable
+disposition and next action in Spec Kit/study records. Reuse applicable recorded evidence.
+Further implementation, later-task execution, phone work, separate-study/production
+integration and release require authorization. Current scope is review documentation
+only, with no branch, reset, staging, commit, push or server changes; the earlier commit
+authority below is historical. T001–T034 remain checked; T035–T040, including T036/T037,
+002 T020/T021 and S02 physical Safari remain pending.
 
 ### Commit and continuation handoff — 2026-11-29
+
+**Historical handoff:** the current acceptance/next-scope entry above supersedes its
+then-pending review and Git authority. This commit request was not design acceptance.
 
 The owner authorizes committing accumulated direct-input/control simplification,
 checks/evidence and documentation, without push. This does not accept the new UI or
@@ -635,7 +761,7 @@ asset-contract trial permission is withdrawn. [Scoped attribution and removal ch
 - [ ] T035 Execute the integrated V2–V6 matrix and full inherited pickup regressions in `tools/record-pickup-study/verify-pickup.mjs` with a fresh `STUDY_OUTPUT`, capture both photos at matching introduction/middle/lower/final/held/inside/reduced-motion poses, verify direct-file and owner-run static-server use, run classic-script syntax checks and `vp fmt --check`, `vp check`, `vp test run`, `vp build`, and `git diff --check` per `specs/003-macro-vinyl-background/quickstart.md`; record actual revision/console/outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md`, running `tools/record-material-study/verify-panel-travel.mjs` with fresh output only if shared material runtime changed (FR-001/018; QR-002; SC-001–004).
 - [ ] T036 [P] Perform owner-operated V7 on the intended A2275/iOS 27.2.1 bundled Safari, covering both 2× target orientations, actual visible-controls viewports, long text, ≥44 × 44 targets, native scrolling/elastic bounds, pinch/pan, orientation, reduced motion and real background/resume across V2–V6; record actual OS/build and identifiable Safari/WebKit version, layout/visual viewports, density/display/page zoom, console access/findings and per-scenario outcomes in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/phone.md`, leaving unavailable checks pending (QR-001/002; SC-005).
 - [ ] T037 [P] Conduct V8 live owner review of both candidates at matching normal-speed poses and record explicit judgments on recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel, lower-gutter visibility, rotating reflections and pickup/return continuity in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/owner-review.md`, with affirmative acceptance or requested adjustments and a final-photo decision or explicit pending choice; retain Photo 2 absent explicit retirement (QR-003; SC-006).
-- [ ] T038 Assess T036/T037 feedback and implement only attributable requested source/crop/framing/gain/quality changes in `tools/record-pickup-study/turntable.js`, `tools/record-pickup-study/study.css` and, for changed assets, a fresh `tools/record-pickup-study/assets/turntable/preparation-r2.json` with revisioned outputs; record decisions and affected tasks in `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md`, obtain owner agreement before any gutter redistribution, and record an explicit no-tuning-needed outcome instead if review requests none (plan delivery phase 5; FR-002/006/008; QR-004).
+- [ ] T038 Assess T036/T037 feedback and implement only attributable requested source/crop/framing/gain/quality changes in `tools/record-pickup-study/turntable.js`, `tools/record-pickup-study/study.css` and, for changed assets, a fresh recipe under `tools/record-pickup-study/assets/turntable/` using an unused future revision identifier and revisioned outputs; preserve accepted `preparation-r2.json` and choose/create no new recipe before authorized tuning. Record decisions and affected tasks in `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md`, obtain owner agreement before any gutter redistribution, and record an explicit no-tuning-needed outcome instead if review requests none (plan delivery phase 5; FR-002/006/008; QR-004).
 - [ ] T039 Verify any T038 revision with affected V1–V8 scenarios, inherited checks and required runtime gates from `specs/003-macro-vinyl-background/quickstart.md`, updating `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md` with new preparation/matching-photo evidence and renewed owner/phone outcomes where affected; if T038 made no changes, reference the existing passing results rather than manufacture a rerun, and keep requested-but-unverified tuning incomplete (SC-001–006).
 - [ ] T040 Reconcile every completed task and plan delivery exit in `specs/003-macro-vinyl-background/tasks.md` with exact recipe/scene/check/owner/device links in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md` and any later revision index, update current review and asset pointers in `tools/record-pickup-study/README.md`, `tools/record-pickup-study/assets/README.md`, `tools/record-material-study/README.md` and `readme.md`, and confirm coverage against `specs/003-macro-vinyl-background/spec.md`; preserve historical artifacts and all pending gates without inferring feature 002 completion or production authorization (QR-004; SC-007).
 
@@ -718,12 +844,14 @@ Keep unobserved results pending in documentation; join before T035.
 
 ## Requirement & Contract Coverage
 
-T001–T034 below map the delivered direct-route background revision. The
-[staged-handling follow-ups](#pickup-and-return-choreography-follow-ups--2026-11-29)
-extend FR-012/013/018 and inherited 002 behavior; their implementation and affected
-verification remain pending explicit authorization. Checked tasks do not certify the
-new choreography. Carry its results into T035–T039 when authorized without reopening
-closed background decisions or changing task states during documentation work.
+T001–T034 map the historically delivered direct-route background revision. Subsequent
+separately authorized `staged-r1` implements FR-012/013/018's reconciled staging with
+[affected verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#actual-staged-verification)
+and scoped owner acceptance. The later simplified UI is also accepted as reviewed
+above. Earlier direct-route reports retain their original attribution; checked tasks
+do not retroactively certify later revisions. Carry applicable staged/UI evidence into
+T035–T039 when authorized; integrated and phone gates remain pending, with task states
+unchanged and closed background decisions preserved.
 
 | Scope                                  | Implementing / verification tasks                                          |
 | -------------------------------------- | -------------------------------------------------------------------------- |

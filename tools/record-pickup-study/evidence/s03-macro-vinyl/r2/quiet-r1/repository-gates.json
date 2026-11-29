@@ -1,0 +1,72 @@
+{
+  "revision": "quiet-r1",
+  "node": "24.22.3",
+  "status": "formatting-corrections-required",
+  "historicalPathCorrection": {
+    "note": "The original attempt-1 path parser truncated .json to .js for nine evidence paths. Original reportedFiles strings and all historical exits/results are preserved. The map below records their actual filenames; the README path is unchanged.",
+    "correctedReportedFiles": {
+      "tools/record-pickup-study/README.md": "tools/record-pickup-study/README.md",
+      "baseline-server/browser-checks.js": "baseline-server/browser-checks.json",
+      "focused-direct/browser-checks.js": "focused-direct/browser-checks.json",
+      "focused-direct-v2/browser-checks.js": "focused-direct-v2/browser-checks.json",
+      "focused-server/browser-checks.js": "focused-server/browser-checks.json",
+      "inherited-direct/browser-checks.js": "inherited-direct/browser-checks.json",
+      "inherited-direct-v2/browser-checks.js": "inherited-direct-v2/browser-checks.json",
+      "inherited-direct-v3/browser-checks.js": "inherited-direct-v3/browser-checks.json",
+      "presentation-server/browser-checks.js": "presentation-server/browser-checks.json",
+      "staged-direct/browser-checks.js": "staged-direct/browser-checks.json"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "execution": "serial",
+      "format": {
+        "command": "vp fmt --check",
+        "exit": 1,
+        "reportedFiles": [
+          "tools/record-pickup-study/README.md",
+          "baseline-server/browser-checks.js",
+          "focused-direct/browser-checks.js",
+          "focused-direct-v2/browser-checks.js",
+          "focused-server/browser-checks.js",
+          "inherited-direct/browser-checks.js",
+          "inherited-direct-v2/browser-checks.js",
+          "inherited-direct-v3/browser-checks.js",
+          "presentation-server/browser-checks.js",
+          "staged-direct/browser-checks.js"
+        ],
+        "evidencePathBase": "tools/record-pickup-study/evidence/s03-macro-vinyl/r2/quiet-r1/"
+      },
+      "check": {
+        "command": "vp check",
+        "exit": 1,
+        "blockedAt": "formatting",
+        "lintAndTypecheckOutcome": "not-established"
+      },
+      "tests": { "command": "vp test run", "exit": 0, "filesPassed": 14, "testsPassed": 329 },
+      "build": { "command": "vp build", "exit": 0 },
+      "syntax": {
+        "command": "node --check",
+        "exit": 0,
+        "filesPassed": [
+          "tools/record-pickup-study/study.js",
+          "tools/record-pickup-study/verify-pickup.mjs",
+          "tools/record-pickup-study/verify-record-tap.mjs",
+          "tools/record-pickup-study/verify-staged-handling.mjs",
+          "tools/record-pickup-study/verify-quiet-ui.mjs"
+        ]
+      },
+      "whitespace": { "command": "git diff --check", "exit": 0 }
+    }
+  ],
+  "existingLintBaseline": {
+    "path": "tools/record-pickup-study/marker-fonts.js",
+    "line": 91,
+    "category": "floating-promise",
+    "observedByThisAttempt": false,
+    "note": "Formatting blocked the strict check before lint; a warning-free outcome is not claimed."
+  },
+  "documentationStatus": "writer completion and final stable verification pending",
+  "scope": "Affected repository checks only; no later feature task, physical-phone, integration or release gate executed."
+}

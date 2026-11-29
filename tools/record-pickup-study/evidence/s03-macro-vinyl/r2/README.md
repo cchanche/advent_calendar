@@ -1,9 +1,12 @@
 # Feature 003 · R2 closer framing and scroll continuity
 
-**2026-11-29 · S03.3 / `scroll-r2-v3-accepted` · T001–T034 complete; background design review closed.**
-**Current decision:** the owner considers the background covered and requests the
-specification and study update. [Background review closure](#background-design-review-closure--2026-11-29)
-accepts the current result with no further background adjustment requested.
+**2026-11-29 · S03.4 / `staged-r1` / `tap-r1` / `close-r1` / `skip-r1` · T001–T034 complete; background design review closed.**
+**Current direction:** remove pickup's overview and left/right buttons, using swipes
+alone for panel switching under the [latest narrow authorization](#swipe-only-panel-direction--2026-11-29).
+Earlier [simplified UI owner acceptance](#simplified-ui-owner-acceptance--2026-11-29)
+remains a valid scoped historical decision.
+[Background review closure](#background-design-review-closure--2026-11-29)
+and staged-handling acceptance remain in force.
 Unfiltered `scroll-r2-v3-accepted` and final-source **Photo 1** remain selected;
 see [source selection](#photo-1-approval-and-fresh-session-handoff--2026-11-29)
 and [blur removal verification](#blur-withdrawal-and-reflection-acceptance--2026-11-29).
@@ -938,6 +941,9 @@ start/restart/stop, physical-phone verification or integration is authorized.
 
 ## Direct record tap delivery — 2026-11-29
 
+**Historical delivery checkpoint:** its then-pending UI review is superseded by the
+[subsequent combined acceptance](#simplified-ui-owner-acceptance--2026-11-29).
+
 **Implemented under the authorization above:** input `tap-r1` over accepted S03.4
 handling `staged-r1` and background `scroll-r2-v3-accepted`. A collection contact
 only picks up; a fresh held-record contact unwraps; another fresh cover contact opens
@@ -1028,6 +1034,9 @@ separate-study/production integration, staging or commit is authorized.
 
 ## Close-sleeve removal delivery — 2026-11-29
 
+**Historical delivery checkpoint:** its then-pending UI review is superseded by the
+[subsequent combined acceptance](#simplified-ui-owner-acceptance--2026-11-29).
+
 **Delivered:** control revision `close-r1` retains input `tap-r1`, accepted handling
 `staged-r1` and background `scroll-r2-v3-accepted`. Pickup reading now has no Close
 sleeve control, standalone close-and-hold action or replacement gesture. Empty stable
@@ -1073,6 +1082,9 @@ reconciliation; no browser/phone rerun was performed by the coordinator.
 
 ## Animation-skip removal — 2026-11-29
 
+**Historical delivery checkpoint:** its then-pending UI review is superseded by the
+[subsequent combined acceptance](#simplified-ui-owner-acceptance--2026-11-29).
+
 **Exact owner request:** “I still see some buttons appearing during animations that
 suggest interrupting them. also remove these. ex: "read right now", "read left now".
 Use subagent exclusively, also for checks”. This explicitly authorizes the narrow
@@ -1114,6 +1126,11 @@ comparison confirms **1,054 unrelated files**, including **843 prior evidence fi
 unchanged. Main remains `da30630`. No coordinator checks or edits occurred this pass.
 
 ## Commit authorization and fresh-session handoff — 2026-11-29
+
+**Historical authorization/handoff:** the review step below starts at committed HEAD
+`f5487b1fcfe432a8802717afd44104d42fb56bbc`, which consumed that commit authorization.
+It supplies no new Git authorization; its then-pending UI acceptance is superseded by the later direct
+owner observation below.
 
 **Owner instruction:** commit the accumulated changes and prepare a fresh-session
 continuation prompt, insisting on as much meaningful subagent delegation and parallel
@@ -1160,23 +1177,330 @@ Pinned Node 24.22.3 via nvm in each project-command shell; use Vite+ and existin
 lockfile. No server lifecycle action without permission. Browser emulation does not
 prove A2275/iOS 27.2.1 bundled Safari acceptance.
 
+## Simplified UI owner acceptance — 2026-11-29
+
+**Historical scoped acceptance:** the later quiet-UI request below adds a narrow
+cleanup; it does not invalidate this acceptance or reopen staged handling/background.
+
+**Direct owner feedback:** "the simplified ui is good enough". This affirmatively
+accepts the delivered S03.4 simplified UI as reviewed: `tap-r1` direct unwrap/open,
+`close-r1` outside-return-only disposition and `skip-r1` animation-only control removal.
+No further UI adjustment is requested by this observation. The earlier commit request
+was not acceptance; this later direct quote is the acceptance source.
+
+- **Accepted UI baseline:** separate fresh held-record taps unwrap, then open left;
+  no dedicated Unwrap gift, Open sleeve, Close sleeve, See cover now or Read left/right
+  now buttons. The only remaining held reading controls are **View left inside** /
+  **View right inside**, **See both halves** and disabled **Listen** for sample content.
+  Ordinary fresh object/panel input, existing reading-touch settling and outside return
+  remain immediate during decoration. Outside return gathers and returns; repeated
+  return settles. There is no separate close-and-hold action or replacement skip gesture.
+- **Attribution:** no new environment, screenshot, measurements or itemized scenario
+  outcomes were supplied. The last previously owner-reported environment was VS Code
+  integrated-browser iPhone SE emulation, 375 × 667, DPR 2, scale 100%; this observation
+  does not establish its environment or any physical-phone result.
+- **Scope and evidence:** background review remains closed and `staged-r1` handling
+  remains accepted. This UI acceptance completes none of T035–T040, including T036's
+  phone verification or T037's full integrated seven-quality review, nor 002 T020/T021
+  or S02 physical Safari. Existing `tap-r1`, `close-r1` and `skip-r1` checks retain
+  their revision attribution, including failed development evidence. Applicable recorded
+  evidence is reused; no new runtime/browser/phone verification accompanies this intake.
+- **Next scope:** take the next owner observation on remaining collection presentation
+  or the full inherited journey one at a time and record attributable follow-ups in
+  [tasks.md](../../../../../specs/003-macro-vinyl-background/tasks.md#simplified-ui-acceptance-and-next-scope--2026-11-29).
+  Further implementation, later-task execution, phone work, separate-study or production
+  integration and release require explicit authorization. This review authorizes
+  documentation only, with no branch, reset, staging, commit, push or server changes.
+
+**Checkpoint:** `main`, HEAD `f5487b1fcfe432a8802717afd44104d42fb56bbc`, initially clean
+single worktree, active selector 003. T001–T034 remain checked; T035–T040 remain unchecked.
+This is the reviewed runtime checkpoint, **Simplify record study interactions**; the
+current session changes documentation only. Historical final `skip-r1` checks above
+remain recorded results, including the one existing `marker-fonts.js:91` strict-check
+warning, not freshly run verification.
+
+**Documentation reconciliation:** current staged-fit/verification summaries now point
+to delivered evidence and scoped acceptance; future tuning must preserve the accepted
+R2 recipe and use an unused revision identifier if authorized. Inherited 002 summaries,
+journey/action wording and readiness references align with the existing close-removal
+decision and outside-return-owned gathering. The model's panel-offset sentence
+now matches the existing interaction contract: retain on switching, reset on fresh open,
+clamp after resize. These are reconciliations of existing decisions/contracts, not new
+owner requests, requirements or implementation. Task states and requirement IDs remain.
+
+**Documentation verification — 2026-11-29:** reviewed runtime HEAD `f5487b1`;
+documentation-only content/link/constitution checks suffice because runtime/assets
+are unchanged. Independent review covered 14 documents and 417 local references
+(241 anchors): 416 valid targets and one unchanged external-checkout deployment
+prerequisite. All 95 checkbox states (92 named tasks), 928 protected evidence files,
+1,074 non-Markdown files, five separator/font README files, six context excerpts and
+the original 1,156-line historical R2 delivery block are preserved; index/HEAD changes
+are zero. Initial formatting failures in two documents and an extra existing requirement
+citation were corrected. Final documentation recheck passed across all 14 files:
+scoped formatting, local links/anchors with the known unchanged deployment-checkout
+prerequisite, whitespace, inventories and preservation.
+Historical application/Chromium results, including the existing strict-check warning,
+are reused rather than rerun.
+
+## Quiet UI intake and authorization — 2026-11-29
+
+**Intake/implementation checkpoint:** then-pending checks below are superseded by the
+delivery results that follow; the original owner direction retains its attribution.
+
+**Direct owner feedback:** “Remove those.” refers to the brief top/bottom banners
+during pickup before the white background. “Theres too much small text everywhere.”
+extends the request to the held record view. The owner considers the open/side state
+visually evident (“i can see it”) and backdrop return natural (“this is natural ux”),
+requesting removal of those explanations. The owner also instructs “use subagents”.
+
+**Disposition and narrow authorization:** remove visible transient pickup top/bottom
+banners and redundant held-view state/action/gesture explanations, without replacement
+instructions or gestures. `quiet-r1` is an unused revision identifier at intake, reserved
+for this delivery. The owner subsequently supplied two still screenshots clarifying
+the targeted pickup and held-left narration; they supply no new scope, acceptance or
+environment measurements and do not request removing functional controls.
+
+**Implementation checkpoint:** the delegated implementation is complete as `quiet-r1`:
+removed the held-status/return-hint header, pose/scroll/reading captions, redundant
+end labels and the “Right inside” eyebrow suffix while retaining the date. Actual
+article/credit fixtures and functional/study controls are retained; independent
+material files are unchanged. Affected browser checks are starting; no passing outcome
+or owner acceptance is claimed at this checkpoint.
+
+Retain actual album/artist/credit/note/story content, labelled panel/overview controls,
+disabled sample Listen, photo/wrapping/geometry/manual controls and independent material
+lab presentation. The new direction withdraws required routine outside-return/object-action/
+current-side explanatory labels, not functional control labels or actual permission,
+loading, disabled and error feedback. Keep ≥44 × 44 targets and outside return reachable
+independently of veil opacity. Separate fresh contacts, immediate ordinary input,
+gather/return priority, current geometry, accepted staging, same jacket/wrapping/source gap
+and background freeze/rebase remain unchanged in scope.
+
+**Evidence and gates:** implementation is complete; affected verification and renewed
+scoped owner review remain pending. No new owner environment, measurement
+or phone outcome accompanies the observation. The earlier UI acceptance and its
+documentation checks remain historical; accepted staging/background stay closed.
+Fresh revision evidence and required checks must precede renewed scoped owner review.
+T001–T034 remain complete; T035–T040, 002 T020/T021, S02 physical Safari and broader
+integrated/phone/integration/release gates remain pending. No Git mutation, server change,
+phone work or integration is authorized. Preserve all prior uncommitted work and evidence.
+[Concrete follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#quiet-ui-cleanup-follow-ups--2026-11-29).
+
+## Quiet UI delivery — 2026-11-29
+
+**Pre-overview delivery checkpoint:** this revision retained See both halves. The
+later request below removes that one control; the 558-check record is quiet-r1 evidence,
+not verification or acceptance of the forthcoming revision.
+
+**Implemented `quiet-r1`:** the held-status/return-hint header, pose/scroll/reading
+captions, redundant end labels and right-eyebrow “Right inside” suffix are removed;
+the date, actual album/artist/credit/note/story text and functional/study controls
+remain. `measurePath` now uses an invisible CSS handling inset of **52px portrait /
+44px landscape** in place of measuring the removed header. This retains extraction
+clearance, with no blank UI spacer; routine handling statuses are no longer rendered.
+Shared material and background runtime are unchanged. [Exact evidence and reproduction](quiet-r1/README.md).
+
+**Actual supplementary browser checks:** Node **24.22.3**, Chromium **159.0.8154.6**;
+HEAD `f5487b1` plus uncommitted quiet-r1 runtime/drivers/documents over the prior
+accepted-document edits. Direct-file and existing owner server, **375 × 667 /
+667 × 375**, DPR **2**, scale **1**; inherited/staged also retain labelled reduced-height
+proxies. Focused direct/server each **135/135**, inherited direct **123/123**, staged
+direct **123/123**, presentation server **42/42**: **558 passing checks / 78 final PNGs**,
+zero browser warnings/errors/exceptions. Counts overlap; captures are stills. Connected
+reading squares remain **311px portrait / 340px landscape**, with **52/44px** extraction
+insets and the existing margin. Real hit-tested outside return, retained content,
+≥44px labelled controls, immediate fresh input, staged continuity and recovery passed.
+
+No runtime correction was required. Three failed driver-assumption checkpoints remain
+preserved. Focused-run capture-name collisions are documented; the presentation-server
+report supplies distinct final-state captures. Applicable prior shared-material/background
+evidence is reused. **Repository/document gates are pending.** Browser results are not
+physical Safari or owner design acceptance.
+
+**Next:** owner review of `quiet-r1`, one observation at a time after repository gates.
+Record attributable feedback; the earlier simplified UI acceptance applies only to
+the pre-quiet baseline. Background/staged acceptance stays closed. T035–T040,
+002 T020/T021, S02 physical Safari and broader integrated/phone/integration/release
+gates remain pending. No further implementation, Git mutation, server or phone action
+is authorized by this delivery.
+
+## Overview control removal intake — 2026-11-29
+
+**Intermediate authorization:** the subsequent swipe-only request below extends this
+scope. No separate overview-only delivery or verification is claimed here.
+
+**Direct owner instruction:** "remove the see both halves button. use subagents".
+This narrowly authorizes removing only the pickup study's `data-panel="spread"`
+control, with affected checks and documentation. `overview-r1` was confirmed unused
+at intake and is reserved for the new evidence. Implementation, verification and
+renewed scoped owner review are pending; the instruction is not acceptance of quiet-r1.
+
+Retain View left/right inside and disabled sample Listen, actual record content,
+the internal spread pose/accepted fold construction and the independent material-lab
+overview. No replacement gesture or further control removal is requested. Preserve
+immediate ordinary input/outside return, quiet-r1's text cleanup and handling inset,
+accepted staging/background, task states and prior evidence. The earlier accepted UI
+and quiet-r1 controls inventories describe their exact pre-overview revisions.
+
+**Next:** record the narrow implementation and fresh affected results, then stop for
+owner review one observation at a time. Repository/browser results are pending for
+this revision; the quiet-r1 558-check delivery remains historical. T035–T040,
+002 T020/T021, S02 physical Safari and broader integrated/phone/integration/release
+gates remain pending. No Git mutation, server or phone action is authorized.
+[Concrete follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#overview-control-removal-follow-up--2026-11-29).
+
+## Swipe-only panel direction — 2026-11-29
+
+**Historical intake/implementation checkpoints:** their then-pending checks below are
+superseded by the following delivery evidence; owner review remains pending.
+
+**Direct owner instruction:** 'remove the "view left inside" and "view right inside"
+buttons. Swiping is enough. use subagents'. This extends the preceding overview-control
+removal into one narrow `swipe-r1` revision, confirmed unused at intake. It approves
+swiping as the sole user-facing panel-switch direction, not the resulting design or
+quiet-r1 acceptance. Implementation and fresh affected checks remain pending; preserve
+any actual overview intermediate work/evidence separately without inventing a delivery.
+
+**Supersession:** the owner's 2026-11-29 direction replaces inherited mandatory labelled
+panel alternatives/optional-swipe presentation for pickup. No View left/right inside
+or See both halves UI remains in the requested result. Retain disabled sample Listen,
+actual record content and other study controls, internal spread/fold construction and
+independent material-lab buttons/overview. Constitution remains unchanged: remaining
+functional controls retain clear labels/states and ≥44 × 44 targets, and switching
+must use forgiving touch gestures, not precision dragging or a timed flick.
+
+Keep leftward/rightward navigation through the existing panel commands, native vertical
+reading scroll, selection, pinch and Safari edge protection; reject short/ambiguous/
+cancelled/outward contacts. Preserve per-panel offsets, immediate interruption/settling,
+latest intent and outside-return precedence, with no forced animation wait or replacement
+hints. Accepted staging/background and quiet-r1's content/clearance remain the baseline.
+
+**Next:** implement and verify the combined removal with real touch swipes in fresh
+revision evidence, run final repository/document gates, then obtain renewed scoped
+owner review. All remain pending. The quiet-r1 **558-check** browser record predates
+these removals. Its intermediate repository attempt passed **329 tests in 14 files**,
+build, five syntax checks and whitespace; formatting failed for the pickup README and
+nine generated `browser-checks.json` reports, so `vp check` stopped before lint/types. No current
+marker-font warning or complete repository pass was established by that attempt.
+Preserve those reports and prior acceptance chronology. No task completion, phone,
+integration/release or Git/server authorization follows from this direction.
+[Concrete follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#swipe-only-panel-follow-up--2026-11-29).
+
+**Implementation checkpoint:** `swipe-r1` now removes pickup's See both halves,
+View left/right inside and empty panel-control row. Internal pose inputs/spread
+construction, disabled Listen, actual content and lab controls remain. The shared
+controller's `settleOpeningOnRead` option defaults false and is enabled only by pickup:
+pointer, Touch-Events-only and wheel reading input settle opening left immediately.
+The settling contact is consumed; a fresh swipe switches. This narrowly preserves
+existing motion-independent reading after removing its button fallback, rather than
+introducing a special gesture. Closed covers do not auto-open; return gathering cannot
+reopen. Native gesture guards and independent material-demo behavior remain. Fresh
+swipe/browser and material regressions are pending; no design acceptance is inferred.
+
+## Swipe-only delivery and verification — 2026-11-29
+
+**Delivered `swipe-r1`:** no pickup View left/right inside, See both halves or panel-control
+row. Swipes alone switch panels; disabled sample Listen, actual record content and lab
+controls remain. Pickup opts into the opening-read settlement described above; the
+independent material lab retains its default behavior and buttons. No overview-r1 browser
+run or evidence directory was created. [Exact revision, reports and reproduction](swipe-r1/README.md).
+
+**Actual browser evidence:** HEAD `f5487b1` plus uncommitted swipe-r1 runtime/drivers/
+documents over quiet-r1 and prior accepted-document edits. Node **24.22.3**, Chromium
+**159.0.8154.6**, direct-file and existing owner server, **375 × 667 / 667 × 375**, DPR **2**.
+Focused direct/server each **62/62**, fresh material **149/149**, inherited **123/123**:
+**396 passing checks / 28 final PNGs**, zero console warnings/errors/exceptions.
+Real bidirectional swipes, consumed opening/travel-settle contacts, native vertical
+scrolling, offsets, long text, rejected gestures, reduced motion and outside-return
+priority pass. The Touch-Events-only fallback is explicitly synthetic; fresh swipes and
+wheel use browser input. Inherited checks include labelled reduced-height proxies.
+Eight affected driver syntax checks and browser-agent whitespace checks pass.
+
+**Corrected diagnostic attribution:** the apparent reverse-swipe blocker was malformed
+CDP contact delivery: a prior endpoint appeared within a fresh contact, then delayed
+active contacts triggered valid multi-touch rejection. Unique IDs alone did not fix it.
+The final harness acknowledges delivered moves/start/end/cancel and zero active contacts;
+a nonpreventing, non-passive test observer keeps touchmove on Chromium's main thread.
+It never prevents default, rewrites events or changes touch-action. All failed/rejected
+driver attempts remain preserved. No runtime gesture guard was relaxed or runtime
+correction required after the authorized opening-settle opt-in. Instrumented Chromium
+does not prove compositor timing or physical Safari behavior; captures are stills.
+
+Quiet-r1's **558-check** record and staged-path evidence retain their pre-button-removal
+attribution. Applicable unchanged choreography/background results are reused. The fresh
+material run verifies this working tree's shared runtime default; it is separate from
+pickup's opt-in. Quiet report formatting preserves parsed JSON and its 102 PNG files;
+swipe report formatting preserves parsed data and 36 final/checkpoint PNG files.
+**Fresh repository gates pass:** [swipe-r1 report](swipe-r1/repository-gates.json), Node
+**24.22.3**: full formatting, strict check (**0 errors, 1 existing
+`marker-fonts.js:91` no-floating-promises warning**), **329 tests in 14 files**, build,
+**10 syntax checks** including shared source, and whitespace. HEAD/index remain unchanged,
+with zero staged files. This fresh success supersedes the quiet intermediate formatting
+blocker for current runtime gates; that failed checkpoint remains historical.
+**Final documentation verification passed across 20 documents:** shared ID/checkbox
+inventories, 287 anchors, protected history/assets and formatting/whitespace;
+the known deployment-checkout prerequisite is unchanged. [Validation record](swipe-r1/document-preservation.json).
+New owner acceptance remains
+pending; next is scoped owner review one observation at a time. T035–T040 and
+002/S02/phone/integration/release gates remain unchanged.
+
+## Commit authorization and fresh-session continuation — 2026-11-29
+
+**Direct owner instruction:** "commit changes, and craft a prompt i can iterate on
+what's left with in a fresh session. In that prompt, insist on using as much subagents
+as possible to split and parallelize whetever needs to be dones". This authorizes one
+cohesive accumulated commit on `main`, **without push**: pre-quiet acceptance-document
+reconciliation, quiet banner/text cleanup, overview/left/right-button removal with
+swipe-only navigation, the minimal pickup opening-read-settle opt-in, and affected
+checks/documentation/evidence. Earlier no-commit statements describe their checkpoints;
+the coordinator performs this commit. Refer to the forthcoming commit containing this
+section until its actual hash is available; future Git mutations need new authorization.
+
+**Acceptance and remaining scope:** "the simplified ui is good enough" accepts only
+the earlier `tap-r1` / `close-r1` / `skip-r1` baseline. Neither this commit request nor
+the cleanup directions accept `quiet-r1` or `swipe-r1`; affirmative owner design review
+remains pending. T001–T034 remain complete; T035–T040 remain unchecked. Feature 002
+T020/T021, S02 physical Safari and integrated/phone/integration/release gates remain
+pending. Accepted staged handling and background design stay closed absent a new concern.
+
+**Fresh-session scope:** read AGENTS, the material/pickup handoffs, active selector 003
+and this record. Take the next owner observation on the latest quiet/swipe UI, remaining
+collection presentation or full inherited journey one at a time; record attributable
+decisions and concrete follow-ups. Ask explicitly before further implementation,
+later-task batches, phone work or integration. Use the owner's existing server or local
+study; no server lifecycle change is authorized. The coordinator's continuation prompt
+will identify the actual committed checkpoint.
+
+**Delegation preference:** use as many meaningfully useful subagents as possible to
+split investigation, implementation, documentation and checks; parallelize independent
+work with disjoint owners, and have the coordinator organize dependencies and join results.
+Keep one writer for shared R2/tasks/handoffs. No arbitrary agent cap or duplicative
+busywork; resource-heavy browser runs and application tests remain serial. Delegate
+minimum sanitized context and retain explicit scope/authorization boundaries.
+
+**Evidence/protections:** preserve all quiet/swipe failed reports and captures, original/
+prepared assets, font/separator studies and excerpts, and reviewer checklists. Recorded
+swipe results are **396 checks / 28 final PNGs / zero browser console findings**;
+quiet's **558 / 78** predates button removal. Repository evidence records **329 app tests
+in 14 files**, strict check **0 errors / 1 existing warning**, build, **10 syntax checks**,
+formatting and whitespace. Final document evidence covers **20 documents / 287 anchors**;
+the last small status edits also passed scoped formatting/whitespace. These are reused
+recorded outcomes, not new browser/app checks for this handoff. Select Node **24.22.3**
+with nvm in each project-command shell and use Vite+. Keep pending owner/phone outcomes
+distinct from supplementary instrumented Chromium evidence.
+
 ## Completion and next review
 
-**Current:** staged handling is implemented and **owner-accepted as reviewed**, per
-the [latest decision and next scope](#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
-The subsequent [direct record tap request](#direct-record-tap-intake--2026-11-29)
-specifies unwrap/open without dedicated buttons; input `tap-r1` is now
-[implemented with affected checks](#direct-record-tap-delivery--2026-11-29) and awaits
-owner review.
-It does not reopen accepted pickup/return or background choices.
-The latest [Close sleeve removal request](#close-sleeve-control-intake--2026-11-29)
-now has [confirmed outside-return-only disposition and narrow implementation authorization](#close-sleeve-removal-authorization--2026-11-29).
-Control revision `close-r1` is [delivered with affected checks](#close-sleeve-removal-delivery--2026-11-29);
-Its visible skip controls are superseded by [skip-r1](#animation-skip-removal--2026-11-29);
-owner review of the simplified input/reading UI remains pending.
-Continue remaining integrated review intake/documentation; phone acceptance and later
-task execution require authorization. The following delivery-phase-3 summary preserves its
-pre-staging historical checkpoint, including then-pending implementation status.
+**Current:** `swipe-r1` combines removal of See both halves and both panel buttons,
+with swipes alone for panel switching. Affected/inherited/material browser checks pass;
+repository gates and document validation pass with the recorded existing strict-check
+warning. Renewed owner review remains pending. [Current delivery](#swipe-only-delivery-and-verification--2026-11-29).
+Quiet-r1's passing browser record describes the prior revision retaining those controls.
+The prior `tap-r1` / `close-r1` / `skip-r1` acceptance remains historical and scoped;
+accepted staged handling and closed background review remain the baseline. Broader
+integrated review, physical-phone acceptance and later-task execution remain pending.
+The following delivery-phase-3 summary preserves its pre-staging historical checkpoint,
+including then-pending implementation and Git status; it is not current authorization.
 
 Delivery phase 3 (T021–T034) is **delivered; background design review is closed**: anchored native
 coupling, freeze/rebase integration, closer framing and updated walkthrough are
@@ -1213,9 +1537,15 @@ absent at the final check, so no hooks were dispatched.
 
 ## Remaining gate
 
-Background design review is closed and S03.4 handling is owner-accepted as reviewed.
-T035–T040, broader integrated seven-quality/feature 002 review and actual A2275/iOS
-27.2.1 Safari verification remain later work; desktop emulation cannot provide phone
-approval. The owner has now authorized the accumulated commit as recorded in the
-[fresh-session handoff](#commit-authorization-and-fresh-session-handoff--2026-11-29);
-that request supplies no new design or phone acceptance.
+Background design review is closed; S03.4 staged handling and the delivered simplified
+UI retain their scoped acceptance; the new `swipe-r1` control removal awaits
+renewed review after passing browser/material, repository and document checks,
+with the recorded existing strict-check warning.
+Quiet-r1 evidence is preserved.
+T035–T040, broader integrated seven-quality review,
+002 T020/T021, S02 physical Safari and actual A2275/iOS 27.2.1 Safari verification remain
+pending. Production/integration/release gates remain separate. The
+[latest commit and continuation authority](#commit-authorization-and-fresh-session-continuation--2026-11-29)
+permits the accumulated commit without push, then review intake/documentation. That
+request supplies no new design acceptance; further execution and future Git mutations
+need explicit authorization.

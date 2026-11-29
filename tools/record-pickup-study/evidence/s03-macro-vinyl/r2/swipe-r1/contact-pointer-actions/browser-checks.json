@@ -1,0 +1,24 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1; SyntheticPointerActions with delivery/zero-contact validation",
+  "group": "swipe-diagnostic",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "evaluationError": "TypeError",
+  "evaluationState": "{\"animations\":[],\"scrollY\":539}",
+  "pathDiagnostic": "{\"handlingRevision\":\"staged-r1\",\"inputRevision\":\"tap-r1\",\"controlsRevision\":\"swipe-r1\"}",
+  "failureCategory": "Synthetic evaluation failed",
+  "passed": false
+}

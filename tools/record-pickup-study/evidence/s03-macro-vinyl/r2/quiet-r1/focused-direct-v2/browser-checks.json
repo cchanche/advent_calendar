@@ -1,0 +1,1214 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted quiet-r1 runtime/drivers/documentation over prior accepted-doc edits; new design approval pending",
+  "group": "quiet",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    { "name": "quiet 375x667: photo, wrapping and manual study controls retained", "passed": true },
+    { "name": "quiet 375x667 pickup: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 375x667: accepted extraction inset independent of heading", "passed": true },
+    { "name": "quiet 375x667 wrapped: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 375x667 unwrapping: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 375x667 closed: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 375x667 opening: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 375x667 left: no explanatory banner or held hint", "passed": true },
+    {
+      "name": "quiet 375x667: connected reading, touch targets and real outside surface remain",
+      "passed": true
+    },
+    {
+      "name": "quiet 375x667: full-size reading, metadata and long fixtures retained",
+      "passed": true
+    },
+    {
+      "name": "quiet 375x667: labelled panel actions, overview and disabled sample Listen retained",
+      "passed": true
+    },
+    { "name": "quiet 375x667 overview: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 375x667: actual overview touch retains the same jacket", "passed": true },
+    { "name": "quiet 375x667 panel-travel: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 375x667 right: no explanatory banner or held hint", "passed": true },
+    {
+      "name": "quiet 375x667: expanded geometry control [data-shift-box] is reachable by scrolling",
+      "passed": true
+    },
+    {
+      "name": "quiet 375x667: expanded geometry control [data-lose-geometry] is reachable by scrolling",
+      "passed": true
+    },
+    { "name": "quiet 375x667 gathering: no explanatory banner or held hint", "passed": true },
+    {
+      "name": "quiet 375x667: actual backdrop touch returns one same set of jackets",
+      "passed": true
+    },
+    {
+      "name": "quiet 375x667: same unwrapped identity and browsing controls restored",
+      "passed": true
+    },
+    { "name": "quiet 667x375: photo, wrapping and manual study controls retained", "passed": true },
+    { "name": "quiet 667x375 pickup: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 667x375: accepted extraction inset independent of heading", "passed": true },
+    { "name": "quiet 667x375 wrapped: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 667x375 unwrapping: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 667x375 closed: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 667x375 opening: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 667x375 left: no explanatory banner or held hint", "passed": true },
+    {
+      "name": "quiet 667x375: connected reading, touch targets and real outside surface remain",
+      "passed": true
+    },
+    {
+      "name": "quiet 667x375: full-size reading, metadata and long fixtures retained",
+      "passed": true
+    },
+    {
+      "name": "quiet 667x375: labelled panel actions, overview and disabled sample Listen retained",
+      "passed": true
+    },
+    { "name": "quiet 667x375 overview: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 667x375: actual overview touch retains the same jacket", "passed": true },
+    { "name": "quiet 667x375 panel-travel: no explanatory banner or held hint", "passed": true },
+    { "name": "quiet 667x375 right: no explanatory banner or held hint", "passed": true },
+    {
+      "name": "quiet 667x375: expanded geometry control [data-shift-box] is reachable by scrolling",
+      "passed": true
+    },
+    {
+      "name": "quiet 667x375: expanded geometry control [data-lose-geometry] is reachable by scrolling",
+      "passed": true
+    },
+    { "name": "quiet 667x375 gathering: no explanatory banner or held hint", "passed": true },
+    {
+      "name": "quiet 667x375: actual backdrop touch returns one same set of jackets",
+      "passed": true
+    },
+    {
+      "name": "quiet 667x375: same unwrapped identity and browsing controls restored",
+      "passed": true
+    },
+    { "name": "skip 375x667: unwrap has no dedicated skip controls or hints", "passed": true },
+    {
+      "name": "skip 375x667: fresh ordinary cover input interrupts paper and opens left",
+      "passed": true
+    },
+    {
+      "name": "skip 375x667: ordinary selected-panel action makes opening readable immediately",
+      "passed": true
+    },
+    {
+      "name": "skip 375x667: panel travel has no dedicated skip controls or hints",
+      "passed": true
+    },
+    {
+      "name": "skip 375x667: ordinary reading touch settles travel without changing panel",
+      "passed": true
+    },
+    {
+      "name": "skip 375x667: ordinary repeated panel intent settles and rejects stale travel",
+      "passed": true
+    },
+    { "name": "skip 375x667: outside return still gathers immediately", "passed": true },
+    { "name": "skip 375x667: repeat return retains same unwrapped jacket", "passed": true },
+    { "name": "skip 667x375: unwrap has no dedicated skip controls or hints", "passed": true },
+    {
+      "name": "skip 667x375: fresh ordinary cover input interrupts paper and opens left",
+      "passed": true
+    },
+    {
+      "name": "skip 667x375: ordinary selected-panel action makes opening readable immediately",
+      "passed": true
+    },
+    {
+      "name": "skip 667x375: panel travel has no dedicated skip controls or hints",
+      "passed": true
+    },
+    {
+      "name": "skip 667x375: ordinary reading touch settles travel without changing panel",
+      "passed": true
+    },
+    {
+      "name": "skip 667x375: ordinary repeated panel intent settles and rejects stale travel",
+      "passed": true
+    },
+    { "name": "skip 667x375: outside return still gathers immediately", "passed": true },
+    { "name": "skip 667x375: repeat return retains same unwrapped jacket", "passed": true },
+    { "name": "close 375x667: inside has no close control or empty action row", "passed": true },
+    { "name": "close 375x667: reading touch remains left and never returns", "passed": true },
+    { "name": "close 375x667: scrolling and selected reading stay open", "passed": true },
+    { "name": "close 375x667: overview remains available without closing", "passed": true },
+    {
+      "name": "close 375x667: right outside tap immediately commits gather and return",
+      "passed": true
+    },
+    {
+      "name": "close 375x667: same unwrapped jacket returns with frozen background",
+      "passed": true
+    },
+    { "name": "close 375x667: subsequent pickup is closed and preserves identity", "passed": true },
+    { "name": "close 375x667: fresh cover tap reopens left", "passed": true },
+    { "name": "close 375x667: outside return interrupts opening with gathering", "passed": true },
+    { "name": "close 375x667: repeat outside settles gathering immediately", "passed": true },
+    {
+      "name": "close 375x667: stale gathering and late object/panel input cannot reopen",
+      "passed": true
+    },
+    { "name": "close 375x667: outside return interrupts panel travel", "passed": true },
+    { "name": "close 667x375: inside has no close control or empty action row", "passed": true },
+    { "name": "close 667x375: reading touch remains left and never returns", "passed": true },
+    { "name": "close 667x375: scrolling and selected reading stay open", "passed": true },
+    { "name": "close 667x375: overview remains available without closing", "passed": true },
+    {
+      "name": "close 667x375: right outside tap immediately commits gather and return",
+      "passed": true
+    },
+    {
+      "name": "close 667x375: same unwrapped jacket returns with frozen background",
+      "passed": true
+    },
+    { "name": "close 667x375: subsequent pickup is closed and preserves identity", "passed": true },
+    { "name": "close 667x375: fresh cover tap reopens left", "passed": true },
+    { "name": "close 667x375: outside return interrupts opening with gathering", "passed": true },
+    { "name": "close 667x375: repeat outside settles gathering immediately", "passed": true },
+    {
+      "name": "close 667x375: stale gathering and late object/panel input cannot reopen",
+      "passed": true
+    },
+    { "name": "close 667x375: outside return interrupts panel travel", "passed": true },
+    {
+      "name": "close reduced motion: right outside tap places unwrapped jacket immediately",
+      "passed": true
+    },
+    { "name": "tap: collection contact only picks up the wrapped record", "passed": true },
+    { "name": "tap: fresh held-record touch unwraps without opening", "passed": true },
+    { "name": "tap: dedicated unwrap/open buttons are absent", "passed": true },
+    { "name": "tap: fresh contact opens left before paper decoration finishes", "passed": true },
+    { "name": "tap: stale paper completion cannot close the opened sleeve", "passed": true },
+    {
+      "name": "tap 375x667: wrapped object is reachable without caption or dedicated action",
+      "passed": true
+    },
+    { "name": "tap 375x667: drag contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: release-moved contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: native-drag contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: cancel contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: pinch contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: selection contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: scroll contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: wheel contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: control contact cannot unwrap", "passed": true },
+    { "name": "tap 375x667: wrapper contact cannot unwrap", "passed": true },
+    {
+      "name": "tap 375x667: one contact and duplicate/synthesized clicks unwrap only",
+      "passed": true
+    },
+    {
+      "name": "tap 375x667: paper completion remains closed without automatic opening",
+      "passed": true
+    },
+    {
+      "name": "tap 375x667: revealed closed cover remains reachable without instructional chrome",
+      "passed": true
+    },
+    { "name": "tap 375x667: ordinary left-panel action settles opening", "passed": true },
+    { "name": "tap 375x667: reading touch does not reopen or change panel", "passed": true },
+    {
+      "name": "tap 375x667: repick after reading returns the unwrapped closed cover",
+      "passed": true
+    },
+    { "name": "tap 375x667: fresh cover contact after repick opens left", "passed": true },
+    { "name": "tap 375x667: outside return wins over an unreleased contact", "passed": true },
+    { "name": "tap 375x667: late click cannot reopen after placement", "passed": true },
+    {
+      "name": "tap 667x375: wrapped object is reachable without caption or dedicated action",
+      "passed": true
+    },
+    { "name": "tap 667x375: drag contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: release-moved contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: native-drag contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: cancel contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: pinch contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: selection contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: scroll contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: wheel contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: control contact cannot unwrap", "passed": true },
+    { "name": "tap 667x375: wrapper contact cannot unwrap", "passed": true },
+    {
+      "name": "tap 667x375: one contact and duplicate/synthesized clicks unwrap only",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375: paper completion remains closed without automatic opening",
+      "passed": true
+    },
+    {
+      "name": "tap 667x375: revealed closed cover remains reachable without instructional chrome",
+      "passed": true
+    },
+    { "name": "tap 667x375: ordinary left-panel action settles opening", "passed": true },
+    { "name": "tap 667x375: reading touch does not reopen or change panel", "passed": true },
+    {
+      "name": "tap 667x375: repick after reading returns the unwrapped closed cover",
+      "passed": true
+    },
+    { "name": "tap 667x375: fresh cover contact after repick opens left", "passed": true },
+    { "name": "tap 667x375: outside return wins over an unreleased contact", "passed": true },
+    { "name": "tap 667x375: late click cannot reopen after placement", "passed": true },
+    {
+      "name": "tap: fresh click bypasses pickup decoration and unwraps immediately",
+      "passed": true
+    },
+    { "name": "tap: real fresh touch during extraction unwraps without waiting", "passed": true },
+    { "name": "tap: real mouse click opens the revealed closed cover", "passed": true },
+    { "name": "tap: retargeted pickup synthesized click cannot unwrap", "passed": true },
+    { "name": "tap: reduced-motion unwrap stays closed with one contact", "passed": true },
+    { "name": "tap: reduced-motion fresh cover tap opens immediately", "passed": true },
+    { "name": "tap: fresh stationary contact remains usable after zoom settles", "passed": true },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "pickup-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "extracting",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "quiet-wrapped-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "quiet-closed-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "quiet-right-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "pickup-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "extracting",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "79.02°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "quiet-wrapped-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "79.02°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "quiet-closed-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "79.02°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "left-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "79.02°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "quiet-right-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "79.02°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "unwrap-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "125.64°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "opening-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "125.64°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "travel-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "125.64°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "unwrap-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "85.32°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "opening-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "85.32°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "travel-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "85.32°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "return-left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "131.94°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "return-right-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "131.94°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "return-left-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "158.58°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "return-right-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "158.58°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "wrapped-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "224.1°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "closed-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "224.1°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":-63.96809387207031,\"bottom\":461.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "224.1°",
+      "scrollY": 539,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "wrapped-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "228.42°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "closed-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "228.42°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "left-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "228.42°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "quietObservations": [
+    {
+      "layout": [375, 667],
+      "state": "pickup",
+      "stage": "extracting",
+      "pose": "wrapped",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 239.9525146484375,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "wrapped",
+      "stage": "held",
+      "pose": "wrapped",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "unwrapping",
+      "stage": "held",
+      "pose": "closed",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "closed",
+      "stage": "held",
+      "pose": "closed",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "opening",
+      "stage": "held",
+      "pose": "open",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "left",
+      "stage": "held",
+      "pose": "open",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "overview",
+      "stage": "held",
+      "pose": "spread",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 161.72000122070312,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "panel-travel",
+      "stage": "held",
+      "pose": "right",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "right",
+      "stage": "held",
+      "pose": "right",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [375, 667],
+      "state": "gathering",
+      "stage": "gathering",
+      "pose": "closed",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 311,
+      "usableTop": 60
+    },
+    {
+      "layout": [667, 375],
+      "state": "pickup",
+      "stage": "extracting",
+      "pose": "wrapped",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 114.9752197265625,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "wrapped",
+      "stage": "held",
+      "pose": "wrapped",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "unwrapping",
+      "stage": "held",
+      "pose": "closed",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "closed",
+      "stage": "held",
+      "pose": "closed",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "opening",
+      "stage": "held",
+      "pose": "open",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "left",
+      "stage": "held",
+      "pose": "open",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "overview",
+      "stage": "held",
+      "pose": "spread",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 176.79998779296875,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "panel-travel",
+      "stage": "held",
+      "pose": "right",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "right",
+      "stage": "held",
+      "pose": "right",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    },
+    {
+      "layout": [667, 375],
+      "state": "gathering",
+      "stage": "gathering",
+      "pose": "closed",
+      "furniture": {
+        ".held-heading": { "present": false, "visible": false, "bounds": null },
+        "[data-held-status]": { "present": false, "visible": false, "bounds": null },
+        ".pose-caption": { "present": false, "visible": false, "bounds": null },
+        ".return-hint": { "present": false, "visible": false, "bounds": null },
+        ".scroll-hint": { "present": false, "visible": false, "bounds": null },
+        ".reading-hint": { "present": false, "visible": false, "bounds": null },
+        ".end-mark": { "present": false, "visible": false, "bounds": null }
+      },
+      "outsideReachable": true,
+      "readingSize": 340,
+      "usableTop": 52
+    }
+  ],
+  "passed": true
+}

@@ -12,11 +12,11 @@ types use the same construction; this is a gift metaphor, not a vinyl-release cl
 | Automatically inspected eligible   | Modest lift in fixed slot, no click-selected outline or separate pickup control                                                        | Sleeve tap extracts the same object to held-wrapped or held-closed; further browsing settles the prior lift   |
 | Inspected future never-unwrapped   | Restrained/lower wrapped response; opening date/midnight, return                                                                       | No pickup; no difference for supplied versus empty                                                            |
 | Inspected unavailable              | Restrained/lower response; unavailable, applicable opened/unwrapped label, Try again, return                                           | Same-date retry; no pickup or artwork                                                                         |
-| Held-wrapped                       | Christmas gift concealing cover/details; concise record-tap unwrap and outside-return guidance                                         | Fresh record tap prepares usable closed cover/fallback; return stays wrapped if U not earned                  |
-| Held-closed                        | Square current cover/fallback; concise cover-tap open and outside-return guidance                                                      | Fresh eligible cover tap opens left; return retains unwrapped state                                           |
+| Held-wrapped                       | Christmas gift concealing cover/details; no routine action/state caption                                                               | Fresh record tap prepares usable closed cover/fallback; return stays wrapped if U not earned                  |
+| Held-closed                        | Square current cover/fallback; no routine action/state caption                                                                         | Fresh eligible cover tap opens left; return retains unwrapped state                                           |
 | Held-closed before release, U only | Cover remains; Open sleeve disabled with opening date/midnight; Put back                                                               | Return usable; no first inside disclosure                                                                     |
-| Inside left                        | Full title/creator/type; View right inside, Listen, outside-tap Put back                                                               | Switch to right, listen explicitly, or gather and return                                                      |
-| Inside right                       | All trivia/notes; View left inside, Listen, outside-tap Put back                                                                       | Switch to left, listen explicitly, or gather and return                                                       |
+| Inside left                        | Full title/creator/type; horizontal swipe, Listen, outside-tap Put back                                                                | Swipe left to right inside, listen explicitly, or gather and return                                           |
+| Inside right                       | All trivia/notes; horizontal swipe, Listen, outside-tap Put back                                                                       | Swipe right to left inside, listen explicitly, or gather and return                                           |
 
 Held states persist indefinitely without input. Tests observe at least ten seconds; this
 is not a time limit. Unwrapping never opens automatically; left never advances automatically
@@ -32,8 +32,8 @@ covers are permitted; never-unwrapped covers/details are not.
 Per the [2026-11-29 owner direction](../spec.md#session-2026-11-29--direct-record-taps-for-unwrap-and-open),
 a fresh tap/click on the held wrapped record unwraps it; a separate fresh tap/click
 on the unwrapped closed cover opens it. The visible object is an ample ≥44 × 44 target,
-with concise non-button action/state guidance. Exact hint wording/placement is a design
-detail. An unavailable opening retains clear locked/unavailable feedback on this target.
+without routine instructional/state captions under the later quiet-UI direction.
+An unavailable opening retains clear locked/unavailable feedback on this target.
 
 One contact performs at most one command. Consume the pickup/unwrap contact and its
 synthesized click so it cannot also unwrap/open as the state changes. A new deliberate
@@ -43,10 +43,11 @@ Scrolling, selection, dragging, pinch, control input and cancelled contacts cann
 become object activation. During return, late object taps cannot reveal or reopen.
 The accepted paper removal, fold and left-first reading remain the same.
 Input `tap-r1` implements this direction in the standalone pickup study with affected
-checks; owner review and physical-phone acceptance remain pending. [Delivery and scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
+checks and is included in the subsequent scoped simplified UI acceptance. Broader
+integrated and physical-phone acceptance remain pending. [Acceptance and scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 
 **Put back** names the return command throughout this contract, not a dedicated button.
-Tap the surrounding outside area to invoke it; show “Tap outside to put back” and preserve
+Tap the surrounding outside area to invoke it; omit the routine return hint and preserve
 an ample ≥44 × 44 area even with visible browser controls, while scrolling and during motion.
 The visual light veil appears with centering; the same return target remains usable
 during page positioning/unveiled extraction and after the veil fades on return.
@@ -59,9 +60,28 @@ without adding another close gesture. Outside return gathers closed and puts the
 record back; a later pickup presents the retained closed cover for fresh opening.
 Internal gathering and cancellation remain; the standalone material lab can retain
 its independent close demonstration. The pickup study implements this as `close-r1`
-with affected checks; owner review is pending. [Decision and delivery](../spec.md#session-2026-11-29--outside-return-replaces-close-and-hold).
+with affected checks and scoped owner acceptance as part of the simplified UI above.
+[Decision and delivery](../spec.md#session-2026-11-29--outside-return-replaces-close-and-hold).
 
 ## 2. Permission and disclosure
+
+**Latest swipe-only direction, 2026-11-29:** remove pickup's left/right and overview
+buttons; swipes are its sole user-facing panel switch. This explicitly supersedes
+the previous labelled alternatives/optional-swipe contract for pickup, not the independent
+material demo. Direction is approved; `swipe-r1` has passing affected/inherited/material
+browser, repository and document checks, with owner review pending.
+[Delivery and attribution](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+Earlier quiet/skip inventories below describe their pre-swipe revisions.
+
+**Later quiet-UI direction, 2026-11-29:** routine pickup/held banners, pose/current-side
+labels, object-action/gesture instructions and the backdrop-return hint are removed
+in `quiet-r1`, with passing affected browser checks; repository/document gates and
+renewed scoped owner review are pending. Keep actual
+album/artist/credit/note content, labelled panel/overview/disabled sample Listen and study
+controls, actual permission/loading/error feedback and ≥44 × 44 targets. Outside return
+remains reachable independently of veil opacity, with no replacement instruction/gesture
+or animation wait. [Attribution and scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-intake-and-authorization--2026-11-29).
+Earlier simplified UI acceptance applies to the pre-quiet baseline.
 
 **Animation-only controls removed, 2026-11-29:** pickup does not expose See cover
 now or Read left/right now, or a replacement special skip gesture. This is a visible
@@ -71,6 +91,9 @@ reading-touch settling during panel travel and outside return remain usable duri
 motion. No animation lockout is permitted; cancellation/recovery/reduced motion and
 milestone rules remain unchanged. The independent material lab retains its controls.
 [Latest delivery](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
+The later "the simplified ui is good enough" accepts the combined `tap-r1` / `close-r1`
+/ `skip-r1` UI as reviewed; T020/T021, S02 physical Safari and broader integrated/phone
+gates remain pending. No new environment or verification outcome is inferred.
 
 Use the full [capability matrix](../data-model.md#3-derived-capabilities-and-presentation),
 not a single status-string check. Recheck current content/date/progress before pickup,
@@ -115,7 +138,7 @@ Source slot remains a gap with divider/context, not a second visible record.
 Held silhouette is the wrapped gift or free-standing jacket; utility controls
 are outside paper/artwork rather than a surrounding framed title-bar card. Direct
 unwrap/open activation uses the object surface itself, without drawing a utility
-button over the wrapping or cover; concise guidance remains outside the artwork.
+button over the wrapping or cover or adding routine explanatory captions.
 
 The jacket has a square frontal cover, visible cardboard thickness/spine/edges, matte
 paper surfaces, coherent lighting/contact/cast shadows, and an inner face on the hinged
@@ -159,22 +182,31 @@ Allocate existing authored fields without adding authoring requirements:
 
 - **Left inside:** complete title, credited creator, authored type label.
 - **Right inside:** every trivia item and complete note under separate headings when supplied.
-- **Either panel:** date/panel context, a persistent labelled route to the other panel,
-  Listen and outside-tap Put back. Panel switching is an explicit ≥44 × 44 touch action,
-  never dependent on seeing the opening cue, dragging, swiping or a physical keyboard.
+- **Either panel:** date context, horizontal swipe access to the other panel,
+  Listen and outside-tap Put back. Remaining controls/object/return targets are ≥44 × 44;
+  switching never depends on seeing the opening cue, precision dragging or a keyboard.
 
 Each panel uses normal vertical scrolling; text must not shrink to fit a physical square.
 Long/unbroken titles, credits and prose wrap fully. Both panels contain discovery content
 for valid note-only/trivia-only discoveries. The selected panel is a reading position,
 not another discovery or an additional saved milestone.
 
-Provide optional horizontal swipe through the same panel commands (FR-017): leftward
-from left to right, rightward back. Persistent labelled taps remain sufficient. Recognize
+Provide horizontal swipe through the existing panel commands (FR-017): leftward
+from left to right, rightward back. No pickup left/right/overview buttons. Recognize
 deliberate horizontal intent without a precision drag or minimum flick speed; preserve
 vertical/ambiguous scrolling, controls/links, selection, pinch and Safari edge navigation.
 Short/cancelled or outward-at-boundary gestures do not switch. Retain visit-local panel
 scroll offsets on switching, reset on fresh open and clamp after resize. Latest intent,
-return precedence, reduced motion and failure settling apply equally to taps/swipes.
+return precedence, reduced motion and failure settling remain required.
+
+Preserve motion-independent reading after button removal: a fresh reading contact
+during the opening fold settles immediately left, consuming that contact rather than
+also switching panels; a subsequent fresh swipe switches. Reading wheel input also
+settles opening. The existing reading-touch settling during panel travel remains.
+This is ordinary-input preservation, not a new special gesture or forced wait. Return
+gathering must never reopen. The narrow pickup opt-in shared-controller accommodation
+has passing affected checks, a fresh independent material regression and repository
+gates and document validation; owner review remains pending.
 
 Before a first opening can establish O, the left is successfully committed/readable and
 all right content has successfully prepared/rendered and is reachable through its working
@@ -240,7 +272,7 @@ grant permission, save progress, reopen a date or strand the scene.
 
 Put back works from either panel and during panel travel/opening, throughout
 handling, including positioning, unveiled extraction, insertion and pending operations.
-The outside target and visible hint do not depend on veil opacity. Return intent immediately
+The outside target does not depend on veil opacity or a visible hint. Return intent immediately
 supersedes pickup/open/panel work, cancels gesture candidates and gathers first if open;
 a repeated outside tap may settle return immediately. Late actions or callbacks cannot
 reopen the departing jacket, restart positioning or restore stale page coordinates.
@@ -276,8 +308,8 @@ Required layouts: 375 × 667 and 667 × 375 CSS pixels at 2× on A2275. Record a
 layout/visual viewports and zoom. Check visible Safari controls, long text, ordinary vertical
 scrolling, rotation, ≥44 × 44 targets even during movement, and console warnings. Keep
 utility controls unscaled outside moving cover surfaces and reachable on short landscape
-screens. Direct unwrap/open object targets must retain ≥44 × 44 usable areas and clear
-state guidance. Verify one-command-per-contact behavior with real taps/clicks, including
+screens. Direct unwrap/open object targets must retain ≥44 × 44 usable areas and actual
+permission/loading/error feedback. Verify one-command-per-contact behavior with real taps/clicks, including
 synthesized clicks, non-tap rejection, immediate actions during decoration and return precedence.
 
 Live owner review must approve SC-006's five physical qualities before broad integration.

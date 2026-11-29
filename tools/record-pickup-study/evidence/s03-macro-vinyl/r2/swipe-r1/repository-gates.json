@@ -1,0 +1,40 @@
+{
+  "revision": "swipe-r1",
+  "node": "24.22.3",
+  "status": "passed-with-existing-warning",
+  "execution": "serial-after-final-browser-completion",
+  "format": { "command": "vp fmt --check", "exit": 0 },
+  "check": {
+    "command": "vp check",
+    "exit": 0,
+    "warnings": 1,
+    "errors": 0,
+    "existingWarning": {
+      "path": "tools/record-pickup-study/marker-fonts.js",
+      "line": 91,
+      "rule": "typescript(no-floating-promises)"
+    }
+  },
+  "tests": { "command": "vp test run", "exit": 0, "filesPassed": 14, "testsPassed": 329 },
+  "build": { "command": "vp build", "exit": 0 },
+  "syntax": {
+    "command": "node --check",
+    "exit": 0,
+    "filesPassed": [
+      "tools/record-pickup-study/study.js",
+      "tools/record-material-study/study.js",
+      "tools/record-pickup-study/verify-pickup.mjs",
+      "tools/record-pickup-study/verify-record-tap.mjs",
+      "tools/record-pickup-study/verify-staged-handling.mjs",
+      "tools/record-pickup-study/verify-outside-return.mjs",
+      "tools/record-pickup-study/verify-skip-controls.mjs",
+      "tools/record-pickup-study/verify-turntable-motion.mjs",
+      "tools/record-pickup-study/verify-quiet-ui.mjs",
+      "tools/record-pickup-study/verify-swipe-only.mjs"
+    ]
+  },
+  "whitespace": { "command": "git diff --check", "exit": 0 },
+  "historicalQuietCheckpoint": "Preserved separately; its formatting failure does not describe this fresh swipe-r1 run.",
+  "documentationStatus": "Stable documentation and preservation verification passed; see document-preservation.json.",
+  "scope": "Affected repository checks only; no later feature task, physical-phone, integration or release gate executed."
+}

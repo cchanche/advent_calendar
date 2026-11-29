@@ -1,0 +1,33 @@
+{
+  "revision": "quiet-r1",
+  "status": "provisional-writer-completion-pending",
+  "baseline": "Intake snapshot including the 14 pre-existing modified documents",
+  "manifestFiles": 1061,
+  "missingBaselineFiles": 0,
+  "changedProtectedFiles": 0,
+  "protectedAssets": 46,
+  "changedProtectedAssets": 0,
+  "protectedHistoricalEvidenceFiles": 928,
+  "changedProtectedHistoricalEvidenceFiles": 0,
+  "separatorFontReadmeFiles": 5,
+  "separatorFontReadmeFilesChanged": 0,
+  "pickupReadmeSeparatorFontExcerpts": 6,
+  "pickupReadmeSeparatorFontExcerptsPreserved": 6,
+  "documentInventories": {
+    "documents": 14,
+    "checkboxInventoriesUnchanged": 14,
+    "requirementQualityIdInventoriesUnchanged": 14
+  },
+  "priorAcceptance": {
+    "originalTextPreserved": true,
+    "historicalScopeAnnotationAdded": true,
+    "historicalDeliveryTextPreserved": true
+  },
+  "git": {
+    "headUnchanged": true,
+    "indexBytesUnchanged": true,
+    "trackedChangesOutsideAllowlist": 0,
+    "untrackedChangesOutsideAllowlist": 0
+  },
+  "finalFormattingLinkAnchorAndStableDocumentChecks": "pending"
+}

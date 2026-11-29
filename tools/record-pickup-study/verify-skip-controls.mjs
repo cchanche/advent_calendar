@@ -25,12 +25,12 @@ export async function verifySkipControls(h) {
       `pose()==='open'&&study().dataset.folding==='open'&&!study().hasAttribute('data-unwrapping')&&noSkip()&&study().querySelector('.jacket')===skipIdentity`,
     );
     await capture(`opening-${width}x${height}.png`);
-    await click('.held [data-panel="open"]');
+    await tap(".held .scene-window");
     await check(
-      `skip ${width}x${height}: ordinary selected-panel action makes opening readable immediately`,
+      `skip ${width}x${height}: ordinary scene contact makes opening readable immediately`,
       `pose()==='open'&&!study().dataset.folding&&connected()&&targets()`,
     );
-    await click('.held [data-panel="right"]');
+    await h.swipePanel("right");
     await check(
       `skip ${width}x${height}: panel travel has no dedicated skip controls or hints`,
       `study().dataset.travelling==='right'&&noSkip()&&pose()==='right'`,
@@ -44,15 +44,16 @@ export async function verifySkipControls(h) {
       `skip ${width}x${height}: ordinary reading touch settles travel without changing panel`,
       `pose()==='right'&&!study().dataset.travelling&&!held.hasAttribute('data-returning')&&connected()`,
     );
-    await click('.held [data-panel="open"]');
+    await h.swipePanel("open");
     await evaluate(
       `window.oldPanelFinish=[...document.getAnimations()].map(a=>a.onfinish).filter(Boolean)`,
     );
-    await click('.held [data-panel="right"]');
-    await click('.held [data-panel="right"]');
+    await tap(".held .left-copy");
+    await h.swipePanel("right");
+    await tap(".held .right-copy");
     await evaluate(`oldPanelFinish.forEach(f=>f())`);
     await check(
-      `skip ${width}x${height}: ordinary repeated panel intent settles and rejects stale travel`,
+      `skip ${width}x${height}: fresh swipe and reading contact settle and reject stale travel`,
       `pose()==='right'&&!study().dataset.travelling&&connected()`,
     );
     await tap("[data-return]");

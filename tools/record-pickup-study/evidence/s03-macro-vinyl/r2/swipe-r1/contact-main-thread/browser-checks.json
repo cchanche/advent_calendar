@@ -1,0 +1,48 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1; nonpreventing main-thread move observer with active-contact validation",
+  "group": "swipe-diagnostic",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "swipe 375x667: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 375x667: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 375x667: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh real leftward swipe reaches right during normal motion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: one travelling contact settles right and cannot reverse",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: settling contact leaves no text selection or zoom blocking a fresh swipe",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe selects left before stale callback replay",
+      "passed": true
+    },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "passed": true
+}

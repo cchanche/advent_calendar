@@ -50,8 +50,8 @@ export async function verifyRecordTap(h) {
     await pick("07");
     await capture(`wrapped-${width}x${height}.png`);
     await check(
-      `tap ${width}x${height}: non-button guidance and ample object target`,
-      `(()=>{const r=rect(study().querySelector('.jacket'));return r.width>=44&&r.height>=44&&[...study().querySelectorAll('.pose-caption p')].some(e=>e.getClientRects().length&&e.textContent.includes('Tap record to unwrap'))&&targets()})()`,
+      `tap ${width}x${height}: wrapped object is reachable without caption or dedicated action`,
+      `(()=>{const e=study().querySelector('.jacket'),r=rect(e),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.width>=44&&r.height>=44&&e.contains(hit)&&!study().querySelector('.pose-caption,[data-unwrap],[data-open]')&&targets()})()`,
     );
     for (const rejected of [
       "drag",
@@ -75,7 +75,7 @@ export async function verifyRecordTap(h) {
         ${rejected === "selection" ? "getSelection().selectAllChildren(study().querySelector('.gift-tag'));document.dispatchEvent(new Event('selectionchange'));getSelection().removeAllRanges();" : ""}
         ${rejected === "scroll" ? "document.querySelector('.held-scroll').dispatchEvent(new Event('scroll'));" : ""}
         ${rejected === "wheel" ? "target.dispatchEvent(new WheelEvent('wheel',{bubbles:true,deltaY:20}));" : ""}
-        ${rejected === "control" ? "contact(study().querySelector('[data-panel=\"open\"]'));" : ""}
+        ${rejected === "control" ? "contact(document.querySelector('.held-lab summary'));" : ""}
         ${rejected === "wrapper" ? "contact(study().querySelector('.scene-window'));" : ""}
         contact(target,'pointerup',${rejected === "release-moved" ? "{clientX:204}" : "{}"});contactClick(target);
       `);
@@ -98,17 +98,17 @@ export async function verifyRecordTap(h) {
     );
     await capture(`closed-${width}x${height}.png`);
     await check(
-      `tap ${width}x${height}: cover guidance is visible`,
-      `[...study().querySelectorAll('.pose-caption p')].some(e=>e.getClientRects().length&&e.textContent.includes('Tap cover to open'))`,
+      `tap ${width}x${height}: revealed closed cover remains reachable without instructional chrome`,
+      `(()=>{const e=study().querySelector('.jacket'),r=rect(e),image=e.querySelector('.album-cover');return pose()==='closed'&&!study().querySelector('.pose-caption')&&image.complete&&image.naturalWidth>=1000&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))&&targets()})()`,
     );
     await tap(".held .jacket");
-    await click('.held [data-panel="open"]');
+    await tap(".held .scene-window");
     await check(
-      `tap ${width}x${height}: ordinary left-panel action settles opening`,
+      `tap ${width}x${height}: ordinary scene contact settles opening`,
       `pose()==='open'&&!study().dataset.folding&&connected()`,
     );
     await capture(`left-${width}x${height}.png`);
-    await click('.held [data-panel="right"]');
+    await h.swipePanel("right");
     await settled();
     await tap(".held .right-copy");
     await check(

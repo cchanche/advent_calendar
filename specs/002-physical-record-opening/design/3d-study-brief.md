@@ -171,11 +171,13 @@ comparison; do not present CSS screenshots as offline 3D renders.
 
 Reading and controls stay at normal HTML size. The eventual live feature must align
 the readable plane with the same jacket, keep required text/actions immediately
-available and preserve ordinary vertical scrolling. Optional swipe supplements
-labelled taps; vertical/ambiguous motion stays scrolling. All essential targets
-remain ≥44 × 44 CSS pixels outside moving surfaces. Both inside panels must be
+available and preserve ordinary vertical scrolling. The owner's 2026-11-29 direction
+supersedes pickup labelled panel alternatives with swipe-only switching; independent
+material-demo buttons remain. Vertical/ambiguous motion, selection, pinch and Safari
+edges retain native behavior, with no precision/timed gesture or animation wait.
+Remaining essential targets stay ≥44 × 44 CSS pixels outside moving surfaces. Both inside panels must be
 complete and reachable before first opened progress; no decorative callback grants
-progress. Close/Put back must supersede motion; reduced motion and rendering failure
+progress. Outside-tap Put back gathers and supersedes motion; reduced motion and rendering failure
 must preserve authorized usable states.
 
 Required environment is confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with

@@ -9,6 +9,8 @@ import { verifyStagedHandling } from "./verify-staged-handling.mjs";
 import { verifyRecordTap } from "./verify-record-tap.mjs";
 import { verifyOutsideReturn } from "./verify-outside-return.mjs";
 import { verifySkipControls } from "./verify-skip-controls.mjs";
+import { verifyQuietUI } from "./verify-quiet-ui.mjs";
+import { verifySwipeOnly } from "./verify-swipe-only.mjs";
 import {
   verifyScroll,
   verifyContinuity,
@@ -29,6 +31,11 @@ if (
     "tap",
     "close",
     "skip",
+    "quiet-baseline",
+    "quiet-presentation",
+    "quiet",
+    "swipe",
+    "swipe-diagnostic",
     "scroll",
     "continuity",
     "lifecycle",
@@ -87,10 +94,14 @@ function send(method, params = {}, sessionId) {
   });
 }
 const report = {
-  revision: "S03.4 / skip-r1 controls / tap-r1 input over staged-r1 / scroll-r2-v3-accepted",
+  revision:
+    process.env.STUDY_REVISION ??
+    "S03.4 / swipe-r1 controls over quiet-r1 / tap-r1 input over staged-r1 / scroll-r2-v3-accepted",
   group,
   mode: studyURL.startsWith("file:") ? "direct-file" : "existing static server",
   environment: "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  touchHarness:
+    "Unique raw-CDP contact IDs; delivered final move and zero-active end/cancel acknowledgements; nonpreventing main-thread touchmove observer avoids this Chromium build's delayed contact leakage",
   checks: [],
   viewports: [],
   captures: [],
@@ -101,8 +112,89 @@ try {
   report.browser = (await send("Browser.getVersion")).product;
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
-  const command = (method, params) => send(method, params, sessionId);
+  // Validate browser-delivered contacts, not merely CDP command completion.
+  // The observer below never cancels an event. Its non-passive move registration
+  // keeps this Chromium build from delivering a queued move after contact end.
+  let nextTouchID = 0;
+  const activeTouchIDs = new Map();
+  let finalTouchMove;
+  const command = async (method, params) => {
+    if (method !== "Input.dispatchTouchEvent") return send(method, params, sessionId);
+    const ending = ["touchEnd", "touchCancel"].includes(params.type);
+    if (ending && finalTouchMove) {
+      const moved = await send(
+        "Runtime.evaluate",
+        {
+          expression: `new Promise((resolve,reject)=>{const deadline=performance.now()+4500;const poll=()=>{if(${JSON.stringify(finalTouchMove)}.every(p=>window.touchDelivery.events.some(e=>e.type==='touchmove'&&e.points.some(t=>t.id===p.id&&Math.abs(t.x-p.x)<.1&&Math.abs(t.y-p.y)<.1))))resolve(true);else if(performance.now()>deadline)reject(new Error('Final touch move not delivered'));else requestAnimationFrame(poll)};poll()})`,
+          awaitPromise: true,
+          returnByValue: true,
+        },
+        sessionId,
+      );
+      if (moved.exceptionDetails) {
+        report.touchDelivery = (
+          await send(
+            "Runtime.evaluate",
+            { expression: "window.touchDelivery", returnByValue: true },
+            sessionId,
+          )
+        ).result.value;
+        throw new Error("Final touch move not delivered");
+      }
+    }
+    const touchPoints = params.touchPoints.map((point, index) => {
+      const sourceID = point.id ?? index;
+      if (!activeTouchIDs.has(sourceID)) activeTouchIDs.set(sourceID, ++nextTouchID);
+      return { ...point, id: activeTouchIDs.get(sourceID) };
+    });
+    const eventType = {
+      touchStart: "touchstart",
+      touchEnd: "touchend",
+      touchCancel: "touchcancel",
+    }[params.type];
+    const ids = ending ? [...activeTouchIDs.values()] : touchPoints.map((point) => point.id);
+    const before = eventType
+      ? (
+          await send(
+            "Runtime.evaluate",
+            { expression: `window.touchDelivery?.sequence??0`, returnByValue: true },
+            sessionId,
+          )
+        ).result.value
+      : 0;
+    const result = await send(method, { ...params, touchPoints }, sessionId);
+    if (params.type === "touchMove") finalTouchMove = touchPoints;
+    if (eventType) {
+      const ack = await send(
+        "Runtime.evaluate",
+        {
+          expression: `new Promise((resolve,reject)=>{const deadline=performance.now()+4500;const poll=()=>{if(${JSON.stringify(ids)}.every(id=>window.touchDelivery?.events.some(e=>e.sequence>${before}&&e.type===${JSON.stringify(eventType)}&&e.ids.includes(id)))&&${ending ? "window.touchDelivery.active.length===0" : `JSON.stringify([...window.touchDelivery.active].sort())===JSON.stringify(${JSON.stringify(ids)}.sort())`})resolve(true);else if(performance.now()>deadline)reject(new Error('Touch delivery not acknowledged'));else requestAnimationFrame(poll)};poll()})`,
+          awaitPromise: true,
+          returnByValue: true,
+        },
+        sessionId,
+      );
+      if (ack.exceptionDetails) {
+        report.touchDelivery = (
+          await send(
+            "Runtime.evaluate",
+            { expression: "window.touchDelivery", returnByValue: true },
+            sessionId,
+          )
+        ).result.value;
+        throw new Error("Touch delivery active-contact mismatch");
+      }
+    }
+    if (ending) {
+      activeTouchIDs.clear();
+      finalTouchMove = undefined;
+    }
+    return result;
+  };
   await command("Page.enable");
+  await command("Page.addScriptToEvaluateOnNewDocument", {
+    source: `window.touchDelivery={sequence:0,events:[],active:[]};['touchstart','touchmove','touchend','touchcancel'].forEach(type=>document.addEventListener(type,e=>{if(!e.isTrusted)return;const delivery=window.touchDelivery;delivery.active=[...e.touches].map(t=>t.identifier);delivery.events.push({sequence:++delivery.sequence,type,ids:[...e.changedTouches].map(t=>t.identifier),points:[...e.changedTouches].map(t=>({id:t.identifier,x:t.clientX,y:t.clientY})),active:delivery.active});if(delivery.events.length>32)delivery.events.shift()},{capture:true,passive:type!=='touchmove'}));`,
+  });
   await command("Page.addScriptToEvaluateOnNewDocument", { source: readinessControl });
   await command("Page.addScriptToEvaluateOnNewDocument", { source: frameControl });
   await command("Runtime.enable");
@@ -136,8 +228,13 @@ try {
     report.checks.push({ name, passed });
     if (!passed) {
       report.diagnostic = await evaluate(
-        `({heldHidden:held.hidden, heldData:{...held.dataset},pose:pose(),boxTop:box.scrollTop,savedTop:window.savedTop,identityPreserved:study()?.querySelector('.jacket')===window.identity,one:one(),jackets:document.querySelectorAll('.jacket').length,shells:document.querySelectorAll('.travel-shell').length,motion:typeof backgroundPose==='function'?{before:window.before,current:backgroundPose()}:undefined})`,
+        `({heldHidden:held.hidden, heldData:{...held.dataset},pose:pose(),boxTop:box.scrollTop,savedTop:window.savedTop,identityPreserved:study()?.querySelector('.jacket')===window.identity,one:one(),jackets:document.querySelectorAll('.jacket').length,shells:document.querySelectorAll('.travel-shell').length,reading:[...document.querySelectorAll('.held .inside-copy')].map(p=>({bounds:rect(p),scrollTop:p.scrollTop,scrollHeight:p.scrollHeight,clientHeight:p.clientHeight,last:p.lastElementChild?rect(p.lastElementChild):null})),motion:typeof backgroundPose==='function'?{before:window.before,current:backgroundPose()}:undefined})`,
       );
+      if (["swipe", "swipe-diagnostic"].includes(group)) {
+        report.swipeEvents = await evaluate(`window.swipeEvents`);
+        if (process.env.STUDY_CANDIDATE_TRACE === "1")
+          report.swipeCandidateTrace = await evaluate(`window.swipeCandidateTrace`);
+      }
       throw new Error("Check failed");
     }
   };
@@ -180,7 +277,7 @@ try {
   };
   const tap = async (selector) => {
     const point = await evaluate(
-      `(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(e.matches('[data-return]'))return {x:20,y:24};const before=e.getBoundingClientRect(),x=before.x+before.width/2,y=before.y+before.height/2;if(e.matches('.slot-tap')&&document.elementFromPoint(x,y)===e)return {x,y};e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`,
+      `(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(e.matches('[data-return]')){const point=outsidePoint();if(!point)throw new Error('No reachable backdrop');return point;}const before=e.getBoundingClientRect(),x=before.x+before.width/2,y=before.y+before.height/2;if(e.matches('.slot-tap')&&document.elementFromPoint(x,y)===e)return {x,y};e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`,
     );
     await painted();
     await command("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
@@ -188,11 +285,9 @@ try {
   };
   const path = async (point, dx, dy) => {
     await command("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
-    for (let n = 1; n <= 6; n += 1) {
-      await command("Input.dispatchTouchEvent", {
-        type: "touchMove",
-        touchPoints: [{ x: point.x + (dx * n) / 6, y: point.y + (dy * n) / 6 }],
-      });
+    for (let n = 1; n <= 4; n++) {
+      const target = { x: point.x + (dx * n) / 4, y: point.y + (dy * n) / 4 };
+      await command("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [target] });
       await painted();
     }
     await command("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
@@ -206,6 +301,21 @@ try {
     await wait(
       `document.querySelectorAll('.slot-anchor').length===10 && [...document.querySelectorAll('.slot-anchor')].every(e=>e.getAnimations().length===0)`,
     );
+  };
+  // Real touch navigation only; no hidden label or material-controller shortcut.
+  const swipePanel = async (destination) => {
+    const source = await evaluate(`pose()`);
+    if (source === destination) return tap(`.held .${source === "right" ? "right" : "left"}-copy`);
+    const selector = `.held .${source === "right" ? "right" : "left"}-copy`;
+    await evaluate(
+      `document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'})`,
+    );
+    await painted();
+    const point = await evaluate(
+      `(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width*${source === "right" ? 0.35 : 0.65},y:Math.max(45,Math.min(innerHeight-45,r.y+r.height*.5))}})()`,
+    );
+    await path(point, source === "right" ? 80 : -80, 0);
+    await painted();
   };
   const pickup = () => evaluate(`document.querySelector(pickTarget).click()`);
   const pick = async (date) => {
@@ -227,6 +337,7 @@ try {
     window.one=()=>document.querySelectorAll('.jacket').length===10 && jackets.every(j=>j.isConnected) && document.querySelectorAll('.held .jacket').length===(held.hidden?0:1) && document.querySelectorAll('[data-away] .jacket').length===0;
     window.connected=()=>{const l=study().querySelector('.front-inner').getBoundingClientRect(),r=study().querySelector('.back-inner').getBoundingClientRect();return Math.abs(l.right-r.left)<1&&Math.abs(l.top-r.top)<1&&Math.abs(l.width-study().querySelector('.object-position').offsetWidth)<1;};
     window.targets=()=>[...document.querySelectorAll(held.hidden?'.slot-tap':'.held button, .held label, .held summary, [data-return]')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible').every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44;});
+    window.outsidePoint=()=>{for(let y=24;y<innerHeight-22;y+=44){for(const x of [24,innerWidth-24,innerWidth/2]){if([-21,0,21].every(dx=>[-21,0,21].every(dy=>document.elementFromPoint(x+dx,y+dy)?.matches('[data-return]'))))return {x,y};}}return null;};
   `);
   await evaluate(`document.fonts.ready`);
   await wait(
@@ -261,11 +372,17 @@ try {
     command,
     path,
     tap,
+    swipePanel,
   };
   if (["all", "scroll", "motion"].includes(group)) await verifyScroll(motionHarness);
-  if (["all", "skip"].includes(group)) await verifySkipControls(motionHarness);
-  if (["all", "close", "skip"].includes(group)) await verifyOutsideReturn(motionHarness);
-  if (["all", "tap", "close", "skip"].includes(group)) await verifyRecordTap(motionHarness);
+  if (["quiet-baseline", "quiet-presentation", "quiet"].includes(group))
+    report.quietObservations = await verifyQuietUI(motionHarness, group === "quiet-baseline");
+  if (["all", "swipe", "swipe-diagnostic"].includes(group))
+    await verifySwipeOnly({ ...motionHarness, diagnosticOnly: group === "swipe-diagnostic" });
+  if (["all", "skip", "quiet"].includes(group)) await verifySkipControls(motionHarness);
+  if (["all", "close", "skip", "quiet"].includes(group)) await verifyOutsideReturn(motionHarness);
+  if (["all", "tap", "close", "skip", "quiet"].includes(group))
+    await verifyRecordTap(motionHarness);
   if (["all", "staged"].includes(group)) await verifyStagedHandling(motionHarness);
   if (["all", "continuity", "motion"].includes(group)) await verifyContinuity(motionHarness);
   if (group === "lifecycle") await verifyContinuity({ ...motionHarness, lifecycleOnly: true });
@@ -351,14 +468,14 @@ try {
       await evaluate(`window.savedTop=box.scrollTop`);
       await check(
         `${label}: wrapped hold, targets and reachable surrounding veil return`,
-        `pose()==='wrapped'&&targets()&&document.elementFromPoint(20,24).matches('[data-return]')&&!document.querySelector('button[data-return]')&&one()`,
+        `pose()==='wrapped'&&targets()&&outsidePoint()!==null&&!document.querySelector('button[data-return]')&&one()`,
       );
       await click(".held .scene-window");
       await check(
         `${label}: wrapper activation does not unwrap or return through the veil`,
         `!held.hidden&&!held.hasAttribute('data-returning')&&pose()==='wrapped'`,
       );
-      await path({ x: 20, y: 24 }, 95, 0);
+      await path(await evaluate(`outsidePoint()`), 95, 0);
       await check(
         `${label}: dragging on the veil cannot become a return tap or scroll the source`,
         `!held.hidden&&!held.hasAttribute('data-returning')&&box.scrollTop===savedTop`,
@@ -391,32 +508,32 @@ try {
       await evaluate(
         `study().querySelector('.left-copy').scrollTop=86;window.savedLeft=study().querySelector('.left-copy').scrollTop`,
       );
-      await tap('.held [data-panel="right"]');
+      await swipePanel("right");
       await settled();
       await evaluate(
         `study().querySelector('.right-copy').scrollTop=191;window.savedRight=study().querySelector('.right-copy').scrollTop`,
       );
-      await tap('.held [data-panel="open"]');
+      await swipePanel("open");
       await settled();
-      await tap('.held [data-panel="right"]');
+      await swipePanel("right");
       await settled();
       await check(
         `${label}: both retained offsets and full-size travel`,
         `connected()&&study().querySelector('.left-copy').scrollTop===savedLeft&&study().querySelector('.right-copy').scrollTop===savedRight`,
       );
       await evaluate(
-        `(()=>{const p=study().querySelector('.right-copy');p.scrollTop=p.scrollHeight;p.scrollIntoView({block:'center'});})()`,
+        `(()=>{const p=study().querySelector('.right-copy');p.scrollIntoView({block:'center'});p.scrollTop=p.scrollHeight;const end=rect(p.querySelector('.sample-credit:last-child'));document.querySelector('.held-scroll').scrollTop+=Math.max(0,end.bottom-innerHeight+12);})()`,
       );
       await painted();
       await check(
         `${label}: long/unbroken text contained and final passage reachable`,
-        `study().querySelector('.right-copy').scrollWidth<=study().querySelector('.right-copy').clientWidth+1 && rect(study().querySelector('.right-copy .end-mark')).bottom<=rect(study().querySelector('.right-copy')).bottom+1 && document.documentElement.scrollWidth<=innerWidth&&targets()`,
+        `(()=>{const p=study().querySelector('.right-copy'),last=p.querySelector('.sample-credit:last-child'),r=rect(p),end=last&&rect(last);return !!last&&last.textContent.includes('AnEntirelySyntheticUnbrokenWinterListeningRoomReferenceForSmallScreenWrapping')&&p.scrollHeight>p.clientHeight&&p.scrollTop>0&&Math.abs(p.scrollTop-(p.scrollHeight-p.clientHeight))<=1&&p.scrollWidth<=p.clientWidth+1&&end.top>=r.top-1&&end.bottom<=r.bottom+1&&end.top>=0&&end.bottom<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth&&targets();})()`,
       );
       if (height === 667 || height === 375) await capture(`reading-${label}.png`);
       await tap("[data-return]");
       await check(
         `${label}: veil return from right gathers leaves with reachable repeat-tap skip`,
-        `held.dataset.returning!==undefined&&study().dataset.folding==='closed'&&document.elementFromPoint(20,24).matches('[data-return]')`,
+        `held.dataset.returning!==undefined&&study().dataset.folding==='closed'&&outsidePoint()!==null`,
       );
       await returned();
       await check(
@@ -546,7 +663,7 @@ try {
           `window.oldGather=[...document.getAnimations()].map(a=>a.onfinish).filter(Boolean)`,
         );
         await click(".held .jacket");
-        await click('.held [data-panel="right"]');
+        await tap(".held .scene-window");
         await click("[data-return]");
         await evaluate(`oldGather.forEach(f=>f())`);
         await check(
@@ -555,24 +672,24 @@ try {
         );
         continue;
       }
-      if (action === "panel") await click('.held [data-panel="right"]');
+      if (action === "panel") await swipePanel("right");
       await click("[data-return]");
       await check(
         `Return visibly gathers during ${action}`,
         `study().dataset.folding==='closed'&&held.dataset.returning!==undefined`,
       );
       await click(".held .jacket");
-      await click('.held [data-panel="right"]');
+      await tap(".held .scene-window");
       await returned();
       await check(
-        `Return supersedes ${action}; late labelled inputs cannot reopen`,
+        `Return supersedes ${action}; late scene inputs cannot reopen`,
         `one()&&document.querySelector('[data-date="06"] [data-pose="closed"]').checked`,
       );
     }
     await pick("08");
     await click(".held .jacket");
     await settled();
-    await click('.held [data-panel="right"]');
+    await swipePanel("right");
     await settled();
     await evaluate(`study().querySelector('.right-copy').scrollTop=121`);
     await viewport(667, 375);
@@ -658,7 +775,7 @@ try {
       await pick("06");
       await click(".held .jacket");
       await settled();
-      await click('.held [data-panel="right"]');
+      await swipePanel("right");
       await evaluate(
         `(${event === "visibilitychange" ? "document" : "window"}).dispatchEvent(new Event('${event}'))`,
       );
@@ -687,9 +804,9 @@ try {
     );
     await click(".held .jacket");
     await click(".held .jacket");
-    await click('.held [data-panel="right"]');
+    await swipePanel("right");
     await check(
-      "Reduced motion retains all explicit readable states",
+      "Reduced motion retains swipe navigation to both readable states",
       `pose()==='right'&&!study().dataset.folding&&!study().dataset.travelling&&connected()`,
     );
     await click("[data-return]");
@@ -770,7 +887,16 @@ try {
   );
   if (["all", "motion", "continuity", "lifecycle", "entry"].includes(group))
     await verifyEntry(motionHarness, studyURL);
-  if (group !== "inherited") {
+  if (
+    ![
+      "inherited",
+      "quiet-baseline",
+      "quiet-presentation",
+      "quiet",
+      "swipe",
+      "swipe-diagnostic",
+    ].includes(group)
+  ) {
     const { identifier } = await command("Page.addScriptToEvaluateOnNewDocument", {
       source: `Object.defineProperty(window,'createTurntableStudy',{configurable:true,set(){},get(){return ()=>{throw new Error('Synthetic initialization failure')}}});`,
     });

@@ -1,0 +1,178 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1 over quiet-r1 and prior accepted-document edits; owner review pending",
+  "group": "swipe",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "swipe 375x667: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 375x667: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 375x667: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh real leftward swipe reaches right during normal motion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: one travelling contact settles right and cannot reverse",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: settling contact leaves no text selection or zoom blocking a fresh swipe",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe selects left before stale callback replay",
+      "passed": false
+    }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "swipe-r1",
+      "stage": "held",
+      "usableTop": "60",
+      "usableBottom": "607",
+      "fit": "fits",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}"
+    },
+    "pose": "right",
+    "boxTop": 415,
+    "identityPreserved": false,
+    "one": true,
+    "jackets": 10,
+    "shells": 0,
+    "reading": [
+      {
+        "bounds": {
+          "x": 34,
+          "y": 24,
+          "width": 307,
+          "height": 307,
+          "top": 24,
+          "right": 341,
+          "bottom": 331,
+          "left": 34
+        },
+        "scrollTop": 0,
+        "scrollHeight": 835,
+        "clientHeight": 307,
+        "last": {
+          "x": 54,
+          "y": 765.328125,
+          "width": 267,
+          "height": 55.78125,
+          "top": 765.328125,
+          "right": 321,
+          "bottom": 821.109375,
+          "left": 54
+        }
+      },
+      {
+        "bounds": {
+          "x": -277,
+          "y": 24,
+          "width": 307,
+          "height": 307,
+          "top": 24,
+          "right": 30,
+          "bottom": 331,
+          "left": -277
+        },
+        "scrollTop": 0,
+        "scrollHeight": 430,
+        "clientHeight": 307,
+        "last": {
+          "x": -257,
+          "y": 285.96875,
+          "width": 267,
+          "height": 130.15625,
+          "top": 285.96875,
+          "right": 10,
+          "bottom": 416.125,
+          "left": -257
+        }
+      }
+    ]
+  },
+  "swipeEvents": [
+    { "type": "pointerdown", "target": "slot-tap" },
+    { "type": "touchstart", "target": "slot-tap", "x": 187.4921875, "y": 264.6015625 },
+    { "type": "touchend", "target": "slot-tap", "x": 187.4921875, "y": 264.6015625 },
+    { "type": "pointerdown", "target": "wrapped-face", "pose": "wrapped" },
+    { "type": "touchstart", "target": "wrapped-face", "pose": "wrapped", "x": 187.5, "y": 177.5 },
+    { "type": "touchend", "target": "wrapped-face", "pose": "wrapped", "x": 187.5, "y": 177.5 },
+    { "type": "pointerdown", "target": "album-cover", "pose": "closed" },
+    { "type": "touchstart", "target": "album-cover", "pose": "closed", "x": 187.5, "y": 177.5 },
+    { "type": "touchend", "target": "album-cover", "pose": "closed", "x": 187.5, "y": 177.5 },
+    { "type": "pointerdown", "target": "jacket", "pose": "open" },
+    { "type": "touchstart", "target": "jacket", "pose": "open", "x": 187.5, "y": 191.5 },
+    { "type": "touchend", "target": "jacket", "pose": "open", "x": 107.5, "y": 191.5 },
+    { "type": "pointerdown", "target": "inside-copy left-copy", "pose": "open" },
+    {
+      "type": "touchstart",
+      "target": "inside-copy left-copy",
+      "pose": "open",
+      "x": 233.5500030517578,
+      "y": 177.5
+    },
+    {
+      "type": "touchend",
+      "target": "inside-copy left-copy",
+      "pose": "right",
+      "travel": "right",
+      "x": 153.5500030517578,
+      "y": 177.5
+    },
+    { "type": "pointerdown", "target": "inside-copy right-copy", "pose": "right" },
+    {
+      "type": "touchstart",
+      "target": "inside-copy right-copy",
+      "pose": "right",
+      "x": 187.5,
+      "y": 191.5
+    },
+    {
+      "type": "touchend",
+      "target": "inside-copy right-copy",
+      "pose": "right",
+      "x": 267.5,
+      "y": 191.5
+    },
+    { "type": "pointerdown", "target": "inside-copy right-copy", "pose": "right" },
+    {
+      "type": "touchstart",
+      "target": "inside-copy right-copy",
+      "pose": "right",
+      "x": 141.4499969482422,
+      "y": 177.5
+    },
+    {
+      "type": "touchend",
+      "target": "inside-copy right-copy",
+      "pose": "right",
+      "x": 221.4499969482422,
+      "y": 177.5
+    }
+  ],
+  "failureCategory": "Check failed",
+  "passed": false
+}

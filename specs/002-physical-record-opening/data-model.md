@@ -177,9 +177,12 @@ Derive both panels from the same validated `MusicalDiscovery`:
 
 - **Left:** complete title, creator and authored type label.
 - **Right:** every trivia item in author order and complete note, with distinct headings.
-- **Shared context/actions:** date, selected-panel label, labelled opposite-panel action,
+- **Shared context/actions:** date and horizontal swipe to the opposite panel,
   Listen and outside-tap Put back. Actions stay reachable from either panel; no
   dedicated close-and-hold or animation-only skip action is exposed.
+  The 2026-11-29 quiet-UI direction removes redundant current-panel/state/gesture
+  captions, not functional control labels, actual content or permission/loading/error
+  feedback. [Attributed direction](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-intake-and-authorization--2026-11-29).
 
 Each panel contains discovery content even for valid note-only or trivia-only selections.
 Text remains plain text, including all supplied paragraphs/unbroken strings. Each panel
@@ -191,14 +194,18 @@ An open candidate may earn O only if:
 2. Every right-panel content item has successfully rendered/prepared, with no missing,
    failed or pending required content. Only its deliberate inactive-panel concealment is
    allowed; no descendant may be silently omitted or hidden as a purported success.
-3. The labelled right action is usable and reveals that prepared panel without a new
-   fallible content-loading step. Listen/close/return are reachable.
+3. The right-panel swipe is usable and reveals that prepared panel without a new
+   fallible content-loading step. Listen and outside-tap gather/return are reachable.
 4. Both panels belong to this current candidate, inside its render-error boundary.
 
-Switching immediately selects the destination. Visit-local per-panel scroll offsets may
-be retained while switching and clamped after resize; a fresh open starts on the left at
-its beginning. Rotation/resume preserves the selected panel and usable reading position.
+Switching immediately selects the destination. Retain visit-local per-panel scroll
+offsets while switching, reset them on a fresh open and clamp them after resize; a
+fresh open starts on the left at its beginning. Rotation/resume preserves the selected
+panel and usable reading position.
 No per-panel read/visited/completion entity is persisted.
+The owner's 2026-11-29 swipe-only direction supersedes labelled panel alternatives
+for pickup; the semantic View right/left commands remain internal. No left/right/
+overview button is required, and no gesture or decorative completion creates progress.
 
 ## 7. RecordJacket and SceneGeometry — presentation only
 

@@ -7,6 +7,13 @@ is implemented or accepted. Use [plan.md](plan.md), the [data model](data-model.
 [interaction contract](contracts/record-interaction.md), [navigation contract](contracts/navigation.md),
 and [progress contract](contracts/record-progress.md) for expected behavior.
 
+**Current input direction, 2026-11-29:** the owner removes pickup's left/right/overview
+buttons and selects swipes alone for panel switching, superseding labelled alternatives.
+The independent material lab retains its historical buttons/optional swipe. Standalone
+`swipe-r1` has passing affected/inherited/material browser, repository and document
+checks; owner review remains pending. [Delivery and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+This guide states current procedures, not production implementation or phone acceptance.
+
 - Work on `main`. Select the exact Node version from `.nvmrc` in every new shell.
 - Use the existing npm lockfile, nvm, standalone `vp`, and installed project toolchain.
 - Use synthetic fixtures in `tests/fixtures/editions.ts` and browser doubles in
@@ -83,21 +90,21 @@ permission, navigation, retained milestones and callback counts. Animation-end e
 CSS classes and arbitrary sleeps cannot establish success. The controlled renderer seam
 must support missing/incomplete/throwing right-panel content, not only a fetch failure.
 
-| Scenario                  | Preparation and actions                                                                                                                                                   | Required outcome                                                                                                                                                    | Acceptance                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Intent and milestones     | Eligible supplied wrapped date; inspect, pick up, advance fake time 10 seconds; unwrap, hold another 10 seconds; put back and restore                                     | No details/artwork/progress before unwrap; held states do not advance; only unwrapped retained after usable closed presentation                                     | US1.1–3, 6; FR-002–005, 010–012; SC-002           |
-| Complete inside           | Open unwrapped jacket; leave right unvisited; return, pick up, open, switch both ways                                                                                     | Left readable and all right content/action ready creates one opening; right visit is optional; reopening starts left; no repeated event                             | US1.4–5; FR-007–008, 011; SC-002                  |
-| Failed readiness          | Delay, omit or throw either panel; return before success; resolve old work afterward                                                                                      | Loading/error recovery and return remain usable; no new opened event; successful unwrapping survives; stale work ignored                                            | Edge cases: failure/cancellation; FR-011, 013–014 |
-| Date/cover permissions    | Future supplied/empty wrapped dates; unwrapped-only and opened dates after rollback; change date between action and commit                                                | Future wrapped states indistinguishable; unwrapped-only keeps cover/pickup but first open locked; opened supplied retains full reading; no unauthorized new reveal  | US2.2–5; FR-003, 010, 013                         |
-| Midnight and seasons      | Controlled November 30, December 1/10/23/24/25, later year, time-zone change; visible timer and resume events                                                             | Update within 60 seconds; recheck each revealing action; unlimited arbitrary-order catch-up and no annual reset                                                     | US2.5; calendar US2, US3; SC-005                  |
-| Progress compatibility    | Legacy history, both new arrays, mixed invalid entries, wrong edition/version/date, duplicate dates, missing arrays                                                       | Salvage valid applicable dates; opened implies unwrapped; unwrapped never implies opened; no expiry or content-dependent filtering                                  | US3.1–2; FR-011–012; progress contract            |
-| Storage failure           | Throw on getter/read/write independently; complete unwrap/open and revisit in same document, then reload                                                                  | Milestones work for this visit without notices; restoration only when retained; no rollback of successful in-memory milestones                                      | FR-011–013; SC-005                                |
-| Content maintenance       | Load synthetic A, edited B, null, restored B on same edition/date, including rollback                                                                                     | Current snapshot used, both milestones preserved, null has no art/pickup; retry reloads same date; no other record substituted                                      | US2.3–4, US3.2; FR-012–013                        |
-| Navigation                | Calendar pickup, Back/Forward, cold known wrapped/unwrapped/opened links, reload, invalid/unknown date                                                                    | Date address never grants new permission; retained opened link is readable; cold unwrapped remains closed; invalid date has return only                             | FR-014; navigation contract; SC-005               |
-| Interruption races        | Repeat unwrap/open/panel actions; outside return during pending work or movement; hidden/resume, rotate, changed motion preference                                        | One usable scene, no late milestone or reopen, reading panel preserved on rotation/resume, exit immediate and correct selected date restored                        | US3.5–6; FR-009, 014–015                          |
-| Content/type completeness | Song, album, live performance, custom-labelled other; note-only, trivia-only, both; long/unbroken text                                                                    | Same handling/construction; full identity on left and all accompanying text on right; correct type and separate trivia/note labels                                  | US3.3, 8; FR-008, 016                             |
-| Artwork/listening         | Absent, delayed, rejected and non-square art; failing listening callback                                                                                                  | No wrapped artwork request; allowed art keeps proportions/fallback; text and controls independent; listening contact only on explicit tap                           | US1.3, US3.4, 7; FR-010                           |
-| Panel input arbitration   | Labelled taps and horizontal swipes both ways; vertical/diagonal/short/cancelled gestures; boundary gestures; controls, selection, pinch, browser edges; rapid input/exit | Same destination commands; native reading scroll and browser gestures preserved; no spurious switch, late callback or progress event; reduced motion retains access | US3.9; FR-007–009/014–017; SC-003/005             |
+| Scenario                  | Preparation and actions                                                                                                                                                                | Required outcome                                                                                                                                                    | Acceptance                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Intent and milestones     | Eligible supplied wrapped date; inspect, pick up, advance fake time 10 seconds; unwrap, hold another 10 seconds; put back and restore                                                  | No details/artwork/progress before unwrap; held states do not advance; only unwrapped retained after usable closed presentation                                     | US1.1–3, 6; FR-002–005, 010–012; SC-002           |
+| Complete inside           | Open unwrapped jacket; leave right unvisited; return, pick up, open, switch both ways                                                                                                  | Left readable and all right content/action ready creates one opening; right visit is optional; reopening starts left; no repeated event                             | US1.4–5; FR-007–008, 011; SC-002                  |
+| Failed readiness          | Delay, omit or throw either panel; return before success; resolve old work afterward                                                                                                   | Loading/error recovery and return remain usable; no new opened event; successful unwrapping survives; stale work ignored                                            | Edge cases: failure/cancellation; FR-011, 013–014 |
+| Date/cover permissions    | Future supplied/empty wrapped dates; unwrapped-only and opened dates after rollback; change date between action and commit                                                             | Future wrapped states indistinguishable; unwrapped-only keeps cover/pickup but first open locked; opened supplied retains full reading; no unauthorized new reveal  | US2.2–5; FR-003, 010, 013                         |
+| Midnight and seasons      | Controlled November 30, December 1/10/23/24/25, later year, time-zone change; visible timer and resume events                                                                          | Update within 60 seconds; recheck each revealing action; unlimited arbitrary-order catch-up and no annual reset                                                     | US2.5; calendar US2, US3; SC-005                  |
+| Progress compatibility    | Legacy history, both new arrays, mixed invalid entries, wrong edition/version/date, duplicate dates, missing arrays                                                                    | Salvage valid applicable dates; opened implies unwrapped; unwrapped never implies opened; no expiry or content-dependent filtering                                  | US3.1–2; FR-011–012; progress contract            |
+| Storage failure           | Throw on getter/read/write independently; complete unwrap/open and revisit in same document, then reload                                                                               | Milestones work for this visit without notices; restoration only when retained; no rollback of successful in-memory milestones                                      | FR-011–013; SC-005                                |
+| Content maintenance       | Load synthetic A, edited B, null, restored B on same edition/date, including rollback                                                                                                  | Current snapshot used, both milestones preserved, null has no art/pickup; retry reloads same date; no other record substituted                                      | US2.3–4, US3.2; FR-012–013                        |
+| Navigation                | Calendar pickup, Back/Forward, cold known wrapped/unwrapped/opened links, reload, invalid/unknown date                                                                                 | Date address never grants new permission; retained opened link is readable; cold unwrapped remains closed; invalid date has return only                             | FR-014; navigation contract; SC-005               |
+| Interruption races        | Repeat unwrap/open/panel actions; outside return during pending work or movement; hidden/resume, rotate, changed motion preference                                                     | One usable scene, no late milestone or reopen, reading panel preserved on rotation/resume, exit immediate and correct selected date restored                        | US3.5–6; FR-009, 014–015                          |
+| Content/type completeness | Song, album, live performance, custom-labelled other; note-only, trivia-only, both; long/unbroken text                                                                                 | Same handling/construction; full identity on left and all accompanying text on right; correct type and separate trivia/note labels                                  | US3.3, 8; FR-008, 016                             |
+| Artwork/listening         | Absent, delayed, rejected and non-square art; failing listening callback                                                                                                               | No wrapped artwork request; allowed art keeps proportions/fallback; text and controls independent; listening contact only on explicit tap                           | US1.3, US3.4, 7; FR-010                           |
+| Panel input arbitration   | Horizontal swipes both ways without panel/overview buttons; vertical/diagonal/short/cancelled gestures; boundary gestures; controls, selection, pinch, browser edges; rapid input/exit | Same destination commands; native reading scroll and browser gestures preserved; no spurious switch, late callback or progress event; reduced motion retains access | US3.9; FR-007–009/014–017; SC-003/005             |
 
 Keep inherited publication, edition loading, schedule wording, persistence, lifecycle,
 maintenance and build-content regression checks. Update old pickup-immediately-reveals
@@ -118,9 +125,9 @@ At each target size, start with a scrolled collection and demonstrate:
 3. Hold wrapped for at least 10 seconds, unwrap deliberately, then hold closed for at
    least 10 seconds with a studyable cover. Both states must persist indefinitely.
 4. Open book-like: cover faces away, both content-bearing insides briefly appear,
-   left is readable; deliberately choose **View right inside** and return left. Repeat
-   using optional horizontal swipe, with the same connected-jacket travel.
-5. Close to the same held cover; reopen left; put back from each stable and moving state.
+   left is readable; swipe left to right inside, then swipe right back left, preserving
+   the same connected-jacket travel without panel/overview buttons.
+5. Tap outside to gather/return; pick up again and open left. Return from each stable and moving state.
 6. Repeat an already unwrapped record and every supported type, including a custom label.
 
 Owner review must explicitly cover all five qualities: cardboard/lighting, visible paper
@@ -142,9 +149,9 @@ edition to create failure cases; use an isolated validation directory.
   wrong-slot returns or rewrapping; return restores the selected divider and browsing
   position. Rotate mid-return to exercise fresh geometry and the coherent settle fallback.
 - On both panels read long title/creator, long paragraphs and unbroken text. Scroll to
-  every passage. Confirm no ordinary horizontal scrolling and every action ≥44 × 44
-  CSS pixels even while its jacket is scaled/moving. Switching never needs a swipe.
-- Exercise optional swipe both ways, ambiguous/vertical reading scrolls, cancelled/short
+  every passage. Confirm no ordinary horizontal scrolling within a panel and remaining
+  control/object/return targets ≥44 × 44 CSS pixels even while scaled/moving.
+- Exercise swipe-only switching both ways, ambiguous/vertical reading scrolls, cancelled/short
   and boundary gestures, control taps, selection, pinch and Safari edge navigation.
   Switches retain panel scroll offsets; fresh open resets left. Rapid opposite input,
   outside return and rotation settle on the latest usable destination without stale switching.
@@ -168,9 +175,11 @@ journey. Record unavailable device/tooling evidence as blocked, not passed.
 
 ## 5. Motion-independent usability
 
-During opening and each panel transition, immediately choose either panel, repeat
-the selected panel, use existing reading-touch settling during travel, or return
-outside. No dedicated close-and-hold or animation-only skip control is present.
+During opening, fresh reading contact settles left immediately without also switching;
+a subsequent fresh swipe switches. Wheel reading also settles opening. During panel
+travel, reading touch settles it and a fresh swipe can switch; outside return stays
+immediate and gathering cannot reopen. No panel/overview, dedicated close-and-hold or
+animation-only skip control is present. Preserve native gesture protections and offsets.
 Confirm reading and actions do not require
 decorative motion to finish, including reduced motion and failed animation setup.
 The ordinary touch journey must allow discovery of both panels and Listen without

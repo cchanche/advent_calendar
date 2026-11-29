@@ -1,0 +1,114 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1 over quiet-r1 and prior accepted-document edits; owner review pending",
+  "group": "swipe",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "swipe 375x667: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 375x667: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 375x667: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh real leftward swipe reaches right during normal motion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: one travelling contact settles right and cannot reverse",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe reaches left and rejects stale completion",
+      "passed": false
+    }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "swipe-r1",
+      "stage": "held",
+      "usableTop": "60",
+      "usableBottom": "607",
+      "fit": "fits",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}"
+    },
+    "pose": "right",
+    "boxTop": 415,
+    "identityPreserved": false,
+    "one": true,
+    "jackets": 10,
+    "shells": 0,
+    "reading": [
+      {
+        "bounds": {
+          "x": 34,
+          "y": 24,
+          "width": 307,
+          "height": 307,
+          "top": 24,
+          "right": 341,
+          "bottom": 331,
+          "left": 34
+        },
+        "scrollTop": 0,
+        "scrollHeight": 835,
+        "clientHeight": 307,
+        "last": {
+          "x": 54,
+          "y": 765.328125,
+          "width": 267,
+          "height": 55.78125,
+          "top": 765.328125,
+          "right": 321,
+          "bottom": 821.109375,
+          "left": 54
+        }
+      },
+      {
+        "bounds": {
+          "x": -277,
+          "y": 24,
+          "width": 307,
+          "height": 307,
+          "top": 24,
+          "right": 30,
+          "bottom": 331,
+          "left": -277
+        },
+        "scrollTop": 0,
+        "scrollHeight": 430,
+        "clientHeight": 307,
+        "last": {
+          "x": -257,
+          "y": 285.96875,
+          "width": 267,
+          "height": 130.15625,
+          "top": 285.96875,
+          "right": 10,
+          "bottom": 416.125,
+          "left": -257
+        }
+      }
+    ]
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}

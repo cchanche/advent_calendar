@@ -110,7 +110,8 @@ establish U. Returning after the boundary preserves U without an opened marking.
 
 Requires explicit currently eligible **Open sleeve** for a first opening, successfully
 readable left content, and all right content successfully prepared/rendered and reachable
-through its labelled action. Missing, incomplete or failed content on either panel prevents
+through swipe navigation under the owner's 2026-11-29 input direction. Missing,
+incomplete or failed content on either panel prevents
 new O. Artwork loading, motion completion, the brief spread preview, right-panel visitation
 and reading every passage are not prerequisites. Reopening already-opened content creates
 no new successful-opening event. Cold/history opened access creates none either.

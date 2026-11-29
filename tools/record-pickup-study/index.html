@@ -94,12 +94,8 @@
         data-return
         role="button"
         tabindex="0"
-        aria-label="Put back record — tap outside the jacket"
+        aria-label="Put back record"
       ></div>
-      <header class="held-heading">
-        <p data-held-status role="status"></p>
-        <p class="return-hint">Tap outside to put back</p>
-      </header>
       <div class="held-scroll">
         <div class="held-mount"></div>
         <details class="held-lab">
@@ -120,21 +116,6 @@
         <input class="state-input" type="radio" name="pose" data-pose="open" />
         <input class="state-input" type="radio" name="pose" data-pose="right" />
         <input class="state-input" type="radio" name="pose" data-pose="spread" />
-        <div class="pose-caption" aria-label="Current view">
-          <p class="when-wrapped">Wrapped · Tap record to unwrap</p>
-          <p class="when-closed">Sleeve closed · Tap cover to open</p>
-          <p class="when-unwrapping">Unwrapping · Tap record to open now</p>
-          <p class="when-opening">Opening sleeve · left inside</p>
-          <p class="when-travelling travelling-left">Moving to left inside</p>
-          <p class="when-travelling travelling-right">Moving to right inside</p>
-          <p class="when-left">Sleeve opened · left inside</p>
-          <p class="when-right">Sleeve opened · right inside</p>
-          <p class="when-spread">Both halves · choose an inside to read</p>
-        </div>
-        <div class="panel-controls" role="group" aria-label="Read an inside panel">
-          <label data-panel="open">View left inside</label>
-          <label data-panel="right">View right inside</label>
-        </div>
         <div class="scene-window">
           <div class="stage">
             <div class="object-position">
@@ -146,7 +127,7 @@
                       aria-label="Right inside: trivia and note"
                       tabindex="0"
                     >
-                      <p class="eyebrow"><span data-date></span> / Right inside</p>
+                      <p class="eyebrow"><span data-date></span></p>
                       <h2>On the record.</h2>
                       <h3>About this selection</h3>
                       <p>
@@ -172,7 +153,6 @@
                         Synthetic copy · wrapping check:
                         AnEntirelySyntheticUnbrokenWinterListeningRoomReferenceForSmallScreenWrapping.
                       </p>
-                      <p class="end-mark">End of the note · <span data-date></span></p>
                     </article>
                   </div>
                   <div class="face back-outer" aria-hidden="true"></div>
@@ -203,14 +183,12 @@
                       <div class="printed-line" aria-hidden="true"></div>
                       <p class="credit" data-album-artist></p>
                       <p>Cover reference · study selection</p>
-                      <p class="reading-hint">There is a story and a note on the right inside.</p>
                       <p class="sample-credit">
                         The album and artist above identify the actual artwork. This deliberately
                         long study passage stays at its natural reading size, even with a longer
                         album title, a multi-artist credit or a small landscape viewport. Keep
                         scrolling: every line belongs on the same inside face.
                       </p>
-                      <p class="end-mark">Left inside · <span data-date></span></p>
                     </article>
                   </div>
                   <div class="edge front-edge" aria-hidden="true"></div>
@@ -258,10 +236,8 @@
             </div>
           </div>
         </div>
-        <p class="scroll-hint">Scroll the writing · tap panel labels or swipe sideways</p>
         <div class="held-actions">
-          <button class="when-reading" type="button" disabled>Listen · sample only</button
-          ><label class="when-reading" data-panel="spread">See both halves</label>
+          <button class="when-reading" type="button" disabled>Listen · sample only</button>
         </div>
       </div>
     </template>

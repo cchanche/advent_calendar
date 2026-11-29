@@ -1,0 +1,319 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1; nonpreventing main-thread move observer, delivered events, zero-active contacts; owner review pending",
+  "group": "swipe",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "swipe 375x667: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 375x667: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 375x667: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh real leftward swipe reaches right during normal motion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: one travelling contact settles right and cannot reverse",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: settling contact leaves no text selection or zoom blocking a fresh swipe",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe selects left before stale callback replay",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe reaches left and rejects stale completion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: readable square, long fixtures, metadata and quiet presentation retained",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: native vertical reading scrolls without changing panel",
+      "passed": true
+    },
+    { "name": "swipe 375x667: short movement cannot switch", "passed": true },
+    { "name": "swipe 375x667: diagonal movement cannot switch", "passed": true },
+    { "name": "swipe 375x667: outward movement cannot switch", "passed": true },
+    { "name": "swipe 375x667: cancelled touch cannot switch", "passed": true },
+    { "name": "swipe 375x667: selected text excludes panel switching", "passed": true },
+    { "name": "swipe 375x667: real multi-touch cannot switch", "passed": true },
+    { "name": "swipe 375x667: browser-edge contact cannot switch or return", "passed": true },
+    { "name": "swipe 375x667: right note scrolls natively without changing panel", "passed": true },
+    { "name": "swipe 375x667: both native offsets survive bidirectional swipes", "passed": true },
+    {
+      "name": "swipe 375x667: final unbroken paragraph remains contained and reachable",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: nonempty action row retains disabled Listen and 44px targets",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: outside contact wins with immediate gather and frozen background",
+      "passed": true
+    },
+    { "name": "swipe 375x667: reading contact during closing cannot reopen", "passed": true },
+    {
+      "name": "swipe 375x667: repeat return and stale work retain same unwrapped holder",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: reopened sleeve starts left with both offsets reset",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: ordinary wheel settles paused opening to readable left",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: synthetic Touch Events-only opening fallback settles and consumes contact",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh actual swipe still works after touch-only fallback",
+      "passed": true
+    },
+    { "name": "swipe 375x667: reduced-motion swipe reaches right immediately", "passed": true },
+    {
+      "name": "swipe 375x667: reduced-motion reverse swipe reaches left immediately",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 667x375: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 667x375: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: fresh real leftward swipe reaches right during normal motion",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: one travelling contact settles right and cannot reverse",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: settling contact leaves no text selection or zoom blocking a fresh swipe",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: fresh rightward swipe selects left before stale callback replay",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: fresh rightward swipe reaches left and rejects stale completion",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: readable square, long fixtures, metadata and quiet presentation retained",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: native vertical reading scrolls without changing panel",
+      "passed": true
+    },
+    { "name": "swipe 667x375: short movement cannot switch", "passed": true },
+    { "name": "swipe 667x375: diagonal movement cannot switch", "passed": true },
+    { "name": "swipe 667x375: outward movement cannot switch", "passed": true },
+    { "name": "swipe 667x375: cancelled touch cannot switch", "passed": true },
+    { "name": "swipe 667x375: selected text excludes panel switching", "passed": true },
+    { "name": "swipe 667x375: real multi-touch cannot switch", "passed": true },
+    { "name": "swipe 667x375: browser-edge contact cannot switch or return", "passed": true },
+    { "name": "swipe 667x375: right note scrolls natively without changing panel", "passed": true },
+    { "name": "swipe 667x375: both native offsets survive bidirectional swipes", "passed": true },
+    {
+      "name": "swipe 667x375: final unbroken paragraph remains contained and reachable",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: nonempty action row retains disabled Listen and 44px targets",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: outside contact wins with immediate gather and frozen background",
+      "passed": true
+    },
+    { "name": "swipe 667x375: reading contact during closing cannot reopen", "passed": true },
+    {
+      "name": "swipe 667x375: repeat return and stale work retain same unwrapped holder",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: reopened sleeve starts left with both offsets reset",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: ordinary wheel settles paused opening to readable left",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: synthetic Touch Events-only opening fallback settles and consumes contact",
+      "passed": true
+    },
+    {
+      "name": "swipe 667x375: fresh actual swipe still works after touch-only fallback",
+      "passed": true
+    },
+    { "name": "swipe 667x375: reduced-motion swipe reaches right immediately", "passed": true },
+    {
+      "name": "swipe 667x375: reduced-motion reverse swipe reaches left immediately",
+      "passed": true
+    },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "swipe-left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "swipe-right-end-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "swipe-actions-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "swipe-left-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "145.98°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "swipe-right-end-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "145.98°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "swipe-actions-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "145.98°",
+      "scrollY": 280,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "passed": true
+}

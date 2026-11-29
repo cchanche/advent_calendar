@@ -1,0 +1,899 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1 over quiet-r1 and prior accepted-document edits; queued touch gestures; owner review pending",
+  "group": "swipe",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "swipe 375x667: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 375x667: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 375x667: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh real leftward swipe reaches right during normal motion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: one travelling contact settles right and cannot reverse",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: settling contact leaves no text selection or zoom blocking a fresh swipe",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe selects left before stale callback replay",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe reaches left and rejects stale completion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: readable square, long fixtures, metadata and quiet presentation retained",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: native vertical reading scrolls without changing panel",
+      "passed": false
+    }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "swipe-left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "swipe-r1",
+      "stage": "held",
+      "usableTop": "60",
+      "usableBottom": "607",
+      "fit": "fits",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}"
+    },
+    "pose": "open",
+    "boxTop": 415,
+    "identityPreserved": false,
+    "one": true,
+    "jackets": 10,
+    "shells": 0,
+    "reading": [
+      {
+        "bounds": {
+          "x": 345,
+          "y": 24,
+          "width": 307,
+          "height": 307,
+          "top": 24,
+          "right": 652,
+          "bottom": 331,
+          "left": 345
+        },
+        "scrollTop": 0,
+        "scrollHeight": 835,
+        "clientHeight": 307,
+        "last": {
+          "x": 365,
+          "y": 765.328125,
+          "width": 267,
+          "height": 55.78125,
+          "top": 765.328125,
+          "right": 632,
+          "bottom": 821.109375,
+          "left": 365
+        }
+      },
+      {
+        "bounds": {
+          "x": 34,
+          "y": 24,
+          "width": 307,
+          "height": 307,
+          "top": 24,
+          "right": 341,
+          "bottom": 331,
+          "left": 34
+        },
+        "scrollTop": 0,
+        "scrollHeight": 430,
+        "clientHeight": 307,
+        "last": {
+          "x": 54,
+          "y": 285.96875,
+          "width": 267,
+          "height": 130.15625,
+          "top": 285.96875,
+          "right": 321,
+          "bottom": 416.125,
+          "left": 54
+        }
+      }
+    ]
+  },
+  "swipeEvents": [
+    {
+      "type": "scroll",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": { "page": [0, 539], "held": [0, 0], "scene": null, "panels": [] }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "BUTTON",
+      "className": "slot-tap",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": { "page": [0, 539], "held": [0, 0], "scene": null, "panels": [] }
+    },
+    {
+      "type": "touchstart",
+      "tag": "BUTTON",
+      "className": "slot-tap",
+      "points": [{ "id": 1, "x": 187.4921875, "y": 264.6015625 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": { "page": [0, 539], "held": [0, 0], "scene": null, "panels": [] }
+    },
+    {
+      "type": "touchend",
+      "tag": "BUTTON",
+      "className": "slot-tap",
+      "points": [{ "id": 1, "x": 187.4921875, "y": 264.6015625 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": { "page": [0, 539], "held": [0, 0], "scene": null, "panels": [] }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 523],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 508],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 494],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 471],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 462],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 446],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 440],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 434],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 423],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 419],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 416],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "scroll",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "DIV",
+      "className": "wrapped-face",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchstart",
+      "tag": "DIV",
+      "className": "wrapped-face",
+      "pose": "wrapped",
+      "points": [{ "id": 2, "x": 187.5, "y": 177.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchend",
+      "tag": "DIV",
+      "className": "wrapped-face",
+      "pose": "wrapped",
+      "points": [{ "id": 2, "x": 187.5, "y": 177.5 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "selectstart",
+      "tag": "DIV",
+      "className": "wrapped-face",
+      "pose": "wrapped",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "selectionchange",
+      "pose": "closed",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "IMG",
+      "className": "album-cover",
+      "pose": "closed",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchstart",
+      "tag": "IMG",
+      "className": "album-cover",
+      "pose": "closed",
+      "points": [{ "id": 3, "x": 187.5, "y": 177.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchend",
+      "tag": "IMG",
+      "className": "album-cover",
+      "pose": "closed",
+      "points": [{ "id": 3, "x": 187.5, "y": 177.5 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "DIV",
+      "className": "jacket",
+      "pose": "open",
+      "fold": "open",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchstart",
+      "tag": "DIV",
+      "className": "jacket",
+      "pose": "open",
+      "points": [{ "id": 4, "x": 187.5, "y": 191.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchmove",
+      "tag": "DIV",
+      "className": "jacket",
+      "pose": "open",
+      "points": [{ "id": 4, "x": 107.5, "y": 191.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointercancel",
+      "tag": "DIV",
+      "className": "jacket",
+      "pose": "open",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchend",
+      "tag": "DIV",
+      "className": "jacket",
+      "pose": "open",
+      "points": [{ "id": 4, "x": 107.5, "y": 191.5 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "ARTICLE",
+      "className": "inside-copy left-copy",
+      "targetPanel": "inside-copy left-copy",
+      "pose": "open",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchstart",
+      "tag": "ARTICLE",
+      "className": "inside-copy left-copy",
+      "targetPanel": "inside-copy left-copy",
+      "pose": "open",
+      "points": [{ "id": 0, "x": 233.5500030517578, "y": 177.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchend",
+      "tag": "ARTICLE",
+      "className": "inside-copy left-copy",
+      "targetPanel": "inside-copy left-copy",
+      "pose": "open",
+      "points": [{ "id": 0, "x": 138.5500030517578, "y": 177.5 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "SPAN",
+      "className": "",
+      "targetPanel": "inside-copy right-copy",
+      "pose": "right",
+      "travel": "right",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchstart",
+      "tag": "SPAN",
+      "className": "",
+      "targetPanel": "inside-copy right-copy",
+      "pose": "right",
+      "points": [{ "id": 0, "x": 187.5, "y": 191.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchend",
+      "tag": "SPAN",
+      "className": "",
+      "targetPanel": "inside-copy right-copy",
+      "pose": "right",
+      "points": [{ "id": 0, "x": 282.5, "y": 191.5 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "ARTICLE",
+      "className": "inside-copy right-copy",
+      "targetPanel": "inside-copy right-copy",
+      "pose": "right",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchstart",
+      "tag": "ARTICLE",
+      "className": "inside-copy right-copy",
+      "targetPanel": "inside-copy right-copy",
+      "pose": "right",
+      "points": [{ "id": 0, "x": 141.4499969482422, "y": 177.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchend",
+      "tag": "ARTICLE",
+      "className": "inside-copy right-copy",
+      "targetPanel": "inside-copy right-copy",
+      "pose": "right",
+      "points": [{ "id": 0, "x": 236.4499969482422, "y": 177.5 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "pointerdown",
+      "tag": "ARTICLE",
+      "className": "inside-copy left-copy",
+      "targetPanel": "inside-copy left-copy",
+      "pose": "open",
+      "points": [],
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchstart",
+      "tag": "ARTICLE",
+      "className": "inside-copy left-copy",
+      "targetPanel": "inside-copy left-copy",
+      "pose": "open",
+      "points": [{ "id": 0, "x": 187.5, "y": 177.5 }],
+      "contacts": 1,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    {
+      "type": "touchend",
+      "tag": "ARTICLE",
+      "className": "inside-copy left-copy",
+      "targetPanel": "inside-copy left-copy",
+      "pose": "open",
+      "points": [{ "id": 0, "x": 187.5, "y": 77.5 }],
+      "contacts": 0,
+      "defaultPrevented": false,
+      "selectionCollapsed": true,
+      "scale": 1,
+      "offsets": {
+        "page": [0, 415],
+        "held": [0, 0],
+        "scene": [0, 0],
+        "panels": [
+          { "className": "inside-copy right-copy", "x": 0, "y": 0 },
+          { "className": "inside-copy left-copy", "x": 0, "y": 0 }
+        ]
+      }
+    }
+  ],
+  "failureCategory": "Check failed",
+  "passed": false
+}

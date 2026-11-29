@@ -2,12 +2,18 @@
 
 **Status:** T001–T034 complete; current background design review closed by the owner
 on 2026-11-29. The live S03.4 revision uses accepted `staged-r1` handling plus
-implemented `tap-r1` input / `skip-r1` controls, preparation R2 / accepted V3, unfiltered Photo 1,
-native-scroll coupling and freeze/rebase integration. New input owner review is pending. See
-[current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
+owner-accepted `tap-r1` / `close-r1` / `skip-r1` simplified UI, preparation R2 / accepted V3,
+unfiltered Photo 1, native-scroll coupling and freeze/rebase integration. See
+[scoped UI acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29)
 for actual outcomes and attributed closure. Inherited integrated handling, the full
 seven-quality review and intended-phone acceptance remain pending. T035–T040 remain
 unchecked; running the later scenarios requires explicit authorization.
+Subsequent `quiet-r1` explanatory-text cleanup and affected checks are narrowly
+authorized and delivered with passing affected browser checks. Repository/document
+gates and renewed scoped owner review remain pending. [Current delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+Latest `swipe-r1` removes pickup's left/right/overview buttons and uses swipes alone.
+Affected/inherited/material browser, repository and document checks pass; owner review
+remains pending. [Current delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
 
 Use the [UI contract](contracts/turntable-study.md), [asset contract](contracts/prepared-assets.md)
 and [data model](data-model.md) for detailed state/registration rules. This guide
@@ -218,6 +224,8 @@ That feedback supplies no new per-scenario or phone outcome; preserve report att
 **Direct record-tap checkpoint:** input `tap-r1` removes dedicated unwrap/open
 buttons in favor of fresh taps/clicks on the wrapped record and then the revealed
 closed cover. [Delivery and affected evidence](tasks.md#direct-record-tap-delivery--2026-11-29).
+The then-pending tap/close review statements below are historical delivery checkpoints,
+superseded by [combined simplified UI acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
 The authorized implementation exercised the following input checks in the new `tap`
 group, with staged/inherited/background and fresh shared-material regressions:
 
@@ -239,8 +247,8 @@ verification requires authorization and fresh output paths.
 
 1. Browse lower, arrange a pending browse frame, then pick up. Latest eligible pose
    applies before freeze; old queued work cannot move it.
-2. Wrapped hold → explicit unwrap → closed hold → open left → right/left labelled
-   travel and optional swipe. Scroll long text in both panels/held container.
+2. Wrapped hold → explicit unwrap → closed hold → open left → swipe left to right
+   inside → swipe right back left. Scroll long text in both panels/held container.
    Background remains fixed throughout.
 3. Return from both panels and during interrupted motion; repeat outside return to
    settle. One jacket returns to its current slot without stale work or duplication.
@@ -266,7 +274,31 @@ Owner review and phone acceptance remain pending; this does not complete T035–
 
 **Affected staging coverage and remaining device obligations:**
 
-**Latest skip-control revision:** run `STUDY_GROUP=skip` with fresh `STUDY_OUTPUT`.
+**Historical pre-swipe quiet-UI coverage:** affected browser checks pass in
+[quiet-r1 evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/quiet-r1/README.md);
+repository/document gates and renewed owner review remain pending. For an authorized
+rerun, after the Node/`CHROME_BIN` preamble, use fresh output:
+
+```bash
+STUDY_OUTPUT="$(mktemp -d /tmp/opencode/quiet-ui-checks.XXXXXX)" \
+  STUDY_GROUP=quiet node tools/record-pickup-study/verify-pickup.mjs
+```
+
+`quiet` combines focused presentation and skip/outside/input coverage;
+`quiet-presentation` isolates presentation. `inherited` and `staged` are the other
+affected groups. Set `STUDY_URL` only for an already-running owner server and optional
+`STUDY_REVISION` for exact revision attribution. The following control inventory describes
+quiet-r1 before the latest removals; do not substitute its assertions for swipe-r1 checks.
+Verify no transient pickup top/bottom
+banners or redundant held pose/current-side/action/gesture captions. Preserve actual
+album/artist/credit/note text, labelled panel/overview/disabled Listen and study controls,
+actual permission/loading/error feedback and ≥44 × 44 targets. Exercise fresh unwrap/open
+and outside return during unveiled extraction, held/reading and return phases without
+replacement instructions, gestures or animation lockout. Preserve the recorded `quiet-r1` evidence;
+earlier caption assertions describe their historical delivery, not the revised direction.
+
+**Historical skip-control revision:** run `STUDY_GROUP=skip` with fresh `STUDY_OUTPUT`
+only against its corresponding pre-swipe revision/driver.
 This includes new animation-only control absence/ordinary interruption checks plus
 the updated direct-input and outside-return groups. In both target orientations,
 unwrap/open/panel travel must show no See cover now or Read left/right now. Fresh
@@ -275,6 +307,30 @@ during opening; reading touch/repeated panel input settles travel. Outside retur
 repeat settlement, selection/swipe arbitration and reduced motion remain usable.
 Do not substitute removed buttons in inherited checks. Shared standalone material
 regression still exercises its own skips. [Current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/skip-r1/README.md).
+
+**Current swipe-only verification:** [396 browser checks pass](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/swipe-r1/README.md),
+with repository/document gates passed and owner review pending. Use actual touch swipes left/right,
+not removed buttons or direct command calls as evidence of user navigation. Check
+both target orientations, retained long content/offsets, native vertical/ambiguous
+scrolling, selection, pinch/edge protection, short/cancelled/outward contacts and
+reduced motion. No left/right/overview buttons or replacement hints should appear;
+disabled Listen and other study controls remain. During opening, a fresh reading
+contact settles left without also switching; the next fresh swipe switches. Wheel
+reading settles too. Reading touch during panel travel settles; outside return and
+repeat settling remain immediate, with no gathering reopen. The narrow shared option
+has a fresh passing independent material regression. For an authorized rerun after the
+Node/`CHROME_BIN` preamble, preserve historical output directories:
+
+```bash
+STUDY_OUTPUT="$(mktemp -d /tmp/opencode/swipe-ui-checks.XXXXXX)" \
+  STUDY_GROUP=swipe node tools/record-pickup-study/verify-pickup.mjs
+```
+
+`swipe-diagnostic` is the short contact check. Use `inherited` for the adapted public
+journey and the material driver with fresh output for its independent regression.
+Set `STUDY_URL` only for an already-running server. The instrumented CDP harness checks
+delivered contact boundaries; its observer never prevents native defaults and does
+not establish compositor timing or physical Safari behavior.
 
 - Pick up high/low/partly clipped and first/last holders in both orientations, including
   short visible-controls viewports. Observe accurate page positioning, then visible
@@ -295,7 +351,7 @@ regression still exercises its own skips. [Current evidence](../../tools/record-
   visibly slide in. Check stable relative neighbors/source gap and retained wrapping.
   Resume at the final selected-holder position, without snapping to the departure offset.
 - Interrupt positioning, extraction, centering, gathering, approach and insertion;
-  repeat outside return to settle. Keep hint/≥44 × 44 outside target reachable even
+  repeat outside return to settle. Keep the ≥44 × 44 outside target reachable even
   without visible veil. Jacket/control taps, scrolling, selection, pan/pinch and
   cancelled contacts must not return or trigger another pickup. Old positioning/open/
   panel completions must not restart travel or reopen the departing jacket.
@@ -359,9 +415,15 @@ the current result accepted and no further tuning requested. Carry the
 [attributed closure](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29)
 into the eventual integrated record; do not repeat background-only questions absent
 a new concern or present this overall decision as individual test results. Carry
-accepted staged handling forward too; `tap-r1` input review, the broader inherited
-journey and full T037 completion remain pending. The procedure below still defines
-the complete review record; this update does not execute it.
+accepted staged handling and the [accepted `tap-r1` / `close-r1` / `skip-r1` simplified UI](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29)
+forward too. Intake remaining collection/full inherited-journey observations one at
+a time and document attributable follow-ups. Broader integrated review, full T037
+completion and actual phone acceptance remain pending. The procedure below still
+defines the complete review record; this update does not execute it or authorize
+implementation, later-task execution, phone work or integration.
+The subsequent quiet-UI request separately authorizes only explanatory-text cleanup
+and affected checks, followed by renewed scoped owner review. Earlier acceptance does
+not pre-accept that new presentation or complete these broader gates.
 
 Review both photos live at normal speed and matching positions. Attribute judgments
 on **recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel,

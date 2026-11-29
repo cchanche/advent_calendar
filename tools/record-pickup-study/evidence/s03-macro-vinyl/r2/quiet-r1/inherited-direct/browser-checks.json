@@ -1,0 +1,327 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted quiet-r1 runtime/drivers/documentation over prior accepted-doc edits; new design approval pending",
+  "group": "inherited",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "Ten distinct real album covers load locally at high resolution, initially unwrapped",
+      "passed": true
+    },
+    {
+      "name": "Floating collection has no crafted crate; custom date typography and prepared player load",
+      "passed": true
+    },
+    { "name": "Artwork stays sharp without grain or tint overlays", "passed": true },
+    { "name": "First album cover paints above its generic fallback", "passed": true },
+    {
+      "name": "Native touch browsing scrolls the page, lifts automatically, and never picks up",
+      "passed": true
+    },
+    {
+      "name": "375x667: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "375x667: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "375x667: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "375x667: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "375x667: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "375x667: wrapper activation does not unwrap or return through the veil",
+      "passed": true
+    },
+    {
+      "name": "375x667: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "375x667: wrapped return to same visible selected slot", "passed": true },
+    { "name": "375x667: accepted left-first fold and connected reading", "passed": true },
+    { "name": "375x667: native vertical reading", "passed": true },
+    { "name": "375x667: both retained offsets and full-size travel", "passed": true },
+    { "name": "375x667: long/unbroken text contained and final passage reachable", "passed": true },
+    {
+      "name": "375x667: veil return from right gathers leaves with reachable repeat-tap skip",
+      "passed": true
+    },
+    { "name": "375x667: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "375x667: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "375x667: left return and one usable box", "passed": true },
+    { "name": "375x667: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "667x375: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "667x375: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "667x375: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "667x375: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "667x375: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "667x375: wrapper activation does not unwrap or return through the veil",
+      "passed": true
+    },
+    {
+      "name": "667x375: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "667x375: wrapped return to same visible selected slot", "passed": true },
+    { "name": "667x375: accepted left-first fold and connected reading", "passed": true },
+    { "name": "667x375: native vertical reading", "passed": true },
+    { "name": "667x375: both retained offsets and full-size travel", "passed": true },
+    { "name": "667x375: long/unbroken text contained and final passage reachable", "passed": true },
+    {
+      "name": "667x375: veil return from right gathers leaves with reachable repeat-tap skip",
+      "passed": true
+    },
+    { "name": "667x375: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "667x375: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "667x375: left return and one usable box", "passed": true },
+    { "name": "667x375: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "375x540: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "375x540: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "375x540: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "375x540: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "375x540: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "375x540: wrapper activation does not unwrap or return through the veil",
+      "passed": true
+    },
+    {
+      "name": "375x540: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "375x540: wrapped return to same visible selected slot", "passed": true },
+    { "name": "375x540: accepted left-first fold and connected reading", "passed": true },
+    { "name": "375x540: native vertical reading", "passed": true },
+    { "name": "375x540: both retained offsets and full-size travel", "passed": true },
+    { "name": "375x540: long/unbroken text contained and final passage reachable", "passed": true },
+    {
+      "name": "375x540: veil return from right gathers leaves with reachable repeat-tap skip",
+      "passed": true
+    },
+    { "name": "375x540: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "375x540: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "375x540: left return and one usable box", "passed": true },
+    { "name": "375x540: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "667x280: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "667x280: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "667x280: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "667x280: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "667x280: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "667x280: wrapper activation does not unwrap or return through the veil",
+      "passed": true
+    },
+    {
+      "name": "667x280: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "667x280: wrapped return to same visible selected slot", "passed": true },
+    { "name": "667x280: accepted left-first fold and connected reading", "passed": true },
+    { "name": "667x280: native vertical reading", "passed": true },
+    { "name": "667x280: both retained offsets and full-size travel", "passed": true },
+    { "name": "667x280: long/unbroken text contained and final passage reachable", "passed": false }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 540],
+      "visual": [375, 540],
+      "scale": 1,
+      "density": 2,
+      "kind": "reduced-height proxy, not Safari controls"
+    },
+    {
+      "layout": [667, 280],
+      "visual": [667, 280],
+      "scale": 1,
+      "density": 2,
+      "kind": "reduced-height proxy, not Safari controls"
+    }
+  ],
+  "captures": [
+    {
+      "name": "box-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "0°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "air-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":59.56317138671875,\"bottom\":584.75,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "45.54°",
+      "scrollY": 129,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "album-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":59.79754638671875,\"bottom\":584.984375,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "93.6°",
+      "scrollY": 272,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "box-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "box",
+      "pathBounds": "{\"top\":59.79754638671875,\"bottom\":584.984375,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "44.64°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "reading-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":59.50067138671875,\"bottom\":584.6875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "215.46°",
+      "scrollY": 702,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "reading-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":52.4622802734375,\"bottom\":304.78125,\"left\":272.01239013671875,\"right\":394.98760986328125}",
+      "fit": "fits",
+      "slotSize": "113.01996672212978px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "218.16°",
+      "scrollY": 400,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": {
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "controlsRevision": "skip-r1",
+      "stage": "held",
+      "usableTop": "52",
+      "usableBottom": "220",
+      "fit": "fits",
+      "pathBounds": "{\"top\":51.6834716796875,\"bottom\":212.39263916015625,\"left\":294.12298583984375,\"right\":372.87701416015625}"
+    },
+    "pose": "right",
+    "boxTop": 445,
+    "savedTop": 325,
+    "identityPreserved": false,
+    "one": true,
+    "jackets": 10,
+    "shells": 0
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}

@@ -1,0 +1,135 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1; final-move and zero-active contact acknowledgement",
+  "group": "swipe-diagnostic",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "swipe 375x667: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 375x667: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 375x667: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "touchDelivery": {
+    "sequence": 14,
+    "events": [
+      {
+        "sequence": 1,
+        "type": "touchstart",
+        "ids": [1],
+        "points": [{ "id": 1, "x": 187.4921875, "y": 264.6015625 }],
+        "active": [1]
+      },
+      {
+        "sequence": 2,
+        "type": "touchend",
+        "ids": [1],
+        "points": [{ "id": 1, "x": 187.4921875, "y": 264.6015625 }],
+        "active": []
+      },
+      {
+        "sequence": 3,
+        "type": "touchstart",
+        "ids": [2],
+        "points": [{ "id": 2, "x": 187.5, "y": 177.5 }],
+        "active": [2]
+      },
+      {
+        "sequence": 4,
+        "type": "touchend",
+        "ids": [2],
+        "points": [{ "id": 2, "x": 187.5, "y": 177.5 }],
+        "active": []
+      },
+      {
+        "sequence": 5,
+        "type": "touchstart",
+        "ids": [3],
+        "points": [{ "id": 3, "x": 187.5, "y": 177.5 }],
+        "active": [3]
+      },
+      {
+        "sequence": 6,
+        "type": "touchend",
+        "ids": [3],
+        "points": [{ "id": 3, "x": 187.5, "y": 177.5 }],
+        "active": []
+      },
+      {
+        "sequence": 7,
+        "type": "touchstart",
+        "ids": [4],
+        "points": [{ "id": 4, "x": 187.5, "y": 191.5 }],
+        "active": [4]
+      },
+      {
+        "sequence": 8,
+        "type": "touchmove",
+        "ids": [4],
+        "points": [{ "id": 4, "x": 107.5, "y": 191.5 }],
+        "active": [4]
+      },
+      {
+        "sequence": 9,
+        "type": "touchend",
+        "ids": [4],
+        "points": [{ "id": 4, "x": 107.5, "y": 191.5 }],
+        "active": []
+      },
+      {
+        "sequence": 10,
+        "type": "touchstart",
+        "ids": [5],
+        "points": [{ "id": 5, "x": 233.5500030517578, "y": 177.5 }],
+        "active": [5]
+      },
+      {
+        "sequence": 11,
+        "type": "touchmove",
+        "ids": [5],
+        "points": [{ "id": 5, "x": 206.88333129882812, "y": 177.5 }],
+        "active": [5]
+      },
+      {
+        "sequence": 12,
+        "type": "touchmove",
+        "ids": [5],
+        "points": [{ "id": 5, "x": 193.5500030517578, "y": 177.5 }],
+        "active": [5]
+      },
+      {
+        "sequence": 13,
+        "type": "touchmove",
+        "ids": [5],
+        "points": [{ "id": 5, "x": 180.21665954589844, "y": 177.5 }],
+        "active": [5]
+      },
+      {
+        "sequence": 14,
+        "type": "touchmove",
+        "ids": [5],
+        "points": [{ "id": 5, "x": 166.88333129882812, "y": 177.5 }],
+        "active": [5]
+      }
+    ],
+    "active": [5]
+  },
+  "failureCategory": "Final touch move not delivered",
+  "passed": false
+}

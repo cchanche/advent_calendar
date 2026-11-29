@@ -4,13 +4,36 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 # Tasks: Physical Record Opening
 
+**Latest swipe-only direction — 2026-11-29:** the owner removes pickup's left/right
+and overview buttons and approves swipes as the sole panel-switch input. This supersedes
+the inherited mandatory labelled alternatives/optional-swipe presentation for pickup;
+the independent material lab retains its controls. `swipe-r1` has passing affected/
+inherited/material browser, repository and document checks; owner review remains
+pending. [Current delivery](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#swipe-only-delivery-and-verification--2026-11-29).
+Preserve native gesture protections, offsets, immediate reading-touch settling and
+outside return; no task checkbox, phone or integrated gate is completed.
+
+**Latest quiet-UI follow-up — 2026-11-29:** the owner requests removal of transient
+pickup banners and redundant held-view state/side/action/gesture text, including the
+outside-return hint. Narrowly authorized `quiet-r1` is delivered with passing affected
+browser checks; repository/document gates and renewed scoped owner review remain pending.
+[Delivery and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#quiet-ui-delivery--2026-11-29).
+Retain actual content, labelled functional controls, permission/loading/error feedback,
+≥44 × 44 targets and immediate outside return independently of veil opacity. Earlier
+simplified UI acceptance is the pre-quiet baseline; no checkbox or broader gate changes.
+
 **Latest pickup-only UI clarification — 2026-11-29:** `skip-r1` removes dedicated
 See cover now / Read left/right now controls and skip-promoting captions. Ordinary
 fresh intent, panel selection, existing reading-touch settling and outside return
 remain immediate during decoration; no replacement skip gesture or input lockout.
 The independent material lab retains its controls. [Exclusive subagent authorization,
 delivery and checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#animation-skip-removal--2026-11-29).
-This narrow study delivery changes no task checkbox or 002 T020/T021/phone gate.
+The later owner observation "the simplified ui is good enough" accepts delivered
+S03.4 `tap-r1` / `close-r1` / `skip-r1` as reviewed, with no further UI adjustment
+requested. [Scoped acceptance and next review](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#simplified-ui-owner-acceptance--2026-11-29).
+Intake remaining collection/full inherited-journey observations one at a time and
+document attributable follow-ups. No new environment or verification is supplied;
+task checkboxes, T020/T021, S02 physical Safari and broader integrated/phone gates stay pending.
 
 **Input**: Design documents in `specs/002-physical-record-opening/`.
 
@@ -53,9 +76,9 @@ The owner authorized S01 and subsequently S02 on 2026-11-27; on 2026-11-28 the o
 S02's design and selected S03 for the next session.
 No study checkbox completes a production implementation task or authorizes production integration.
 
-**Production allocation of FR-017:** T012 and T037 cover tap/swipe equivalence,
+**Production allocation of FR-017:** T012 and T037 cover swipe-only panel switching,
 gesture/scroll arbitration, cancellation and latest-intent outcomes; T015/T019 implement
-labelled and gesture input through one semantic panel command; T018 carries animated
+swipe input through the existing semantic panel command; T018 carries animated
 panel travel; T043 preserves scrolling/offsets; T050/T051 verify real touch behavior.
 Do not implement a separate gesture-owned scene/progress state machine.
 
@@ -65,19 +88,22 @@ revealed closed cover. [Direction and contract](spec.md#session-2026-11-29--dire
 [attributed intake and standalone follow-ups](../003-macro-vinyl-background/tasks.md#direct-record-tap-follow-ups--2026-11-29).
 The owner subsequently authorized narrow standalone-study implementation/affected
 checks by a subagent. Input `tap-r1` is delivered with passing affected evidence;
-owner review remains pending. [Delivery record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
+the later scoped simplified UI acceptance above supersedes its delivery-time pending
+review. [Delivery record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#direct-record-tap-delivery--2026-11-29).
 Later authorized T012/T014/T019/T022 work must route the object target to the existing
 unwrap/open intents, preserve current capability/progress guards and verify one
 command per contact, synthesized-click isolation, non-tap/cancel rejection, distinct
-held pauses, immediate fresh-input actions and return precedence. Keep concise
-non-button guidance and ≥44 × 44 targets. These are allocations to pending tasks,
+held pauses, immediate fresh-input actions and return precedence. Keep actual
+permission/loading/error feedback and ≥44 × 44 targets; omit routine instructions
+per the later quiet-UI direction. These are allocations to pending tasks,
 not new completed work or production authorization; S02/S03 and T020/T021 stay open.
 
 **Close-and-hold removal, 2026-11-29:** the owner confirms removing Close sleeve
 and using outside-tap gather/return instead, without a replacement close gesture.
 [Specification clarification](spec.md#session-2026-11-29--outside-return-replaces-close-and-hold).
 The narrow standalone-study subagent follow-up `close-r1` is delivered with passing
-affected checks; owner review and production task execution remain pending. For later T012/T019/T022/T027 and
+affected checks and is included in the later scoped UI acceptance above; production
+task execution remains pending. For later T012/T019/T022/T027 and
 interruption/phone coverage, earlier standalone close/reopen references now mean
 outside return followed by a fresh pickup/open where applicable. Preserve internal
 gather/fold cancellation, retained milestones and left-first reopening. No checkbox
@@ -126,9 +152,9 @@ or broader integration/device gate is completed by this clarification.
 
 ## Phase 3: User Story 1 — Hold, Open, and Return One Physical Record (Priority: P1) — MVP
 
-**Goal**: Deliver one continuously handled gift with deliberate pickup, unwrap, held-closed pause, left-first opening, panel switching, close and same-slot return, with separately acknowledged progress.
+**Goal**: Deliver one continuously handled gift with deliberate pickup, unwrap, held-closed pause, left-first opening, panel switching and outside-tap gather/return, with separately acknowledged progress.
 
-**Independent Test**: From a scrolled collection, complete inspect → pickup → held wrapped → unwrap → held closed → open left → right → left → close → put back. Observe each held state for at least ten seconds without automatic advancement. Unwrap and return without opening, then reload: retain the cover but no opened marking. Open with all right content ready, close without visiting right and retain opened progress. Repeat with incomplete/throwing right content and verify no new opening. Repeat an already unwrapped pickup. Normal-speed recordings must show one object and the correct slot throughout.
+**Independent Test**: From a scrolled collection, complete inspect → pickup → held wrapped → unwrap → held closed → open left → right → left → outside-tap gather/return. Observe each held state for at least ten seconds without automatic advancement. Unwrap and return without opening, then reload: retain the cover but no opened marking. Open with all right content ready, return without visiting right and retain opened progress. Repeat with incomplete/throwing right content and verify no new opening. Repeat an already unwrapped pickup. Normal-speed recordings must show one object and the correct slot throughout.
 
 ### Tests for User Story 1
 
@@ -148,8 +174,8 @@ or broader integration/device gate is completed by this clarification.
 
 ### Implementation for User Story 1 — Approved Integration
 
-- [ ] T022 [US1] Connect explicit pickup/unwrap/open/close/panel/return commands in `src/app/useCalendarSession.ts` to the semantic reducer and two-set store after T021; recheck live permission and candidate currency before disclosure and each commit, synchronously revoke cancelled work, suppress hidden acknowledgements and keep already-earned milestones independent of current pose or decorative motion.
-- [ ] T023 [US1] Implement candidate-bound closed-presentation and complete-inside acknowledgements in `src/app/ReadableDiscovery.tsx`, covering both panels with `src/app/DiscoveryBoundary.tsx`; establish success from committed usable presentation, reject incomplete/hidden required descendants and render failures, expose the renderer/readiness seam for T013, and preserve applicable loading/retry/close/return actions without image or animation waits.
+- [ ] T022 [US1] Connect explicit pickup/unwrap/open/panel/outside-return commands, retaining internal gather/fold on return, in `src/app/useCalendarSession.ts` to the semantic reducer and two-set store after T021; recheck live permission and candidate currency before disclosure and each commit, synchronously revoke cancelled work, suppress hidden acknowledgements and keep already-earned milestones independent of current pose or decorative motion.
+- [ ] T023 [US1] Implement candidate-bound closed-presentation and complete-inside acknowledgements in `src/app/ReadableDiscovery.tsx`, covering both panels with `src/app/DiscoveryBoundary.tsx`; establish success from committed usable presentation, reject incomplete/hidden required descendants and render failures, expose the renderer/readiness seam for T013, and preserve applicable loading/retry/outside-return actions, including internal gathering, without image or animation waits.
 - [ ] T024 [US1] Connect deliberate pickup and return to the date-only adapter in `src/browser/navigation.ts` and `src/app/useCalendarSession.ts` under `specs/002-physical-record-opening/contracts/navigation.md`: inspection does not navigate, live pickup carries only transient held intent, same-date pickup adds no entry, internal handling adds no history, and cold wrapped/unwrapped routes cannot manufacture reveal intent.
 - [ ] T025 [US1] Integrate fixed dated footprints, modest single-sleeve inspection, shared wrapping/covers and the active source gap in `src/components/Calendar.tsx` and `src/components/CalendarDoor.tsx`; preserve the `DatedSlot` identity/divider/wrapping seed rules and canonical fields [data-model.md — `DailyEntry.date`, `DailyEntry.discovery`](data-model.md#dailyentry--datedslot), with no neighboring expansion and no progress or navigation from inspection.
 - [ ] T026 [US1] Integrate the approved persistent scene and acknowledgement boundaries in `src/app/CalendarApp.tsx`, replacing pickup-immediately-reveals composition from `src/components/DiscoveryPreview.tsx` and `src/components/DiscoveryView.tsx`; keep the collection mounted, transfer rendering ownership in one paint, use one scroll-lock/return owner, and coordinate `src/browser/useRecordMotion.ts` and `src/components/CalendarModal.tsx` so collection motion pauses during handling and Help still works.
@@ -217,7 +243,7 @@ or broader integration/device gate is completed by this clarification.
 - [ ] T047 [P] Update `readme.md` and `specs/002-physical-record-opening/quickstart.md` with implemented module/preview usage, two-milestone migration, action/navigation behavior, verification commands and current evidence links; distinguish implemented behavior from pending review/release results and retain existing authoring/deployment responsibilities.
 - [ ] T048 Run `vp fmt --check`, `vp check`, `vp test run` and `vp build` after selecting `.nvmrc` in that shell; retain inherited edition-validation/publication, loading, schedule, storage, retry and maintenance coverage, resolve failures without skipping required checks, and record exact revision/toolchain/results in `specs/002-physical-record-opening/implementation-evidence.md`.
 - [ ] T049 Verify the complete production artifact at root and trailing-slash subdirectory URLs using `specs/002-physical-record-opening/quickstart.md`: critical journey, fragment reload/Back/Forward, build-pinned JSON/artwork resolution, changed-deployment retry, tab/full-browser closure restoration, unavailable/invalid states and network absence of wrapped artwork/music-service requests; record scenario outcomes and console warnings in `specs/002-physical-record-opening/implementation-evidence.md` using owner-run preview or existing static hosting.
-- [ ] T050 Record production touch/readability and normal-speed continuity at 375 × 667 and 667 × 375 CSS layouts at 2× and actual visible-controls viewports in `specs/002-physical-record-opening/implementation-evidence.md`; execute `quickstart.md` sections 3–4 with long text, every type, ≥44 × 44 targets, rotation, selected-panel preservation, labelled travel/swipe arbitration, all motion/return paths and reduced motion.
+- [ ] T050 Record production touch/readability and normal-speed continuity at 375 × 667 and 667 × 375 CSS layouts at 2× and actual visible-controls viewports in `specs/002-physical-record-opening/implementation-evidence.md`; execute `quickstart.md` sections 3–4 with long text, every type, ≥44 × 44 remaining targets, rotation, selected-panel preservation, swipe-only travel/gesture arbitration, all motion/return paths and reduced motion.
 - [ ] T051 Verify the production critical journey on confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with bundled Safari. Record installed OS/build and identifiable Safari/WebKit version, actual layout/visual viewports, density/zoom, visible controls, real background/resume, console warnings and outcomes. Emulation is supplementary; there is no oldest-Safari gate.
 - **T052 — Retired 2026-11-27:** formal production size/Lighthouse/trace budgets removed by owner decision; historical evidence remains, no pass claimed.
 - **T053 — Retired 2026-11-27:** calibrated action and first-use timing batches removed by owner decision. SC-004 now checks motion-independent usability in the ordinary interaction journeys.

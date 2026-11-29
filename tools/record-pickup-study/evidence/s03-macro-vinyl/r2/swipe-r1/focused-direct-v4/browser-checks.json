@@ -1,0 +1,315 @@
+{
+  "revision": "HEAD f5487b1 + uncommitted swipe-r1; nonpreventing main-thread move observer, delivered events, zero-active contacts; owner review pending",
+  "group": "swipe",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "swipe 375x667: paused opening retains left-first intent without controls",
+      "passed": true
+    },
+    { "name": "swipe 375x667: actual touch settles paused opening immediately", "passed": true },
+    {
+      "name": "swipe 375x667: same opening contact and stale finish cannot switch or reclose",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh real leftward swipe reaches right during normal motion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: one travelling contact settles right and cannot reverse",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: settling contact leaves no text selection or zoom blocking a fresh swipe",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe selects left before stale callback replay",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: fresh rightward swipe reaches left and rejects stale completion",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: readable square, long fixtures, metadata and quiet presentation retained",
+      "passed": true
+    },
+    {
+      "name": "swipe 375x667: native vertical reading scrolls without changing panel",
+      "passed": true
+    },
+    { "name": "swipe 375x667: short movement cannot switch", "passed": true },
+    { "name": "swipe 375x667: diagonal movement cannot switch", "passed": true },
+    { "name": "swipe 375x667: outward movement cannot switch", "passed": true },
+    { "name": "swipe 375x667: cancelled touch cannot switch", "passed": true },
+    { "name": "swipe 375x667: selected text excludes panel switching", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "swipe-left-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "handlingRevision": "staged-r1",
+      "inputRevision": "tap-r1",
+      "stage": "held",
+      "pathBounds": "{\"top\":60.03192138671875,\"bottom\":585.21875,\"left\":55.546875,\"right\":319.4375}",
+      "fit": "fits",
+      "slotSize": "235.871987333607px",
+      "backgroundFilter": "none",
+      "candidate": "photo-1",
+      "angle": "97.02°",
+      "scrollY": 415,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "viewportKind": "target CSS layout",
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "touchDelivery": {
+    "sequence": 60,
+    "events": [
+      {
+        "sequence": 29,
+        "type": "touchmove",
+        "ids": [8],
+        "points": [{ "id": 8, "x": 187.5, "y": 156.25 }],
+        "active": [8]
+      },
+      {
+        "sequence": 30,
+        "type": "touchmove",
+        "ids": [8],
+        "points": [{ "id": 8, "x": 187.5, "y": 135 }],
+        "active": [8]
+      },
+      {
+        "sequence": 31,
+        "type": "touchmove",
+        "ids": [8],
+        "points": [{ "id": 8, "x": 187.5, "y": 113.75 }],
+        "active": [8]
+      },
+      {
+        "sequence": 32,
+        "type": "touchmove",
+        "ids": [8],
+        "points": [{ "id": 8, "x": 187.5, "y": 92.5 }],
+        "active": [8]
+      },
+      {
+        "sequence": 33,
+        "type": "touchend",
+        "ids": [8],
+        "points": [{ "id": 8, "x": 187.5, "y": 92.5 }],
+        "active": []
+      },
+      {
+        "sequence": 34,
+        "type": "touchstart",
+        "ids": [9],
+        "points": [{ "id": 9, "x": 187.5, "y": 177.5 }],
+        "active": [9]
+      },
+      {
+        "sequence": 35,
+        "type": "touchmove",
+        "ids": [9],
+        "points": [{ "id": 9, "x": 171, "y": 177.5 }],
+        "active": [9]
+      },
+      {
+        "sequence": 36,
+        "type": "touchmove",
+        "ids": [9],
+        "points": [{ "id": 9, "x": 165.5, "y": 177.5 }],
+        "active": [9]
+      },
+      {
+        "sequence": 37,
+        "type": "touchend",
+        "ids": [9],
+        "points": [{ "id": 9, "x": 165.5, "y": 177.5 }],
+        "active": []
+      },
+      {
+        "sequence": 38,
+        "type": "touchstart",
+        "ids": [10],
+        "points": [{ "id": 10, "x": 187.5, "y": 177.5 }],
+        "active": [10]
+      },
+      {
+        "sequence": 39,
+        "type": "touchmove",
+        "ids": [10],
+        "points": [{ "id": 10, "x": 176.25, "y": 163.75 }],
+        "active": [10]
+      },
+      {
+        "sequence": 40,
+        "type": "touchmove",
+        "ids": [10],
+        "points": [{ "id": 10, "x": 165, "y": 150 }],
+        "active": [10]
+      },
+      {
+        "sequence": 41,
+        "type": "touchmove",
+        "ids": [10],
+        "points": [{ "id": 10, "x": 153.75, "y": 136.25 }],
+        "active": [10]
+      },
+      {
+        "sequence": 42,
+        "type": "touchmove",
+        "ids": [10],
+        "points": [{ "id": 10, "x": 142.5, "y": 122.5 }],
+        "active": [10]
+      },
+      {
+        "sequence": 43,
+        "type": "touchend",
+        "ids": [10],
+        "points": [{ "id": 10, "x": 142.5, "y": 122.5 }],
+        "active": []
+      },
+      {
+        "sequence": 44,
+        "type": "touchstart",
+        "ids": [11],
+        "points": [{ "id": 11, "x": 187.5, "y": 177.5 }],
+        "active": [11]
+      },
+      {
+        "sequence": 45,
+        "type": "touchmove",
+        "ids": [11],
+        "points": [{ "id": 11, "x": 207.5, "y": 177.5 }],
+        "active": [11]
+      },
+      {
+        "sequence": 46,
+        "type": "touchmove",
+        "ids": [11],
+        "points": [{ "id": 11, "x": 227.5, "y": 177.5 }],
+        "active": [11]
+      },
+      {
+        "sequence": 47,
+        "type": "touchmove",
+        "ids": [11],
+        "points": [{ "id": 11, "x": 247.5, "y": 177.5 }],
+        "active": [11]
+      },
+      {
+        "sequence": 48,
+        "type": "touchmove",
+        "ids": [11],
+        "points": [{ "id": 11, "x": 267.5, "y": 177.5 }],
+        "active": [11]
+      },
+      {
+        "sequence": 49,
+        "type": "touchend",
+        "ids": [11],
+        "points": [{ "id": 11, "x": 267.5, "y": 177.5 }],
+        "active": []
+      },
+      {
+        "sequence": 50,
+        "type": "touchstart",
+        "ids": [12],
+        "points": [{ "id": 12, "x": 187.5, "y": 177.5 }],
+        "active": [12]
+      },
+      {
+        "sequence": 51,
+        "type": "touchmove",
+        "ids": [12],
+        "points": [{ "id": 12, "x": 112.5, "y": 177.5 }],
+        "active": [12]
+      },
+      {
+        "sequence": 52,
+        "type": "touchcancel",
+        "ids": [12],
+        "points": [{ "id": 12, "x": 112.5, "y": 177.5 }],
+        "active": []
+      },
+      {
+        "sequence": 53,
+        "type": "touchstart",
+        "ids": [13],
+        "points": [{ "id": 13, "x": 187.5, "y": 177.5 }],
+        "active": [13]
+      },
+      {
+        "sequence": 54,
+        "type": "touchmove",
+        "ids": [13],
+        "points": [{ "id": 13, "x": 167.5, "y": 177.5 }],
+        "active": [13]
+      },
+      {
+        "sequence": 55,
+        "type": "touchmove",
+        "ids": [13],
+        "points": [{ "id": 13, "x": 147.5, "y": 177.5 }],
+        "active": [13]
+      },
+      {
+        "sequence": 56,
+        "type": "touchmove",
+        "ids": [13],
+        "points": [{ "id": 13, "x": 127.5, "y": 177.5 }],
+        "active": [13]
+      },
+      {
+        "sequence": 57,
+        "type": "touchmove",
+        "ids": [13],
+        "points": [{ "id": 13, "x": 107.5, "y": 177.5 }],
+        "active": [13]
+      },
+      {
+        "sequence": 58,
+        "type": "touchend",
+        "ids": [13],
+        "points": [{ "id": 13, "x": 107.5, "y": 177.5 }],
+        "active": []
+      },
+      {
+        "sequence": 59,
+        "type": "touchstart",
+        "ids": [14],
+        "points": [{ "id": 14, "x": 187.5, "y": 177.5 }],
+        "active": [14]
+      },
+      {
+        "sequence": 60,
+        "type": "touchstart",
+        "ids": [15],
+        "points": [{ "id": 15, "x": 222.5, "y": 212.5 }],
+        "active": [14, 15]
+      }
+    ],
+    "active": [14, 15]
+  },
+  "failureCategory": "Touch delivery active-contact mismatch",
+  "passed": false
+}

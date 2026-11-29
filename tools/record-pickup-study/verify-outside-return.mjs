@@ -16,7 +16,7 @@ export async function verifyOutsideReturn(h) {
     await tap(".held .jacket");
     await h.wait(`!study().hasAttribute('data-unwrapping')`);
     await tap(".held .jacket");
-    await click('.held [data-panel="open"]');
+    await tap(".held .scene-window");
     await check(
       `close ${width}x${height}: inside has no close control or empty action row`,
       `!study().querySelector('[data-close],.pose-controls')&&pose()==='open'&&targets()`,
@@ -37,13 +37,12 @@ export async function verifyOutsideReturn(h) {
       `pose()==='open'&&study().querySelector('.left-copy').scrollTop>0&&!held.hasAttribute('data-returning')`,
     );
     await evaluate(`getSelection().removeAllRanges()`);
-    await click('.held [data-panel="spread"]');
-    await check(
-      `close ${width}x${height}: overview remains available without closing`,
-      `pose()==='spread'&&!held.hasAttribute('data-returning')`,
-    );
-    await click('.held [data-panel="right"]');
+    await h.swipePanel("right");
     await settled();
+    await check(
+      `close ${width}x${height}: right swipe reads without panel controls or closing`,
+      `pose()==='right'&&connected()&&!study().querySelector('[data-panel]')&&!held.hasAttribute('data-returning')`,
+    );
     await evaluate(`document.querySelector('.held-scroll').scrollTop=0`);
     await painted();
     await capture(`return-right-${width}x${height}.png`);
@@ -73,7 +72,7 @@ export async function verifyOutsideReturn(h) {
       `held.hasAttribute('data-returning')&&study().dataset.folding==='closed'`,
     );
     await evaluate(
-      `window.obsoleteGather=[...document.getAnimations()].map(a=>a.onfinish).filter(Boolean);study().querySelector('.jacket').click();study().querySelector('[data-panel="right"]').click()`,
+      `window.obsoleteGather=[...document.getAnimations()].map(a=>a.onfinish).filter(Boolean);study().querySelector('.jacket').click();study().querySelector('.right-copy').click()`,
     );
     await tap("[data-return]");
     await check(
@@ -82,13 +81,13 @@ export async function verifyOutsideReturn(h) {
     );
     await evaluate(`obsoleteGather.forEach(f=>f())`);
     await check(
-      `close ${width}x${height}: stale gathering and late object/panel input cannot reopen`,
+      `close ${width}x${height}: stale gathering and late object/reading input cannot reopen`,
       `held.hidden&&document.querySelector('[data-date="07"] [data-pose="closed"]').checked&&one()`,
     );
     await pick("07");
     await tap(".held .jacket");
     await settled();
-    await click('.held [data-panel="right"]');
+    await h.swipePanel("right");
     await tap("[data-return]");
     await check(
       `close ${width}x${height}: outside return interrupts panel travel`,
@@ -102,7 +101,7 @@ export async function verifyOutsideReturn(h) {
   await painted();
   await pick("07");
   await tap(".held .jacket");
-  await click('.held [data-panel="right"]');
+  await h.swipePanel("right");
   await tap("[data-return]");
   await check(
     "close reduced motion: right outside tap places unwrapped jacket immediately",

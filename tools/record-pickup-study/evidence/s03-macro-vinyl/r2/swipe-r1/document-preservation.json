@@ -1,0 +1,72 @@
+{
+  "revision": "swipe-r1",
+  "status": "passed",
+  "node": "24.22.3",
+  "baseline": "Intake snapshot preserving 14 existing modified documents, with four additional documents compared to unchanged intake HEAD",
+  "sharedDocumentInventories": {
+    "documents": 18,
+    "checkboxInventoriesUnchanged": 18,
+    "requirementQualityIdInventoriesUnchanged": 18,
+    "summedPerDocumentUniqueIds": 208,
+    "checkboxes": 95,
+    "checkedCheckboxes": 35,
+    "uncheckedCheckboxes": 60,
+    "namedTaskCheckboxes": 92,
+    "checkedNamedTasks": 34,
+    "uncheckedNamedTasks": 58,
+    "historicalDateMarkersRemoved": 0
+  },
+  "links": {
+    "documents": 20,
+    "linkOccurrences": 520,
+    "localReferences": 516,
+    "validLocalTargets": 515,
+    "unchangedExternalCheckoutPrerequisites": 1,
+    "externalLinksNotFetched": 4,
+    "anchorReferences": 287,
+    "validAnchors": 287,
+    "actionableFailures": 0
+  },
+  "preservation": {
+    "intakeManifestFiles": 1061,
+    "missingBaselineFiles": 0,
+    "changedProtectedFiles": 0,
+    "assets": 46,
+    "changedAssets": 0,
+    "historicalEvidenceFiles": 928,
+    "changedHistoricalEvidenceFiles": 0,
+    "separatorFontReadmeFiles": 5,
+    "changedSeparatorFontReadmeFiles": 0,
+    "pickupReadmeSeparatorFontExcerpts": 6,
+    "preservedPickupReadmeSeparatorFontExcerpts": 6,
+    "priorAcceptanceOriginalLinesRemoved": 0,
+    "historicalDeliveryOriginalLinesRemoved": 0,
+    "milestoneBoundariesPreserved": true,
+    "priorDocumentationCorrectionsPreserved": true,
+    "sharedMaterialSourceChangeExplicitlyAuthorized": true,
+    "otherMaterialAndBackgroundRuntimeProtected": true
+  },
+  "git": {
+    "branchMain": true,
+    "headUnchanged": true,
+    "indexBytesUnchanged": true,
+    "stagedPaths": 0,
+    "trackedChangedPaths": 28,
+    "trackedChangesOutsideAllowlist": 0,
+    "untrackedChangesOutsideAllowlist": 0
+  },
+  "checks": {
+    "repositoryFormatting": "passed",
+    "whitespace": "passed",
+    "actionableDocumentationContradictions": 0
+  },
+  "scope": {
+    "latestSwipeOwnerReview": "pending",
+    "feature003TasksT035ThroughT040": "unchecked",
+    "feature002TasksT020AndT021": "unchecked",
+    "s02PhysicalSafari": "pending",
+    "broaderIntegratedAndPhoneAcceptance": "pending",
+    "runtimeGates": "Fresh results recorded separately in repository-gates.json; one existing floating-promise warning and zero errors."
+  },
+  "attribution": "Read-only stable-document verification after writer completion; the final writer-owned success sentence may receive scoped formatting and whitespace checks without another audit report."
+}
