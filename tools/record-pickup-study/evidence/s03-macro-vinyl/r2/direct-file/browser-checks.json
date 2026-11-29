@@ -1,0 +1,1191 @@
+{
+  "revision": "S03.3 / accepted V3 closer framing and scroll continuity",
+  "group": "all",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    { "name": "V2: labelled photo chooser and registered layers exist", "passed": true },
+    {
+      "name": "V2: complete initial Photo 1 scene, local assets and pointer-transparent decoration",
+      "passed": true
+    },
+    { "name": "V2 375x667 intro: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 375x667 intro: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667 intro: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667 lower: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 375x667 lower: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667 lower: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 375x667: expanded inspection fits short viewport", "passed": true },
+    {
+      "name": "V2 375x667: full turn retains one common group and stationary player",
+      "passed": true
+    },
+    { "name": "V2 375x667: fine reverse inspection", "passed": true },
+    {
+      "name": "V2 375x667: pickup closes inspection and removes all background hit targets",
+      "passed": true
+    },
+    { "name": "V2 375x667: final return restores chooser", "passed": true },
+    { "name": "V2 667x375 intro: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 667x375 intro: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375 intro: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375 lower: chooser is reachable, labelled and >=44px", "passed": true },
+    { "name": "V2 667x375 lower: photo-1 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375 lower: photo-2 preserves foreground and pose", "passed": true },
+    { "name": "V2 667x375: expanded inspection fits short viewport", "passed": true },
+    {
+      "name": "V2 667x375: full turn retains one common group and stationary player",
+      "passed": true
+    },
+    { "name": "V2 667x375: fine reverse inspection", "passed": true },
+    {
+      "name": "V2 667x375: pickup closes inspection and removes all background hit targets",
+      "passed": true
+    },
+    { "name": "V2 667x375: final return restores chooser", "passed": true },
+    {
+      "name": "V3: pending B retains A with showing/loading text and reserved feedback",
+      "passed": true
+    },
+    { "name": "V3: A/B/A ignores stale success", "passed": true },
+    { "name": "V3: A/B/A ignores stale error", "passed": true },
+    { "name": "V3: candidate failure retains complete A and offers retry", "passed": true },
+    {
+      "name": "V3: ready replacement during hold uses current pose without exposing controls",
+      "passed": true
+    },
+    { "name": "V3: invalid calibration falls back locally with usable foreground", "passed": true },
+    { "name": "V3: pending shared layer cannot reveal an incomplete assembly", "passed": true },
+    { "name": "V3: failed shared material has dark fallback and explicit retry", "passed": true },
+    { "name": "V3: shared retry assembles all ready layers", "passed": true },
+    { "name": "V3: native load fallback works without decode()", "passed": true },
+    { "name": "V3: ready shared layers await first candidate before revealing", "passed": true },
+    {
+      "name": "V3: initial candidate failure preserves fallback and another choice",
+      "passed": true
+    },
+    { "name": "V3: alternate candidate recovers initial failure", "passed": true },
+    {
+      "name": "V4 375x667 photo-1: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-1: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 375x667 photo-1: same position restores pose", "passed": true },
+    {
+      "name": "V4 375x667 photo-1: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-1: touch flick settles without autonomous coast", "passed": true },
+    {
+      "name": "V4 375x667 photo-2: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-2: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 375x667 photo-2: same position restores pose", "passed": true },
+    {
+      "name": "V4 375x667 photo-2: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-2: touch flick settles without autonomous coast", "passed": true },
+    {
+      "name": "V4 667x375 photo-1: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-1: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 667x375 photo-1: same position restores pose", "passed": true },
+    {
+      "name": "V4 667x375 photo-1: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-1: touch flick settles without autonomous coast", "passed": true },
+    {
+      "name": "V4 667x375 photo-2: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-2: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 667x375 photo-2: same position restores pose", "passed": true },
+    {
+      "name": "V4 667x375 photo-2: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-2: touch flick settles without autonomous coast", "passed": true },
+    { "name": "V4: synthetic top elastic samples clamp without rebound turn", "passed": true },
+    { "name": "V4: synthetic bottom elastic samples clamp without rebound turn", "passed": true },
+    { "name": "V4: fractional native-position samples are retained", "passed": true },
+    { "name": "V4: a stationary scene schedules no autonomous decorative frames", "passed": true },
+    {
+      "name": "V5: pickup synchronously flushes pending travel then rejects queued held work",
+      "passed": true
+    },
+    { "name": "V5: wrapped hold keeps latest pose", "passed": true },
+    { "name": "V5: unwrap starts with frozen background", "passed": true },
+    { "name": "V5: closed unwrapped hold retains pose", "passed": true },
+    { "name": "V5: opening remains frozen", "passed": true },
+    {
+      "name": "V5: panel, held-container and programmatic document travel cannot turn held background",
+      "passed": true
+    },
+    { "name": "V5: panel travel retains background pose", "passed": true },
+    { "name": "V5: interrupted panel travel gathers with frozen background", "passed": true },
+    { "name": "V5: repeated return settles once without catch-up", "passed": true },
+    { "name": "V5: final-position continuation follows only new travel", "passed": true },
+    { "name": "V5: offscreen geometry return preserves pose and same jacket", "passed": true },
+    { "name": "V5: offscreen recovery rebases at final page position", "passed": true },
+    { "name": "V5: lost geometry return preserves pose and same jacket", "passed": true },
+    { "name": "V5: lost recovery rebases at final page position", "passed": true },
+    {
+      "name": "V5: browsing wrapping reset preserves position, photo, pose and identity",
+      "passed": true
+    },
+    {
+      "name": "V5: held wrapping reset preserves position, photo, pose and identity",
+      "passed": true
+    },
+    { "name": "V5: manual inspection pauses native coupling", "passed": true },
+    { "name": "V5: inspection exit retains pose", "passed": true },
+    { "name": "V5: inspection exit rebases future browsing", "passed": true },
+    { "name": "V6: enabling reduced motion freezes current angle without reset", "passed": true },
+    { "name": "V6: disabling reduced motion does not catch up", "passed": true },
+    { "name": "V6: after reduced motion only subsequent browsing turns", "passed": true },
+    { "name": "V6: blur rejects queued undisplayed travel", "passed": true },
+    { "name": "V6: blur recovery preserves displayed pose", "passed": true },
+    { "name": "V6: blur resumes only future movement", "passed": true },
+    { "name": "V6: hidden rejects queued undisplayed travel", "passed": true },
+    { "name": "V6: hidden recovery preserves displayed pose", "passed": true },
+    { "name": "V6: hidden resumes only future movement", "passed": true },
+    { "name": "V6: pagehide rejects queued undisplayed travel", "passed": true },
+    { "name": "V6: pagehide recovery preserves displayed pose", "passed": true },
+    { "name": "V6: pagehide resumes only future movement", "passed": true },
+    { "name": "V6: pageshow/focus do not clear hidden, held or reduced reasons", "passed": true },
+    { "name": "V6: completed return cannot clear reduced-motion reason", "passed": true },
+    { "name": "V6: final reason clears without a catch-up turn", "passed": true },
+    { "name": "V6: synthetic toolbar-only visual height preserves fit and angle", "passed": true },
+    {
+      "name": "V6: true orientation refits registered assembly with continuous angle",
+      "passed": true
+    },
+    { "name": "V6: held orientation preserves one jacket and frozen pose", "passed": true },
+    {
+      "name": "V6: orientation during return rebases after final foreground recovery",
+      "passed": true
+    },
+    {
+      "name": "V3/V6: ready replacement after zoomed range change retains frozen pose and chooser",
+      "passed": true
+    },
+    { "name": "V6: ordinary zoom restores without catch-up", "passed": true },
+    { "name": "V6: post-zoom browsing continues from final position", "passed": true },
+    { "name": "V6: layout range change is not earned rotation", "passed": true },
+    { "name": "V3/V6: readiness during reduced motion changes only material", "passed": true },
+    {
+      "name": "Ten distinct real album covers load locally at high resolution, initially unwrapped",
+      "passed": true
+    },
+    {
+      "name": "Floating collection has no crafted crate; custom date typography and prepared player load",
+      "passed": true
+    },
+    { "name": "Artwork stays sharp without grain or tint overlays", "passed": true },
+    { "name": "First album cover paints above its generic fallback", "passed": true },
+    {
+      "name": "Native touch browsing scrolls the page, lifts automatically, and never picks up",
+      "passed": true
+    },
+    {
+      "name": "375x667: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "375x667: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "375x667: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "375x667: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "375x667: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "375x667: tapping the jacket holds it rather than returning through the veil",
+      "passed": true
+    },
+    {
+      "name": "375x667: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "375x667: wrapped return to same scrolled slot", "passed": true },
+    { "name": "375x667: accepted left-first fold and connected reading", "passed": true },
+    { "name": "375x667: native vertical reading", "passed": true },
+    { "name": "375x667: both retained offsets and full-size travel", "passed": true },
+    { "name": "375x667: long/unbroken text contained and final passage reachable", "passed": true },
+    {
+      "name": "375x667: veil return from right gathers leaves with reachable repeat-tap skip",
+      "passed": true
+    },
+    { "name": "375x667: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "375x667: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "375x667: left return and one usable box", "passed": true },
+    { "name": "375x667: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "667x375: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "667x375: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "667x375: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "667x375: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "667x375: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "667x375: tapping the jacket holds it rather than returning through the veil",
+      "passed": true
+    },
+    {
+      "name": "667x375: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "667x375: wrapped return to same scrolled slot", "passed": true },
+    { "name": "667x375: accepted left-first fold and connected reading", "passed": true },
+    { "name": "667x375: native vertical reading", "passed": true },
+    { "name": "667x375: both retained offsets and full-size travel", "passed": true },
+    { "name": "667x375: long/unbroken text contained and final passage reachable", "passed": true },
+    {
+      "name": "667x375: veil return from right gathers leaves with reachable repeat-tap skip",
+      "passed": true
+    },
+    { "name": "667x375: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "667x375: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "667x375: left return and one usable box", "passed": true },
+    { "name": "667x375: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "375x540: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "375x540: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "375x540: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "375x540: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "375x540: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "375x540: tapping the jacket holds it rather than returning through the veil",
+      "passed": true
+    },
+    {
+      "name": "375x540: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "375x540: wrapped return to same scrolled slot", "passed": true },
+    { "name": "375x540: accepted left-first fold and connected reading", "passed": true },
+    { "name": "375x540: native vertical reading", "passed": true },
+    { "name": "375x540: both retained offsets and full-size travel", "passed": true },
+    { "name": "375x540: long/unbroken text contained and final passage reachable", "passed": true },
+    {
+      "name": "375x540: veil return from right gathers leaves with reachable repeat-tap skip",
+      "passed": true
+    },
+    { "name": "375x540: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "375x540: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "375x540: left return and one usable box", "passed": true },
+    { "name": "375x540: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "667x280: automatic modest lift, fixed neighbors, no click-focus UI or separate pickup",
+      "passed": true
+    },
+    {
+      "name": "667x280: full-width page box, square covers contained by dated sleeves and readable month labels",
+      "passed": true
+    },
+    { "name": "667x280: orientation keeps the intended viewport and normal zoom", "passed": true },
+    { "name": "667x280: one same jacket and recognizable gap during pickup", "passed": true },
+    {
+      "name": "667x280: wrapped hold, targets and reachable surrounding veil return",
+      "passed": true
+    },
+    {
+      "name": "667x280: tapping the jacket holds it rather than returning through the veil",
+      "passed": true
+    },
+    {
+      "name": "667x280: dragging on the veil cannot become a return tap or scroll the source",
+      "passed": true
+    },
+    { "name": "667x280: wrapped return to same scrolled slot", "passed": true },
+    { "name": "667x280: accepted left-first fold and connected reading", "passed": true },
+    { "name": "667x280: native vertical reading", "passed": true },
+    { "name": "667x280: both retained offsets and full-size travel", "passed": true },
+    { "name": "667x280: long/unbroken text contained and final passage reachable", "passed": true },
+    {
+      "name": "667x280: veil return from right gathers leaves with reachable repeat-tap skip",
+      "passed": true
+    },
+    { "name": "667x280: earned unwrapping retained in dated slot", "passed": true },
+    { "name": "667x280: revisiting starts unwrapped and closed", "passed": true },
+    { "name": "667x280: left return and one usable box", "passed": true },
+    { "name": "667x280: seeded already-unwrapped sample", "passed": true },
+    {
+      "name": "Wrapping lab hides and removes image sources until deliberate unwrap",
+      "passed": true
+    },
+    {
+      "name": "Scrolling changes the automatic lift without selecting or extracting a jacket",
+      "passed": true
+    },
+    { "name": "A single tap on a non-lifted sleeve picks up that date directly", "passed": true },
+    { "name": "Blank space beside the held jacket reaches the return veil", "passed": true },
+    { "name": "A real outside tap returns without a dedicated button", "passed": true },
+    { "name": "Held wrapped never advances during ten seconds without input", "passed": true },
+    { "name": "Held closed never advances during ten seconds without input", "passed": true },
+    {
+      "name": "Measured pickup frame zero matches position, proportions and orientation",
+      "passed": true
+    },
+    { "name": "Return during pickup starts at sampled instantaneous geometry", "passed": true },
+    {
+      "name": "Return endpoint matches the current dated-slot center and proportions",
+      "passed": true
+    },
+    { "name": "Obsolete pickup callback cannot reopen after return", "passed": true },
+    { "name": "Return during unwrapping retains earned cover", "passed": true },
+    { "name": "Return visibly gathers during opening", "passed": true },
+    { "name": "Return supersedes opening; late labelled inputs cannot reopen", "passed": true },
+    { "name": "Return visibly gathers during closing", "passed": true },
+    { "name": "Return supersedes closing; late labelled inputs cannot reopen", "passed": true },
+    { "name": "Return visibly gathers during panel", "passed": true },
+    { "name": "Return supersedes panel; late labelled inputs cannot reopen", "passed": true },
+    { "name": "Rotation retains selected panel and scroll", "passed": true },
+    { "name": "Rotated return reaches current slot geometry", "passed": true },
+    {
+      "name": "Unreleased swipe is invalidated by return; delayed release cannot reopen",
+      "passed": true
+    },
+    { "name": "Accepted optional swipe works within the separate held scene", "passed": true },
+    { "name": "Rotation during pickup settles one frontal held jacket", "passed": true },
+    { "name": "Rotation during return restores selected divider", "passed": true },
+    {
+      "name": "Scrolled-away source fallback locates selected divider, not collection start",
+      "passed": true
+    },
+    { "name": "Explicit lost-geometry lab uses short fade", "passed": true },
+    { "name": "Synthetic pagehide settles selected reading", "passed": true },
+    { "name": "Synthetic pagehide completes pending return", "passed": true },
+    { "name": "Synthetic pageshow settles selected reading", "passed": true },
+    { "name": "Synthetic pageshow completes pending return", "passed": true },
+    { "name": "Synthetic blur settles selected reading", "passed": true },
+    { "name": "Synthetic blur completes pending return", "passed": true },
+    { "name": "Synthetic visibilitychange settles selected reading", "passed": true },
+    { "name": "Synthetic visibilitychange completes pending return", "passed": true },
+    { "name": "Preference change during pickup settles wrapped", "passed": true },
+    { "name": "Reduced motion retains all explicit readable states", "passed": true },
+    { "name": "Reduced-motion return completes synchronously", "passed": true },
+    { "name": "missing pickup animation recovers to one held scene", "passed": true },
+    { "name": "missing return animation recovers to one box", "passed": true },
+    { "name": "throwing pickup animation recovers to one held scene", "passed": true },
+    { "name": "throwing return animation recovers to one box", "passed": true },
+    { "name": "cancel pickup animation recovers to one held scene", "passed": true },
+    { "name": "cancel return animation recovers to one box", "passed": true },
+    { "name": "dropped pickup animation recovers to one held scene", "passed": true },
+    { "name": "dropped return animation recovers to one box", "passed": true },
+    {
+      "name": "Artwork failure shows generic fallback without losing jacket geometry or actions",
+      "passed": true
+    },
+    { "name": "Failed artwork still permits complete readable content", "passed": true },
+    { "name": "Tenth album has its own dated identity and real title", "passed": true },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "V6: reduced motion at entry supplies complete static scene", "passed": true },
+    {
+      "name": "V6: reload at browser-restored lower position is settled, without travel from zero",
+      "passed": true
+    },
+    { "name": "V6: restored entry follows only subsequent browsing", "passed": true },
+    {
+      "name": "V3/V4: first image readiness uses logical browsing pose earned while loading",
+      "passed": true
+    },
+    {
+      "name": "V6: absent viewport scale information keeps conservative static fallback",
+      "passed": true
+    },
+    {
+      "name": "V3/V5: player-source.webp failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: player-source.webp failure permits current-slot return", "passed": true },
+    {
+      "name": "V3/V5: platter-neutral-r2.png failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: platter-neutral-r2.png failure permits current-slot return", "passed": true },
+    {
+      "name": "V3/V5: hardware-r2.png failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: hardware-r2.png failure permits current-slot return", "passed": true },
+    { "name": "V3/V5: all failure keeps unwrap and both-panel reading usable", "passed": true },
+    { "name": "V3/V5: all failure permits current-slot return", "passed": true },
+    {
+      "name": "V3: throwing initialization leaves dark fallback and ten usable jackets",
+      "passed": true
+    },
+    { "name": "V3: failed decoration still hides controls during pickup", "passed": true },
+    { "name": "V3: failed decoration retains readable jacket actions", "passed": true },
+    { "name": "V3: failed decoration permits return and recovery controls", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [375, 540],
+      "visual": [375, 540],
+      "scale": 1,
+      "density": 2,
+      "kind": "reduced-height proxy, not Safari controls"
+    },
+    {
+      "layout": [667, 280],
+      "visual": [667, 280],
+      "scale": 1,
+      "density": 2,
+      "kind": "reduced-height proxy, not Safari controls"
+    }
+  ],
+  "captures": [
+    {
+      "name": "static-photo-1-intro-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "0°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-375x667-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "90°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-375x667-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "180°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-375x667-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "270°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-375x667-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "360°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "static-photo-2-intro-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "0°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-375x667-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "90°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-375x667-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "180°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-375x667-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "270°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-375x667-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "360°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "static-photo-1-lower-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "216°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-375x667-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "306°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-375x667-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "396°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-375x667-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "486°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-375x667-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "576°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "static-photo-2-lower-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "216°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-375x667-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "306°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-375x667-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "396°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-375x667-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "486°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-375x667-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "576°",
+      "scrollY": 1200,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "static-photo-1-intro-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "71.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-667x375-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "161.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-667x375-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "251.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-667x375-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "341.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-intro-667x375-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "431.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "static-photo-2-intro-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "71.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-667x375-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "161.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-667x375-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "251.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-667x375-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "341.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-intro-667x375-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "431.1°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "static-photo-1-lower-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "287.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-667x375-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "377.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-667x375-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "467.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-667x375-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "557.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-1-lower-667x375-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "647.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "static-photo-2-lower-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "287.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-667x375-90.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "377.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-667x375-180.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "467.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-667x375-270.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "557.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "turn-photo-2-lower-667x375-360.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "647.1°",
+      "scrollY": 1200,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-1-lower-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "381.24°",
+      "scrollY": 1270,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-2-lower-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "381.24°",
+      "scrollY": 1270,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-1-lower-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-1",
+      "angle": "379.8°",
+      "scrollY": 1262,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-2-lower-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "379.8°",
+      "scrollY": 1262,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "continuity-landscape.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "344.1°",
+      "scrollY": 750,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "box-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "209.1°",
+      "scrollY": 0,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "air-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "254.64°",
+      "scrollY": 253,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "album-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "287.76°",
+      "scrollY": 437,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "box-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "287.76°",
+      "scrollY": 0,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "reading-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "465.78°",
+      "scrollY": 989,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "reading-667x375.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "455.34°",
+      "scrollY": 931,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "pickup-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "399.54°",
+      "scrollY": 621,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "return-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "399.54°",
+      "scrollY": 621,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "gather-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "366.42°",
+      "scrollY": 437,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "held-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "343.38°",
+      "scrollY": 621,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "lower-albums-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "343.38°",
+      "scrollY": 1485,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "last-album-375x667.png",
+      "sceneRevision": "scroll-r2-v3-accepted",
+      "candidate": "photo-2",
+      "angle": "343.38°",
+      "scrollY": 1909,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "passed": true
+}

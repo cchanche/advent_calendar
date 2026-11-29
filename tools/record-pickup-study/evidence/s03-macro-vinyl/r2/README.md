@@ -1,0 +1,902 @@
+# Feature 003 · R2 closer framing and scroll continuity
+
+**2026-11-29 · S03.3 / `scroll-r2-v3-accepted` · T001–T034 complete; background design review closed.**
+**Current decision:** the owner considers the background covered and requests the
+specification and study update. [Background review closure](#background-design-review-closure--2026-11-29)
+accepts the current result with no further background adjustment requested.
+Unfiltered `scroll-r2-v3-accepted` and final-source **Photo 1** remain selected;
+see [source selection](#photo-1-approval-and-fresh-session-handoff--2026-11-29)
+and [blur removal verification](#blur-withdrawal-and-reflection-acceptance--2026-11-29).
+The rejected trial and its checks remain historical evidence below.
+Baseline `38969cf`; [static evidence and first owner feedback](../r1/README.md#static-review-intake--2026-11-29).
+[Authorization and tasks](../../../../../specs/003-macro-vinyl-background/tasks.md#execution-authorization--2026-11-29).
+
+The owner authorizes enlarging the registered turntable behind unchanged sleeves,
+plus T021–T034's native-scroll coupling and pickup/return continuity, with required
+checks. Preparation R2 / accepted V3 material remains selected. Both candidates
+remain: Photo 1's label palette was criticized; Photo 2's palette fits better but
+its disc feels less natural. Realism received positive feedback. The owner accepted
+the closer framing, current rotation speed, existing reflections and Photo 1 below,
+then closed the remaining background design review. Inherited integrated handling,
+the full seven-quality review and intended-phone results remain pending.
+
+## Execution and evidence
+
+- Prerequisites: `main` at baseline, feature selector resolves 003; review documents
+  and direct-file live baseline inspected earlier in this session. Existing owner
+  server is listening on localhost port 5173. No server was started or restarted.
+- Reviewer-owned requirements checklist is read-only; no unchecked entries.
+  Extension registry is absent. Owner-owned untracked `separator.png` is preserved.
+- T021: the initial synthetic touch command did not move Chromium's page and was
+  replaced by native wheel input for small precise reversals, retaining dispatched
+  touch flicks as separate coverage. The valid red check moved the page from 900 to
+  924px while the static background stayed unchanged (zero console findings).
+- T026: the pickup-frame red check failed because pending pre-pickup travel was not
+  flushed. T027's separate lifecycle red check failed because reduced motion still
+  allowed browsing rotation. Both ran before their corresponding runtime changes.
+- Focused US2 exit: **29/29** checks passed. Initial continuity exit: **49/49** passed.
+  Expanded combined results below supersede these intermediate counts.
+
+## Implemented settings and boundaries — T022–T034
+
+- **Framing adjustment:** common player-space scale is 25% larger in both target
+  orientations. Platter radius is **98.75% viewport width portrait / 62.5% landscape**,
+  previously 79% / 50%. Spindle remains **80% width portrait / 79% landscape**, **52%
+  stable viewport height**. Sleeve geometry and gaps are retained. No prepared image,
+  source crop, label colour or accepted V3 repair was changed. The owner subsequently
+  accepted this framing in the scoped review below.
+- **T022/T023:** shared record/rim angle follows clamped fractional document position
+  with anchored **0.18°/CSS px**, clockwise downward, before unchanged-nearest-sleeve
+  early returns in the existing browse frame. Both candidates/orientations share
+  this gain and zero source-orientation offsets. No easing/filter, extra coast or
+  autonomous animation loop. Range changes rebase rather than earn rotation.
+- **T024/T025:** gain/framing and matching-position review documented in the
+  [asset record](../../../assets/README.md#selected-preparation-and-framing) and
+  [walkthrough](../../../README.md#open-and-review). Real native wheel reversals and
+  touch flicks were exercised with fixed player references, both photos/orientations
+  and lower positions. Still captures show exposed rim/grooves/labels; dot aliasing,
+  rotating-reflection believability and owner motion feel remain for live review.
+- **T028/T029:** new pickup flushes latest eligible document position synchronously,
+  then freezes before active/layout ownership changes. All held phases retain the
+  frozen angle; completed return rebases after current-slot relocation and control
+  layout restoration. Wrapping/reset transactions finish held return, preserve final
+  browsing position, photo and angle, and rebase afterward. Repeated return is idempotent.
+- **T030/T031:** independent held/reduced/hidden/unfocused/page-hidden/zoomed/restoring/
+  recovery/inspection reasons compose; frame generations invalidate stale callbacks.
+  Focus has an explicit recovery path. Initial load/pageshow restoration uses two
+  bounded layout frames; browser-restored lower scroll is settled without zero-origin
+  spin. `100svh` and cached stable geometry preserve toolbar-only placement; true
+  size/orientation refits keep angle. Native scale beyond 1 ±0.01 pauses coupling;
+  absent scale information conservatively leaves a usable static scene. No zoom
+  interception or counter-scaling is introduced.
+- **T032/T033:** deferred image commits retain current common pose through held,
+  reduced and zoomed/range-changed states. **Inspect full turn** pauses coupling;
+  **Resume scroll coupling** and pickup keep its pose and rebase. Failed initialization,
+  each shared layer and all decoration retain usable unwrap/read/return. Synthetic
+  elastic/lifecycle/toolbar/zoom signals remain supplementary to phone verification.
+- **T034:** [current walkthrough](../../../README.md) and
+  [runnable groups](../../../../../specs/003-macro-vinyl-background/quickstart.md#automated-and-supplementary-commands)
+  describe `static`, `scroll`, `continuity`, `lifecycle`, `motion`, `inherited`, `all`,
+  plus the focused `entry` group, fresh output, direct-file and existing-server use,
+  actual labels and pending gates.
+
+## Actual verification
+
+Node **24.22.3**, pinned Vite+ **1.6.0**, Chrome for Testing **159.0.8154.6**;
+agent-operated supplementary Chromium, not the owner's VS Code browser or a phone.
+
+- [Combined direct-file report](direct-file/browser-checks.json): **244/244 passed**,
+  zero warnings/errors/exceptions; **57 captures**. Includes V2/V3 static/readiness,
+  V4 native wheel/touch/fractional/clamped-boundary/no-idle-frame scenarios, V5 held
+  journey/reset/recovery, V6 composable suspension/zoom/rotation/range/restored reload,
+  initial reduced/absent viewport/delayed image and every shared-layer failure,
+  plus full inherited regression and initialization-failure journey.
+- Measured both **375 × 667 / 667 × 375**, density **2**, zoom scale **1**; inherited
+  375 × 540 / 667 × 280 remain reduced-height proxies. The emulated zoom scenario
+  also exercises scale **1.5**. Capture metadata identifies candidate, angle,
+  page position, layout/visual viewport, density/zoom, motion preference and scene.
+- [Existing-server combined report](existing-server/browser-checks.json): **244/244**,
+  zero console findings, **57 captures**. Used the owner's already-running server;
+  no server start/restart. This and the combined file run preceded the final
+  missing-scale initial-fit correction described below.
+- Inspected agent captures: [Photo 1 portrait introduction](direct-file/static-photo-1-intro-375x667.png),
+  [Photo 2 lower landscape](direct-file/static-photo-2-lower-667x375.png), and lower
+  portrait [Photo 1](direct-file/scroll-photo-1-lower-375x667.png) /
+  [Photo 2](direct-file/scroll-photo-2-lower-375x667.png). The enlarged assembly crops
+  more of the player, exposes a larger label in the right gutter and retains visible
+  left rim cues and readable foreground covers/dates. Sticky controls remain prominent.
+  These are agent observations, not owner acceptance or owner-supplied screenshots.
+- `vp check` passes: formatting, lint/types, no warnings. `vp test run` passes
+  **329/329**, **14/14 files**. `vp build` passes; it verifies the application, not
+  deployment of this standalone study. Tests/build were repeated successfully after
+  the final fallback correction; final format/lint/document reconciliation follows.
+
+### Final fallback correction
+
+Code review found that missing viewport-scale information suspended not only
+coupling but the initial registered fit. A strengthened entry assertion reproduced
+it: six checks reached, missing-scale fit failed, zero console findings. The
+controller now allows the first complete fit while maintaining conservative static
+coupling; later real zoom still preserves existing geometry.
+[Affected direct-file entry checks](entry-file/browser-checks.json): **19/19 pass**,
+zero console findings. The first existing-server entry rerun exposed a driver
+readiness race: it awaited shared layers but not the initial photo before asserting
+a complete scene. The driver now awaits the displayed photo except in the explicit
+delayed-photo scenario. [Corrected existing-server entry result](entry-server/browser-checks.json):
+**19/19 pass**, zero console findings.
+
+Earlier combined runs retain their exact results; the affected entry reruns verify
+the final correction without manufacturing a second full-matrix result. Prepared
+assets/shared material runtime are unchanged, so prior preparation/material checks
+remain applicable. Original sources, preparation files, reviewer checklists,
+specification, plan and contracts match `HEAD`.
+
+## Owner framing acceptance — 2026-11-29
+
+**Direct owner feedback:** “the framing feels great.” This affirmatively accepts
+the current S03.3 closer framing (25%-larger registered assembly) as reviewed.
+The last reported review environment is VS Code's integrated browser with iPhone
+SE emulation, 375 × 667, DPR 2, scale 100%. No additional orientation-specific or
+physical-phone results were supplied. Preserve the current framing as the reviewed
+baseline; this does not establish approval of gain/reversal/reflections, final
+photo or Photo 1 crop, all integrated qualities, or physical Safari.
+
+The owner requested a prompt to continue review in a fresh session. The next scope
+is iterative review intake and documentation; no further implementation, T035–T040
+execution or commit was authorized. Current runtime and evidence remain uncommitted
+on `main` over `38969cf` and must be preserved alongside owner-owned `separator.png`.
+
+## Scroll review intake — 2026-11-29
+
+**Source:** direct owner feedback in the previously reported VS Code integrated-browser
+emulation (iPhone SE preset, 375 × 667, DPR 2, scale 100%); no new phone measurements
+or owner capture were supplied.
+
+- **Affirmative acceptance:** “speed is good” accepts the current **0.18°/CSS px**
+  gain as reviewed. Preserve this speed alongside the accepted closer framing.
+  Reversal responsiveness and rotating-reflection believability remain separate
+  pending judgments. Trace: FR-010, QR-003, SC-003/006.
+- **Observation / question:** “unfocused scroll does not trigger rotation.” The
+  owner asks whether this should be a concern on mobile deployment. This is an
+  owner-reported preview observation, not an independently reproduced defect or a
+  request to remove the focus suspension.
+- **Confirmed recovery:** asked whether clicking a non-interactive area of the
+  preview restores rotation on subsequent scrolling, the owner replied “yes it
+  does.” This confirms recovery in the reported desktop preview and is consistent
+  with the intended focus suspension. It does not establish physical-Safari results.
+
+**Agent technical assessment:** source inspection confirms that initialization with
+`document.hasFocus() === false` and subsequent `blur` suspend coupling. A `focus`
+event rebases at the current page position and clears that suspension; only later
+scrolling rotates the record, without catching up missed travel. This implements
+FR-015. An embedded desktop preview can receive wheel scrolling while its document
+does not own focus, which is consistent with the observation; the agent has no
+access to the owner's visible tab or console to confirm that cause. Normal touch
+browsing in foreground mobile Safari is expected to resume coupling once the page
+has focus. Deployment itself does not change this controller behavior. Actual
+Safari focus/visibility event ordering, including first entry and return from the
+address bar or another app, remains unverified.
+
+**Concrete follow-up:** preview focus recovery is owner-confirmed; no adjustment
+is requested. Carry initial foreground touch scrolling and focus recovery without
+catch-up into the existing T036 phone check when authorized. Existing passing V6
+checks cover simulated blur/focus and overlapping
+suspensions; they do not prove real Safari event delivery. No runtime rerun or change
+is needed to record this observation. No requirement amendment, further implementation,
+T035–T040 execution or commit is authorized by this feedback.
+
+**Documentation validation:** scoped `vp fmt --check`, new local link/anchor,
+task-state and `git diff --check` checks pass with pinned Node 24.22.3 after scoped
+formatting. This intake changes only the evidence index and task follow-ups;
+document validation is sufficient under constitution principle II. Existing runtime
+results are reused, with T001–T034 complete and T035–T040 still unchecked.
+
+## Reflection-softening trial — 2026-11-29
+
+**Historical trial, withdrawn by the subsequent owner decision below.** The
+observations, proposed remedy, pending judgments and results here describe that
+trial's review point, not the current unfiltered presentation.
+
+**Direct owner feedback:** “reflections do feel a bit unrealistic. add a very slight
+overall blur on the whole background maybe that could help”. Attribution remains the
+owner-reported desktop emulation above; the comment does not identify a particular
+photo or supply physical-phone results.
+
+- **Observation:** rotating reflections feel a little unrealistic. Reflection
+  believability is not accepted. Trace: spec lighting assumption, QR-003, SC-006.
+- **Requested change / narrow authorization:** trial very slight whole-background
+  blur, with affected validation, then return to owner review. This authorizes that
+  presentation adjustment after T034; it does not authorize the full T035–T040 batch
+  or a commit. The possibility that blur helps is a hypothesis, not an approved result.
+- **Implemented trial:** `filter: blur(0.4px)` on the fixed viewport-level
+  `.listening-room` in `study.css`, equally softening record, dotted rim, fixed player
+  and spindle cap. The radius is in viewport CSS pixels, outside the calibrated
+  assembly scale. Foreground sleeves/text/controls are siblings and stay unfiltered.
+  Scene revision is `scroll-r2-v3-soft-blur-trial`; captures now record the computed
+  background filter. Preparation R2 files, accepted closer framing, 0.18°/px gain
+  and interaction behavior are retained.
+- **Requirement alignment:** the spec, plan, preparation contract and quickstart
+  explicitly permit this requested reversible display treatment after unfiltered
+  preparation review. Original-detail assets and prior unfiltered source-scale
+  evidence remain the fidelity reference. Softening does not physically relight the
+  photo, remove the rotating reflections or eliminate the accepted rim defects.
+- **Pending owner decision:** whether 0.4px is perceptible enough to help reflections
+  while retaining convincing vinyl/groove/rim detail, with both photos. No final
+  source choice, crop, reversal, integrated or intended-phone acceptance is inferred.
+
+**Actual trial verification:** pinned Node **24.22.3**; agent-operated supplementary
+Chromium, separate from the owner's preview. Existing server reused without starting
+or restarting it. No new behavioral test is added for this reversible CSS treatment;
+existing affected scenarios plus visual review are appropriate under constitution II.
+
+- [Direct-file static report](blur-trial/direct-file-static/browser-checks.json):
+  **43/43 passed**, **40 captures**, zero console warnings/errors/exceptions. Covers
+  both candidates, intro/lower positions, full turns, readiness/failure, choice and
+  held-control behavior at both target orientations.
+- [Existing-server scroll report](blur-trial/existing-server-scroll/browser-checks.json):
+  **30/30 passed**, **4 captures**, zero console findings. Both candidates/orientations
+  retain native-scroll/reversal/flick-stop behavior and stationary player references.
+  These are affected checks, not a rerun of the earlier 244-check combined matrices.
+- Inspected agent captures: [Photo 1 portrait intro](blur-trial/direct-file-static/static-photo-1-intro-375x667.png),
+  [Photo 2 lower portrait](blur-trial/existing-server-scroll/scroll-photo-2-lower-375x667.png)
+  and [Photo 2 lower landscape](blur-trial/direct-file-static/static-photo-2-lower-667x375.png).
+  Background detail is gently softened while album art, text, dates and controls
+  remain crisp. Photo 2's broad bright reflection/label area remains conspicuous;
+  slight blur does not remove it. These are agent observations and agent-generated
+  captures, not owner screenshots or acceptance of moving reflections.
+- Reports identify `scroll-r2-v3-soft-blur-trial`, computed `blur(0.4px)`, actual
+  layout/visual viewports **375 × 667 / 667 × 375**, density **2**, zoom **1**.
+  Both JSON reports were formatted with parsed values preserved.
+- **Passed:** scoped format validation, **329/329 application tests in 14 files**,
+  application build, changed classic-script syntax and `git diff --check`.
+- **Repository gate blocker:** full `vp fmt --check` reports formatting in separate
+  separator-study files; `vp check` stops at formatting. Those unrelated files are
+  preserved. These full gates are not reported as passing for this trial; the
+  earlier baseline passes remain historical. No merge or commit is performed.
+
+Shared material/controller behavior and prepared images were not changed; existing
+continuity/inherited/preparation results remain applicable. Real-phone checks and
+owner assessment of whether blur helps remain pending.
+
+## Blur withdrawal and reflection acceptance — 2026-11-29
+
+**Direct owner feedback:** “nah remove the blur actually, and approve the design's
+reflections”. This explicitly withdraws the 0.4px whole-background blur and
+affirmatively accepts the design's existing rotating photographic reflections.
+The observation remains attributed to the reported VS Code iPhone SE emulation;
+no candidate-specific or physical-phone result is inferred.
+
+- **Requested and implemented:** remove the trial CSS filter and restore scene
+  `scroll-r2-v3-accepted`. Preparation R2, accepted closer framing, accepted
+  0.18°/CSS px gain and foreground behavior are preserved. The driver retains its
+  useful background-filter metadata; the trial's captures/reports remain intact.
+- **Accepted:** the existing unblurred reflections as a design quality under
+  QR-003/SC-006. The earlier realism concern is resolved by owner acceptance;
+  source lighting is not claimed to be physically corrected. No further reflection
+  tuning is requested. The temporary display-blur permission in the specification,
+  plan and preparation contract is withdrawn.
+- **Pending:** final photo, Photo 1 crop/fidelity, remaining Photo 2 realism concern,
+  reversal feel, lower-sleeve visibility, comparison-control prominence, inherited
+  integrated handling and actual intended-phone acceptance. This scoped reflection
+  approval does not complete the seven-quality review or T035–T040.
+- **Exact scope:** requested blur removal, documentation and applicable checks,
+  then return to review intake. No further implementation or commit is authorized.
+
+**Removal verification:** pinned Node **24.22.3**, separate agent-operated Chromium.
+[Fresh direct-file static report](unblurred-restored/browser-checks.json): **43/43
+passed**, zero console findings, **40 captures** of both candidates/orientations.
+Every capture records restored scene `scroll-r2-v3-accepted` and computed background
+filter `none`; report formatting preserves parsed values. Inspected the agent's
+[restored Photo 1 portrait introduction](unblurred-restored/static-photo-1-intro-375x667.png):
+unfiltered record/rim detail is restored with the accepted framing. This is agent
+evidence, separate from the owner's reflection approval.
+
+`vp check`, **329/329 application tests in 14 files**, build, changed classic-script
+syntax, scoped formatting and `git diff --check` pass. The previous unrelated
+formatting blocker no longer occurs in the current worktree; this agent did not
+edit the separator-study files. Existing unfiltered scroll/continuity/inherited
+evidence is reused for the restored presentation; no new physical-phone result is
+claimed. Final repository `vp fmt --check`, **249 local document links/anchors**,
+task-state and whitespace checks pass; reviewer-owned requirements remain unchanged.
+
+## Photo 1 approval and fresh-session handoff — 2026-11-29
+
+**Direct owner feedback:** “approve photo 1, and craft a prompt to continue this
+review in another fresh sessions”. This affirmatively selects **Photo 1 · red label**
+as the final photograph for the current design. Its existing prepared presentation
+is the selected baseline; the earlier red/yellow palette concern is retained as
+historical feedback, not an outstanding recolouring or label-replacement request.
+Photo 2 remains available under FR-007 because no retirement was requested.
+Trace: FR-004/006–008, QR-003, SC-006.
+
+This is source-choice approval in the previously reported VS Code emulation. It
+does not supply a separate source-scale crop/fidelity assessment, reversal judgment,
+whole-design approval or intended-phone result. The documented Photo 1 trim remains
+visible in the asset record; any remaining explicit fidelity review should address
+that tradeoff without reopening the selected photograph absent a new owner concern.
+
+**Fresh-session checkpoint:** `main`, HEAD `38969cf`, feature selector 003;
+implementation, tests, evidence and documentation remain uncommitted. T001–T034 are
+complete; T035–T040 remain unchecked. Preserve all existing work, including separate
+separator-study files and the owner-owned untracked `separator.png`; this review
+does not authorize editing or integrating that separate work. No files are staged.
+
+**Next scope:** iterative review intake and documentation only. Start with the next
+owner observation, then continue remaining reversal, crop/fidelity, lower-sleeve
+visibility, comparison-control prominence and inherited-handling questions one at
+a time. Preserve accepted framing, speed, unblurred reflections, Photo 1 selection
+and V3 rim tradeoffs. Record feedback here and concrete follow-ups in `tasks.md`;
+reviewer-owned checklists stay read-only. Ask for explicit authorization before
+further implementation or later-task execution. Commit only on request.
+
+Repository records suffice; no previous transcript is needed. Existing passing
+runtime evidence is reused for this documentation-only source selection. Final
+handoff validation passes with Node 24.22.3: scoped `vp fmt --check`, **221 local
+links/anchors**, task-state and `git diff --check`. Reviewer-owned requirements
+remain unchanged; no runtime tests/build were rerun for this documentation-only step.
+
+## Background design review closure — 2026-11-29
+
+**Direct owner feedback:** “about the background, i think we covered everything.
+update the spec and study accordingly”. This is overall acceptance and closure of
+the current background design review, with a request to reconcile the specification
+and study. It supersedes the earlier background-only pending prompts above.
+
+- **Accepted baseline:** preparation R2 / unfiltered `scroll-r2-v3-accepted`, final
+  source Photo 1, the 25%-larger registered assembly, 0.18°/CSS px clockwise-downward
+  gain, existing reflections and the selected V3 rim's documented dot/tonal defects
+  and extra resampling. Photo 2 remains available; no retirement was requested.
+- **Closed review prompts:** reversal responsiveness, Photo 1 crop/fidelity,
+  lower-sleeve rotation visibility and comparison-control prominence. These are
+  covered by the owner's overall background decision, not newly supplied individual
+  observations or test passes. No additional source-scale inspection is claimed;
+  the documented Photo 1 trim and historical measured defects remain recorded.
+- **Requested changes:** documentation and visible study status copy only. No further
+  background tuning, source/label edit, blur or focus-behavior change is requested.
+  Preserve the rejected blur trial and all prior evidence as history. Do not reopen
+  accepted background choices without a new owner concern.
+- **Attribution:** the last owner-reported environment remains VS Code integrated
+  browser, iPhone SE emulation, 375 × 667, DPR 2, scale 100%. No new environment,
+  orientation-specific outcome, source-scale capture or physical-phone result was
+  supplied. Agent-generated captures and previous browser results retain their
+  original attribution; the agent has no access to the owner's visible tab/console.
+- **Pending:** inherited pickup, unwrap, reading and outside-return handling; the
+  complete integrated seven-quality review; actual intended-phone acceptance,
+  including initial focus, browser-control/app focus recovery and background/resume.
+  This background-scoped decision does not complete T037 or feature 002's gates.
+- **Exact authorization:** update the spec, study records and status copy with
+  applicable document checks. T035–T040 remain unchecked. Further implementation,
+  later-task execution, production integration and a commit need explicit owner
+  direction. Existing S03.3 work, separate separator work and owner-owned
+  `separator.png` are preserved; reviewer checklists remain read-only.
+
+Trace: FR-002/004/006–008/010, QR-003, SC-001/003/006; the existing functional and
+device requirements remain in force. [Concrete follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#background-design-review-closure--2026-11-29)
+carry this decision into later integrated review without reopening background choices.
+
+**Documentation validation:** pinned Node 24.22.3; scoped `vp fmt --check`, local
+links/anchors, task-state and `git diff --check` pass. Study behavior/styles,
+reviewer checklist and owner-owned `separator.png` match the session-entry snapshot.
+Separate separator content is retained; concurrent marker-font additions to the
+asset handoff were observed and preserved. Constitution II permits document
+validation for this documentation/status-copy-only update: existing browser,
+application test and build evidence is reused; no runtime or phone check was rerun.
+
+## Pickup and return choreography intake — 2026-11-29
+
+**Initial intake:** the pending return-sequence question below was subsequently
+resolved by the [owner confirmation](#return-sequence-confirmation-and-fresh-session-handoff--2026-11-29).
+
+**Direct owner feedback:** the animation feels as though it simply brings the record
+to the middle of the screen. The owner wants to see it come out of the dated sleeve
+first, with no backdrop introduced, and then center it while adding the white/cream
+veil. Because free scrolling can leave too little visible room, the owner requests
+that the page position itself accurately for the extraction to be fully visible,
+and do the same when putting the record back in.
+
+- **Observation:** the current pickup does not convey a distinct extraction from the
+  dated holder before centering. This is owner feedback, not affirmative pickup
+  acceptance. No new screenshot or environment measurements were supplied; the last
+  reported setting remains VS Code integrated-browser iPhone SE emulation,
+  375 × 667, DPR 2, scale 100%.
+- **Agent source assessment:** `study.js` currently measures the source, immediately
+  exposes the held layer and reparents the same jacket, then animates one direct
+  source-to-held transform. `study.css` gives that layer its cream background from
+  the start. Normal return travels straight to current slot geometry; `locate()`
+  scrolls only when that divider is no longer visible. This source inspection
+  supports the distinction the owner describes; it is not a new live test or access
+  to the owner's preview.
+- **Requested pickup:** position the selected dated holder for a fully visible
+  extraction; visibly draw the same foreground jacket out while the collection
+  remains unveiled; only afterward move it to the centered hold while the cream
+  veil appears. Preserve wrapped/unwrapped identity, source gap and neighboring
+  slot relationships. The page may move the collection together; neighbors must
+  not independently rearrange. This request concerns foreground handling; accepted
+  turntable design remains closed.
+- **Requested return:** accurately position the current selected holder so putting
+  the jacket back in can be seen, including when it would otherwise be offscreen.
+  Retain gather-before-return from either inside panel. The owner's “same when
+  putting the record back in” establishes visible reinsertion and page positioning;
+  precise return-veil timing is not yet specified. A reverse sequence—gather if open,
+  reveal the collection while approaching the holder, then visibly insert—is an
+  agent proposal awaiting confirmation.
+- **Concrete follow-ups:** resolve that return sequence, then reconcile intentional
+  page positioning with the inherited unchanged-scroll route and recovery rules.
+  Define placement from current usable viewport/slot geometry, including short
+  landscape/visible controls and document ends; no fixed scroll target, timing or
+  easing has been approved. Preserve interruption/outside-tap precedence, reduced
+  motion and frozen-background/final-position rebasing through any owned page motion.
+  [Task follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#pickup-and-return-choreography-follow-ups--2026-11-29)
+  identify affected requirements and future verification.
+- **Decision and authorization:** record a requested handling revision, not an
+  implemented or accepted result. Continue iterative intake and documentation only;
+  ask explicitly before implementation, later-task execution or physical-phone
+  verification. T001–T034 remain complete; T035–T040 remain unchecked. No commit is
+  authorized. Preserve all separate separator/marker-font work and `separator.png`;
+  reviewer-owned checklists remain read-only.
+
+Trace: 003 FR-012/013/018, QR-003, SC-004/006; 002 FR-001/004/009/014/015,
+US1.2/6, interaction contract §§3/7 and S03. Existing passing runtime evidence
+describes the current implementation, not verification of this requested choreography.
+
+**Actual intake validation:** pinned Node 24.22.3; scoped `vp fmt --check` passes
+for the three edited documents; **159 local links/anchors**, unchanged task states
+and repository whitespace checks pass. Snapshotted runtime, reviewer checklist,
+separate separator/marker-font files and their existing README content, and
+owner-owned `separator.png` are preserved. Constitution II permits document-only
+validation for this feedback record. Runtime tests/build and phone checks were not
+rerun; requirements/plan/contracts await the agreed sequence rather than treating
+the proposed return timing as approved.
+
+## Return sequence confirmation and fresh-session handoff — 2026-11-29
+
+**Direct owner feedback:** “about the sequencing question : yes, exactly”, followed
+by a request for a fresh-session continuation prompt. This confirms the proposed
+return: gather closed if open, fade away the veil while moving toward the positioned
+dated sleeve, then visibly slide the same jacket into it. Do not ask that sequencing
+question again. This is approval of the requested choreography, not acceptance of
+an implemented result or authorization to implement it.
+
+- **Agreed pickup:** accurately position the page for a fully visible extraction;
+  draw the same jacket out of its dated holder with the collection unveiled; then
+  center the jacket while introducing the white/cream veil.
+- **Agreed return:** accurately position the current selected holder for visible
+  reinsertion; gather first from either open panel; fade away the veil while moving
+  toward that holder; visibly insert the jacket. Preserve wrapping state and stable
+  relative neighbor positions through page movement.
+- **Remaining design/planning work:** reconcile this agreed direction with the
+  inherited normal unchanged-scroll route in specifications, plan, contracts and
+  future checks. Exact viewport-based placement, geometry, timing/easing and how to
+  fit short landscapes/document ends remain design details; no numeric targets or
+  new fallback result have been approved. Preserve interruption/repeated-outside-tap
+  precedence, reduced motion, lost-geometry recovery and background freeze/rebase.
+- **Checkpoint:** `main`, HEAD `38969cf`, selector 003. Existing S03.3 runtime,
+  tests, evidence and documentation remain uncommitted. The live study still has
+  direct source-to-held movement and an immediate veil. Keep separate separator/
+  marker-font work, their README additions and owner-owned untracked `separator.png`.
+  Reviewer checklists remain read-only. Repository records suffice without a transcript.
+- **Attribution:** no new capture, environment measurement or verification outcome
+  was supplied. The latest reported review environment remains desktop VS Code
+  iPhone SE emulation, 375 × 667, DPR 2, scale 100%. Background design review remains
+  closed; the full integrated review and actual intended-phone acceptance stay pending.
+- **Exact next scope:** iterative review and documentation, including reconciliation
+  of the agreed choreography in the Spec Kit documents. Ask explicitly before
+  implementation, later-task execution or physical-phone verification; commit only
+  on request. T001–T034 remain complete; T035–T040 remain unchecked. The continuation
+  request authorizes no server start/restart or separate-study integration.
+
+**Handoff validation:** pinned Node 24.22.3; scoped `vp fmt --check`, **161 local
+links/anchors**, task-state and repository whitespace checks pass. Protected runtime,
+reviewer checklist and separate-study snapshots still match the intake checkpoint.
+This confirmation changes the three review/task documents only; existing runtime
+evidence is reused, with no new runtime tests/build or phone results.
+
+## Specification and contract reconciliation — 2026-11-29
+
+**Source and scope:** the owner supplied the settled choreography and explicitly
+requested continued Spec Kit reconciliation. Their earlier “about the sequencing
+question : yes, exactly” remains the return-sequence approval; no repeat question
+is needed. This session verified `main`, HEAD `38969cf`, one worktree and selector 003. Existing S03.3 work remains uncommitted. Current authorization is iterative
+intake/documentation only, with explicit permission required before implementation,
+later-task execution or physical-phone verification; commit only on request.
+
+**Recorded decision:** pickup positions the page for the selected dated holder and
+fully visible extraction path → visibly draws the same wrapped/unwrapped jacket out
+with the collection unveiled → centers it as the white/cream veil appears. Return
+gathers closed first if either panel is open → accurately positions the current
+selected holder → approaches as the veil fades → visibly slides the same jacket in.
+This order makes gather-before-return-positioning explicit in the previous handoff.
+
+**Reconciliation completed:**
+
+- [003 spec](../../../../../specs/003-macro-vinyl-background/spec.md#staged-pickup-and-reverse-return--2026-11-29)
+  records the decision, US3 staging and FR-012/013/018. The study-only boundary now
+  explicitly includes this agreed inherited-handling refinement. Its
+  [plan](../../../../../specs/003-macro-vinyl-background/plan.md#staged-handling-reconciliation--2026-11-29),
+  [integration contract §4](../../../../../specs/003-macro-vinyl-background/contracts/turntable-study.md#4-foreground-integration-ordering),
+  pose ordering and future V5 checks distinguish specified stages from implemented
+  behavior and pending evidence.
+- [002 spec](../../../../../specs/002-physical-record-opening/spec.md#session-2026-11-29--staged-pickup-and-reverse-return),
+  FR-001/004/009/014/015, US1.2/6, interaction §§3/7 and S03 carry the same order.
+  Navigation's unconditional prior-offset restoration was also reconciled: preserve
+  selected-date identity and relative slot layout, permit purposeful whole-collection
+  page positioning, and resume at the final selected-holder position. No stale-offset
+  snap, collection-start jump or independent neighbor rearrangement is permitted.
+- The source gap and same-jacket/wrapping state remain. Outside-return reachability
+  and its visible hint are independent of veil opacity, preserving exit even during
+  unveiled extraction. Return intent wins over pickup/open/panel work; a repeated
+  outside tap may settle immediately. Preserve gesture discrimination, no stale
+  reopening, reduced motion, current geometry and coherent lost-geometry recovery.
+- Background freeze begins before handling-owned page movement, continues through
+  gathering/positioning/approach/insertion and final control/layout restoration,
+  then rebases at actual final scroll without catch-up. Other suspension reasons
+  remain effective. This carries the existing background contract into the new stages.
+
+**Still open:** exact viewport placement, extraction/insertion geometry, timing/easing
+and fit at short landscape/visible-controls viewports or document ends. The next
+design-documentation follow-up is a fit proposal using current usable holder/path/
+viewport geometry, raising a necessary owner decision one at a time. No numeric
+setting or successful fallback is approved. [Concrete follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#pickup-and-return-choreography-follow-ups--2026-11-29)
+retain future affected verification and authorization boundaries.
+
+**Implementation/evidence distinction:** the live study still uses direct pickup,
+immediate cream veil and direct current-slot return; `locate()` only scrolls when
+the divider is no longer visible. No live review, runtime change or new browser/
+phone outcome follows from this documentation. Existing passing checks remain
+evidence for that direct route, not the agreed staging. Last owner-reported review
+environment remains VS Code integrated browser, iPhone SE emulation, 375 × 667,
+DPR 2, scale 100%; these are desktop settings, not measured phone results.
+
+**Gates:** background design review stays closed at preparation R2 / unfiltered
+`scroll-r2-v3-accepted`, selected Photo 1, retained Photo 2, accepted 25%-larger
+registered assembly/spindle placement, 0.18°/CSS px clockwise-downward gain and
+unblurred reflections, with documented Photo 1 trim and V3 rim defects/resampling.
+Preserve native coupling/manual full-turn operation, the rejected blur history and
+all earlier evidence. Inherited integrated handling, full seven-quality review,
+feature 002's gates and actual intended-phone acceptance remain pending.
+T001–T034 stay complete; T035–T040 stay unchecked. Separate separator/marker-font
+studies and README additions, owner-owned untracked `separator.png`, reviewer
+checklists and the runtime remain preserved.
+
+**Document validation:** pinned Node **24.22.3**; scoped `vp fmt --check` passes
+for all **12 edited Markdown files** after formatting four documents. **256 local
+links/anchors**, unchanged task states/requirement IDs and `git diff --check` pass.
+Protected-file snapshots, the separate-study README excerpts and Git index match
+session entry; no staging or commit occurred. Constitution II and workflow §4 permit
+document validation for this documentation-only change. Existing runtime evidence is
+reused; runtime tests/build, live browser review and phone checks were not rerun.
+
+## Viewport and path-fit proposal — 2026-11-29
+
+**Proposal checkpoint:** the compact-layout question below was subsequently resolved
+by the [owner's scoped design approval](#compact-collection-direction-approval--2026-11-29).
+The original proposal and validation attribution are retained here.
+
+**Source and authorization:** the owner requested continuation of inherited-handling
+review and Spec Kit design documentation, specifically a viewport/holder/path-fit
+proposal preserving the settled sequence. Checkpoint verified: `main`, HEAD `38969cf`,
+one worktree and active selector 003. This is agent-authored design development;
+no new owner visual observation, numeric approval or implementation permission was
+supplied. The earlier return confirmation remains authoritative without another
+sequence question.
+
+**Documented proposal:** [holder-path fit](../../../../../specs/003-macro-vinyl-background/design/holder-path-fit.md)
+and its plan/spec/contract/model/quickstart pointers preserve the agreed ordering and
+develop these pending choices:
+
+- Measure the current usable visual area, fixed hint/target obstruction, dated holder,
+  wrapped/unwrapped jacket, full projected extraction sweep and real document range.
+  Keep an already suitable offset; otherwise select the nearest feasible offset and
+  remeasure before extraction. Foreground visual-area changes do not authorize
+  toolbar-driven changes to the accepted background fit.
+- Propose upward source-scale release past the holder opening, maintaining occlusion
+  continuity, before centering/veil. Return gathers first, positions, approaches a
+  freshly measured released pose while the veil fades, then inserts. Release distance,
+  layering and pacing need later live review; no timing/clearance values are approved.
+- Distinguish insufficient page range from a path larger than the usable area.
+  Propose stable outer collection reserves for document-end placement, retained
+  through final browsing. Extra scroll space cannot fit an intrinsically oversized
+  path. Source inspection confirms current collection sizing is width-based; this
+  is a geometric constraint, not a new browser or physical-phone failure result.
+- **One owner decision next:** may constrained viewports use a proportional compact
+  collection layout established before pickup, while retaining readable dates,
+  unscaled ≥44 × 44 targets and the accepted held-reading size? This changes browsing
+  scale/spacing/gutters and needs explicit design agreement. It remains a proposal;
+  neither success nor an acceptable minimum scale is inferred.
+- Preserve transaction-owned cancellation of page motion as well as callbacks,
+  reachable outside return independently of veil opacity, no click-through pickup,
+  immediate/repeated-return precedence and reduced-motion settling. Keep background
+  frozen through current-slot placement/recovery and final layout/control restoration,
+  then rebase at the actual final offset. Lost/infeasible geometry retains coherent
+  selected-divider recovery; that does not constitute a normal visible-path pass.
+
+**Unresolved:** the compact-layout design choice, release/occlusion treatment,
+clearance, timing/easing, outer-reserve amounts and actual short-area/end-of-document
+outcomes. The next authorized scope is the single design choice followed by proposal
+refinement and attributed documentation in this record and
+[task follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#pickup-and-return-choreography-follow-ups--2026-11-29).
+Ask explicitly before runtime implementation, later-task execution or physical-phone
+verification; commit only on request. T001–T034 remain complete; T035–T040 stay unchecked.
+
+**Evidence boundary:** the live study retains direct pickup/immediate veil and direct
+current-slot return. Prior passing checks describe that route and are reused. This
+session performed no live browser review, runtime tests/build or phone verification.
+The last owner-reported environment remains desktop VS Code iPhone SE emulation,
+375 × 667, DPR 2, scale 100%; no physical-phone measurement is inferred. Background
+review remains closed; inherited integrated handling, seven-quality review, feature
+002's gates and actual intended-phone acceptance remain pending.
+
+**Document validation:** pinned Node **24.22.3**; scoped `vp fmt --check` passes for
+all **9 Markdown files** added/edited in this session after formatting the new proposal.
+**237 local links/anchors**, unchanged task states and requirement IDs, and repository
+whitespace checks pass. All other snapshotted files and the separate-study README
+excerpts match session entry, including runtime, separator/marker-font studies and
+reviewer checklists. Owner-owned `separator.png` remains untouched and untracked;
+the Git index is unchanged. Constitution II and workflow §4 permit document validation
+for this design-documentation-only change. No staging or commit occurred.
+
+## Compact collection direction approval — 2026-11-29
+
+**Direct owner feedback:** “yes”, answering whether short viewports may use a
+proportionally smaller browsing collection—jackets, holders and spacing—established
+before pickup, with dates readable, touch targets ≥44 × 44 and held reading at its
+accepted size. This affirmatively approves that constrained-fit design direction
+and its associated browsing size/spacing/gutter changes. Preserve relative slot
+positions throughout handling. Do not repeat the compact-layout question.
+
+**Scope of approval:** design direction only. It does not approve a scale, breakpoint,
+clearance, reserve amount, release/occlusion treatment or timing/easing; nor does it
+report successful compact fitting, accept an implemented result or authorize coding.
+The settled pickup/reverse-return sequence and background closure remain in force.
+No new capture, browser observation or phone measurement was supplied.
+
+**Documentation refinement:** the [fit design](../../../../../specs/003-macro-vinyl-background/design/holder-path-fit.md),
+specification, plan, integration contract, future V5 coverage, task follow-ups and
+pickup README now distinguish the approved compact-layout direction from remaining
+proposed details. Compactness belongs to the browsing layout before pickup, rather
+than a selected-jacket shrink during extraction. Readable labels and independent
+≥44 × 44 input areas constrain fitting; held reading retains its accepted size.
+Actual limits and outcomes remain to measure after authorization.
+
+**Exact next scope:** continue design documentation for release/occlusion geometry,
+readable compact-fit constraints, viewport-change handling, outer document reserves
+and pacing, raising a genuine owner choice one at a time. Explicit authorization
+remains required before implementation, later-task execution or physical-phone
+verification; commit only on request. T001–T034 stay complete; T035–T040 stay unchecked.
+Inherited integrated handling, full seven-quality review, feature 002's gates and
+actual intended-phone acceptance remain pending. Existing runtime evidence describes
+the direct route and is reused; no runtime tests/build or live browser/phone review
+was rerun for this feedback intake.
+
+**Checkpoint and document validation:** `main`, HEAD `38969cf`, one worktree and
+selector 003 verified. Pinned Node **24.22.3**; scoped `vp fmt --check` passes for
+the **8 edited Markdown files** after formatting the fit document. **241 local
+links/anchors**, task states, requirement IDs and repository whitespace checks pass.
+All other files, separate-study README excerpts and Git index match the approval-intake
+snapshot, preserving runtime, separator/marker-font work and reviewer checklists.
+Owner-owned `separator.png` remains untouched and untracked. Constitution II and
+workflow §4 permit document validation for this documentation-only approval intake.
+No staging or commit occurred.
+
+## Staged-handling implementation — 2026-11-29
+
+**Implementation checkpoint:** its then-pending owner review was subsequently
+resolved by the [scoped handling acceptance](#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+Verification reports below retain their exact revision and attribution.
+
+**Authorization and checkpoint:** the dedicated-session/subagent request explicitly
+authorized agreed staged pickup/reverse return, approved compact browsing, affected
+behavioral checks and repository gates, then a stop for owner live review. Entry verified
+`main`, HEAD `38969cf`, one worktree and selector 003. A local preservation snapshot
+saved 846 working files plus the Git index before edits. Nothing was staged or committed.
+This narrow authorization does not execute or complete T035–T040 as a batch; historical
+T001–T034 completion is retained. T037 remains pending.
+
+**Delivered revision:** S03.4 / foreground `staged-r1` over unchanged accepted background
+`scroll-r2-v3-accepted`, preparation R2, Photo 1. Shared material runtime, prepared
+assets/original sources, separate separator/marker-font studies and their README
+excerpts, owner `separator.png` and reviewer checklists are protected.
+
+- Pickup freezes the latest eligible background angle before layout/page movement;
+  positions the current dated holder, extracts the same jacket upward with collection
+  unveiled and next-holder occlusion retained, then centers it while introducing veil.
+- Return commits immediately, gathers open leaves through the accepted fold first,
+  positions current holder geometry, approaches while veil fades and then inserts.
+  Early pickup return samples its current pose without a centered/opaque-veil detour.
+  Repeated outside return settles immediately; late commands/completions cannot reopen.
+- One foreground generation cancels underlying rAF scroll, jacket/veil animation and
+  gather callbacks together. Positioning remeasures and permits one correction; lost
+  frames have bounded settle. Native document travel interrupts rather than being fought.
+- Height-aware compact browsing is established before pickup; same jacket/wrapping,
+  gap and relative slot relationships persist. Dates and ≥44px targets stay readable;
+  accepted held reading scale stays intact. Current usable visual area, complete swept
+  envelope and real range determine normal-path eligibility. Missing, zoomed or impossible
+  geometry is explicitly labelled short recovery, not full-path success.
+- Outside-return input/hint is independent of veil opacity, with immediate explicit
+  unwrap/open actions. Final controls/layout and selected-tab correction occur while
+  background remains suspended; it rebases at the actual final position with other
+  suspension reasons retained.
+
+**Provisional settings:** [fit implementation checkpoint](../../../../../specs/003-macro-vinyl-background/design/holder-path-fit.md#implementation-checkpoint)
+records the exact sizing formula, stable outer reserves, readable minima, 8px release,
+4px silhouette allowance, 60px lower action reserve and viewport policy. Positioning
+360ms; extraction/insertion 520ms; centering/approach/veil 440ms; early reverse 420ms;
+recovery 160/180ms; lost-positioning-frame settle 900ms. These are agent study settings,
+not owner-approved measurements or formal timing gates.
+
+### Actual staged verification
+
+Pinned Node **24.22.3**, existing Chrome for Testing **159.0.8154.6**, supplementary
+agent browser. The owner server already listened on localhost:5173 and was reused;
+no server was started, restarted or stopped. Direct-file baseline inherited checks
+passed **123/123** with no console findings before runtime edits; pickup and landscape
+captures were inspected. They showed the historical immediate wash/direct route.
+
+**Test-first failure:** the new staging scenario failed its first assertion on that
+baseline: pickup was already veiled. Same mounted jacket remained, zero console
+findings. New scenarios preceded the runtime change. During implementation, measured
+short-landscape envelope overflow, queued pre-pickup scroll invalidation, compact date
+wrapping and dropped owned-scroll-frame recovery were found and corrected. A driver
+negative-offset expression was corrected; inherited direct-route offset/animation
+assumptions were updated to current staged semantics without dropping those scenarios.
+
+- [Direct staged report](staged-r1/direct-staged/browser-checks.json): **121/121**,
+  eight captures; both target orientations and reduced-height proxies, high/low/clipped
+  first/middle/last holders, whole extraction/insertion sampled geometry, phase order,
+  wrapping/identity/gap/relative slots, both held sizes, stage interruptions/repeated
+  return, stale completions, native outside touch/cancellation/selection, immediate
+  unwrap, reduced motion, lost/changed geometry, frozen angle/final rebase and focus overlap.
+- [Direct inherited report](staged-r1/direct-inherited/browser-checks.json): **123/123**;
+  accepted unwrap/fold/left-first reading, panel offsets/swipe, long text, real touch,
+  repeated exits, rotated/lost geometry, missing/throwing/cancelled/dropped animations.
+- [Existing-server motion report](staged-r1/server-motion/browser-checks.json): **86/86**;
+  native scroll/reversal, lifecycle/zoom/reduced/restoration overlaps and decorative
+  readiness/failure journeys. Background runtime is unchanged.
+- [Final server staged report](staged-r1/server-staged/browser-checks.json): **122/122**,
+  eight captures. Adds an actual holder-layout mutation during extraction to verify
+  the final local ResizeObserver invalidation. That final correction follows the
+  three reports above; their counts retain their exact revision attribution.
+- [Final affected direct-file report](staged-r1/final-direct/browser-checks.json):
+  **123/123**, eight captures, zero console findings. A final input review added real
+  stationary outside contact held across the end of owned positioning: owned page
+  travel must not invalidate that tap. The regression passes alongside all staged
+  cases and layout invalidation. Earlier reports retain their original checkpoints.
+- Every listed run recorded **zero warnings/errors/exceptions**. [Baseline](staged-r1/baseline/browser-checks.json)
+  and [test-first red result](staged-r1/red/browser-checks.json) are preserved separately.
+- Inspected portrait extraction, landscape final browsing and 667 × 280 extraction
+  captures. The collection stays unwashed during extraction; compact landscape dates
+  remain single-line. The smallest jacket is visibly small and crosses its own dated
+  tab during release: normal-speed owner assessment of recognition/occlusion remains
+  essential. Screen-space clipping models the next divider/tab, not a new physical pocket.
+- **Repository gates:** classic-script/driver syntax, full `vp fmt --check`,
+  **329/329 tests in 14 files**, `vp build` and `git diff --check` pass.
+  `vp check` completes formatting/types/lint with **0 errors and 1 warning**:
+  protected `tools/record-pickup-study/marker-fonts.js:91` has an existing floating
+  promise. This file matches entry and was not changed. No warning-free gate is claimed.
+  Build checks the application, not standalone-study deployment.
+- Preservation validation: all **12 modified pre-existing files** are in the allowed
+  runtime/document scope; **zero protected-file changes**, unchanged Git index/task
+  states, preserved separate-study README excerpts and untouched/untracked separator.
+  Original/shared/background/prepared assets and reviewer checklists match entry.
+  Final document validation resolves **256 local links/anchors**; all copied report
+  values match their original results after formatting.
+
+### Exact remaining live review
+
+Open `/tools/record-pickup-study/` on the existing visible server or local `index.html`.
+Try 05/09/14 high, low and partly clipped; gift and unwrapped samples; both orientations
+and visible controls. Watch **position → draw out unveiled → center/veil**, then from
+each inside panel **gather → position → approach/fade → insert**. Interrupt each stage,
+repeat outside return, try explicit unwrap/open during pickup and geometry lab recovery.
+Review the next-holder clipping cue, recognizable selected gap/date, compact spacing,
+smallest browsing jackets, outer reserves and normal-speed pacing one observation at
+a time. Captures and geometry checks do not establish perceptual continuity approval.
+
+No physical-phone work was performed. Actual A2275/iOS 27.2.1 bundled Safari versions,
+layout/visual viewports and zoom, real visible controls, pinch/rotation and actual
+background/resume remain separate authorized verification. Last owner environment is
+still VS Code integrated-browser SE emulation, not measured phone evidence. Background
+design review stays closed. Full integrated seven-quality review, feature 002 gates,
+production integration and T035–T040 remain pending. **Stop for owner review.**
+
+## Staged-handling owner acceptance and fresh-session handoff — 2026-11-29
+
+**Direct owner feedback:** “that's perfect. You can validate.” The owner then requested
+a prompt to iterate on what remains in a fresh session. In context, this affirmatively
+accepts the delivered S03.4 / `staged-r1` pickup/reverse-return result as reviewed.
+This is approval of the implemented handling design, beyond the earlier sequence and
+compact-layout direction approvals. Preserve the current result; no further handling
+adjustment is requested and no repeat pickup/return approval question is needed.
+
+- **Accepted baseline:** accurate holder/path positioning → same-jacket unveiled
+  extraction → centering/veil; gather-first return → current-holder positioning →
+  approach/veil fade → insertion, with the delivered compact browsing and pacing as
+  presented. Exact implementation values remain study settings rather than separately
+  approved numeric thresholds. The earlier provisional visual-review prompts are
+  closed by this scoped result acceptance, absent a new concern.
+- **Attribution:** no new screenshot, environment measurement or itemized scenario
+  outcome accompanied the approval. Last owner-reported environment remains VS Code
+  integrated browser, iPhone SE emulation, 375 × 667, DPR 2, scale 100%. Do not infer
+  both-orientation, smallest-viewport, recovery or physical-Safari results from this
+  sentence. Existing agent browser reports retain their own outcomes and limitations.
+- **Validation boundary:** record affirmative owner design validation. This does not
+  execute T035–T040, complete T037's broader integrated review, feature 002's T020/T021,
+  or establish physical-phone acceptance. No runtime change or rerun is needed for
+  this documentation-only approval; the recorded affected checks are reused.
+- **Background:** review remains closed at preparation R2 / unfiltered
+  `scroll-r2-v3-accepted`, selected Photo 1 and retained Photo 2, accepted framing,
+  spindle, 0.18°/CSS px gain and reflections, with preserved trim/rim tradeoffs.
+- **Remaining iteration:** review any new owner observation about the full collection
+  and inherited unwrap/hold/read/panel/return journey one at a time. Remaining general
+  presentation prompts include collection/date typography and automatic lift; separate
+  separator/font integration still requires explicit authorization. Carry both
+  background closure and handling acceptance into the eventual full seven-quality
+  review rather than reopening them or inventing unsupplied scenario observations.
+- **Exact next scope:** iterative review intake and Spec Kit/study documentation.
+  Ask explicitly before further implementation, later-task execution, physical-phone
+  verification, separate-study integration or production integration. Commit only on
+  request. T001–T034 retain completion; T035–T040 remain unchecked. Feature 002 gates
+  and S02's separate physical-Safari check remain pending.
+
+**Checkpoint:** `main`, HEAD `38969cf`, one worktree, active selector 003. S03.3/S03.4
+runtime, tests, evidence and documentation remain uncommitted. Preserve the entire
+working tree, separate separator/marker-font files and README additions, owner-owned
+untracked `separator.png`, reviewer checklists and Git index. Repository records suffice;
+no prior transcript or renewed implementation session is needed to recover the state.
+
+**Documentation validation:** pinned Node **24.22.3**; scoped `vp fmt --check` passes
+for all **15 edited Markdown files**. **388 repository links/anchors**, task states
+for both features, requirement IDs and repository whitespace checks pass. One unchanged
+deployment link requires the owner's external checkout. All other snapshotted files,
+separate-study README excerpts and Git index match this acceptance-intake checkpoint;
+owner-owned `separator.png` remains untouched and untracked. Constitution II and workflow
+§4 permit document validation for this approval/handoff-only update. No runtime tests/build,
+live browser review or phone verification was rerun; no staging or commit occurred.
+
+## Completion and next review
+
+**Current:** staged handling is implemented and **owner-accepted as reviewed**, per
+the [latest decision and next scope](#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+Continue remaining integrated review intake/documentation; phone acceptance and later
+task execution require authorization. The following delivery-phase-3 summary preserves its
+pre-staging historical checkpoint, including then-pending implementation status.
+
+Delivery phase 3 (T021–T034) is **delivered; background design review is closed**: anchored native
+coupling, freeze/rebase integration, closer framing and updated walkthrough are
+delivered. Earlier implementation repository gates, combined browser checks and
+affected final entry reruns are recorded above. At that implementation checkpoint,
+final scoped classic-script syntax, repository
+`vp fmt --check` / `vp check`, local document links/anchors and `git diff --check`
+passed. Copied JSON reports were formatted with parsed values preserved. The
+requirements checklist remains read-only and unchanged; extension registry is
+absent at the final check, so no hooks were dispatched.
+
+- **Accepted:** Photo 1 as the final source choice, current closer framing, rotation
+  speed (0.18°/CSS px) and existing unblurred reflections, per direct owner feedback
+  above; prior selected V3 material defects/resampling acceptance remains. The
+  subsequent overall background closure covers its remaining design prompts with
+  no further tuning requested. Individual historical observations retain their attribution.
+- **Requested and implemented:** closer background framing and natural scroll-bound
+  inspection, including the explicitly authorized T021–T034 continuity work; the
+  later requested 0.4px whole-background blur trial was withdrawn and removed.
+- **Pending:** inherited integrated handling, the complete seven-quality review and
+  actual intended-phone acceptance. Background-only review prompts are closed.
+- **Requested, not implemented:** staged extraction before centering/veil, with
+  accurate page positioning for visible pickup and reinsertion. The owner has
+  confirmed reverse return staging; the specifications, plan and contracts are now
+  [reconciled](#specification-and-contract-reconciliation--2026-11-29). The
+  [viewport/path-fit proposal](#viewport-and-path-fit-proposal--2026-11-29) is now
+  documented; the owner has [approved the compact-collection direction](#compact-collection-direction-approval--2026-11-29)
+  for constrained viewports. Exact geometry, spacing and timing remain proposals;
+  no new runtime/fallback result is claimed.
+- **Exact scope now:** iterative inherited-handling review intake and documentation,
+  with document validation. T035–T040 remain unchecked. Implementation, later-task
+  execution, physical-phone verification or a commit needs explicit owner direction.
+  No commit has been made.
+
+## Remaining gate
+
+Background design review is closed and S03.4 handling is owner-accepted as reviewed.
+T035–T040, broader integrated seven-quality/feature 002 review and actual A2275/iOS
+27.2.1 Safari verification remain later work; desktop emulation cannot provide phone
+approval. No commit has been requested.

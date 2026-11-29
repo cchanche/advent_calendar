@@ -124,10 +124,13 @@ before the first image is ready, so readiness installs at the current pose.
 2. **Eligible document travel:** sample clamped current position on the next scheduled
    display update. Write one shared rotation before unchanged-nearest-slot returns.
 3. **Pickup commit:** flush latest eligible position synchronously, add held reason,
-   invalidate pending background writes, then let inherited pickup mutate layout.
-4. **Held journey:** pickup, wrapped/closed hold, unwrap, fold, panel/held scroll,
-   gather and return retain the same common angle.
-5. **Final return:** inherited `locate()` and final viewport/layout recovery finish;
+   invalidate pending background writes, then let inherited pickup position the page
+   or mutate layout. Handling-owned travel is never eligible browsing displacement.
+4. **Held journey:** pickup positioning, unveiled extraction, centering/veil,
+   wrapped/closed hold, unwrap, fold, panel/held scroll, gather, return positioning,
+   approach/veil fade and insertion retain the same common angle.
+5. **Final return:** owned positioning, current-slot insertion or inherited `locate()`
+   recovery and final viewport/control layout finish;
    rebase frozen angle at actual final page position; remove held only, then resume
    if other reasons permit. Repeated return/recovery is idempotent.
 6. **Wrapping reset:** retain current browsing position/pose and selection. If held,
@@ -144,6 +147,19 @@ before the first image is ready, so readiness installs at the current pose.
     exit/pickup closes the lab and rebases before ordinary browsing/holding.
 
 Trace: FR-010–016, SC-003–004.
+The staged-handling ordering is implemented in S03.4 `staged-r1` under the dedicated
+2026-11-29 implementation/check request and owner-accepted as reviewed. Broader integrated
+review and physical-phone acceptance remain pending. See
+[contract §4](contracts/turntable-study.md#4-foreground-integration-ordering).
+
+The [fit proposal](design/holder-path-fit.md#4-ownership-invalidation-and-final-position)
+keeps foreground path measurements and owned positioning in the inherited foreground
+transaction. Its usable-visual-area revision is distinct from the background's stable
+`geometrySignature`: a toolbar change may invalidate a jacket path without recentering
+the turntable. Runtime snapshots are transient source/release/envelope/usable-range
+measurements owned by the foreground generation, not persisted entities. Owned rAF
+scroll, jacket/veil animations and gather callbacks are cancelled together; all owned
+work obeys the ordering above.
 
 ## 6. Phase completion and evidence
 

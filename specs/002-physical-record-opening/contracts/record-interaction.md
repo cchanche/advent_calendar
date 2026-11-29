@@ -29,8 +29,10 @@ Inspection adds no route/progress and no full-cover-height row. Previously unwra
 covers are permitted; never-unwrapped covers/details are not.
 
 **Put back** names the return command throughout this contract, not a dedicated button.
-Tap the surrounding light veil to invoke it; show “Tap outside to put back” and preserve
+Tap the surrounding outside area to invoke it; show “Tap outside to put back” and preserve
 an ample ≥44 × 44 area even with visible browser controls, while scrolling and during motion.
+The visual light veil appears with centering; the same return target remains usable
+during page positioning/unveiled extraction and after the veil fades on return.
 A repeated outside tap can settle return immediately. Jacket/control taps, text selection,
 scrolling, pinch and drags do not invoke return. This owner decision (2026-11-28) supersedes
 the earlier two-step inspection and dedicated pickup/return controls.
@@ -68,11 +70,16 @@ Jackets nearly fill their dividers, independent of cover typography. Date-only l
 deliberately designed tabs; availability feedback is distinct and
 does not repeat wrapping state on those tabs. Native vertical browsing automatically lifts
 a nearby sleeve modestly and settles the prior one; locked/unavailable response is restrained.
-Neighbors remain fixed through inspection/pickup. Scrolling never invokes pickup.
+Neighboring slots retain their relative positions through inspection/pickup/return;
+deliberate page positioning may move the collection together. Scrolling never invokes pickup.
 
-Pickup starts at the actual on-screen proportions/orientation/position, moves toward the
-visitor and settles frontal. Source slot remains a gap with divider/context, not a second
-visible record. Held silhouette is the wrapped gift or free-standing jacket; utility controls
+Normal pickup first accurately positions the page so the selected dated holder and
+extraction path are fully visible. From its current measured on-screen proportions,
+orientation and position, visibly draw the same jacket out while the collection stays
+unveiled. Only then center it to a frontal hold while introducing the white/cream veil.
+Here “jacket” is the foreground wrapped/unwrapped object; “holder” is its dated slot/divider.
+Source slot remains a gap with divider/context, not a second visible record.
+Held silhouette is the wrapped gift or free-standing jacket; utility controls
 are outside paper/artwork rather than a surrounding framed title-bar card.
 
 The jacket has a square frontal cover, visible cardboard thickness/spine/edges, matte
@@ -83,9 +90,17 @@ cover left around its spine, hiding outward artwork and showing connected conten
 inside panels. The normal-motion brief spread cue then centers left. Panel switching moves
 the view across that open jacket, without closing it or turning another leaf.
 
-Close sleeve folds to the same held cover. Put back gathers open leaves and returns the
-same object to its current slot, preserving wrapping/progress. Lost geometry uses a short
-coherent settle/fade and selected-divider restoration. No duplicates, unexplained teleports,
+Close sleeve folds to the same held cover. Put back first gathers open leaves closed,
+then accurately positions the current selected holder for visible reinsertion. Fade the
+veil while moving the same jacket toward that holder, then visibly slide it in, preserving
+wrapping/progress. Resume browsing at the final selected-holder position. This deliberate
+positioning supersedes the prior unconditional unchanged-scroll route; do not restore an
+obsolete departure offset. Measure current usable viewport/holder/path and document range,
+including after owned page movement or viewport changes. A partly visible divider alone
+does not establish a visible path. Exact placement, extraction geometry, timing/easing and
+short-landscape/document-end fitting remain design details, with no approved numeric settings
+or successful fallback claim. Lost geometry uses a short coherent settle/fade and
+selected-divider restoration. No duplicates, unexplained teleports,
 wrong-slot returns, spontaneous rewrapping or neighboring-slot rearrangement are acceptable.
 
 Exact textures, lighting, easing and durations are proposed visual details to review live.
@@ -96,6 +111,12 @@ R3.C6's existing material/reading/unwrap/fold/handling is owner-accepted on 2026
 Keep paper exit and opening pacing. [S01–S03](../design/study-follow-ups.md) specify
 later animated panel travel, optional swipe and a separate pickup/return study; complete
 integrated-journey review remains pending.
+
+The 2026-11-29 owner-confirmed staged sequence above reconciles FR-001/004/009/014/015
+and [S03](../design/study-follow-ups.md#s03--separate-pickup-and-return-study).
+It is implemented in S03.4 `staged-r1` with affected evidence and scoped owner design
+acceptance on 2026-11-29; the broader integrated owner/phone gates remain pending.
+[Acceptance and remaining scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
 
 ## 4. Two-panel content and complete presentation
 
@@ -169,21 +190,35 @@ another record. Retry behavior follows the navigation contract and fresh permiss
 
 ## 7. Motion, responsiveness and interruptions
 
-Normal motion differentiates in-box lift, extraction, paper removal, spine fold/spread cue,
-left/right movement and reverse return, with departure/travel/deceleration/settle. Decoration
+Normal motion differentiates in-box lift, positioning → unveiled extraction → centering/veil,
+paper removal, spine fold/spread cue, left/right movement and reverse return
+(gather if open → position → approach/veil fade → insertion), with
+departure/travel/deceleration/settle. Decoration
 must coexist with immediately readable content and usable actions. Input may supersede or
 settle the decorative movement immediately; required text/actions cannot wait for its end.
 
 Reduced motion preserves all stable states, explicit unwrap/open actions, left-first reading,
 persistent right discovery and return destination through instant placement or restrained
-fades. Mid-journey preference changes settle coherently. No animation promise/callback can
+fades, including immediate page positioning without required animated extraction/insertion.
+Mid-journey preference changes settle coherently. No animation promise/callback can
 grant permission, save progress, reopen a date or strand the scene.
 
 Close works from either panel and during panel travel/opening. Put back works throughout
-handling, including pending operations and motion. Rapid repeated actions settle on one
+handling, including positioning, unveiled extraction, insertion and pending operations.
+The outside target and visible hint do not depend on veil opacity. Return intent immediately
+supersedes pickup/open/panel work, cancels gesture candidates and gathers first if open;
+a repeated outside tap may settle return immediately. Late actions or callbacks cannot
+reopen the departing jacket, restart positioning or restore stale page coordinates.
+Jacket/control touches, text selection, scrolling, pinch and cancelled/non-tap contacts
+never become outside return. Rapid repeated actions settle on one
 usable destination. Back/Forward, hidden/resume and rotation cancel stale motion/work as
 specified in [navigation.md](navigation.md); a continuing readable jacket keeps its selected
-panel and usable scrolling position. Return remeasures current geometry.
+panel and usable scrolling position. Return remeasures current geometry after page
+positioning and viewport/layout changes; obsolete paths settle or recover coherently.
+For S03 under feature 003, background freeze starts before handling-owned page movement
+and persists through final placement/recovery and layout restoration; rebase at the
+final page position without catch-up rotation, following
+[003's integration contract](../../003-macro-vinyl-background/contracts/turntable-study.md#4-foreground-integration-ordering).
 
 ## 8. Artwork and external listening
 

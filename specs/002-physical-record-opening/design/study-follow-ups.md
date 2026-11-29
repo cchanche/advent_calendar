@@ -2,8 +2,9 @@
 
 **Owner decisions: 2026-11-27. Status: S01 implemented in study R3.C7; new motion and
 physical iPhone Safari verification owner-approved. S02 implemented in R3.C8 and design
-owner-approved 2026-11-28; physical Safari verification pending. S03.1 is implemented as a
-separate study; owner design approval and physical Safari verification pending.**
+owner-approved 2026-11-28; physical Safari verification pending. Separate S03.4 staged
+handling is implemented and owner-accepted as reviewed on 2026-11-29; broader integrated
+review and physical Safari verification remain pending.**
 Authority: [specification](../spec.md#session-2026-11-27), [current acceptance scope](../../acceptance-scope.md).
 Review surface: [record-material study](../../../tools/record-material-study/README.md#current-handoff).
 
@@ -87,9 +88,19 @@ tradeoff on the intended Safari device before release; emulation is supplementar
 
 **Authorized and implemented as standalone S03.1 on 2026-11-28** at
 [`tools/record-pickup-study/`](../../../tools/record-pickup-study/README.md).
-[Decisions, current verification and remaining owner review](../../../tools/record-pickup-study/evidence/s03-music/README.md).
-Owner design approval and physical Safari verification remain pending. Trace:
+[Historical music-direction decisions and checks](../../../tools/record-pickup-study/evidence/s03-music/README.md).
+S03.4's staged handling is now owner-accepted as reviewed; broader integrated review
+and physical Safari verification remain pending. Trace:
 FR-001–006/009/014–015; US1.1–3/6, US3.5–6; QR-005; SC-001/006.
+
+**Current S03.4 handoff, 2026-11-29:** feature 003's background review is closed and
+`staged-r1` handling is implemented and owner-accepted: “that's perfect. You can validate.”
+Accurate page positioning, unveiled extraction before centering/veil, gather-first
+reverse return and compact browsing form the accepted study baseline as reviewed.
+[Acceptance, actual evidence and next scope](../../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+This is scoped design acceptance, not individual viewport/phone outcomes or completion
+of T020/T021. Broader integrated review and phone acceptance remain pending. Further
+implementation or integration requires explicit authorization.
 
 - Use a small viewport-filling collection with native page scrolling and stable study dates,
   neighboring sleeves and dividers. The music-direction revision uses ten real reference album
@@ -100,22 +111,36 @@ FR-001–006/009/014–015; US1.1–3/6, US3.5–6; QR-005; SC-001/006.
   button or prerequisite inspection. Date-only labels sit on divider tabs; jackets nearly
   fill the dividers rather than fitting the synthetic title. The final product box is the
   fullscreen browsing experience, not an embedded scrollable section.
-- Direct pickup moves that same object from measured on-screen position/scale/orientation toward a
-  frontal held pose. Leave a recognizable gap, not a second visible jacket. Neighbors
-  and collection scroll position stay stable; no full-cover-height action row appears.
+- Direct pickup first positions the page so the selected dated holder and extraction
+  path are fully visible; visibly draw the same jacket out from current measured
+  position/scale/orientation with the collection unveiled. Then center it to a frontal
+  held pose while introducing the white/cream veil. Leave a recognizable gap, not a
+  second jacket. Relative neighboring-slot positions stay stable while the collection
+  may move together; this supersedes the old unchanged-scroll route. No full-cover-height
+  action row appears.
 - Include wrapped and already-unwrapped samples. Pickup preserves wrapping; each held
   state persists until input. Reuse the accepted jacket treatment where practical.
-- **Put back** is a tap outside the jacket on the surrounding light veil, with a visible
+- **Put back** is a tap outside the jacket on the surrounding area, with a visible
   hint and ample reachable target rather than a dedicated button. Preserve the owner-liked
-  veil hiding the box after pickup. Jacket/control taps and non-tap gestures must not return.
+  veil at centered hold; its opacity does not control return availability during
+  positioning/unveiled extraction or approach/insertion. Jacket/control taps and non-tap gestures must not return.
   It works from wrapped hold, unwrapped hold and either open inside face,
-  including during pickup/folding/panel travel. Gather open leaves, then return the same
-  object to its current dated slot. Keep earned unwrapping; do not spontaneously rewrap.
-- Remeasure after scrolling/orientation/viewport changes. When a continuous route is
+  including during pickup/folding/panel travel. Gather open leaves closed first, then
+  accurately position the current selected holder; fade the veil while approaching,
+  then visibly slide the same jacket in. Keep earned unwrapping; do not spontaneously rewrap.
+- Resume browsing at that final selected-holder position, without snapping to the old
+  pickup offset. Remeasure after owned page positioning/scrolling/orientation/viewport
+  changes using current usable viewport, holder/path and document range. Exact placement,
+  geometry, timing/easing and short-landscape/document-end fitting remain design details;
+  no numeric setting or successful fallback is approved. When a continuous route is
   impossible, use a coherent short settle/fade and locate the selected divider rather
   than teleporting to stale coordinates or jumping to the collection start.
 - Repeated input, cancellation, background/resume and reduced motion leave one usable
-  scene. Stale completion cannot duplicate/reopen the object. Put back supersedes motion.
+  scene. Stale completion cannot duplicate/reopen the object or restore old page coordinates.
+  Put back supersedes motion; repeated outside taps may settle immediately. Reduced motion
+  uses instant positioning/placement or restrained fades. Under feature 003, freeze the
+  background before handling-owned page movement through return/recovery, then rebase at
+  the final page position without catch-up rotation (003 FR-012/013/018).
 
 The owner reviewed the uncommitted S03.1 in the VS Code integrated browser and requested
 these refinements; this is not full S03 approval or physical Safari verification. See the
@@ -129,9 +154,12 @@ Floating dated sleeves over a blurred record café or similar music-space photog
 authorized exploration. Keep the accepted construction/motion and direct-tap interactions.
 The specific restyle is pending review: [music-direction evidence](../../../tools/record-pickup-study/evidence/s03-music/README.md).
 
-**Review:** normal-speed continuity in both orientations, multiple scrolled slot positions,
-wrapped/unwrapped return, open-leaf gathering, interrupted pickup/return, rotation and lost
-geometry fallback. Lab reset is clearly labelled. No listening/progress acceptance is
+**Review, when authorized:** normal-speed staged continuity in both orientations,
+high/low/clipped and first/last holders, visible-controls viewports, wrapped/unwrapped
+return, gather before positioning from either panel, interruptions in each new stage,
+repeated outside taps, reduced motion, rotation and understandable lost-geometry recovery.
+Check fully visible paths and frozen-background/final-position rebasing; existing
+direct-route results are not verification of the requested staging. Lab reset is clearly labelled. No listening/progress acceptance is
 claimed by synthetic state controls. Keep a concise README, decisions and actual evidence
 beside the new study. This exploration informs, but does not replace, T020's real scene.
 

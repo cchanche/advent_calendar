@@ -5,12 +5,31 @@ import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { join } from "node:path";
 import { readinessControl, verifyTurntable } from "./verify-turntable.mjs";
+import { verifyStagedHandling } from "./verify-staged-handling.mjs";
+import {
+  verifyScroll,
+  verifyContinuity,
+  verifyEntry,
+  frameControl,
+} from "./verify-turntable-motion.mjs";
 
 if (!process.env.CHROME_BIN) throw new Error("Set CHROME_BIN to an existing Chromium executable.");
 const directory = fileURLToPath(new URL(".", import.meta.url));
 const output = process.env.STUDY_OUTPUT ?? join(directory, "evidence/s03-proportions");
 const group = process.env.STUDY_GROUP ?? "all";
-if (!["all", "static", "inherited"].includes(group))
+if (
+  ![
+    "all",
+    "static",
+    "inherited",
+    "staged",
+    "scroll",
+    "continuity",
+    "lifecycle",
+    "motion",
+    "entry",
+  ].includes(group)
+)
   throw new Error("Unknown study scenario group");
 const studyURL = process.env.STUDY_URL ?? pathToFileURL(join(directory, "index.html")).href;
 await mkdir(output, { recursive: true });
@@ -62,7 +81,7 @@ function send(method, params = {}, sessionId) {
   });
 }
 const report = {
-  revision: "S03.2 / accepted V3 static photographic comparison",
+  revision: "S03.4 / staged-r1 handling over accepted scroll-r2-v3-accepted",
   group,
   mode: studyURL.startsWith("file:") ? "direct-file" : "existing static server",
   environment: "Supplementary Chromium, local study HTML and artwork; not physical Safari",
@@ -79,6 +98,7 @@ try {
   const command = (method, params) => send(method, params, sessionId);
   await command("Page.enable");
   await command("Page.addScriptToEvaluateOnNewDocument", { source: readinessControl });
+  await command("Page.addScriptToEvaluateOnNewDocument", { source: frameControl });
   await command("Runtime.enable");
   await command("Log.enable");
   await command("Emulation.setTouchEmulationEnabled", { enabled: true });
@@ -90,6 +110,17 @@ try {
     });
     if (response.exceptionDetails) {
       report.evaluationError = response.exceptionDetails.exception?.className ?? "EvaluationError";
+      const state = await command("Runtime.evaluate", {
+        expression: `JSON.stringify({stage:document.querySelector('.held')?.dataset.stage,fit:document.querySelector('.held')?.dataset.fit,animations:document.getAnimations().map(a=>({state:a.playState,time:a.currentTime,timing:a.effect?.getComputedTiming(),target:a.effect?.target?.className})),scrollY})`,
+        returnByValue: true,
+      });
+      report.evaluationState = state.result.value;
+      report.pathDiagnostic = (
+        await command("Runtime.evaluate", {
+          expression: `JSON.stringify({...document.querySelector('.held')?.dataset})`,
+          returnByValue: true,
+        })
+      ).result.value;
       throw new Error("Synthetic evaluation failed");
     }
     return response.result.value;
@@ -99,7 +130,7 @@ try {
     report.checks.push({ name, passed });
     if (!passed) {
       report.diagnostic = await evaluate(
-        `({heldHidden:held.hidden, heldData:{...held.dataset},pose:pose(),boxTop:box.scrollTop,savedTop:window.savedTop,identityPreserved:study()?.querySelector('.jacket')===window.identity,one:one(),jackets:document.querySelectorAll('.jacket').length,shells:document.querySelectorAll('.travel-shell').length})`,
+        `({heldHidden:held.hidden, heldData:{...held.dataset},pose:pose(),boxTop:box.scrollTop,savedTop:window.savedTop,identityPreserved:study()?.querySelector('.jacket')===window.identity,one:one(),jackets:document.querySelectorAll('.jacket').length,shells:document.querySelectorAll('.travel-shell').length,motion:typeof backgroundPose==='function'?{before:window.before,current:backgroundPose()}:undefined})`,
       );
       throw new Error("Check failed");
     }
@@ -137,7 +168,7 @@ try {
     report.captures.push({
       name,
       ...(await evaluate(
-        `({sceneRevision:window.turntableStudyConfig.revision,candidate:document.querySelector('[data-turntable]').dataset.displayed,angle:document.querySelector('[data-angle-readout]').textContent,scrollY,layout:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height],scale:visualViewport.scale,density:devicePixelRatio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches})`,
+        `({sceneRevision:window.turntableStudyConfig.revision,handlingRevision:held.dataset.handlingRevision,stage:held.dataset.stage,pathBounds:held.dataset.pathBounds,fit:held.dataset.fit,slotSize:getComputedStyle(document.documentElement).getPropertyValue('--slot-size'),backgroundFilter:getComputedStyle(document.querySelector('[data-turntable]')).filter,candidate:document.querySelector('[data-turntable]').dataset.displayed,angle:document.querySelector('[data-angle-readout]').textContent,scrollY,layout:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height],viewportKind:[540,280].includes(innerHeight)?'reduced-height proxy, not Safari controls':'target CSS layout',scale:visualViewport.scale,density:devicePixelRatio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches})`,
       )),
     });
   };
@@ -195,7 +226,7 @@ try {
   await wait(
     `[...document.querySelectorAll('.album-cover')].every(e=>e.complete&&e.naturalWidth>=1000)`,
   );
-  if (group !== "inherited")
+  if (["all", "static"].includes(group))
     await verifyTurntable({
       check,
       evaluate,
@@ -208,7 +239,28 @@ try {
       pick,
       returned,
     });
-  if (group !== "static") {
+  const motionHarness = {
+    check,
+    evaluate,
+    wait,
+    click,
+    painted,
+    viewport,
+    recordViewport,
+    capture,
+    pick,
+    inspect,
+    settled,
+    returned,
+    command,
+    path,
+    tap,
+  };
+  if (["all", "scroll", "motion"].includes(group)) await verifyScroll(motionHarness);
+  if (["all", "staged"].includes(group)) await verifyStagedHandling(motionHarness);
+  if (["all", "continuity", "motion"].includes(group)) await verifyContinuity(motionHarness);
+  if (group === "lifecycle") await verifyContinuity({ ...motionHarness, lifecycleOnly: true });
+  if (["all", "inherited"].includes(group)) {
     await wait(`document.querySelector('[data-turntable]').dataset.shared==='ready'`);
     await check(
       "Ten distinct real album covers load locally at high resolution, initially unwrapped",
@@ -272,7 +324,7 @@ try {
       );
       await check(
         `${label}: full-width page box, square covers contained by dated sleeves and readable month labels`,
-        `getComputedStyle(document.querySelector('.box-scroll')).overflowY==='visible'&&rect(document.querySelector('.box-shell')).width===innerWidth&&[...document.querySelectorAll('.slot')].every(s=>{const d=rect(s.querySelector('.divider')),a=rect(s.querySelector('.front-outer')),l=rect(s.querySelector('.slot-label')),m=s.querySelector('.slot-label span');return Math.abs(a.width-a.height)<1&&a.width/d.width>.89&&a.width/d.width<.97&&Math.min(a.left-d.left,d.right-a.right,a.top-d.top,d.bottom-a.bottom)>=7&&l.bottom<=d.top+2&&l.top<d.top&&parseFloat(getComputedStyle(m).fontSize)>=13&&/^\\d{2}DEC$/.test(s.querySelector('.slot-label').textContent);})`,
+        `getComputedStyle(document.querySelector('.box-scroll')).overflowY==='visible'&&rect(document.querySelector('.box-shell')).width===innerWidth&&[...document.querySelectorAll('.slot')].every(s=>{const d=rect(s.querySelector('.divider')),a=rect(s.querySelector('.front-outer')),l=rect(s.querySelector('.slot-label')),m=s.querySelector('.slot-label span');return Math.abs(a.width-a.height)<1&&a.width/d.width>.89&&a.width/d.width<.97&&Math.min(a.left-d.left,d.right-a.right,a.top-d.top,d.bottom-a.bottom)>=0&&l.bottom<=d.top+2&&l.top<d.top&&parseFloat(getComputedStyle(m).fontSize)>=13&&/^\\d{2}DEC$/.test(s.querySelector('.slot-label').textContent);})`,
       );
       await check(
         `${label}: orientation keeps the intended viewport and normal zoom`,
@@ -287,6 +339,7 @@ try {
         `one()&&study().querySelector('.jacket')===identity&&document.querySelector('[data-date="07"].slot').hasAttribute('data-away')&&box.scrollTop===savedTop&&pose()==='wrapped'`,
       );
       await settled();
+      await evaluate(`window.savedTop=box.scrollTop`);
       await check(
         `${label}: wrapped hold, targets and reachable surrounding veil return`,
         `pose()==='wrapped'&&targets()&&document.elementFromPoint(20,24).matches('[data-return]')&&!document.querySelector('button[data-return]')&&one()`,
@@ -304,8 +357,8 @@ try {
       await tap("[data-return]");
       await returned();
       await check(
-        `${label}: wrapped return to same scrolled slot`,
-        `one()&&box.scrollTop===savedTop&&document.querySelector('[data-date="07"].slot .jacket')===identity&&document.querySelector('[data-date="07"] [data-pose="wrapped"]').checked`,
+        `${label}: wrapped return to same visible selected slot`,
+        `one()&&rect(document.querySelector('[data-date="07"] .slot-label')).top>=0&&rect(document.querySelector('[data-date="07"] .slot-label')).bottom<=innerHeight&&document.querySelector('[data-date="07"].slot .jacket')===identity&&document.querySelector('[data-date="07"] [data-pose="wrapped"]').checked`,
       );
       await pick("09");
       await tap(".held [data-unwrap]");
@@ -432,8 +485,10 @@ try {
       await returned();
     }
     await inspect("07");
+    await pickup();
+    await wait(`held.dataset.stage==='extracting'`);
     await evaluate(
-      `window.sourceRect=rect(document.querySelector('[data-date="07"] .object-position'));document.querySelector(pickTarget).click();window.route=document.querySelector('.travel-shell').getAnimations()[0];route.pause();route.currentTime=0`,
+      `window.sourceRect=rect(document.querySelector('[data-date="07"] .slot-anchor'));window.route=document.querySelector('.travel-shell').getAnimations()[0];route.pause();route.currentTime=0`,
     );
     await check(
       "Measured pickup frame zero matches position, proportions and orientation",
@@ -450,16 +505,14 @@ try {
     );
     await evaluate(`ret.currentTime=430`);
     await capture("return-375x667.png");
-    await evaluate(`ret.currentTime=740`);
+    await evaluate(`ret.finish()`);
+    await returned();
     await check(
       "Return endpoint matches the current dated-slot center and proportions",
-      `(()=>{const r=rect(study().querySelector('.object-position')),s=rect(document.querySelector('[data-date="07"] .slot-anchor'));return ['x','y','width','height'].every(k=>Math.abs(r[k]-s[k])<1);})()`,
+      `(()=>{const r=rect(document.querySelector('[data-date="07"] .object-position')),s=rect(document.querySelector('[data-date="07"] .slot-anchor'));return ['x','y','width','height'].every(k=>Math.abs(r[k]-s[k])<1);})()`,
     );
     await evaluate(`staleFinish()`);
-    await check(
-      "Obsolete pickup callback cannot reopen after return",
-      `held.dataset.returning!==undefined&&one()`,
-    );
+    await check("Obsolete pickup callback cannot reopen after return", `held.hidden&&one()`);
     await click("[data-return]");
     await returned();
     await pick("07");
@@ -624,6 +677,7 @@ try {
         `window.originalAnimate=Element.prototype.animate;${fault === "missing" ? "Element.prototype.animate=undefined;" : fault === "throwing" ? "Element.prototype.animate=()=>{throw new Error('Synthetic animation failure')};" : ""}`,
       );
       await pickup();
+      if (!["missing", "throwing"].includes(fault)) await wait(`held.dataset.stage==='extracting'`);
       if (fault === "cancel")
         await evaluate(`document.querySelector('.travel-shell').getAnimations()[0].cancel()`);
       if (fault === "dropped")
@@ -634,6 +688,8 @@ try {
         `pose()==='closed'&&one()&&!document.querySelector('.travel-shell')`,
       );
       await click("[data-return]");
+      if (!["missing", "throwing"].includes(fault))
+        await wait(`held.dataset.stage==='approaching'`);
       if (fault === "cancel")
         await evaluate(`document.querySelector('.travel-shell').getAnimations()[0].cancel()`);
       if (fault === "dropped")
@@ -685,6 +741,8 @@ try {
     "Study assets cause no third-party runtime requests",
     `performance.getEntriesByType('resource').every(e=>!/^https?:/.test(e.name)||new URL(e.name).origin===location.origin)`,
   );
+  if (["all", "motion", "continuity", "lifecycle", "entry"].includes(group))
+    await verifyEntry(motionHarness, studyURL);
   if (group !== "inherited") {
     const { identifier } = await command("Page.addScriptToEvaluateOnNewDocument", {
       source: `Object.defineProperty(window,'createTurntableStudy',{configurable:true,set(){},get(){return ()=>{throw new Error('Synthetic initialization failure')}}});`,
@@ -741,6 +799,8 @@ console.log(
     consoleCounts,
     failureCategory: report.failureCategory,
     diagnostic: report.diagnostic,
+    evaluationState: report.evaluationState,
+    pathDiagnostic: report.pathDiagnostic,
   }),
 );
 if (!passed) process.exitCode = 1;

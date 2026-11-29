@@ -221,18 +221,39 @@ Penpot connection, screenshot uploads, board creation, canvas audits or exports.
   at 2× plus actual visible-controls viewports. Formal performance gates are retired.
   Production integration needs explicit authorization.
 
-**Current review — 2026-11-28:** open **`/tools/record-pickup-study/`** on the existing
-server, or its local `index.html`. Follow [S03.2's review sequence](../record-pickup-study/README.md#open-and-review)
-for feature 003's **static photographic turntable comparison**. Choose Photo 1/Photo 2
-in place and use **Inspect full turn** for manual ±30°/±1° inspection. The V3 rim's
-documented repair tradeoffs are owner-accepted; photo/crop/framing and integrated
-design/phone review remain pending. The static T020 milestone is the current
-authorization ceiling; scroll coupling and continuity are later work.
+**Current review — 2026-11-29:** open **`/tools/record-pickup-study/`** on the existing
+server, or its local `index.html`. Follow [S03.4's review sequence](../record-pickup-study/README.md#open-and-review)
+for feature 003's **staged pickup/reverse return over the accepted photographic turntable**.
+The owner authorized closer framing and T021–T034 with required checks, then a
+stop for another review. The new framing trial enlarges the player assembly 25%.
+Choose Photo 1/Photo 2 in place, scroll down/up to turn
+record/rim, and use **Inspect full turn** for optional manual ±30°/±1° inspection;
+**Resume scroll coupling** retains that pose. The V3 rim's documented repair
+tradeoffs remain owner-accepted; the owner also accepted the closer framing on
+2026-11-29 (“the framing feels great”), then accepted the current rotation speed.
+The owner subsequently tried very slight whole-background blur, then requested its
+removal and **approved the design's reflections**. The unfiltered scene is restored
+with accepted framing/gain; see [decision and retained trial evidence](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#blur-withdrawal-and-reflection-acceptance--2026-11-29).
+The owner then approved **Photo 1 as the final source choice**;
+[current fresh-session handoff](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29).
+The owner subsequently closed **background design review**, accepting the current
+result with no further adjustment requested. Remaining background prompts are closed
+by that overall decision; no separate source-scale inspection or itemized results
+are claimed. [Attributed closure and next scope](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29).
+**S03.4 `staged-r1` is now implemented and owner-accepted as reviewed:** “that's perfect.
+You can validate.” It positions → extracts unveiled → centers with veil; return gathers
+→ positions → approaches while veil fades → inserts, with compact browsing and final-position
+background rebase. [Acceptance, evidence and fresh-session scope](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+Broader integrated journey, full seven-quality review and physical Safari acceptance
+remain pending. T035–T040 stay unchecked. Current scope is review intake/documentation;
+further implementation, later-task execution and phone verification need authorization.
 Ten actual reference covers, square floating sleeves, bold staggered dates, automatic
 lift, direct pickup/outside return and the accepted material journey remain. Use
 **Try gift wrapping** to exercise unwrap; initial review shows all covers.
-[Current preparation/static evidence](../record-pickup-study/evidence/s03-macro-vinyl/r1/README.md)
-preserves actual checks and pending gates separately from historical
+[Current framing/motion evidence](../record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
+records actual checks and pending gates, preserving
+[static milestone and first feedback](../record-pickup-study/evidence/s03-macro-vinyl/r1/README.md)
+and historical
 [music-direction evidence](../record-pickup-study/evidence/s03-music/README.md),
 [direct-tap refinement evidence](../record-pickup-study/evidence/s03-review/README.md),
 [initial S03 evidence](../record-pickup-study/evidence/s03/README.md)

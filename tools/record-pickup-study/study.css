@@ -200,13 +200,14 @@ body[data-holding] .turntable-controls {
   overflow-x: clip;
 }
 .slot-list {
+  width: var(--collection-width, 100%);
   max-width: 512px;
   margin: auto;
-  padding: 62px 18px 0;
+  padding: var(--collection-before, 62px) 18px var(--collection-after, 0px);
 }
 .slot {
   position: relative;
-  height: 184px;
+  height: var(--slot-pitch, 184px);
   isolation: isolate;
 }
 .slot:nth-child(n) {
@@ -215,7 +216,7 @@ body[data-holding] .turntable-controls {
 .divider {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(var(--slot-size) + 48px);
+  height: calc(var(--slot-size) + 48px * var(--collection-factor, 1));
   border: 1px solid #d5d5cc;
   background: #e7e8e1;
   border-radius: 2px;
@@ -225,15 +226,15 @@ body[data-holding] .turntable-controls {
   position: absolute;
   z-index: 3;
   left: 10px;
-  top: -48px;
-  width: 90px;
-  height: 49px;
+  top: calc(1px - var(--tab-height, 49px));
+  width: min(90px, 100%);
+  height: var(--tab-height, 49px);
   margin: 0;
-  padding: 5px 10px;
+  padding: 3px 4px;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 7px;
+  gap: 4px;
   border-radius: 3px 3px 0 0;
   background: #e7e8e1;
   border: 1px solid #d5d5cc;
@@ -244,8 +245,10 @@ body[data-holding] .turntable-controls {
 }
 .slot-label strong {
   font:
-    700 35px/1 "Barlow Condensed",
+    700 var(--date-size, 35px)/1 "Barlow Condensed",
     sans-serif;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 .slot-label span {
@@ -258,7 +261,8 @@ body[data-holding] .turntable-controls {
   transform: translateY(2px);
 }
 .slot:nth-child(3n + 2) .slot-label {
-  left: calc(50% - 45px);
+  left: 50%;
+  transform: translateX(-50%);
 }
 .slot:nth-child(3n) .slot-label {
   left: auto;
@@ -270,7 +274,7 @@ body[data-holding] .turntable-controls {
 .slot-anchor {
   position: absolute;
   left: calc(50% - var(--record-size) / 2);
-  top: calc(24px + (var(--slot-size) - var(--record-size)) / 2);
+  top: calc(24px * var(--collection-factor, 1) + (var(--slot-size) - var(--record-size)) / 2);
   width: var(--record-size);
   height: var(--record-size);
   transform: rotate(-1deg) scale(var(--slot-scale));
@@ -278,7 +282,8 @@ body[data-holding] .turntable-controls {
   pointer-events: none;
 }
 .slot[data-lifted] .slot-anchor {
-  transform: translateY(-12px) rotate(-1deg) scale(var(--slot-scale));
+  transform: translateY(calc(-12px * var(--collection-factor, 1))) rotate(-1deg)
+    scale(var(--slot-scale));
 }
 .slot-anchor {
   transition: transform 180ms ease-out;
@@ -313,6 +318,7 @@ body[data-holding] .turntable-controls {
   position: absolute;
   inset: 10px 0 0;
   width: 100%;
+  min-height: 44px;
   z-index: 4;
   border: 0;
 }
@@ -331,8 +337,8 @@ body[data-holding] .turntable-controls {
   position: absolute;
   left: 14px;
   right: 14px;
-  top: 32px;
-  height: 91px;
+  top: calc(32px * var(--collection-factor, 1));
+  height: calc(91px * var(--collection-factor, 1));
   box-shadow: inset 0 4px 10px #37291e36;
 }
 .slot[data-away] .source-gap {
@@ -341,7 +347,7 @@ body[data-holding] .turntable-controls {
 .box-floor {
   position: relative;
   z-index: 7;
-  margin: calc(var(--slot-size) - 136px) 0 0;
+  margin: 0;
   padding: 24px 12px;
   font-size: 12px;
   text-align: center;
@@ -388,14 +394,14 @@ button:disabled {
   height: var(--view-height, 100dvh);
   display: flex;
   flex-direction: column;
-  background: #f4f3edef;
+  background: transparent;
   pointer-events: none;
 }
 .return-veil {
   position: absolute;
   inset: 0;
   pointer-events: auto;
-  touch-action: pinch-zoom;
+  touch-action: pan-y pinch-zoom;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -494,8 +500,33 @@ button:disabled {
   top: 0;
   left: 0;
 }
+.travel-clip {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+.handling-wash {
+  position: absolute;
+  inset: 0;
+  background: #f4f3edef;
+  opacity: 0;
+  pointer-events: none;
+}
+.held[data-route="pickup"] .pose-controls {
+  position: fixed;
+  z-index: 25;
+  bottom: 0;
+  left: var(--view-left, 0px);
+  width: var(--view-width, 100%);
+  margin: 0;
+  min-height: 52px;
+}
+.held[data-route="pickup"] :is(.pose-caption, .held-lab, .held-actions, .scroll-hint) {
+  visibility: hidden;
+}
 .held[data-route] {
-  background: #f4f3ed4d;
+  background: transparent;
 }
 .held[data-route] .scene-window {
   overflow: visible;

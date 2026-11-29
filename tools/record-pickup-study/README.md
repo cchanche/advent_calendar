@@ -1,14 +1,57 @@
-# S03.2 — Static photographic turntable comparison
+# S03.4 — Staged pickup and reverse return
 
-**Standalone design study · 2026-11-28 · feature 003 through T020 on `main`.**
-Prepared **Photo 1 · red label** starts on the registered player; **Photo 2 · white
+**Standalone design study · 2026-11-29 · S03.4 handling `staged-r1` owner-accepted as reviewed.**
+Feature 003 T001–T034 retain their historical completion; T035–T040 remain pending.
+Owner-approved **Photo 1 · red label** starts on the registered player; **Photo 2 · white
 label** remains available for in-place comparison. **Inspect full turn** turns the
-record and dotted rim together using manual steps. This milestone is static: native
-scroll coupling and its interruption/rebase behavior await T021–T034 authorization.
+record and dotted rim together using manual steps. Ordinary native page scrolling
+now turns them together, with immediate reversal and a held pose when scrolling
+stops. The registered turntable retains its accepted **25%-larger** framing.
+Pickup/reading/return, reduced motion, focus/visibility, restoration and zoom preserve
+the angle and resume only future browsing. Broader integrated review and phone acceptance remain pending.
+
+**Current decision:** the owner considers the background covered and closes its
+design review with no further adjustment requested. Preserve unfiltered scene
+`scroll-r2-v3-accepted`, preparation R2, selected Photo 1, accepted closer framing
+and **0.18°/CSS px** speed. Remaining reversal, crop/fidelity, lower-sleeve visibility
+and comparison-control prompts are closed by that overall decision; no separate
+itemized test results or new source-scale inspection are claimed.
+[Attributed closure and remaining scope](evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29).
+
+**Latest handling revision — implemented and owner-accepted:** the same
+jacket is visibly extracted from its dated holder while the collection stays unveiled,
+then centered as the white/cream veil appears. The page positions the selected
+holder accurately for visible extraction and reinsertion. **Return sequence confirmed:**
+gather closed first if open, accurately position the current selected holder, fade
+away the veil while moving toward it, then visibly slide the same jacket in.
+Specifications, plan and contracts reconcile deliberate positioning with stable
+relative slots and final selected-date continuity. The dedicated implementation request
+authorized this narrow handling/check scope, then a stop for live review. The owner
+subsequently replied “that's perfect. You can validate.” This accepts the delivered
+handling result as presented; exact geometry, compact sizing and pacing remain study
+settings rather than separately approved numeric thresholds.
+[Attributed decision and documentation reconciliation](evidence/s03-macro-vinyl/r2/README.md#specification-and-contract-reconciliation--2026-11-29).
+The [viewport/path-fit proposal](../../specs/003-macro-vinyl-background/design/holder-path-fit.md)
+now documents nearest-feasible positioning, distinct release geometry and document-end
+reserves. **Compact-layout direction owner-approved, 2026-11-29:** a short usable
+viewport may use proportionally smaller browsing jackets, holders and spacing before
+pickup, with readable dates, ≥44 × 44 targets and the accepted held-reading size.
+[Attributed approval](evidence/s03-macro-vinyl/r2/README.md#compact-collection-direction-approval--2026-11-29).
+The current revision implements compact browsing before pickup, nearest-feasible
+positioning and source-scale release with continuous next-holder occlusion.
+[Implementation, actual checks and limitations](evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
+[Scoped acceptance and fresh-session next scope](evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+Continue remaining review intake/documentation; physical-phone and broader integrated
+acceptance remain pending. Do not reopen the accepted handling without a new concern.
 
 The owner accepted the selected V3 rim's documented dot/tonal/resampling tradeoffs.
-Final photograph, Photo 1 crop, live framing, integrated S03 design and physical Safari
-review remain pending. Ten real reference covers, centered square dated sleeves,
+The owner accepted the current closer framing on 2026-11-29: “the framing feels great.”
+[Scoped desktop-review attribution](evidence/s03-macro-vinyl/r2/README.md#owner-framing-acceptance--2026-11-29).
+The owner subsequently approved **Photo 1 as the final source choice**;
+[source selection and fresh-session handoff](evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29).
+The documented Photo 1 trim remains part of the accepted background presentation.
+The broader inherited journey, full seven-quality review and physical Safari
+acceptance remain pending. Ten real reference covers, centered square dated sleeves,
 bold staggered tabs, automatic lift, light veil and accepted pickup/reading/return
 remain the foreground. Dates and reading notes are study fixtures.
 
@@ -33,17 +76,27 @@ Open `index.html` directly, keeping this directory beside `record-material-study
 On the owner's existing visible `vp dev` server, open **`/tools/record-pickup-study/`**.
 No server or dependency installation is needed for direct local HTML.
 
+The background steps below document the accepted scene and its operation; their
+design questions are closed unless the owner raises a new concern. Continue with
+inherited handling feedback one observation at a time when requested. Physical
+verification and later-task execution require explicit authorization.
+
 1. Reload: **Photo 1 · red label** appears after all required layers are ready. Compare
    **Photo 2 · white label** at the introduction and behind dates **11–14**, without
    changing page position, automatic lift or wrapping state. Feedback identifies the
    displayed and any loading/unavailable photo; **Retry photo** or **Retry background**
    recovers a failed request. The previous complete scene or dark fallback remains.
-2. Open **Inspect full turn**. Use **+30°** twelve times for a revolution and **−30°**
+2. First scroll a little down/up, then flick and stop: the record/rim follow actual
+   document travel while the player remains fixed. Compare bright/dark poses and
+   exposed areas behind dates **11–14**. Owner-accepted gain is **0.18° per CSS pixel**
+   (clockwise downward), shared by both photographs and orientations.
+   Open **Inspect full turn** to pause coupling. Use **+30°** twelve times for a revolution and **−30°**
    to return; **±1°** permits boundary inspection. Compare both photos at the same
    angle and page position. The player body, arm and spindle cap stay fixed. Choose
-   **Finish inspection** to retain the selected pose; scrolling still leaves it static.
+   **Resume scroll coupling** to retain the selected pose and follow only subsequent
+   scrolling. Pickup also exits inspection at its selected pose.
    Compare the [source-scale preparation and crop tradeoffs](assets/README.md#selected-preparation-and-framing)
-   and [T019 captures/results](evidence/s03-macro-vinyl/r1/README.md#live-static-verification--t019).
+   and [current motion/framing evidence](evidence/s03-macro-vinyl/r2/README.md).
    Repeat at **375 × 667 / 667 × 375**, **2×**, with visible browser controls.
 3. Browse **05–14 DEC**: all ten actual reference covers start unwrapped. The nearby
    sleeve lifts automatically. Review the centered date numerals, staggered tabs,
@@ -53,6 +106,11 @@ No server or dependency installation is needed for direct local HTML.
    real album/artist/year, with explicitly identified sample reading prose.
    Photo/inspection controls disappear throughout pickup, reading and return, then
    reappear after the jacket is back. Pickup closes manual inspection at its current pose.
+   First watch **position holder → draw upward unveiled → center with veil**.
+   Return is **gather closed → position current holder → approach while veil fades → insert**.
+   Try first/last and partly clipped holders. Short viewports use a compact browsing
+   collection; full-size reading is retained. Review the dated opening/gap, compact
+   legibility, pacing and recovery at normal speed, one observation at a time.
 5. At the top, choose **Try gift wrapping** for the alternating wrapped/unwrapped lab.
    **Tap 07's record once** to pick it up. Watch the same wrapped jacket leave its measured
    slot with a source gap and stable neighbors, then settle against the light veil. Pause.
@@ -71,24 +129,42 @@ No server or dependency installation is needed for direct local HTML.
 9. Rotate during pickup/reading/return. Under **Return geometry lab**, try **Lab · scroll
    source out of view** and **Lab · lose next return geometry**, then return: a short
    settle/fade finds the selected divider, rather than old coordinates or the box start.
-10. Repeat with visible browser controls, reduced motion, long text and actual
+10. Enable reduced motion: the current background freezes; switching photos and all
+    jacket actions still work. Disable it: only future scrolling turns it. Zoom/pan
+    natively, return to ordinary scale, rotate and switch away/back: expect one usable
+    scene, no catch-up spin and a preserved angle. Toolbar-only visual-area changes
+    should leave the spindle in place. Actual phone behavior remains to verify.
+    Repeat with visible browser controls, reduced motion, long text and actual
     background/resume. **Lab reset · restore wrapping** explicitly restores the initial
     alternating wrapped/unwrapped samples; **Show all album covers** or reload returns to
     cover-review mode. These are explicit study controls, not product rewrapping/progress behavior.
 
 ## Design decisions and requirement trace
 
-- **Feature 003 static scene:** preparation R2 / scene `static-r1-v3-accepted` uses
+- **Feature 003 scroll scene:** preparation R2 / scene `scroll-r2-v3-accepted` uses
   one measured plane projection and shared player-space placement. Both candidates
   mount at radius 575 with zero orientation offset; only the record image changes on
   choice. Detached readiness and latest-request ownership reject stale successes/errors.
   Shared-layer failure keeps the complete assembly hidden. Source-specific crop,
-  original quality, accepted rim defects and proposed framing are documented in the
+  original quality, accepted rim defects and accepted framing are documented in the
   [asset record](assets/README.md#selected-preparation-and-framing). Trace: 003
-  FR-001–009/017–018, QR-002–004; scroll-motion requirements remain later work.
+  FR-001–018, QR-002–004. Current framing enlarges the complete assembly 25%, retaining
+  the spindle at 80% width portrait / 79% landscape and 52% stable viewport height.
+  Platter radius is 98.75% width portrait / 62.5% landscape. These and gain 0.18°/px
+  are study settings, not acceptance thresholds. The owner accepts the current
+  background and has closed its remaining design review prompts; keep the measured
+  tradeoffs and scoped attribution in the evidence record.
+- Native-scroll sampling shares the existing browse frame before unchanged-nearest
+  sleeve early returns. Fractional positions are clamped to the usable document range;
+  stops schedule no autonomous spin. Pickup flushes latest eligible travel then freezes.
+  Current-slot return, wrapping resets and recovery rebase after foreground/layout work.
+  Composable suspension reasons and frame generations reject obsolete work. Reduced
+  motion, zoom and hidden/unfocused state freeze the displayed angle; restoring uses
+  two bounded layout frames. A stable `100svh` fit ignores toolbar-only visual height;
+  missing scale information conservatively keeps the complete scene static.
 - Ten study dates, **05–14 December**, show actual album covers initially. Gift mode restores
-  alternating wrapped/unwrapped samples. Stable 184px slot pitch, overlapping square jackets
-  with an 18px nominal inset inside their dividers and staggered date-only tabs establish context. The literal crate,
+  alternating wrapped/unwrapped samples. Proportional height-aware browsing geometry,
+  overlapping square jackets and staggered date-only tabs establish context. The literal crate,
   grain backdrop and front lip are removed. The registered photographic player replaces
   the historical blurred record-store backdrop, whose asset and credits are retained.
   Native **page scrolling** browses a viewport-filling collection; no nested scroller. A sleeve near the upper third
@@ -100,7 +176,9 @@ No server or dependency installation is needed for direct local HTML.
   duplicate cover or replacement article. A dedicated outer travel wrapper samples the
   live source center and transform (rotation, uniform scale and current lift).
   Local jacket perspective/materials remain shared. Controls never enter the scaled rig.
-  Proposals: 820ms extraction, 740ms return, eased departure/settle; design values, not gates.
+  Current staged settings: up to 360ms owned positioning, 520ms extraction/insertion,
+  440ms centering/approach and veil, 420ms early reverse, 160/180ms recovery. Positioning
+  has one bounded correction and a 900ms lost-frame settle; these are not performance gates.
 - Reuse [accepted C6–C8](../record-material-study/README.md): material CSS and controller
   now support independently identified study instances. Paper exit, segmented construction,
   handling, opening pull-back/pacing, immediate skips, connected full-size panel travel,
@@ -122,10 +200,22 @@ No server or dependency installation is needed for direct local HTML.
   destination is selected; paper completion does not earn state. Return during removal
   retains that cover. Both holds persist until input. No storage, authorization, production
   progress acknowledgements or listening destinations are implemented.
-- Page scroll stays unchanged on the continuous route. Scroll/viewport/orientation/lifecycle
-  changes settle obsolete routes; reading keeps its selected face and clamped offsets.
-  Offscreen/invalid geometry uses a 180ms exit fade and minimally locates the selected
-  divider. Reduced motion uses immediate placement. Lab geometry controls are explicit.
+- **Current implementation:** unexpected scroll/viewport/orientation/lifecycle changes
+  settle obsolete routes; reading keeps its selected face and clamped offsets.
+  Invalid geometry uses a short recovery fade and locates the selected divider.
+  Offscreen holders with a feasible path are deliberately positioned normally.
+  Reduced motion uses immediate placement. Lab geometry controls are explicit.
+- **Delivered staging, owner-accepted as reviewed:** pickup positions → visibly extracts
+  unveiled → centers with veil; return gathers closed if open → positions → approaches
+  while veil fades → visibly inserts. Deliberate page movement moves the collection
+  together, preserving relative slots and the source gap; browsing resumes at the final
+  selected-holder position, without restoring the old offset. Outside return and its
+  hint remain reachable independently of veil opacity. Preserve repeated-tap/return
+  precedence, current geometry, reduced motion and understandable lost-geometry recovery.
+  Freeze background before owned page movement through final placement/layout, then
+  rebase without catch-up. Trace: 003 FR-012/013/018; 002 FR-001/004/009/014/015,
+  interaction §§3/7 and S03. Earlier reports cover the historical direct route;
+  `staged-r1` has its own affected evidence.
 - The full-viewport veil receives outside taps, with a visible **Tap outside to put back**
   hint in its fixed unscaled header, even on short landscape screens. There is no dedicated
   pickup or return button. Cover/reading/control surfaces intercept their own touches;
@@ -136,8 +226,10 @@ No server or dependency installation is needed for direct local HTML.
 
 ## Evidence and remaining review
 
-[Current preparation/static comparison evidence](evidence/s03-macro-vinyl/r1/README.md)
-records T001–T020, selected V3 acceptance, V1–V3 outcomes and final validation.
+[Current framing/scroll-continuity evidence](evidence/s03-macro-vinyl/r2/README.md)
+records the authorized T021–T034 revision and its actual verification status.
+[Static milestone evidence](evidence/s03-macro-vinyl/r1/README.md)
+preserves T001–T020, selected V3 acceptance, V1–V3 outcomes and first owner feedback.
 [Previous proportions/date refinement and verification](evidence/s03-proportions/README.md).
 [Previous music-direction checks and captures](evidence/s03-music/README.md) preserve the
 123-check run before the browsing compression and sleeve sizing corrections.
@@ -151,21 +243,20 @@ Primary authority: [active feature](../../.specify/feature.json),
 [constitution 3.0.0](../../.specify/memory/constitution.md),
 [current acceptance scope](../../specs/acceptance-scope.md). Trace also QR-005 / SC-001/006.
 
-Owner review questions:
+Remaining owner review questions, one observation at a time:
 
-1. Which record photograph is preferable at matching intro/lower positions and angles?
-   Are Photo 1's documented trim, the accepted V3 rim repairs, label exposure and
-   proposed framing satisfactory? Compare the source-scale evidence too. Final source
-   choice remains pending; native reversal and rotating-reflection feel need the later
-   scroll-coupled revision.
-2. Does extraction/return feel like the **same sleeve**, with a clear source gap and calm
-   neighbors, at different box scroll positions in both orientations?
-3. Does **gather then return** feel coherent from either panel and during interruption?
-4. Does the floating album collection feel music-first rather than craft-like? Are the date
-   typography, photographic atmosphere and unfiltered actual covers right? Are automatic lift,
-   near-divider jacket sizing and direct sleeve/outside taps natural?
-   Is the short-fade/divider-location fallback understandable, with return comfortable when
-   Safari controls are visible?
+The background is accepted as currently presented: Photo 1 with documented trim,
+framing, speed, reflections, V3 rim tradeoffs, lower-sleeve cues and comparison
+controls. The overall closure does not invent separate per-quality observations.
+Earlier palette/Photo 2 realism concerns and the rejected blur trial remain history.
+
+S03.4's staged extraction/return result is also owner-accepted; its former visual
+approval prompts are closed. No itemized orientation, interruption or recovery
+outcome is inferred. Continue with a new owner observation about the remaining
+collection presentation or full inherited unwrap/hold/read/panel journey. General
+collection/date typography and automatic lift remain possible review topics; the
+separate separator/font proposals need explicit integration authorization. Later
+authorized integrated/device checks retain their functional coverage.
 
 Target: iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. Actual installed
 versions, layout/visual viewports, density/zoom, console and real background/resume outcomes
@@ -174,8 +265,12 @@ have not been supplied for S03. Chromium checks are supplementary.
 S01 design and phone approval remain [owner-attributed](../record-material-study/evidence/r3-c7/README.md#owner-approval--2026-11-27),
 with detailed measurements unsupplied. S02 design is owner-approved; its physical Safari
 check remains [pending](../record-material-study/evidence/r3-c8/README.md#owner-approval--2026-11-28).
-Feature **002** T020/T021 and production tasks remain incomplete. Feature **003** stops
-at its separate T020 static-comparison handoff; T021 onward awaits authorization.
+Feature **002** T020/T021 and production tasks remain incomplete. Feature **003**
+has advanced from its separate T020 static milestone through T034 and the narrowly
+authorized blur trial/removal; the owner has now closed background design review.
+Staged handling is owner-accepted; broader integrated journey and full seven-quality
+review remain pending. T035–T040 remain unchecked; current scope is iterative review
+intake and documentation. Further implementation and physical verification need authorization.
 Production integration requires separate
 authorization. No product listening or saved-progress acceptance is claimed. Formal
 performance benchmarks and calibrated timing gates remain retired.

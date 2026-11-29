@@ -1,0 +1,138 @@
+{
+  "revision": "S03.3 / accepted V3 closer framing, scroll continuity and soft-blur trial",
+  "group": "scroll",
+  "mode": "existing static server",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "V4 375x667 photo-1: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-1: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 375x667 photo-1: same position restores pose", "passed": true },
+    {
+      "name": "V4 375x667 photo-1: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-1: touch flick settles without autonomous coast", "passed": true },
+    {
+      "name": "V4 375x667 photo-2: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-2: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 375x667 photo-2: same position restores pose", "passed": true },
+    {
+      "name": "V4 375x667 photo-2: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 375x667 photo-2: touch flick settles without autonomous coast", "passed": true },
+    {
+      "name": "V4 667x375 photo-1: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-1: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 667x375 photo-1: same position restores pose", "passed": true },
+    {
+      "name": "V4 667x375 photo-1: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-1: touch flick settles without autonomous coast", "passed": true },
+    {
+      "name": "V4 667x375 photo-2: native short travel turns record/rim without changing nearest sleeve",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-2: reversed native input reverses displayed pose", "passed": true },
+    { "name": "V4 667x375 photo-2: same position restores pose", "passed": true },
+    {
+      "name": "V4 667x375 photo-2: next eligible queued update follows latest reversed position",
+      "passed": true
+    },
+    { "name": "V4 667x375 photo-2: touch flick settles without autonomous coast", "passed": true },
+    { "name": "V4: synthetic top elastic samples clamp without rebound turn", "passed": true },
+    { "name": "V4: synthetic bottom elastic samples clamp without rebound turn", "passed": true },
+    { "name": "V4: fractional native-position samples are retained", "passed": true },
+    { "name": "V4: a stationary scene schedules no autonomous decorative frames", "passed": true },
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    {
+      "name": "V3: throwing initialization leaves dark fallback and ten usable jackets",
+      "passed": true
+    },
+    { "name": "V3: failed decoration still hides controls during pickup", "passed": true },
+    { "name": "V3: failed decoration retains readable jacket actions", "passed": true },
+    { "name": "V3: failed decoration permits return and recovery controls", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [
+    {
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    },
+    {
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "kind": "target CSS layout"
+    }
+  ],
+  "captures": [
+    {
+      "name": "scroll-photo-1-lower-375x667.png",
+      "sceneRevision": "scroll-r2-v3-soft-blur-trial",
+      "backgroundFilter": "blur(0.4px)",
+      "candidate": "photo-1",
+      "angle": "228.6°",
+      "scrollY": 1270,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-2-lower-375x667.png",
+      "sceneRevision": "scroll-r2-v3-soft-blur-trial",
+      "backgroundFilter": "blur(0.4px)",
+      "candidate": "photo-2",
+      "angle": "228.6°",
+      "scrollY": 1270,
+      "layout": [375, 667],
+      "visual": [375, 667],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-1-lower-667x375.png",
+      "sceneRevision": "scroll-r2-v3-soft-blur-trial",
+      "backgroundFilter": "blur(0.4px)",
+      "candidate": "photo-1",
+      "angle": "227.16°",
+      "scrollY": 1262,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    },
+    {
+      "name": "scroll-photo-2-lower-667x375.png",
+      "sceneRevision": "scroll-r2-v3-soft-blur-trial",
+      "backgroundFilter": "blur(0.4px)",
+      "candidate": "photo-2",
+      "angle": "227.16°",
+      "scrollY": 1262,
+      "layout": [667, 375],
+      "visual": [667, 375],
+      "scale": 1,
+      "density": 2,
+      "reducedMotion": false
+    }
+  ],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "passed": true
+}

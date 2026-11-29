@@ -3,9 +3,14 @@
 **Branch**: `main` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
 
 **Input**: `specs/003-macro-vinyl-background/spec.md` and [preparation research](research.md).
-**Status**: Technical planning and task generation complete. Delivery is tracked
-in [tasks.md](tasks.md): T001–T020 and the static handoff are complete.
-Authorization ends at T020; later motion/review phases await owner authorization.
+**Status**: T001–T034 complete; background design review closed by the owner on
+2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted` and the
+accepted settings/tradeoffs in the [specification](spec.md#background-design-review-closure--2026-11-29).
+Broader integrated review, full seven-quality review and intended-phone results
+remain pending. T035–T040 remain unchecked in [tasks.md](tasks.md). The dedicated
+request authorized narrow staged-handling implementation/checks, then live review.
+S03.4 `staged-r1` is delivered with affected evidence and owner-accepted as reviewed;
+current scope is remaining review intake/documentation. Phone acceptance stays pending.
 The preparation/tool availability observations below describe the planning checkpoint.
 
 The active selector resolves this directory while work stays on the single trunk.
@@ -29,6 +34,14 @@ Research decisions and alternatives are in [research.md](research.md); the
 [asset contract](contracts/prepared-assets.md) define state and interface boundaries.
 
 ## Technical Context
+
+**Feedback-led trial closed, 2026-11-29:** after reviewing the requested 0.4px
+whole-background blur trial, the owner requests removing blur and approves the
+design's existing reflections. Restore the unfiltered `scroll-r2-v3-accepted` scene;
+preserve preparation, accepted framing/gain and foreground presentation. R2 retains
+the rejected trial's distinct revision and checks alongside the new acceptance and
+removal verification. This scoped decision does not complete T035–T040 or authorize
+production integration.
 
 **Language/Version**: existing HTML/CSS and browser JavaScript classic scripts for
 the standalone study; Node **24.22.3** selected with nvm for repository tooling.
@@ -110,6 +123,8 @@ specs/003-macro-vinyl-background/
 ├── research.md
 ├── data-model.md
 ├── quickstart.md
+├── design/
+│   └── holder-path-fit.md       # Implemented fit; scoped owner design acceptance
 ├── contracts/
 │   ├── prepared-assets.md
 │   └── turntable-study.md
@@ -177,6 +192,83 @@ hooks rather than animation attached only to slot selection.
 The external interface is the study UI and locally prepared assets; there are no
 HTTP service endpoints. Post-design constitution review is recorded above.
 
+## Staged-handling reconciliation — 2026-11-29
+
+**Implemented under subsequent narrow authorization.** The owner confirmed the reverse
+return sequence after requesting distinct extraction before centering. The dedicated
+implementation request then authorized S03.4 `staged-r1` and affected checks. Earlier
+R2 reports describe the historical direct route; fresh staged evidence is recorded
+in the [implementation record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
+[Decision and requirement trace](spec.md#staged-pickup-and-reverse-return--2026-11-29).
+
+The foreground controller continues to own the one jacket, current dated holder,
+page positioning, motion and return intent. The background controller owns only
+the frozen common angle and final-position rebase. Required observable order:
+
+1. Commit pickup after applying the latest eligible browse pose; suspend background
+   coupling **before** any handling-owned scroll or layout change. Position the page
+   from current usable viewport/holder/path geometry, visibly extract without veil,
+   then center the same jacket as the veil appears.
+2. Return intent cancels conflicting pickup/open/panel work immediately. Gather open
+   leaves closed first; then position the current selected holder for reinsertion,
+   move toward it while fading the veil, and visibly insert. Remeasure after owned
+   page movement and any viewport/layout change; departure coordinates are not a
+   return target. Keep the source gap until that same jacket is restored.
+3. Complete all owned positioning, insertion/recovery and control/layout restoration
+   before rebasing the frozen angle at the actual final page position. Remove only
+   the applicable suspension; resume on future eligible browsing. Old scroll or
+   animation callbacks must neither earn rotation nor overwrite the final position.
+
+**Scroll contract:** deliberate positioning replaces the old unconditional
+unchanged-offset route. Preserve the selected date and relative slot layout; the
+whole collection may move together. Retain an already suitable position; do not
+snap back to the departure offset after purposeful positioning. Merely being
+partly on screen does not establish room for extraction/reinsertion. Lost/invalid
+geometry still uses coherent short settle/fade and selected-divider recovery.
+
+**Input/recovery:** the visible veil and outside-return hit area have separate
+responsibilities. A labelled, reachable outside target must work during positioning
+and unveiled extraction, through veil fade and insertion. Jacket/control touches,
+scroll/pan/pinch and cancelled contacts never count as outside taps. A repeated
+outside tap may settle return immediately; stale positioning/open/panel completions
+cannot reopen or restart it. Reduced motion uses immediate positioning/placement or
+restrained fades, preserving usable actions and the selected date. Resize, rotation,
+lifecycle or lost geometry supersede obsolete paths; no decorative stage blocks exit.
+
+**Fit implemented; handling result owner-accepted:** [viewport-aware holder/path fit](design/holder-path-fit.md)
+uses the full swept envelope and current usable visual area to select the nearest
+feasible page position, retaining an already suitable offset. It implements upward
+release at source scale before centering, fresh reverse geometry on return, stable
+outer layout reserves for document-end limits and explicit no-fit recovery.
+Foreground visual-area measurements remain separate from the background's stable fit.
+
+**Compact-layout direction owner-approved, 2026-11-29:** the owner's “yes” permits
+a proportionally smaller browsing collection—jackets, holders and spacing—before
+pickup when the full path cannot otherwise fit. Dates stay readable, targets remain
+≥44 × 44 and held reading keeps its accepted size. This resolves design agreement
+for the associated constrained-fit size/spacing/gutter change; preserve relative
+slot positions throughout handling. Scrolling or extra page length alone cannot
+solve an oversized path. S03.4 now implements measured fit, release/occlusion, pacing
+and reserves with supplementary evidence. The later “that's perfect. You can validate”
+accepts the result as reviewed; no exact numeric threshold, per-viewport success or
+physical-phone outcome is inferred. [Result acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+Background choices and separate separator/font studies retain their existing scope.
+
+**Original verification plan, now exercised by the narrow staged revision:** extend affected V5/V6 checks before
+the corresponding runtime work: high/low/clipped and first/last slots; visible
+extraction before veil; gather before return positioning; approach before insertion;
+wrapped/unwrapped identity and relative neighbors; interruption at every new phase,
+repeated outside taps and stale callbacks; reduced motion, changed/lost geometry and
+final-position freeze/rebase. Use both orientations and visible-controls proxies;
+later authorized V7 records actual phone viewports and background/resume. V8/T037
+still needs the integrated owner judgment. T001–T034 keep their historical completion;
+T035–T040 stay pending, with no new phase or implementation authorization inferred.
+
+Trace: 003 FR-012/013/018, SC-004/006; 002 FR-001/004/009/014/015,
+[interaction §§3/7](../002-physical-record-opening/contracts/record-interaction.md),
+[navigation return contract](../002-physical-record-opening/contracts/navigation.md#return-destination-and-scene-ownership)
+and [S03](../002-physical-record-opening/design/study-follow-ups.md#s03--separate-pickup-and-return-study).
+
 ## Sequential delivery plan for task generation
 
 The planning command's research/design phases above are complete. Delivery phases
@@ -201,16 +293,16 @@ document or additional per-session report.
 
 ## Acceptance and verification mapping
 
-| Requirement group      | Design / validation                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| FR-001–006; SC-001     | Asset contract; V1 preparation and V2 static/full-turn comparison.                                            |
-| FR-007–009; SC-002     | Choice model/UI contract; V2 in-place A/B and V3 delayed/failure/race cases.                                  |
-| FR-010–011; SC-003     | Common pose; V4 input-driven reversal, momentum, stops and bounds for both photos/orientations.               |
-| FR-012–013; SC-004     | Pickup flush, held suspension and final-return/reset rebasing; V5 geometry recovery.                          |
-| FR-014–016; SC-004     | Suspension/stable fit; V6 reduced motion, focus/visibility/restoration, toolbar, orientation and native zoom. |
-| FR-017–018; SC-004–005 | Dark fallback/inherited contract; V3 shared failures and V5/V7 foreground journey.                            |
-| QR-001–003; SC-005–006 | V7 actual intended-phone touch/long-text/console record and V8 live owner judgment.                           |
-| QR-004; SC-007         | Sequential phase exits and task completion linked to recipes/evidence.                                        |
+| Requirement group      | Design / validation                                                                                                                |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| FR-001–006; SC-001     | Asset contract; V1 preparation and V2 static/full-turn comparison.                                                                 |
+| FR-007–009; SC-002     | Choice model/UI contract; V2 in-place A/B and V3 delayed/failure/race cases.                                                       |
+| FR-010–011; SC-003     | Common pose; V4 input-driven reversal, momentum, stops and bounds for both photos/orientations.                                    |
+| FR-012–013; SC-004     | Freeze before owned positioning; hold through staged handling; final-position rebase; affected V5/V6 checks pending authorization. |
+| FR-014–016; SC-004     | Suspension/stable fit; V6 reduced motion, focus/visibility/restoration, toolbar, orientation and native zoom.                      |
+| FR-017–018; SC-004–005 | Dark fallback/inherited staged contract; V3 failures and affected V5/V7 visible extraction/reinsertion, interruption and recovery. |
+| QR-001–003; SC-005–006 | V7 actual intended-phone touch/long-text/console record and V8 live owner judgment.                                                |
+| QR-004; SC-007         | Sequential phase exits and task completion linked to recipes/evidence.                                                             |
 
 ## Complexity Tracking
 
@@ -239,6 +331,8 @@ or application/toolchain replacement is planned.
 
 ## Current next step
 
-Review the [static-comparison handoff](../../tools/record-pickup-study/README.md)
-and its linked preparation/browser evidence. Resume at T021 only with owner
-authorization, following sequential motion/continuity phases and V4–V8 gates.
+Preserve [owner-accepted S03.4](../../tools/record-pickup-study/README.md) and the closed
+background review. Continue new collection/full inherited-journey feedback one observation
+at a time and update Spec Kit/study records. Carry accepted decisions into later integrated
+review without repeat approval prompts. T035–T040, feature 002's gates, physical-phone
+verification and further implementation require explicit authorization. Commit only on request.

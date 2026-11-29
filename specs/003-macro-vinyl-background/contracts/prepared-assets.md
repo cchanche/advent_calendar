@@ -80,6 +80,11 @@ larger canvas alone is not detail preservation. Document source sampling, resamp
 and any lost crop. Aggressive resizing/compression and inherited café blur are not
 acceptable substitutions. Later tuning requires observed concerns and visual comparison.
 
+The owner withdrew the 2026-11-29 whole-background blur trial and approved the
+design's existing reflections. The current scene and prepared files remain
+unfiltered. Preserve the trial evidence and documented preparation defects; this
+acceptance does not imply physical relighting or a final candidate choice.
+
 Decode required shared layers and a candidate before revealing the photographic
 assembly. Missing/failed shared material leaves the dark base; missing new candidate
 retains the last complete scene. Fallback never exposes unprepared coloured rim,

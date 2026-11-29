@@ -103,20 +103,20 @@ export async function verifyTurntable(h) {
       `visibleControls().every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.top>=0&&r.bottom<=innerHeight})`,
     );
     await evaluate(
-      `window.fixedBefore=document.querySelector('[data-turntable-player]').getBoundingClientRect().toJSON();window.startTurn=moving.style.transform`,
+      `window.fixedBefore=document.querySelector('[data-turntable-player]').getBoundingClientRect().toJSON();window.startTurn=parseFloat(moving.style.transform.slice(7))`,
     );
     for (let n = 0; n < 12; n += 1) await click('[data-angle="30"]');
     await check(
       `V2 ${width}x${height}: full turn retains one common group and stationary player`,
       `
-      document.querySelector('[data-angle-readout]').textContent.includes('360') &&
+      Math.abs(parseFloat(moving.style.transform.slice(7))-startTurn-360)<.00001 &&
       moving.contains(photo()) && moving.contains(document.querySelector('[data-turntable-rim]')) &&
       ['x','y','width','height'].every(k=>Math.abs(document.querySelector('[data-turntable-player]').getBoundingClientRect()[k]-fixedBefore[k])<.01)`,
     );
     await click('[data-angle="-1"]');
     await check(
       `V2 ${width}x${height}: fine reverse inspection`,
-      `document.querySelector('[data-angle-readout]').textContent.includes('359')`,
+      `Math.abs(parseFloat(moving.style.transform.slice(7))-startTurn-359)<.00001`,
     );
     await pick("08");
     await check(

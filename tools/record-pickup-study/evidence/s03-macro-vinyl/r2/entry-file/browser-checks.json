@@ -1,0 +1,53 @@
+{
+  "revision": "S03.3 / accepted V3 closer framing and scroll continuity",
+  "group": "entry",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    { "name": "Study assets cause no third-party runtime requests", "passed": true },
+    { "name": "V6: reduced motion at entry supplies complete static scene", "passed": true },
+    {
+      "name": "V6: reload at browser-restored lower position is settled, without travel from zero",
+      "passed": true
+    },
+    { "name": "V6: restored entry follows only subsequent browsing", "passed": true },
+    {
+      "name": "V3/V4: first image readiness uses logical browsing pose earned while loading",
+      "passed": true
+    },
+    {
+      "name": "V6: absent viewport scale information keeps conservative static fallback",
+      "passed": true
+    },
+    {
+      "name": "V3/V5: player-source.webp failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: player-source.webp failure permits current-slot return", "passed": true },
+    {
+      "name": "V3/V5: platter-neutral-r2.png failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: platter-neutral-r2.png failure permits current-slot return", "passed": true },
+    {
+      "name": "V3/V5: hardware-r2.png failure keeps unwrap and both-panel reading usable",
+      "passed": true
+    },
+    { "name": "V3/V5: hardware-r2.png failure permits current-slot return", "passed": true },
+    { "name": "V3/V5: all failure keeps unwrap and both-panel reading usable", "passed": true },
+    { "name": "V3/V5: all failure permits current-slot return", "passed": true },
+    {
+      "name": "V3: throwing initialization leaves dark fallback and ten usable jackets",
+      "passed": true
+    },
+    { "name": "V3: failed decoration still hides controls during pickup", "passed": true },
+    { "name": "V3: failed decoration retains readable jacket actions", "passed": true },
+    { "name": "V3: failed decoration permits return and recovery controls", "passed": true },
+    { "name": "No browser warnings, errors or exceptions", "passed": true }
+  ],
+  "viewports": [],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "passed": true
+}

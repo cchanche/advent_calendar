@@ -1,0 +1,28 @@
+{
+  "revision": "S03.3 / accepted V3 closer framing and scroll continuity",
+  "group": "staged",
+  "mode": "direct-file",
+  "environment": "Supplementary Chromium, local study HTML and artwork; not physical Safari",
+  "checks": [
+    {
+      "name": "staged 375x667 05 high: pickup starts unveiled with a reachable outside target",
+      "passed": false
+    }
+  ],
+  "viewports": [],
+  "captures": [],
+  "consoleCounts": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "browser": "Chrome/159.0.8154.6",
+  "diagnostic": {
+    "heldHidden": false,
+    "heldData": { "route": "pickup" },
+    "pose": "wrapped",
+    "boxTop": 331,
+    "identityPreserved": true,
+    "one": true,
+    "jackets": 10,
+    "shells": 1
+  },
+  "failureCategory": "Check failed",
+  "passed": false
+}

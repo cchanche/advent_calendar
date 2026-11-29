@@ -97,8 +97,15 @@ mounted and its slot/divider footprint stable. One owner coordinates scroll lock
 restoration and motion so an old modal cleanup cannot overwrite a new position.
 
 On return, use the current slot pose/visual viewport, not only the departure rectangle.
-With unchanged layout restore the prior browsing offset and selected-divider visibility.
-After layout change or cold entry, locate that divider at a readable browsing position.
+The 2026-11-29 [staged-handling clarification](../spec.md#session-2026-11-29--staged-pickup-and-reverse-return)
+permits deliberate page positioning for fully visible extraction and reinsertion.
+Keep an already suitable browsing offset; otherwise move the collection together,
+preserving relative slot positions. Resume at the final selected-holder position
+rather than restoring an obsolete pre-pickup offset. This supersedes unconditional
+prior-offset restoration even when layout is otherwise unchanged. Remeasure after
+owned positioning. After layout change or cold entry, locate the selected divider
+using current geometry at a readable browsing position. Old cleanup/scroll callbacks
+must not overwrite that final position or restart a superseded route.
 If continuous geometry is impossible, use the specified short coherent settle/fade and
 locate the selected date, without jumping to the top or rearranging adjacent slots.
 

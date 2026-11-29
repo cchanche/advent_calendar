@@ -18,9 +18,22 @@
   let animation;
   let timer;
   let shell;
+  let clip;
+  let veilAnimation;
+  let scrollFrame;
+  let expectedScroll;
+  let geometry;
+  let layoutObserver;
+  let compactHeight;
+  let compactWidth;
+  let earlyReturn = false;
   let loseGeometry = false;
   let gatherObserver;
   let browseFrame;
+  const wash = document.createElement("div");
+  wash.className = "handling-wash";
+  held.prepend(wash);
+  held.dataset.handlingRevision = "staged-r1";
   let background = {
     hold(value) {
       document.querySelector("[data-turntable-controls]").hidden = value;
@@ -45,14 +58,28 @@
     // Reading keeps normal text size; the box scales the same square, not its controls.
     const size = Math.max(180, Math.min(340, width - 64));
     style.setProperty("--record-size", `${size}px`);
-    // Leave an 18px inset inside the actual divider, including at the list's width cap.
-    // The slight rotation/thickness still fits within that border on either side.
-    const listStyle = getComputedStyle(list);
-    const slotSize =
-      list.clientWidth -
-      parseFloat(listStyle.paddingLeft) -
-      parseFloat(listStyle.paddingRight) -
-      36;
+    // Compactness is a browsing layout, never a selected-jacket animation. A
+    // toolbar expansion may reduce it; toolbar retraction does not pump it larger.
+    const height = view?.height ?? innerHeight;
+    if (compactWidth !== width) compactHeight = height;
+    else compactHeight = Math.min(compactHeight ?? height, height);
+    compactWidth = width;
+    const base = Math.min(512, width) - 72;
+    const available = compactHeight - (height <= 420 ? 44 : 52) - 84;
+    const factor = Math.min(1, Math.max(64 / base, available / (2.04 * base + 64)));
+    const slotSize = base * factor;
+    style.setProperty("--collection-width", `${(base + 36) * factor + 36}px`);
+    style.setProperty("--collection-factor", String(factor));
+    style.setProperty("--slot-pitch", `${Math.max(60, 184 * factor)}px`);
+    style.setProperty("--tab-height", `${Math.max(34, 49 * factor)}px`);
+    style.setProperty("--date-size", `${Math.max(24, 35 * factor)}px`);
+    const listTop = list.getBoundingClientRect().top + box.scrollTop;
+    const pitch = Math.max(60, 184 * factor);
+    style.setProperty("--collection-before", `${Math.max(62, slotSize + 84 - listTop)}px`);
+    style.setProperty(
+      "--collection-after",
+      `${Math.max(0, slotSize + 48 * factor - pitch + 84)}px`,
+    );
     style.setProperty("--slot-size", `${slotSize}px`);
     style.setProperty("--slot-scale", String(slotSize / size));
   }
@@ -63,6 +90,13 @@
     clearTimeout(timer);
     gatherObserver?.disconnect();
     gatherObserver = undefined;
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = undefined;
+    if (veilAnimation) {
+      wash.style.opacity = getComputedStyle(wash).opacity;
+      veilAnimation.cancel();
+      veilAnimation = undefined;
+    }
     if (animation) {
       animation.onfinish = null;
       animation.oncancel = null;
@@ -77,6 +111,14 @@
     const complete = () => {
       if (own !== generation || completed) return;
       completed = true;
+      clearTimeout(timer);
+      Object.assign(element.style, frames.at(-1));
+      if (animation) {
+        animation.onfinish = null;
+        animation.oncancel = null;
+        animation.cancel();
+        animation = undefined;
+      }
       finish();
     };
     if (reduced.matches || typeof element.animate !== "function") return complete();
@@ -94,7 +136,8 @@
     }
   }
 
-  function browse() {
+  function browse(backgroundTicket) {
+    background.sample?.(backgroundTicket);
     if (active) return;
     const line = (window.visualViewport?.height ?? innerHeight) * 0.32;
     const nearest = records.reduce((best, record) => {
@@ -109,14 +152,17 @@
 
   function scheduleBrowse() {
     cancelAnimationFrame(browseFrame);
-    browseFrame = requestAnimationFrame(browse);
+    const ticket = background.ticket?.();
+    browseFrame = requestAnimationFrame(() => browse(ticket));
   }
 
   // Native click remains the command, but a pan/pinch must never become pickup/return.
   function tapOnly(element, action) {
     let contact;
     element.addEventListener("pointerdown", (event) => {
-      contact = event.isPrimary ? { x: event.clientX, y: event.clientY, valid: true } : undefined;
+      contact = event.isPrimary
+        ? { x: event.clientX, y: event.clientY, yScroll: box.scrollTop, valid: true }
+        : undefined;
     });
     element.addEventListener("pointermove", (event) => {
       if (contact && Math.hypot(event.clientX - contact.x, event.clientY - contact.y) > 8)
@@ -126,7 +172,12 @@
       contact = undefined;
     });
     element.addEventListener("click", (event) => {
-      if (event.detail > 0 && !contact?.valid) return;
+      if (
+        event.detail > 0 &&
+        (!contact?.valid || (element !== returnVeil && contact.yScroll !== box.scrollTop))
+      )
+        return;
+      if (getSelection()?.toString()) return;
       contact = undefined;
       action();
     });
@@ -138,7 +189,6 @@
     const view = window.visualViewport;
     const top = view?.offsetTop ?? 0;
     const bottom = top + (view?.height ?? innerHeight);
-    const visible = divider.bottom > top + 44 && divider.top < bottom - 44;
     const orientation = new DOMMatrix(getComputedStyle(record.anchor).transform);
     // The measured center already includes the in-slot lift.
     orientation.m41 = 0;
@@ -147,42 +197,214 @@
       x: rect.x + rect.width / 2,
       y: rect.y + rect.height / 2,
       transform: orientation.toString(),
-      valid: record.anchor.isConnected && rect.width > 0 && rect.height > 0 && visible,
+      rect,
+      divider: record.slot.querySelector(".divider").getBoundingClientRect(),
+      valid: record.anchor.isConnected && rect.width > 0 && rect.height > 0,
+      visible: divider.bottom > top + 44 && divider.top < bottom - 44,
     };
   }
 
   function locate(record) {
     // Only move the collection when its selected divider is no longer visible.
     // Never restore an old scrollTop or send the collection to its beginning.
-    if (!slotGeometry(record).valid) {
-      box.scrollTop += record.slot.getBoundingClientRect().top - 60;
+    const tab = record.slot.querySelector(".slot-label").getBoundingClientRect();
+    const controls = document.querySelector("[data-turntable-controls]");
+    const top =
+      Math.max(
+        window.visualViewport?.offsetTop ?? 0,
+        controls.hidden ? 52 : controls.getBoundingClientRect().bottom,
+      ) + 8;
+    const bottom =
+      (window.visualViewport?.offsetTop ?? 0) + (window.visualViewport?.height ?? innerHeight);
+    if (tab.top < top || tab.bottom > bottom) {
+      writeScroll(box.scrollTop + tab.top - top);
     }
   }
 
   function createShell() {
+    if (shell) return;
+    const route = held.dataset.route;
+    delete held.dataset.route;
     const rect = active.position.getBoundingClientRect();
+    if (route) held.dataset.route = route;
     shell = document.createElement("div");
     shell.className = "travel-shell";
     shell.style.setProperty("--travel-size", `${active.position.offsetWidth}px`);
     shell.style.left = `${rect.left}px`;
     shell.style.top = `${rect.top}px`;
-    active.study.querySelector(".scene-window").append(shell);
+    clip = document.createElement("div");
+    clip.className = "travel-clip";
+    active.study.querySelector(".scene-window").append(clip);
+    clip.append(shell);
     shell.append(active.position);
-    return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
   }
 
   function removeShell() {
     if (!shell) return;
     active.stage.append(active.position);
-    shell.remove();
+    clip.remove();
     shell = undefined;
+    clip = undefined;
   }
 
-  function settlePickup() {
-    if (!active || phase !== "pickup") return;
+  const returning = () => held.hasAttribute("data-returning");
+  const picking = () => ["positioning-pickup", "extracting", "centering"].includes(phase);
+  function stage(value, message) {
+    phase = value;
+    held.dataset.stage = value;
+    heldStatus.textContent = `${active.date} December · ${message}`;
+  }
+  function writeScroll(y) {
+    // Our own rAF scroll, not uncancellable browser smooth scrolling.
+    box.scrollTo({ top: y, behavior: "instant" });
+    expectedScroll = box.scrollTop;
+  }
+  function measurePath() {
+    const source = slotGeometry(active);
+    const view = window.visualViewport;
+    const top = (view?.offsetTop ?? 0) + document.querySelector(".held-heading").offsetHeight + 8;
+    const bottom = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) - 60;
+    const left = view?.offsetLeft ?? 0;
+    const right = left + (view?.width ?? innerWidth);
+    const label = active.slot.querySelector(".slot-label").getBoundingClientRect();
+    const distance = source.rect.bottom - source.divider.top + 8;
+    const release = { ...source, y: source.y - distance };
+    const envelope = {
+      top: Math.min(source.rect.top - distance - 4, label.top),
+      bottom: Math.max(source.rect.bottom + 4, source.divider.bottom),
+      left: Math.min(source.rect.left - 4, source.divider.left, label.left),
+      right: Math.max(source.rect.right + 4, source.divider.right, label.right),
+    };
+    const low = Math.max(0, box.scrollTop + envelope.bottom - bottom);
+    const high = Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + envelope.top - top);
+    const valid =
+      source.valid &&
+      view &&
+      Math.abs(view.scale - 1) < 0.01 &&
+      low <= high &&
+      envelope.left >= left &&
+      envelope.right <= right;
+    held.dataset.usableTop = String(top);
+    held.dataset.usableBottom = String(bottom);
+    held.dataset.fit = valid ? "fits" : "recovery";
+    held.dataset.pathBounds = JSON.stringify(envelope);
+    const alreadyFits = box.scrollTop >= low - 1 && box.scrollTop <= high + 1;
+    return {
+      source,
+      release,
+      envelope,
+      valid,
+      target: alreadyFits ? box.scrollTop : Math.min(high, Math.max(low, box.scrollTop)),
+    };
+  }
+  function transformTo(pose) {
+    return `translate(${pose.x - parseFloat(shell.style.left) - shell.offsetWidth / 2}px, ${pose.y - parseFloat(shell.style.top) - shell.offsetHeight / 2}px) ${pose.transform}`;
+  }
+  function occlude() {
+    // Preserve the actual next divider/tab silhouette when moving the one jacket
+    // into a foreground rig. The screen-space aperture stays at the holder.
+    const next = active.slot.nextElementSibling;
+    if (!next) {
+      clip.style.clipPath = "none";
+      return;
+    }
+    const d = next.querySelector(".divider").getBoundingClientRect();
+    const t = next.querySelector(".slot-label").getBoundingClientRect();
+    clip.style.clipPath = `polygon(0 0, 100% 0, 100% ${d.top}px, ${t.right}px ${d.top}px, ${t.right}px ${t.top}px, ${t.left}px ${t.top}px, ${t.left}px ${d.top}px, 0 ${d.top}px)`;
+  }
+  function alignSource() {
+    shell.style.transform = transformTo(slotGeometry(active));
+    occlude();
+  }
+  function fadeVeil(to, duration) {
+    const from = getComputedStyle(wash).opacity;
+    wash.style.opacity = String(to);
+    if (!reduced.matches && typeof wash.animate === "function") {
+      try {
+        veilAnimation = wash.animate([{ opacity: from }, { opacity: to }], {
+          duration,
+          fill: "both",
+          easing: "ease",
+        });
+      } catch {
+        /* Immediate veil is usable. */
+      }
+    }
+  }
+  function positionHolder(forReturn, finish, correction = 0) {
+    geometry = measurePath();
+    if (!geometry.valid || loseGeometry) return recovery(forReturn);
+    const start = box.scrollTop;
+    const target = geometry.target;
+    const verify = () => {
+      geometry = measurePath();
+      if (!geometry.valid) return recovery(forReturn);
+      if (Math.abs(geometry.target - box.scrollTop) > 1) {
+        if (correction >= 1) return recovery(forReturn);
+        return positionHolder(forReturn, finish, correction + 1);
+      }
+      finish();
+    };
+    if (Math.abs(target - start) <= 1 || reduced.matches) {
+      writeScroll(target);
+      if (!forReturn) alignSource();
+      return verify();
+    }
+    const own = generation;
+    let began;
+    timer = setTimeout(() => {
+      if (own !== generation || !active) return;
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = undefined;
+      if (forReturn) completeReturn();
+      else settlePickup(true);
+    }, 900);
+    const frame = (now) => {
+      if (own !== generation || !active) return;
+      began ??= now;
+      const progress = Math.min(1, (now - began) / 360);
+      writeScroll(start + (target - start) * (1 - (1 - progress) ** 3));
+      if (!forReturn) alignSource();
+      if (progress < 1) scrollFrame = requestAnimationFrame(frame);
+      else {
+        clearTimeout(timer);
+        scrollFrame = undefined;
+        verify();
+      }
+    };
+    scrollFrame = requestAnimationFrame(frame);
+  }
+  function recovery(forReturn) {
+    stage("recovery", "locating divider (short settle)");
+    held.dataset.fit = "recovery";
+    if (forReturn) animate(shell, [{ opacity: 1 }, { opacity: 0 }], 180, completeReturn);
+    else animate(shell, [{ opacity: 1 }, { opacity: 0 }], 160, () => settlePickup(true));
+  }
+  function extract() {
+    stage("extracting", "drawing out of its holder");
+    alignSource();
+    animate(
+      shell,
+      [{ transform: shell.style.transform }, { transform: transformTo(geometry.release) }],
+      520,
+      () => {
+        if (!active.anchor.isConnected) return recovery(false);
+        clip.style.clipPath = "none";
+        stage("centering", "bringing into your hands");
+        fadeVeil(1, 440);
+        animate(shell, [{ transform: shell.style.transform }, { transform: "none" }], 440, () =>
+          settlePickup(true),
+        );
+      },
+    );
+  }
+
+  function settlePickup(force = false) {
+    if (!active || returning() || (!picking() && !force)) return;
     invalidate();
     removeShell();
-    phase = "held";
+    stage("held", "in your hands");
+    wash.style.opacity = "1";
     delete held.dataset.route;
     heldStatus.textContent = `${active.date} December · in your hands`;
   }
@@ -193,38 +415,58 @@
       return;
     }
     invalidate();
-    const source = slotGeometry(record); // Sample before ownership/layout changes.
+    const sourceTransform = getComputedStyle(record.anchor).transform;
     background?.hold(true);
+    expectedScroll = box.scrollTop;
     active = record;
-    phase = "pickup";
+    // The inline matrix freezes automatic lift, including an in-flight lift.
+    record.anchor.style.transform = sourceTransform;
+    earlyReturn = false;
     active.slot.dataset.away = "";
     held.hidden = false;
     document.body.dataset.holding = "";
     held.dataset.route = "pickup";
+    wash.style.opacity = "0";
+    stage("positioning-pickup", "positioning its holder");
     mount.append(active.study); // Same mounted jacket and reading containers.
     heldScroll.scrollTop = 0;
     heldStatus.textContent = `${active.date} December · picking up`;
-    const target = createShell();
-    const start = `translate(${source.x - target.x}px, ${source.y - target.y}px) ${source.transform}`;
-    if (!source.valid) {
-      animate(shell, [{ opacity: 0 }, { opacity: 1 }], 160, settlePickup);
-    } else {
-      animate(
-        shell,
-        [{ transform: start }, { transform: "translate(0px, 0px) matrix(1, 0, 0, 1, 0, 0)" }],
-        820,
-        settlePickup,
-      );
+    createShell();
+    alignSource();
+    if (typeof ResizeObserver === "function") {
+      const dimensions = [record.anchor, record.slot.querySelector(".divider")].map((node) => ({
+        node,
+        width: node.offsetWidth,
+        height: node.offsetHeight,
+      }));
+      layoutObserver = new ResizeObserver(() => {
+        if (active !== record) return;
+        if (
+          dimensions.some(
+            ({ node, width, height }) => node.offsetWidth !== width || node.offsetHeight !== height,
+          )
+        ) {
+          layoutObserver.disconnect();
+          if (returning()) completeReturn();
+          else if (picking()) settlePickup();
+        }
+      });
+      dimensions.forEach(({ node }) => layoutObserver.observe(node));
     }
+    positionHolder(false, reduced.matches ? () => settlePickup(true) : extract);
   }
 
   function completeReturn() {
     if (!active) return;
+    const recordForPlacement = active;
+    layoutObserver?.disconnect();
+    layoutObserver = undefined;
     invalidate();
     active.controller.selectPose(active.unwrapped ? "closed" : "wrapped");
     removeShell();
     locate(active);
     active.anchor.append(active.study);
+    active.anchor.style.transform = "";
     delete active.slot.dataset.away;
     active = undefined;
     phase = "box";
@@ -233,52 +475,74 @@
     delete document.body.dataset.holding;
     delete held.dataset.route;
     delete held.dataset.returning;
+    held.dataset.stage = "box";
+    // Control restoration can change the real document range (inspection was open).
+    // Keep a second suspension until final current-holder correction has completed.
+    background.suspend?.("placement");
     background?.hold(false);
+    locate(recordForPlacement);
+    background.resume?.("placement");
     scheduleBrowse();
   }
 
   function routeReturn() {
     if (!active) return;
     invalidate();
-    phase = "return";
+    stage("positioning-return", "positioning its holder for return");
     held.dataset.route = "return";
     heldStatus.textContent = `${active.date} December · returning to its divider`;
     // During pickup this shell is already at its sampled instantaneous position.
     let initial = "none";
     if (shell) initial = shell.style.transform || "none";
     else createShell();
-    const source = {
-      x: parseFloat(shell.style.left) + shell.offsetWidth / 2,
-      y: parseFloat(shell.style.top) + shell.offsetHeight / 2,
-    };
-    const destination = slotGeometry(active); // Always current, never pickup coordinates.
-    const sceneRect = shell.getBoundingClientRect();
-    const onScreen = sceneRect.bottom > 0 && sceneRect.top < innerHeight;
-    if (!destination.valid || loseGeometry || !onScreen) {
-      heldStatus.textContent = `${active.date} December · locating divider (short settle)`;
+    shell.style.transform = initial;
+    positionHolder(true, () => {
+      if (reduced.matches) return completeReturn();
+      if (earlyReturn) {
+        stage("inserting", "sliding back into its holder");
+        occlude();
+        return animate(
+          shell,
+          [{ transform: shell.style.transform }, { transform: transformTo(geometry.source) }],
+          420,
+          completeReturn,
+        );
+      }
+      stage("approaching", "approaching its holder");
+      clip.style.clipPath = "none";
+      fadeVeil(0, 440);
       animate(
         shell,
-        [
-          { opacity: 1, transform: initial },
-          { opacity: 0, transform: initial },
-        ],
-        180,
-        completeReturn,
+        [{ transform: shell.style.transform }, { transform: transformTo(geometry.release) }],
+        440,
+        () => {
+          if (veilAnimation) {
+            veilAnimation.cancel();
+            veilAnimation = undefined;
+          }
+          wash.style.opacity = "0";
+          stage("inserting", "sliding into its holder");
+          occlude();
+          animate(
+            shell,
+            [{ transform: shell.style.transform }, { transform: transformTo(geometry.source) }],
+            520,
+            completeReturn,
+          );
+        },
       );
-      return;
-    }
-    const target = `translate(${destination.x - source.x}px, ${destination.y - source.y}px) ${destination.transform}`;
-    animate(shell, [{ transform: initial }, { transform: target }], 740, completeReturn);
+    });
   }
 
   function putBack() {
     if (!active) return;
-    if (["gather", "return"].includes(phase)) {
+    if (returning()) {
       completeReturn();
       return;
     }
     // Capture the route before cancellation; preserve the existing object's pose.
     const sampled = shell ? getComputedStyle(shell).transform : undefined;
+    earlyReturn = ["positioning-pickup", "extracting"].includes(phase);
     invalidate();
     if (shell && sampled) shell.style.transform = sampled;
     active.controller.cancelSwipe();
@@ -286,7 +550,7 @@
     const pose = active.controller.currentPose();
     const folding = active.study.dataset.folding !== undefined;
     if (["open", "right", "spread"].includes(pose) || folding) {
-      phase = "gather";
+      stage("gathering", "gathering open leaves");
       heldStatus.textContent = `${active.date} December · gathering open leaves`;
       const own = generation;
       // The accepted close samples panel travel / the hinge mid-fold. Its own
@@ -367,7 +631,7 @@
     study.addEventListener(
       "click",
       (event) => {
-        if (active !== record || ["gather", "return"].includes(phase)) {
+        if (active !== record || returning()) {
           event.preventDefault();
           event.stopImmediatePropagation();
           return;
@@ -379,6 +643,7 @@
     records.push(record);
   }
 
+  background.restore?.();
   browse();
   tapOnly(returnVeil, putBack);
   returnVeil.addEventListener("keydown", (event) => {
@@ -388,7 +653,9 @@
     }
   });
   function resetSamples(wrapped) {
+    background.suspend?.("reset");
     if (active) completeReturn();
+    const position = box.scrollTop;
     wrapMode.setAttribute("aria-pressed", String(wrapped));
     wrapMode.textContent = wrapped ? "Show all album covers" : "Try gift wrapping";
     records.forEach((record, index) => {
@@ -397,6 +664,9 @@
       if (record.unwrapped) record.loadCover();
       else record.study.querySelector(".album-cover").removeAttribute("src");
     });
+    box.scrollTop = position;
+    background.resume?.("reset");
+    scheduleBrowse();
   }
   document.querySelector("[data-reset-box]").addEventListener("click", () => resetSamples(true));
   wrapMode.addEventListener("click", () =>
@@ -410,18 +680,37 @@
     heldStatus.textContent = `${active.date} December · next return uses lab short settle`;
   });
 
-  function recover() {
-    if (["gather", "return"].includes(phase)) completeReturn();
-    else settlePickup();
+  function recover(event) {
+    background.beginRecovery?.(event);
+    const returnedRecord = returning() ? active : undefined;
+    if (returning()) completeReturn();
+    else if (active && (picking() || phase === "recovery")) settlePickup(true);
     active?.controller.settleMotion();
     viewport();
+    if (active) {
+      // Layout recovery retires the old source scale as well as the flight path.
+      active.anchor.style.transform = "";
+      active.anchor.style.transform = getComputedStyle(active.anchor).transform;
+    }
+    if (returnedRecord) locate(returnedRecord);
+    background.endRecovery?.();
     scheduleBrowse();
   }
+  function userTravel(event) {
+    if (!active || !event.target.closest?.(".return-veil")) return;
+    if (returning()) completeReturn();
+    else if (picking()) settlePickup();
+  }
+  returnVeil.addEventListener("wheel", userTravel, { passive: true });
+  returnVeil.addEventListener("touchmove", userTravel, { passive: true });
   window.addEventListener(
     "scroll",
     () => {
-      if (phase === "pickup") settlePickup();
-      if (phase === "return") completeReturn();
+      if (active && Math.abs(box.scrollTop - (expectedScroll ?? box.scrollTop)) > 1) {
+        if (returning()) completeReturn();
+        else if (picking()) settlePickup();
+      }
+      expectedScroll = box.scrollTop;
       scheduleBrowse();
     },
     { passive: true },
@@ -429,12 +718,20 @@
   heldScroll.addEventListener(
     "scroll",
     () => {
-      if (phase === "pickup") settlePickup();
-      if (phase === "return") completeReturn();
+      if (picking()) settlePickup();
+      if (returning()) completeReturn();
     },
     { passive: true },
   );
-  for (const event of ["resize", "orientationchange", "blur", "pagehide", "pageshow"])
+  for (const event of [
+    "resize",
+    "orientationchange",
+    "blur",
+    "focus",
+    "pagehide",
+    "pageshow",
+    "load",
+  ])
     window.addEventListener(event, recover);
   document.addEventListener("visibilitychange", recover);
   window.visualViewport?.addEventListener("resize", recover);

@@ -13,7 +13,83 @@ T001–T020 are complete, including the static-comparison handoff and final chec
 The authorized ceiling remains T020. [Acceptance and preparation exit](#owner-acceptance-and-preparation-exit)
 supersede the historical T009 stop below, preserving its measured findings.
 
+## Static review intake — 2026-11-29
+
+**Initial review intake; documentation-only authorization at that point.** The owner requested iterative
+comments/screenshots against baseline `38969cf`, preparation R2 / scene
+`static-r1-v3-accepted`. Repository inspection confirms `main`, the feature-003
+selector and T001–T020 complete / T021–T040 unchecked. The only initial worktree
+entry is owner-owned, untracked `separator.png`.
+
+- **Attribution correction:** the two portrait captures of R3.C8 and S03.2 came
+  from the agent's direct-file Chromium inspection below. The agent initially
+  misattributed them to the owner; the owner explicitly clarified that they made
+  no captures. These images are agent evidence only.
+- **Owner review environment, owner-reported:** VS Code integrated browser, device
+  emulation enabled, iPhone SE preset at **375 × 667, DPR 2, scale 100%**. These are
+  reported emulation settings, not measured layout/visual viewports or actual phone
+  zoom. This review is supplementary desktop feedback; physical Safari remains pending.
+- **Agent observation:** the S03.2 comparison/inspection band occupies a prominent
+  area and darkens part of the red label. The introduction screenshot does not show
+  visibility behind dates 11–14. These are descriptive observations awaiting owner
+  judgment, not owner-requested adjustments or a finding that a requirement changed.
+- **Accepted points:** the owner's 2026-11-28 acceptance of the selected V3 rim's
+  tonal/dot defects and additional resampling remains applicable. No new affirmative
+  visual acceptance has been supplied in this intake.
+- **Requested changes and preferences:** closer background framing; scroll-bound
+  turning desired for more natural full-round inspection; Photo 2's palette fits
+  better, while its disc feels less natural. See the attributed feedback below and
+  [task follow-ups](../../../../../specs/003-macro-vinyl-background/tasks.md#static-review-follow-ups--2026-11-29).
+- **Pending decisions:** final photo, Photo 1 crop/fidelity, framing and lower-sleeve
+  visibility, control prominence and integrated handling/design. Scroll-reversal
+  and motion-feel judgment await implemented coupling; actual intended-phone
+  acceptance remains pending.
+- **Exact authorized next scope:** continue review intake and attributed documentation.
+  At this intake point, implementing review changes or starting T021 onward required
+  explicit owner authorization. The subsequent decision recorded under Delivery
+  phases below authorizes closer framing and T021–T034. A commit still requires an
+  owner request. Reviewer-owned checklists remain read-only.
+
+### Owner feedback — first observations
+
+**Source:** direct owner comments, 2026-11-29, in the emulated environment above.
+
+| Topic              | Attributed observation or request                                                                          | Disposition / requirement trace                                                                                                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Realism            | The turntable's realism stands out positively.                                                             | Positive feedback; not affirmative acceptance of all fidelity/framing or integrated qualities. FR-002/006; QR-003.                                                                                                                                                                                                                  |
+| Natural inspection | The owner would have liked turning to be bound to scrolling already, to inspect all around more naturally. | Desired existing behavior under FR-010/011, not a changed requirement or authorization to start. T021–T025 implements coupling; T026–T034 completes handling/continuity. Motion-feel/reversal judgment remains deferred.                                                                                                            |
+| Photo 1 palette    | The red label and yellow text feel out of place in the application's palette.                              | Aesthetic concern under FR-004/006/008; no recolouring, label substitution or preparation change requested.                                                                                                                                                                                                                         |
+| Photo 2 comparison | Its palette fits better, though the rest of its disc feels more unnatural.                                 | Qualified comparative preference, not final source selection, Photo 1 retirement or Photo 2 fidelity approval. Preserve both candidates. FR-006–008; QR-003.                                                                                                                                                                        |
+| Background framing | The owner would prefer the background more zoomed in.                                                      | Requested framing refinement under FR-002/008. Exact enlargement, crop and spindle placement remain to agree; implementation requires authorization. A proposed interpretation is to enlarge the registered assembly behind unchanged sleeve geometry, cropping more of the player. This interpretation is not yet owner-confirmed. |
+
+No requirement amendment is agreed: scroll coupling is already specified, and photo
+choice/framing are existing review settings. Control prominence, lower-sleeve
+visibility and inherited handling have no owner judgment yet. Earlier V3 acceptance
+and all historical evidence retain their original scope.
+
+**Actual agent activity:** opened the material study followed by the pickup study
+directly from local HTML in a separate headless Chromium session and inspected
+initial portrait captures at configured 375 × 667 / 2×. This is supplementary
+desktop inspection, not access to the owner's visible tab, a repeated acceptance
+matrix or a phone check. The existing T020 validation remains the applicable
+runtime evidence.
+
+**Documentation validation:** the initial intake passed scoped formatting, its new
+link and whitespace checks using pinned Node 24.22.3. The corrected attribution and
+first-feedback update adds the task follow-up record: scoped `vp fmt --check`,
+changed-section links/anchors and `git diff --check` pass using the same Node pin.
+T001–T020 remain complete and T021–T040 unchecked; only this index and `tasks.md`
+have tracked changes.
+Document checks are sufficient for this intake-only change under constitution
+principle II and the documentation quality gate; baseline runtime results are reused.
+
 ## Delivery phases
+
+**2026-11-29 continuation:** following the first feedback above, the owner explicitly
+authorized closer registered-turntable framing and T021–T034 with required checks,
+then a stop for renewed review. The table below preserves the static milestone;
+new execution/results belong to [R2](../r2/README.md). Photo choice and final
+owner/device acceptance remain pending.
 
 Each check below records actual scenario/environment/outcome, with source/scene revision,
 candidate, position/angle and viewports when applicable. Status and field names follow

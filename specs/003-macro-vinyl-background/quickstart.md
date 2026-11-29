@@ -1,11 +1,12 @@
 # Quickstart: validate the photographic turntable study
 
-**Status:** static-comparison milestone complete, 2026-11-28. T001–T020 and the
-current handoff are complete. Preparation R2 uses the owner-accepted V3 rim,
-and the live study supports static A/B/manual inspection. Run scenarios only after
-their [delivery phase](plan.md#sequential-delivery-plan-for-task-generation) exists;
-scroll coupling/continuity (T021 onward) awaits later authorization. See
-[current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md).
+**Status:** T001–T034 complete; current background design review closed by the owner
+on 2026-11-29. The live S03.3 revision uses preparation R2 / accepted V3,
+unfiltered Photo 1, native-scroll coupling and freeze/rebase integration. See
+[current evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
+for actual outcomes and attributed closure. Inherited integrated handling, the full
+seven-quality review and intended-phone acceptance remain pending. T035–T040 remain
+unchecked; running the later scenarios requires explicit authorization.
 
 Use the [UI contract](contracts/turntable-study.md), [asset contract](contracts/prepared-assets.md)
 and [data model](data-model.md) for detailed state/registration rules. This guide
@@ -87,11 +88,22 @@ STUDY_OUTPUT="$(mktemp -d /tmp/opencode/turntable-checks.XXXXXX)" \
   node tools/record-pickup-study/verify-pickup.mjs
 ```
 
-`STUDY_GROUP=static` runs implemented V2/V3 choice, manual-turn, readiness/failure
-and held-control scenarios. Use `inherited` for pickup/reading/return regressions
-or `all` for both. Each run needs a fresh `STUDY_OUTPUT`. To check the owner's
+`STUDY_GROUP=staged` runs S03.4's affected path/phase/compact-layout, interruption,
+input, reduced-motion and recovery scenarios, including both target sizes and clearly
+labelled 375 × 540 / 667 × 280 reduced-height proxies. `all` includes this group.
+`STUDY_GROUP=static` runs V2/V3 choice, manual-turn, readiness/failure and held-control
+scenarios. `scroll` runs V4, including native wheel/touch input and separately labelled
+synthetic fractional/elastic samples. `continuity` runs V3/V5/V6 held, lifecycle,
+preference, viewport, readiness and fresh-page entry/failure scenarios; `lifecycle`
+isolates V6 and entry checks; `entry` isolates fresh-page restoration, missing-scale
+and decorative-failure journeys. `motion` combines scroll and continuity; `inherited`
+runs pickup/reading/return regressions; `all` combines every group. Each run needs
+a fresh `STUDY_OUTPUT`. To check the owner's
 already-running server, also set `STUDY_URL` to its study URL; omitted means direct
-file. V4–V6 motion/race coverage awaits its implementation phase. If shared material
+file. **Inspect full turn** pauses coupling and **Resume scroll coupling** rebases
+at the manual pose. Actual phone elasticity/toolbars/pinch/background-resume and
+integrated handling review remain pending. Background design questions are closed
+by the owner's overall decision. If shared material
 runtime changes are justified, use a fresh `STUDY_OUTPUT` for
 `tools/record-material-study/verify-panel-travel.mjs` too. Repeat passing checks only
 after a subsequent change, failure or unresolved concern.
@@ -136,7 +148,10 @@ At **375 × 667** and **667 × 375**, density **2×**, ordinary zoom:
    wobble, stand/fringe remnants, ghost dots, coloured leaks, mat/logo holes, double
    spindle and moving fixed hardware.
 4. Check both real labels and recorded alignment/crop/orientation differences. The
-   finite player blends into a dark base; no blur conceals defects.
+   finite player blends into a dark base; no blur conceals defects. The owner
+   withdrew the 2026-11-29 blur trial and approved the existing reflections; preserve
+   that scoped acceptance and the unfiltered source-scale evidence. Stills do not
+   establish new motion judgments, and physical-phone verification remains pending.
 5. Exit inspection and pick up. Chooser/lab and their hit targets disappear;
    inherited actions/outside return remain reachable.
 
@@ -190,6 +205,15 @@ dot/reflection aliasing judgment.
 
 Trace: FR-012–013/018, SC-004; delivery phase 3.
 
+**Coverage checkpoint, 2026-11-29:** earlier R2 reports exercise the historical direct
+route. The dedicated request authorized S03.4 `staged-r1` implementation/checks, then
+owner review. Fresh `staged`, adapted `inherited` and affected `motion` reports are in
+[R2](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
+These supplementary Chromium results do not establish owner/physical-Safari acceptance.
+The owner subsequently accepted the implemented handling result: [scoped design
+validation](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+That feedback supplies no new per-scenario or phone outcome; preserve report attribution.
+
 1. Browse lower, arrange a pending browse frame, then pick up. Latest eligible pose
    applies before freeze; old queued work cannot move it.
 2. Wrapped hold → explicit unwrap → closed hold → open left → right/left labelled
@@ -204,8 +228,46 @@ Trace: FR-012–013/018, SC-004; delivery phase 3.
    position, photo and angle. Reset while held first finishes inherited current-slot
    return; no jump to collection start is introduced.
 
-Expected: accepted one-jacket/veil/reading behavior, complete text, retained per-panel
+Expected: inherited one-jacket/veil/reading behavior, complete text, retained per-panel
 offsets and zero held rotation/catch-up. Touch arbitration remains intact.
+
+**Affected staging coverage and remaining device obligations:**
+
+- Pick up high/low/partly clipped and first/last holders in both orientations, including
+  short visible-controls viewports. Observe accurate page positioning, then visible
+  same-jacket extraction with no veil, then centering as the veil appears. Record
+  current usable geometry and any fit limitation rather than assume a fixed target.
+- Following the [fit implementation](design/holder-path-fit.md), distinguish already-fitting, repositionable, document-range-limited,
+  oversized and lost/changed geometry. Record the usable area, holder/full swept
+  path, available range and chosen/final offsets. Check whole-path containment and
+  visible release/occlusion, not merely endpoint or divider intersection. Verify
+  any approved outer reserves survive final control/layout restoration without
+  clamping away from the selected holder. The compact-collection direction is now
+  owner-approved: affected checks cover its pre-pickup layout, stable relative
+  slots through handling, readable dates, ≥44 × 44 targets and retained held-reading
+  size. Browser results and scoped owner handling acceptance are recorded in R2;
+  actual phone fit remains pending, and recovery is not a normal full-path visibility pass.
+- From wrapped/closed hold and either inside panel, return: gather closed first if
+  open, position the current selected holder, approach while the veil fades, then
+  visibly slide in. Check stable relative neighbors/source gap and retained wrapping.
+  Resume at the final selected-holder position, without snapping to the departure offset.
+- Interrupt positioning, extraction, centering, gathering, approach and insertion;
+  repeat outside return to settle. Keep hint/≥44 × 44 outside target reachable even
+  without visible veil. Jacket/control taps, scrolling, selection, pan/pinch and
+  cancelled contacts must not return or trigger another pickup. Old positioning/open/
+  panel completions must not restart travel or reopen the departing jacket.
+  Invalidate the underlying owned scroll as well as its completion callback, and
+  check that the return contact cannot pick up another jacket after restoration.
+- Repeat reduced motion, viewport/orientation changes and lost/invalid geometry.
+  Use current measurements or understandable short settle/fade to the selected divider;
+  do not claim that this solves short-view/document-end fitting without new evidence.
+- Verify freeze begins before any owned page movement and spans every stage plus
+  final control/layout restoration. Only later eligible browsing may turn the record;
+  owned travel must never be caught up. Test queued work and overlapping suspensions.
+
+The new `staged` group exercises these affected boundaries using actual rendered
+rectangles, sampled frames and controlled invalidation, with results/limits in R2.
+V7 phone verification and V8 integrated owner review remain separate pending gates.
 
 ### V6 — Preferences, lifecycle, restoration and viewport
 
@@ -248,6 +310,14 @@ viewports. Unavailable physical checks remain pending.
 ### V8 — Owner decision and phase completion
 
 Trace: QR-003–004, SC-006–007; delivery phases 4–5.
+
+**Current disposition, 2026-11-29:** the owner closed background design review with
+the current result accepted and no further tuning requested. Carry the
+[attributed closure](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29)
+into the eventual integrated record; do not repeat background-only questions absent
+a new concern or present this overall decision as individual test results. Inherited
+handling and full T037 completion remain pending. The procedure below still defines
+the complete review record; this update does not execute it.
 
 Review both photos live at normal speed and matching positions. Attribute judgments
 on **recognizable vinyl, photographic fidelity, neutral/clean edges, reversal feel,

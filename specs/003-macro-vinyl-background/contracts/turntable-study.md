@@ -1,6 +1,7 @@
 # Contract: turntable comparison and browsing
 
-**Status:** Phase 1 UI/integration contract, 2026-11-28.
+**Status:** Phase 1 UI/integration contract, 2026-11-28; staged-handling ordering
+reconciled 2026-11-29. The new stages are agreed, not implemented or verified.
 Authority: [feature 003](../spec.md); inherited jacket behavior follows the
 [feature 002 interaction contract](../../002-physical-record-opening/contracts/record-interaction.md).
 This interface is local/static study UI, not playback, calendar state or a web API.
@@ -61,25 +62,59 @@ behind lower sleeves as well as at the introduction.
 
 ## 4. Foreground integration ordering
 
-The planned background controller exposes narrow operations for initialization,
+The background controller exposes narrow operations for initialization,
 eligible browse update, pickup flush/freeze, suspend/rebase/resume, fit and choice.
 Names may follow surrounding code; the observable ordering below is contractual.
 The inherited controller remains the owner of jacket routes, wrapping and geometry.
 
-| Integration boundary                                              | Required ordering                                                                                                                                                                         |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `browse()` / `scheduleBrowse()`                                   | Update eligible background before unchanged-nearest early return. Recheck held/lifecycle eligibility when the queued frame runs.                                                          |
-| New `pickup(record)`                                              | Flush latest eligible clamped position before assigning active/mutating layout, then suspend; repeated pickup must not flush held travel.                                                 |
-| Wrapped/closed hold, unwrap/fold/panel/held scroll, gather/return | Keep held reason and frozen angle throughout; no delayed callback moves it.                                                                                                               |
-| `completeReturn()` / `locate()`                                   | Finish inherited current-slot placement and any relocation; settle viewport/layout, then rebase frozen angle at final scroll before eligible browsing.                                    |
-| `resetSamples()`                                                  | Preserve existing no-scroll-to-top behavior and current pose/choice. If held, complete return first; suspend reset transaction, preserve final browsing position and rebase after layout. |
-| `recover()`                                                       | Suspend decoration first; let existing route/material/viewport recovery finish; rebase last. A visibility notification is not permission to resume every reason.                          |
+| Integration boundary                                            | Required ordering                                                                                                                                                                         |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `browse()` / `scheduleBrowse()`                                 | Update eligible background before unchanged-nearest early return. Recheck held/lifecycle eligibility when the queued frame runs.                                                          |
+| New `pickup(record)`                                            | Flush latest eligible clamped position, then suspend before active/layout changes or any handling-owned page positioning; repeated pickup must not flush held travel.                     |
+| Pickup positioning → extraction → centering/veil                | Position current holder/path fully in the usable viewport, extract the same jacket with collection unveiled, then center while adding veil; owned page travel earns no rotation.          |
+| Wrapped/closed hold, unwrap/fold/panel/held scroll              | Keep held reason and frozen angle throughout; no delayed callback moves it.                                                                                                               |
+| Return intent → gather → position → approach/veil fade → insert | Cancel conflicting work; gather closed first if open; position current selected holder; fade veil while approaching; then visibly insert. Keep held suspension through all stages.        |
+| `completeReturn()` / `locate()`                                 | Finish owned positioning, current-slot insertion or selected-divider recovery and final viewport/control layout; rebase frozen angle at actual final scroll before eligible browsing.     |
+| `resetSamples()`                                                | Preserve existing no-scroll-to-top behavior and current pose/choice. If held, complete return first; suspend reset transaction, preserve final browsing position and rebase after layout. |
+| `recover()`                                                     | Suspend decoration first; let existing route/material/viewport recovery finish; rebase last. A visibility notification is not permission to resume every reason.                          |
 
-The same jacket is reparented and returned, with a measured source gap and stable
-neighbors. Preserve the light veil, outside-tap discrimination, square covers,
+The same wrapped/unwrapped jacket is reparented and returned, with a measured source
+gap and stable relative neighboring-slot positions. Intentional page positioning may
+move the collection together; it does not permit independent slot rearrangement or
+an eventual snap to the old pickup offset. Use current usable viewport, holder/path
+geometry and document range; a partly visible divider alone is insufficient. Remeasure
+after positioning or layout change. If geometry is lost or continuity is impossible,
+retain coherent short settle/fade and selected-divider recovery, never stale coordinates
+or a jump to the collection start. Exact fitting, geometry and timing remain study
+settings; the delivered S03.4 handling result is owner-accepted as reviewed. Its
+supplementary short-viewport/document-end outcomes are recorded
+separately from phone acceptance.
+
+Preserve the outside-return hint and ≥44 × 44 reachable hit area throughout, including
+when veil opacity is zero. Its transparency must not enable accidental other-jacket
+pickup; ordinary scrolling, selection, jacket/control taps and non-tap gestures must
+not return. Return intent supersedes pickup/open/panel work; a repeated outside tap
+may settle immediately. Obsolete scroll/animation callbacks cannot restart positioning,
+reopen the jacket or overwrite the final position. Reduced motion and interruptions
+may settle directly to the current usable destination without waiting for decorative
+stages. Preserve square covers,
 accepted unwrap/fold pacing, left-first reading, labelled panel travel, optional
 swipe and per-panel offsets. No shared material-runtime rewrite is expected; if
 required later, justify it and run affected material regressions.
+
+Trace: 003 FR-012/013/018; 002 FR-001/004/009/014/015 and interaction §§3/7.
+The owner confirmed this sequence, then authorized narrow implementation/checks in
+the dedicated request. S03.4 `staged-r1` implements it and is owner-accepted as reviewed;
+[reconciliation and authorization](../plan.md#staged-handling-reconciliation--2026-11-29).
+
+The [holder/path-fit proposal](../design/holder-path-fit.md) develops placement and
+fit accommodations under this ordering. The owner approved proportional compact
+browsing where the full path cannot otherwise fit, established before pickup with
+readable dates, ≥44 × 44 targets and the accepted held-reading size. Relative slots
+stay stable during handling. Its nearest-feasible solve, release geometry and outer
+reserves are implemented as study settings under the later narrow request. Subsequent
+result acceptance closes the scoped handling review, with no separately approved
+numeric thresholds or physical-phone acceptance.
 
 ## 5. Lifecycle, reduced motion and viewport
 

@@ -134,8 +134,11 @@ alternatives remain historical evidence.
 
 ## Selected preparation and framing
 
-The live **S03.2 static comparison** uses [preparation R2](turntable/preparation-r2.json)
-and scene `static-r1-v3-accepted` in `../turntable.js`:
+The live **S03.3 scroll comparison** uses [preparation R2](turntable/preparation-r2.json)
+and restored unfiltered scene `scroll-r2-v3-accepted` in `../turntable.js`. The
+owner withdrew `scroll-r2-v3-soft-blur-trial` and approved existing reflections.
+S03.2's historical
+`static-r1-v3-accepted` used the same prepared images:
 
 | Asset                              | Preparation and registration                                                                                                                                                                                                                                                                               |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -147,16 +150,40 @@ and scene `static-r1-v3-accepted` in `../turntable.js`:
 
 Both records mount to canonical radius **575**, with **0°** source orientation and
 unchanged source colours. One rotating group precedes the measured plane-to-player
-projection; the fixed body/cap receive only common placement. No inherited blur is
-applied. Photo 1 crop and final photo choice remain owner-review decisions.
+projection; the fixed body/cap receive only common placement. No background blur
+is applied: the owner requested removal of the 0.4px trial and approved the design's
+existing reflections. Prepared pixels remain unfiltered; no new sampling/export
+was performed. Preserve the historical trial evidence and accepted rim tradeoffs.
+The owner approved **Photo 1 as the final source choice** on 2026-11-29; Photo 2
+remains available. [Source approval](../evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29)
+was followed by [overall background review closure](../evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29).
+The documented crop/fidelity tradeoff is retained in the accepted presentation;
+no further assessment is requested and no new source-scale inspection is claimed.
+No recolouring or label replacement is requested.
 
-**Proposed live framing:** spindle at **80% width portrait / 79% landscape**, **52%
-stable height**; platter radius **79% width portrait / 50% landscape**. Centered
-square sleeves and their gutters are retained. These are review settings, not
-accepted thresholds. **Gain is zero at this static milestone**; manual ±30°/±1°
-inspection is available. Scroll coupling awaits the next authorized phase.
-See [live static evidence](../evidence/s03-macro-vinyl/r1/README.md#live-static-verification--t019)
-and the [review sequence](../README.md#open-and-review).
+**Owner-accepted live framing, 2026-11-29:** spindle at **80% width portrait / 79%
+landscape**, **52% stable height**; platter radius **98.75% width portrait / 62.5%
+landscape**. This enlarges the whole registered assembly **25%** from S03.2's
+79% / 50% radii, cropping more of the player while preserving centered square
+sleeves and gutters. After the authorized trial, the owner confirmed “the framing
+feels great”; see [scoped attribution](../evidence/s03-macro-vinyl/r2/README.md#owner-framing-acceptance--2026-11-29).
+Original source pixels, mounting and tonal
+treatment are unchanged. Photo 1 remains initial; Photo 2 remains available.
+
+**Owner-accepted speed, 2026-11-29:** **0.18° per CSS pixel**, clockwise with downward native document
+travel, shared by both photographs and orientations. A 2000px uninterrupted segment
+spans a revolution; the manual ±30°/±1° lab remains available independently. It pauses
+coupling, and **Resume scroll coupling** retains its pose and rebases at the current
+position. Stops have no separate coast; no filter/easing or viewport-dependent gain.
+Reduced motion, held reading, zoom and lifecycle suspensions keep the current pose.
+The owner confirmed “speed is good” and subsequently approved existing reflections;
+the later overall background closure covers the remaining reversal-feel prompt
+without a separate itemized observation or test result.
+These are study settings, not acceptance thresholds. S03.2's zero gain is historical.
+See [current evidence](../evidence/s03-macro-vinyl/r2/README.md) and the
+[review sequence](../README.md#open-and-review); earlier
+[static evidence](../evidence/s03-macro-vinyl/r1/README.md#live-static-verification--t019)
+retains its original scope.
 
 ## Reproduce preparation — T007
 

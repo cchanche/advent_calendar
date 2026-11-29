@@ -8,7 +8,261 @@ description: "Executable, story-organized delivery tasks for the photographic tu
 
 **Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [prepared-assets contract](contracts/prepared-assets.md), [study contract](contracts/turntable-study.md), and [quickstart.md](quickstart.md). Apply [constitution 3.0.0](../../.specify/memory/constitution.md), [current acceptance scope](../acceptance-scope.md), and the inherited [002 interaction contract](../002-physical-record-opening/contracts/record-interaction.md).
 
-**Status**: **T001–T020 complete; static-comparison handoff finished, 2026-11-28.** The owner accepts the selected V3 row-donor rim with documented dot/tonal and resampling tradeoffs. Preparation and static comparison follow this [revision-specific acceptance](spec.md#owner-visual-acceptance--2026-11-28); historical failed assessments below remain evidence of the measured defects. Final direct-file combined static/inherited: **164/164**; existing-server static: **43/43**; both zero console findings. Repository checks, **329 tests**, build and **six preparation-interface tests** pass. [Final handoff evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#static-handoff-and-final-checks--t020). T021 onward remains outside current authorization.
+**Status**: **T001–T034 retain historical completion; T035–T040 remain unchecked.**
+Background design review is closed. S03.4 `staged-r1` implements the separately
+authorized narrow pickup/reverse-return scope with affected checks and is now
+owner-accepted as reviewed on 2026-11-29. [R2 implementation, decisions and actual checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
+preserves the accepted unfiltered background and rejected blur history. Full integrated
+seven-quality review and intended-phone acceptance remain pending. The selected V3
+rim's [acceptance](spec.md#owner-visual-acceptance--2026-11-28) and
+[historical T020 checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#static-handoff-and-final-checks--t020)
+retain their original attribution. Dated records below preserve earlier checkpoints.
+
+### Staged-handling owner acceptance — 2026-11-29
+
+**Owner decision:** “that's perfect. You can validate.” This accepts implemented
+S03.4 `staged-r1` pickup/reverse return as reviewed, including the presented compact
+fit and pacing. Preserve it; no further handling tuning or repeat approval question
+is requested. [Attribution and fresh-session handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+No new numeric approval, per-scenario/viewport outcome or physical-phone result is inferred.
+
+**Concrete follow-ups:** continue new collection/inherited-journey feedback one
+observation at a time; carry this approval and closed background decisions into
+the eventual integrated seven-quality review. Reconcile T035 evidence coverage when
+execution is authorized, then record actual T036 phone results and T037 broader owner
+review; T038–T040 retain their feedback/verification dependencies. Existing passing
+checks keep their exact revision attribution and need no blanket rerun for this approval.
+Feature 002's gates and S02 physical verification remain separate.
+
+**Exact scope:** intake and documentation only. T001–T034 remain complete; T035–T040
+remain unchecked. Ask before further implementation, later-task execution, phone
+verification or separate-study/production integration. Commit only on request;
+preserve the full uncommitted tree and read-only reviewer checklists.
+
+### Narrow staged-handling implementation — 2026-11-29
+
+**Historical implementation checkpoint:** its pending live-review prompts below are
+resolved by the scoped owner acceptance above; reported checks retain their attribution.
+
+**Authorization:** the dedicated-session/subagent request explicitly instructs implementation
+of the agreed staging and approved compact browsing direction, affected behavioral
+verification and repository gates, then a stop for owner live review. This supersedes
+the earlier documentation-only ceiling for this narrow scope. No T035–T040 completion
+is implied; T001–T034 retain historical completion and reviewer checklists stay read-only.
+
+**Delivered:** S03.4 / `staged-r1` in the standalone pickup study, with one cancellable
+foreground transaction, measured positioning, unveiled source-scale extraction,
+centering/veil, gather-first current-holder approach and insertion, bounded recovery,
+compact browsing and final-position background rebase. Shared material/turntable
+runtime and separate separator/font studies remain preserved. [Actual implementation,
+checks and limitations](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-implementation--2026-11-29).
+
+**Concrete remaining review:** owner observes normal-speed extraction/occlusion and
+dated gap, proportional compact browsing/readable dates, centering/veil, gather-first
+reverse route, interruptions and recovery at high/low/first/last positions in both
+orientations. Geometry/pacing remain provisional. Carry feedback into later T037–T039
+when authorized; this does not complete T037. Full seven-quality integration,
+feature 002's gates and real A2275/iOS 27.2.1 Safari acceptance remain pending.
+No further implementation, phone verification, staging or commit is authorized.
+
+### Pickup and return choreography follow-ups — 2026-11-29
+
+**Historical intake checkpoint:** implementation/check scope was subsequently
+authorized and delivered above. The original proposed follow-ups below retain attribution.
+
+[Attributed observation and requested direction](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#pickup-and-return-choreography-intake--2026-11-29):
+the current motion feels like centering alone. The owner requests visible extraction
+from the dated holder before centering with the cream veil, and accurate automatic
+page positioning to show extraction and reinsertion fully.
+
+- **Confirmed sequence:** the owner replied “yes, exactly” to reverse staging:
+  gather closed first if open, accurately position the current selected holder,
+  fade away the veil while moving toward it,
+  then visibly insert the same jacket. [Confirmation and handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#return-sequence-confirmation-and-fresh-session-handoff--2026-11-29).
+  Do not reopen this question. Exact positioning, timing and easing remain undecided;
+  the sequence is agreed but unimplemented.
+- **Documentation reconciled:** [003 requirements](spec.md#staged-pickup-and-reverse-return--2026-11-29),
+  [plan](plan.md#staged-handling-reconciliation--2026-11-29), study contract §4,
+  pose ordering and future V5 coverage now agree with 002 FR-001/004/009/014/015,
+  US1.2/6, interaction §§3/7, navigation's return-position contract and S03.
+  Intentional page positioning supersedes unconditional unchanged-scroll/prior-offset
+  restoration: preserve the selected date, same jacket and relative slot layout,
+  and resume at the final selected-holder position. Freeze before owned page motion
+  through final placement/layout, then rebase without catch-up. Keep outside return
+  reachable even when the veil is transparent. [Reconciliation record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#specification-and-contract-reconciliation--2026-11-29).
+- **Fit proposal documented, pending review:** [holder/path fit](design/holder-path-fit.md)
+  defines current usable-area/holder/swept-path measurements, nearest-feasible
+  positioning, source-scale upward release before centering and fresh reverse
+  geometry. Stable outer collection reserves are proposed for document-end limits;
+  an oversized envelope is a separate no-fit outcome. [Attributed proposal record](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#viewport-and-path-fit-proposal--2026-11-29).
+- **Compact-layout direction approved:** the owner's “yes” permits proportionally
+  smaller browsing jackets, holders and spacing before pickup where the full path
+  cannot otherwise fit, retaining readable dates, unscaled ≥44 × 44 targets and the
+  accepted held-reading size. This resolves the constrained-fit size/spacing/gutter
+  design question; preserve stable relative slots during handling. [Attributed approval](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#compact-collection-direction-approval--2026-11-29).
+  Do not ask it again or infer numeric settings, successful fit or implementation permission.
+- **Next design-documentation follow-up:** refine release/occlusion, readable compact-fit
+  constraints, viewport-change handling, outer-reserve amounts and pacing. Keep
+  unmeasured values proposed and record fit limitations explicitly; a recovery fade
+  is not a normal full-path visibility pass. Raise a necessary owner choice one at a time.
+- **Implementation follow-up, authorization required:** define viewport-aware
+  positioning and separate extraction/centering/veil and reinsertion phases in
+  the pickup study, preserving gather-first, interruption/repeated-outside-tap
+  precedence, a return target independent of veil opacity, reduced motion and
+  lost-geometry recovery. Invalidate stale positioning callbacks as well as jacket
+  motion; remeasure after owned positioning. Resolve short viewport
+  and document-boundary fit before claiming the path is fully visible. This does
+  not authorize separator/marker-font integration or edit their separate work.
+- **Verification follow-up, authorization required:** meaningful affected checks
+  for clipped/high/low source slots, first/last slots, both orientations/visible
+  controls, gather before positioning from either panel, interruption during every
+  positioning/extraction/centering/approach/insertion phase, repeated outside taps,
+  rejection of accidental return and stale reopening, reduced motion, understandable
+  lost-geometry recovery and no background catch-up. Existing checks describe
+  the old route; no new behavior or owner/phone pass is claimed. Carry the result
+  into later T035–T039 review without completing those tasks now.
+- **Exact current scope:** intake/documentation only; continue one decision at a
+  time. T001–T034 retain their historical completion and T035–T040 stay unchecked.
+  Explicit authorization is required before implementation, later-task execution,
+  physical-phone verification or a commit; reviewer checklists remain read-only.
+
+### Background design review closure — 2026-11-29
+
+- **Owner decision:** “about the background, i think we covered everything. update
+  the spec and study accordingly”. Record overall acceptance of the current
+  background and close its remaining review prompts. [Attribution and scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29).
+- **Closed follow-ups:** reversal feel, Photo 1 crop/fidelity, lower-sleeve rotation
+  visibility and comparison-control prominence need no further design decision
+  absent a new owner concern. This overall closure supplies no separate itemized
+  test results or new source-scale inspection. Keep the documented trim and V3
+  defects, accepted framing/gain/reflections and Photo 1 selection; retain Photo 2.
+- **Remaining follow-ups:** inherited pickup/unwrap/reading/outside-return and the
+  complete seven-quality review remain for T037 when authorized. Carry this scoped
+  closure into that record rather than repeat background questions. T036 still
+  needs actual intended-phone results, including initial focus, browser-control/app
+  focus recovery and real background/resume. No focus-behavior change is requested.
+- **Exact scope:** update specification, study documentation and visible status
+  copy, with document validation. No background tuning is requested; this is not
+  execution or completion of T035–T040, including T038's later integrated tuning
+  disposition. Further implementation, later-task execution, production integration
+  and a commit require explicit owner direction. Reviewer checklists remain read-only;
+  preserve uncommitted S03.3 and separate separator-study work.
+
+### Execution authorization — 2026-11-29
+
+The owner explicitly authorizes a closer framing adjustment plus **T021–T034**,
+with required checks, then a stop for another review. Enlarge the registered
+turntable behind unchanged sleeves; retain both photographs and preparation R2.
+This supersedes the earlier documentation-only ceiling for this scope. Work stays
+on `main`; T035–T040, final owner/device acceptance, production integration and a
+commit are not authorized by this decision. Required regression/repository gates
+for this runtime revision still apply. Record new outputs under `evidence/s03-macro-vinyl/r2/`.
+
+### Static review follow-ups — 2026-11-29
+
+**Initial intake; implementation subsequently authorized above.** Review baseline
+`38969cf`, preparation R2 / scene `static-r1-v3-accepted`. The owner is using VS Code's
+integrated browser with the iPhone SE emulator preset (375 × 667, DPR 2, scale 100%,
+owner-reported). This is supplementary desktop review. The portrait captures discussed
+at intake were agent-generated, not owner-supplied; see the corrected attribution and
+[first feedback](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md#owner-feedback--first-observations).
+
+| Review item                      | Concrete next action / task trace                                                                                                                                                                                                                                                              | Status                                                                                                                                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Closer background framing        | Authorized trial enlarges the registered assembly 25% behind unchanged sleeve geometry; prepared source pixels/crops remain unchanged. Both-photo/orientation V2/V3/readability evidence is in R2. This implements FR-002/008 tuning under the explicit scope above, ahead of later T038/T039. | Implemented and owner-accepted 2026-11-29: “the framing feels great.” [Scoped attribution](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#owner-framing-acceptance--2026-11-29). |
+| Scroll-bound inspection          | T021–T025 supplies native coupling; T026–T034 preserves pickup/reading/return and interruption behavior. Continue reversal review at the accepted speed; retain the now-approved existing reflections.                                                                                         | Implemented; speed and existing reflections owner-accepted 2026-11-29. Reversal review remains pending; see the attributed decisions below.                                                             |
+| Candidate palette versus realism | Preserve owner-selected Photo 1 and keep Photo 2 available absent explicit retirement. Retain earlier palette/realism observations as history; no recolouring or label replacement is requested. Trace FR-004/006–008 and later T037/T038.                                                     | Photo 1 explicitly approved as final source choice, 2026-11-29; see source-selection handoff below.                                                                                                     |
+
+Positive feedback on realism is recorded without inferring final acceptance. The V3
+rim's earlier scoped acceptance remains applicable. No requirement amendment is
+agreed; reviewer-owned checklists remain read-only. The subsequent execution
+authorization above supersedes the initial intake-only scope, ending at T034 and
+required checks. Further work and any commit need owner direction.
+
+**Fresh-session handoff, 2026-11-29:** closer framing is accepted; continue iterative
+review intake and documentation for the remaining decisions. The implementation and
+evidence are uncommitted on `main` over `38969cf`; preserve this work and untracked
+owner-owned `separator.png`. T035–T040 remain unchecked. Framing feedback supplies
+no new motion-feel, source-selection, integrated or intended-phone acceptance.
+
+### Scroll review intake — 2026-11-29
+
+- **Accepted:** current gain **0.18°/CSS px**; direct owner feedback “speed is good.”
+  Preserve the accepted closer framing and speed. Reversal/reflection approval
+  remains pending. [Attribution and technical assessment](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#scroll-review-intake--2026-11-29).
+- **Observed:** scrolling while the preview is unfocused does not rotate the record;
+  the owner asks about mobile implications. FR-015 intentionally suspends on focus
+  loss. This observation requests explanation, not a change to that requirement.
+- **Confirmed recovery:** the owner replied “yes it does” when asked whether clicking
+  a non-interactive preview area restores rotation on subsequent scrolling. The
+  desktop observation is explained by the intended focus suspension; no adjustment
+  is requested.
+- **Follow-up:** when T036 is authorized, explicitly verify initial
+  foreground touch scrolling and resumption after browser-chrome/app focus changes
+  on the intended phone, preserving pose with no catch-up. Existing synthetic V6
+  results remain supplementary. Real Safari outcomes remain pending.
+- **Scope:** review intake/documentation only; T035–T040 remain unchecked. No new
+  implementation or commit authorization; reviewer-owned checklists stay read-only.
+
+### Reflection-softening trial authorization — 2026-11-29
+
+**Historical authorization:** the subsequent decision below withdraws this trial.
+
+The owner reports slightly unrealistic rotating reflections and explicitly requests
+very slight blur across the whole background as a possible improvement. Implement
+this narrow presentation trial with affected checks, then stop for another review.
+This supersedes the intake-only ceiling for this adjustment; it does not authorize
+the full T035–T040 batch or a commit.
+
+- Trial **0.4 CSS px** blur on the viewport-level decorative background, equally
+  across both photos, moving rim and fixed player. Foreground remains sharp; retain
+  prepared assets, accepted closer framing and accepted 0.18°/px speed.
+- Record owner observation separately from the proposed remedy and its eventual
+  acceptance in [R2](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#reflection-softening-trial--2026-11-29).
+  Spec FR-006/008 guidance, plan, asset contract and quickstart now permit this
+  requested display treatment while preserving unfiltered fidelity assessment.
+- Concrete T038/T039 follow-up: trial implemented as `scroll-r2-v3-soft-blur-trial`;
+  affected browser checks, 329 application tests, build and scoped formatting pass.
+  Repository-wide format/`vp check` are blocked by separate separator-study formatting
+  outside this trial; owner judgment remains pending. Preserve the earlier unfiltered
+  evidence. T035–T040 remain unchecked; this scoped experiment is not completion of
+  the wider integrated review/tuning phase. Reviewer-owned checklists stay read-only.
+
+### Blur withdrawal and reflection acceptance — 2026-11-29
+
+The owner explicitly requests “remove the blur” and “approve the design's
+reflections”. Remove the 0.4px filter, restore `scroll-r2-v3-accepted`, and record
+approval of the existing unblurred rotating reflections under QR-003/SC-006.
+Preserve accepted framing/speed and the rejected trial's evidence. The spec/plan/
+asset-contract trial permission is withdrawn. [Scoped attribution and removal checks](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#blur-withdrawal-and-reflection-acceptance--2026-11-29).
+
+- **Follow-up disposition:** blur trial closed and removed; no further reflection
+  tuning requested. Removal static checks **43/43**, `vp check`, application tests
+  **329/329**, build and syntax checks pass; the prior unrelated formatting blocker
+  no longer occurs. Final source/crop,
+  reversal, lower-sleeve visibility, control prominence, inherited handling and
+  intended-phone acceptance remain open.
+- **Scope:** this removal and documentation only, then continued review intake.
+  T035–T040 remain unchecked; no full later-task batch, production integration or
+  commit is authorized. Reviewer-owned checklists remain read-only.
+
+### Photo 1 approval and fresh-session handoff — 2026-11-29
+
+- **Final source choice:** direct owner instruction “approve photo 1” selects
+  **Photo 1 · red label** in the current prepared, unblurred design. Keep Photo 2
+  available under FR-007; no retirement, recolouring or label replacement is requested.
+  [Attribution and current handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#photo-1-approval-and-fresh-session-handoff--2026-11-29).
+- **Remaining follow-ups:** explicit crop/fidelity assessment, reversal feel,
+  lower-sleeve visibility, comparison-control prominence and inherited handling.
+  Actual intended-phone verification, including initial focus and background/resume,
+  remains pending. Source approval does not complete T037 or the seven-quality review.
+- **Next authorization:** review intake/documentation only in a fresh session.
+  Preserve accepted framing, speed, reflections, source choice and V3 rim tradeoffs;
+  do not reopen them without a new concern. T035–T040 remain unchecked. Further
+  implementation/later-task execution and any commit require explicit owner direction.
+- **Worktree:** `main` over `38969cf`; preserve uncommitted S03.3 work and all separate
+  separator-study work, including untracked owner-owned `separator.png`. No staging,
+  reset, deletion or integration of that separate work is authorized by this review.
 
 ### Execution authorization — 2026-11-28
 
@@ -163,14 +417,14 @@ description: "Executable, story-organized delivery tasks for the photographic tu
 
 ### Tests before corresponding implementation
 
-- [ ] T021 [US2] Add V4 input-driven scroll and controlled-frame scenarios to `tools/record-pickup-study/verify-pickup.mjs`, covering unchanged-nearest-sleeve movement, next-eligible-update reversal, same-position restoration, native momentum/stop, fractional position, clamped boundary samples and stationary chassis/arm controls; record any unreproducible desktop elasticity as pending and confirm relevant failures before T022–T023.
+- [x] T021 [US2] Add V4 input-driven scroll and controlled-frame scenarios to `tools/record-pickup-study/verify-pickup.mjs` via `verify-turntable-motion.mjs`, covering unchanged-nearest-sleeve movement, next-eligible-update reversal, same-position restoration, native momentum/stop, fractional position, clamped boundary samples and stationary chassis/arm controls; record any unreproducible desktop elasticity as pending and confirm relevant failures before T022–T023. [Red check and V4 exit](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#execution-and-evidence).
 
 ### Implementation
 
-- [ ] T022 [US2] Implement anchored native-position updates and angle-preserving rebase operations in `tools/record-pickup-study/turntable.js` per research R5 and study contract §3, implementing [Browsing pose and geometry epoch.anchorAngle](data-model.md#5-browsing-pose-and-geometry-epoch), [Browsing pose and geometry epoch.anchorY](data-model.md#5-browsing-pose-and-geometry-epoch), [Browsing pose and geometry epoch.maxScrollY](data-model.md#5-browsing-pose-and-geometry-epoch), and [Browsing pose and geometry epoch.gain](data-model.md#5-browsing-pose-and-geometry-epoch); use T017's common pose and generation ownership, wire inspection exit to real rebasing, and retain logical eligible pose while assets load (FR-010/011).
-- [ ] T023 [US2] Integrate eligible background sampling into the existing `browse()` / `scheduleBrowse()` frame path in `tools/record-pickup-study/study.js` before unchanged-nearest early returns, rechecking current suspension/frame ownership at execution and adding no independent animation loop, easing or touch-delta source; preserve direct sleeve pickup and native document input per study contract §§3–4 (FR-003/010/011).
-- [ ] T024 [P] [US2] Document the implemented proposed gain, initial orientations and matching-position normal-speed comparison procedure in `tools/record-pickup-study/assets/README.md` and `tools/record-pickup-study/README.md`, deriving settings from `tools/record-pickup-study/turntable.js` and distinguishing design choices from acceptance thresholds (FR-008/010; QR-003).
-- [ ] T025 [P] [US2] Run the V4 scenario group in `tools/record-pickup-study/verify-pickup.mjs` after T023 and inspect slow reversals/flick-stop/lower-gutter cues for both candidates and orientations at normal speed; record actual input, fixed/moving reference outcomes, dot/reflection observations and pending phone/owner judgments in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md` (SC-003).
+- [x] T022 [US2] Implement anchored native-position updates and angle-preserving rebase operations in `tools/record-pickup-study/turntable.js` per research R5 and study contract §3, implementing [Browsing pose and geometry epoch.anchorAngle](data-model.md#5-browsing-pose-and-geometry-epoch), [Browsing pose and geometry epoch.anchorY](data-model.md#5-browsing-pose-and-geometry-epoch), [Browsing pose and geometry epoch.maxScrollY](data-model.md#5-browsing-pose-and-geometry-epoch), and [Browsing pose and geometry epoch.gain](data-model.md#5-browsing-pose-and-geometry-epoch); use T017's common pose and generation ownership, wire inspection exit to real rebasing, and retain logical eligible pose while assets load (FR-010/011). [R2 implementation](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034).
+- [x] T023 [US2] Integrate eligible background sampling into the existing `browse()` / `scheduleBrowse()` frame path in `tools/record-pickup-study/study.js` before unchanged-nearest early returns, rechecking current suspension/frame ownership at execution and adding no independent animation loop, easing or touch-delta source; preserve direct sleeve pickup and native document input per study contract §§3–4 (FR-003/010/011). [R2 implementation](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034).
+- [x] T024 [P] [US2] Document the implemented proposed gain, initial orientations and matching-position normal-speed comparison procedure in `tools/record-pickup-study/assets/README.md` and `tools/record-pickup-study/README.md`, deriving settings from `tools/record-pickup-study/turntable.js` and distinguishing design choices from acceptance thresholds (FR-008/010; QR-003). [Settings and procedure](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034).
+- [x] T025 [P] [US2] Run the V4 scenario group in `tools/record-pickup-study/verify-pickup.mjs` after T023 and inspect slow reversals/flick-stop/lower-gutter cues for both candidates and orientations at normal speed; record actual input, fixed/moving reference outcomes, dot/reflection observations and pending phone/owner judgments in `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md`, linked from R1 (SC-003). [Actual checks and limits](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#actual-verification).
 
 **Checkpoint**: Ordinary browsing passes V4 independently. Continue US3 before claiming plan delivery phase 3 or the integrated feature complete.
 
@@ -188,18 +442,18 @@ description: "Executable, story-organized delivery tasks for the photographic tu
 
 ### Tests before corresponding implementation
 
-- [ ] T026 [US3] Extend `tools/record-pickup-study/verify-pickup.mjs` with V3/V5 controlled pickup-frame and image-readiness races, all held/reading/return stages, offscreen/lost-geometry recovery, repeated return and wrapping resets while browsing/held; assert latest eligible pickup pose, frozen subsequent frames, final-position continuation, one jacket and usable fallback, and confirm relevant failures before T028–T029/T032.
-- [ ] T027 [US3] Add V6 preference/lifecycle/restoration/viewport scenarios to `tools/record-pickup-study/verify-pickup.mjs`, including queued work before suspension, independently overlapping reasons, focus versus pageshow ordering, restored lower scroll, stable toolbar fit versus true refit, zoom/pan and readiness after suspended range changes; label synthetic device signals as supplementary and confirm relevant failures before T030–T032.
+- [x] T026 [US3] Extend `tools/record-pickup-study/verify-pickup.mjs` via `verify-turntable-motion.mjs` with V3/V5 controlled pickup-frame and image-readiness races, all held/reading/return stages, offscreen/lost-geometry recovery, repeated return and wrapping resets while browsing/held; assert latest eligible pickup pose, frozen subsequent frames, final-position continuation, one jacket and usable fallback, and confirm relevant failures before T028–T029/T032. [Red check](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#execution-and-evidence).
+- [x] T027 [US3] Add V6 preference/lifecycle/restoration/viewport scenarios to `tools/record-pickup-study/verify-pickup.mjs` via `verify-turntable-motion.mjs`, including queued work before suspension, independently overlapping reasons, focus versus pageshow ordering, restored lower scroll, stable toolbar fit versus true refit, zoom/pan and readiness after suspended range changes; label synthetic device signals as supplementary and confirm relevant failures before T030–T032. [Red check and supplementary attribution](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#execution-and-evidence).
 
 ### Implementation
 
-- [ ] T028 [US3] Implement synchronous latest-eligible pickup flush followed by held suspension/invalidation in `tools/record-pickup-study/turntable.js` and invoke it before `active` assignment/layout mutation in `tools/record-pickup-study/study.js`; repeated pickup and panel/held scrolling must retain the frozen pose throughout pickup, wrapped/closed hold, unwrap, fold, gather and return per study contract §4 (FR-012).
-- [ ] T029 [US3] Integrate final-return, `locate()`, `recover()` and `resetSamples()` boundaries in `tools/record-pickup-study/study.js` using `tools/record-pickup-study/turntable.js` rebase operations: complete foreground/viewport recovery first, anchor the frozen pose at final document position, clear only the relevant suspension and make repeated completion idempotent; held resets finish return before preserving/rebasing browsing position and choice (FR-013; V5).
-- [ ] T030 [US3] Implement reduced-motion, visibility, blur/focus, pagehide/pageshow and initial restored-scroll suspension/recovery in `tools/record-pickup-study/turntable.js`, with ordered foreground recovery hooks in `tools/record-pickup-study/study.js`; apply [Browsing pose and geometry epoch.suspensions](data-model.md#5-browsing-pose-and-geometry-epoch) and [Browsing pose and geometry epoch.frameGeneration](data-model.md#5-browsing-pose-and-geometry-epoch) to freeze displayed pose, discard stale frames, remove only the applicable reason and rebase after settled layout per study contract §5 (FR-014/015).
-- [ ] T031 [US3] Implement stable-size/orientation fitting and native-zoom pause/resume in `tools/record-pickup-study/turntable.js`, coordinating `viewport()` recovery in `tools/record-pickup-study/study.js` and stable viewport units in `tools/record-pickup-study/study.css`; implement [Browsing pose and geometry epoch.geometryEpoch](data-model.md#5-browsing-pose-and-geometry-epoch) and [Browsing pose and geometry epoch.geometrySignature](data-model.md#5-browsing-pose-and-geometry-epoch), preserve toolbar-only spindle placement, rebase geometry-induced range changes, and retain native pinch/pan with conservative missing-viewport handling per research R6 (FR-016).
-- [ ] T032 [US3] Complete deferred-choice and inspection integration in `tools/record-pickup-study/turntable.js` and `tools/record-pickup-study/study.js` so ready images commit at the current common pose during held/reduced/zoomed/refitting states, without clearing suspension or exposing hidden controls; ensure inspection exit/pickup rebases before handling, controller/shared-asset failure preserves foreground actions, and late callbacks cannot restore obsolete geometry (FR-009/012/014–018).
-- [ ] T033 [P] [US3] Run the V3 held/preference/zoom race cases and V5–V6 scenario groups from `tools/record-pickup-study/verify-pickup.mjs`, including long/unbroken text and missing-decoration journeys, then record freeze/rebase, restored-position, focus/geometry and current-slot recovery results in `tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md`; keep real Safari toolbar/elasticity/pinch/background checks explicitly pending (SC-004; plan delivery phase 3 exit).
-- [ ] T034 [P] [US3] Update the implemented continuity/recovery walkthrough and runnable scenario-group commands in `tools/record-pickup-study/README.md` and `specs/003-macro-vinyl-background/quickstart.md` after T032, including pending owner/device gates, the actual control labels and fresh-output requirement; preserve historical evidence attribution and inherited feature 002 review status (FR-018; QR-002–004).
+- [x] T028 [US3] Implement synchronous latest-eligible pickup flush followed by held suspension/invalidation in `tools/record-pickup-study/turntable.js` and invoke it before `active` assignment/layout mutation in `tools/record-pickup-study/study.js`; repeated pickup and panel/held scrolling must retain the frozen pose throughout pickup, wrapped/closed hold, unwrap, fold, gather and return per study contract §4 (FR-012). [R2 boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034).
+- [x] T029 [US3] Integrate final-return, `locate()`, `recover()` and `resetSamples()` boundaries in `tools/record-pickup-study/study.js` using `tools/record-pickup-study/turntable.js` rebase operations: complete foreground/viewport recovery first, anchor the frozen pose at final document position, clear only the relevant suspension and make repeated completion idempotent; held resets finish return before preserving/rebasing browsing position and choice (FR-013; V5). [R2 boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034).
+- [x] T030 [US3] Implement reduced-motion, visibility, blur/focus, pagehide/pageshow and initial restored-scroll suspension/recovery in `tools/record-pickup-study/turntable.js`, with ordered foreground recovery hooks in `tools/record-pickup-study/study.js`; apply [Browsing pose and geometry epoch.suspensions](data-model.md#5-browsing-pose-and-geometry-epoch) and [Browsing pose and geometry epoch.frameGeneration](data-model.md#5-browsing-pose-and-geometry-epoch) to freeze displayed pose, discard stale frames, remove only the applicable reason and rebase after settled layout per study contract §5 (FR-014/015). [R2 boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034).
+- [x] T031 [US3] Implement stable-size/orientation fitting and native-zoom pause/resume in `tools/record-pickup-study/turntable.js`, coordinating `viewport()` recovery in `tools/record-pickup-study/study.js` and existing stable viewport units; represent [Browsing pose and geometry epoch.geometryEpoch](data-model.md#5-browsing-pose-and-geometry-epoch) through recovery generation invalidation and cache [Browsing pose and geometry epoch.geometrySignature](data-model.md#5-browsing-pose-and-geometry-epoch), preserve toolbar-only spindle placement, rebase geometry-induced range changes, and retain native pinch/pan with conservative missing-viewport handling per research R6 (FR-016). [R2 boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034) and [initial-fit regression correction](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#final-fallback-correction).
+- [x] T032 [US3] Complete deferred-choice and inspection integration in `tools/record-pickup-study/turntable.js` and `tools/record-pickup-study/study.js` so ready images commit at the current common pose during held/reduced/zoomed/refitting states, without clearing suspension or exposing hidden controls; ensure inspection exit/pickup rebases before handling, controller/shared-asset failure preserves foreground actions, and late callbacks cannot restore obsolete geometry (FR-009/012/014–018). [R2 boundaries](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#implemented-settings-and-boundaries--t022t034).
+- [x] T033 [P] [US3] Run the V3 held/preference/zoom race cases and V5–V6 scenario groups from `tools/record-pickup-study/verify-pickup.mjs`, including long/unbroken text and missing-decoration journeys, then record freeze/rebase, restored-position, focus/geometry and current-slot recovery results in `tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md`, linked from R1; keep real Safari toolbar/elasticity/pinch/background checks explicitly pending (SC-004; plan delivery phase 3 exit). [Actual verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#actual-verification).
+- [x] T034 [P] [US3] Update the implemented continuity/recovery walkthrough and runnable scenario-group commands in `tools/record-pickup-study/README.md` and `specs/003-macro-vinyl-background/quickstart.md` after T032, including pending owner/device gates, the actual control labels and fresh-output requirement; preserve historical evidence attribution and inherited feature 002 review status (FR-018; QR-002–004). [R2 handoff](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md).
 
 **Checkpoint**: Automated story-level behavior is ready for integrated review. This is not a physical-Safari or affirmative owner result.
 
@@ -298,6 +552,13 @@ Keep unobserved results pending in documentation; join before T035.
 ---
 
 ## Requirement & Contract Coverage
+
+T001–T034 below map the delivered direct-route background revision. The
+[staged-handling follow-ups](#pickup-and-return-choreography-follow-ups--2026-11-29)
+extend FR-012/013/018 and inherited 002 behavior; their implementation and affected
+verification remain pending explicit authorization. Checked tasks do not certify the
+new choreography. Carry its results into T035–T039 when authorized without reopening
+closed background decisions or changing task states during documentation work.
 
 | Scope                                  | Implementing / verification tasks                                          |
 | -------------------------------------- | -------------------------------------------------------------------------- |

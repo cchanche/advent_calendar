@@ -8,10 +8,16 @@
 
 **Created**: 2026-11-28
 
-**Status**: Static preparation/comparison and T020 handoff complete.
-Authorization ends at T020. The selected V3 rim is owner-accepted with
-the revision-specific tradeoffs below; final photo/crop/framing, later scroll motion
-and integrated owner/phone acceptance remain pending. See [tasks.md](tasks.md).
+**Status**: T001–T034 complete; current background design review closed by the owner
+on 2026-11-29. Preserve preparation R2 / unfiltered `scroll-r2-v3-accepted`, selected
+Photo 1 and the accepted settings/tradeoffs below. The broader integrated journey,
+full seven-quality review and intended-phone acceptance remain pending.
+T035–T040 remain unchecked. The dedicated implementation request authorized narrow
+staged-handling implementation/checks, then a stop for owner review. S03.4 `staged-r1`
+implements that sequence with supplementary browser evidence and is now owner-accepted
+as reviewed. Exact values remain study settings, not separately approved thresholds.
+Current authorization is review intake/documentation; phone acceptance stays pending.
+See [tasks.md](tasks.md).
 
 **Input**: Create a standalone-study feature from the 2026-11-28 macro-vinyl plan:
 an oversized photographic record on a stationary player, with its dotted platter
@@ -34,7 +40,8 @@ decorative browsing surface, independent of the album being held or read.
 - **Inherited authority:** [feature 002](../002-physical-record-opening/spec.md),
   its [interaction contract](../002-physical-record-opening/contracts/record-interaction.md)
   and [S03 brief](../002-physical-record-opening/design/study-follow-ups.md) govern
-  opening, reading, pickup and return. This feature supersedes the proposed
+  opening, reading, pickup and return, including the 2026-11-29 staged-handling
+  clarification reconciled in both features. This feature supersedes the proposed
   record-shop backdrop for this study only. It does not replace feature 002 or
   expand this study into the full calendar, saved progress or date authorization.
 - **Governance:** [constitution 3.0.0](../../.specify/memory/constitution.md) and
@@ -57,10 +64,10 @@ reversal, a fixed player with a rotating dotted rim/record, required rim-light
 removal, preferred Photo 1 preparation, retained Photo 2 comparison, original
 quality first, and sequential multi-session delivery on 2026-11-28.
 
-Photo 1 preference is not approval of its prepared appearance or retirement of
-Photo 2. The final source, framing, gain, exact preparation method and fidelity
-tradeoffs remain review choices. Numeric examples and technical proposals belong
-to research and later planning, not acceptance thresholds. An exposed record
+At initial specification, Photo 1 was preferred and source/framing/gain/preparation
+choices awaited review. The owner's subsequent decisions select Photo 1 and close
+the current background review as recorded below; Photo 2 remains available.
+Accepted settings are design choices, not numeric acceptance thresholds. An exposed record
 edge is permitted; the entire player need not fit on the phone. Full-source
 responsive framing is a proposal rather than a requirement to expose every part
 of the photograph. Formal performance budgets and timed acceptance remain retired.
@@ -161,11 +168,13 @@ orientation changes, zoom, focus loss and actual phone background/resume.
 **Acceptance Scenarios**:
 
 1. **Given** browsing in motion, **When** pickup commits, **Then** the background
-   takes the latest eligible browsing pose and freezes throughout pickup, holds,
+   takes the latest eligible browsing pose before any handling-owned page positioning
+   and freezes throughout positioning, extraction, centering/veil, holds,
    unwrapping, folding, reading, gathering and return. Neither inside-panel nor
    held-container scrolling turns it, and the comparison chooser is hidden.
 2. **Given** a held jacket, **When** return completes normally or uses the
-   selected-divider recovery path, **Then** the frozen pose survives, and the next
+   selected-divider recovery path, **Then** the frozen pose survives all deliberate
+   page positioning and reinsertion, and the next
    browsing movement continues from the final page position without a catch-up
    spin. Wrapping-mode changes preserve browsing position and background pose.
 3. **Given** reduced motion at entry or enabled mid-journey, **When** the visitor
@@ -182,6 +191,18 @@ orientation changes, zoom, focus loss and actual phone background/resume.
    **Then** same-jacket identity, labelled reading actions, optional panel swipe,
    outside-tap arbitration and current-slot recovery remain usable. Missing
    background material leaves a dark scene rather than interrupting these actions.
+6. **Given** an eligible tapped jacket in normal motion, **When** pickup proceeds,
+   **Then** the page first positions its dated holder and extraction path fully in
+   the usable viewport, the same jacket visibly leaves that holder while the
+   collection remains unveiled, and only then centers as the cream veil appears.
+   Wrapping state, source gap and relative neighboring-slot positions are preserved.
+7. **Given** a held jacket in normal motion, **When** outside return is requested,
+   **Then** open leaves gather closed first, the page positions the current selected
+   holder for visible reinsertion, the veil fades while the jacket approaches it,
+   and the same jacket then visibly slides in. Return intent supersedes stale
+   pickup/open/panel work; a repeated outside tap may settle immediately. Reduced
+   motion and lost-geometry recovery preserve the destination and usable actions
+   without requiring the animated stages to finish.
 
 ### Edge Cases
 
@@ -204,6 +225,11 @@ orientation changes, zoom, focus loss and actual phone background/resume.
   boundary is not additional browsing travel.
 - **Changed geometry:** relocation to a selected divider, orientation, browser
   controls and restored page position must not replay earlier scroll distance.
+- **Staged handling at viewport/document limits:** a partly visible holder is not
+  sufficient if the extraction/insertion path is clipped. Use current usable viewport,
+  holder and document-range geometry. Exact fitting in short landscape/visible-controls
+  viewports and at document ends remains to design and review; neither a fixed target
+  nor a successful fallback has been approved. Lost-geometry recovery remains available.
 - **All decoration unavailable:** the dark fallback and existing foreground journey
   remain usable; choice failure offers retry or the other photograph.
 - **Interrupted delivery:** partial preparation or pending owner/device checks
@@ -225,10 +251,91 @@ Other registration/readiness checks still apply. Implementation continues throug
 the previously authorized T020 static-comparison milestone; later motion, physical
 phone review and production integration keep their existing scope and gates.
 
+### Background design review closure — 2026-11-29
+
+**Direct owner feedback:** “about the background, i think we covered everything.
+update the spec and study accordingly”. This closes the current background design
+review with the existing result accepted and no further background adjustment
+requested. Preserve Photo 1 as the final source, Photo 2 as an available comparison,
+the 25%-larger registered assembly, 0.18°/CSS px clockwise-downward gain, unblurred
+reflections and the selected V3 rim's documented defects/resampling tradeoffs.
+
+The remaining background prompts—reversal feel, Photo 1 crop/fidelity,
+lower-sleeve rotation visibility and comparison-control prominence—are closed by
+this overall decision. No separate source-scale inspection, item-by-item judgment
+or new scenario result was supplied. Photo 1's documented trim remains part of the
+accepted presentation; preserve its measured evidence and the rejected blur history.
+Reopen background design only for a new owner concern.
+
+Attribution remains the owner-reported VS Code integrated-browser iPhone SE
+emulation, 375 × 667, DPR 2, scale 100%. This scoped design closure leaves inherited
+pickup/unwrap/reading/outside-return review, QR-003/SC-006's complete integrated
+seven-quality review and physical Safari acceptance pending. T035–T040 remain
+unchecked; functional requirements and verification obligations continue to apply.
+The requested update authorizes documentation and study status copy only.
+[Attributed closure and follow-ups](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#background-design-review-closure--2026-11-29).
+
+### Staged pickup and reverse return — 2026-11-29
+
+The owner reports that pickup feels like moving the jacket to the middle alone and
+requests a distinct visible extraction. Their “about the sequencing question : yes,
+exactly” confirms reverse return. **Jacket** means the existing foreground wrapped
+or unwrapped object; **holder** means its dated collection slot/divider.
+
+- **Pickup:** automatically position the page accurately for the selected holder
+  and extraction path; visibly extract the same jacket with the collection unveiled;
+  then center it while introducing the white/cream veil.
+- **Return:** gather closed first from either open panel; accurately position the
+  current selected holder; fade the veil while moving toward it; then visibly insert.
+- **Scroll reconciliation:** selected-date continuity replaces an unconditional
+  unchanged-scroll-offset expectation. Handling may move the collection together to
+  make those paths visible; relative slot positions and the source gap stay stable.
+  Resume browsing at the final selected-holder position, without restoring an obsolete
+  pre-pickup offset or jumping to the collection start. Current geometry and coherent
+  selected-divider recovery remain required.
+- **Interaction and background continuity:** outside return remains reachable with
+  its hint even while the veil is visually transparent. Preserve gather-first,
+  repeated-return/interruption precedence, no accidental return or stale reopening,
+  reduced motion, and freeze before owned page movement through final-position rebase.
+
+The original agreement authorized documentation only. The subsequent dedicated
+implementation request authorized S03.4 `staged-r1` and affected checks. The owner
+subsequently approved the delivered result: **“that's perfect. You can validate.”**
+Preserve the implemented handling, compact fit and pacing as reviewed; their exact
+values remain study settings rather than independently approved numeric requirements.
+No new per-scenario/viewport or phone result was supplied. This scoped design acceptance
+does not complete T037's broader review or feature 002's gates. Background review remains
+closed. [Acceptance and next scope](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+Trace: FR-012/013/018; 002 FR-001/004/009/014/015, US1.2/6,
+[interaction contract §§3/7](../002-physical-record-opening/contracts/record-interaction.md)
+and [S03](../002-physical-record-opening/design/study-follow-ups.md#s03--separate-pickup-and-return-study).
+
+The [holder/path-fit design proposal](design/holder-path-fit.md) develops these open
+details under the requirements below. **Compact-layout direction approved, 2026-11-29:**
+the owner answered “yes” to a proportionally smaller browsing collection—jackets,
+holders and spacing—established before pickup when the full path cannot otherwise
+fit, with readable dates, ≥44 × 44 targets and the accepted held-reading size. This
+permits the associated constrained-fit size/spacing/gutter changes under FR-002/018;
+relative slot positions remain stable during handling. That initial direction approval
+alone supplied no numeric settings or implementation permission. The later narrow
+implementation and result acceptance above supersede its proposed-only status.
+[Original direction attribution](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#compact-collection-direction-approval--2026-11-29).
+
 ### Functional Requirements
 
-- **FR-001 — Study boundary**: The feature MUST refine only the pickup study's
-  background and study-only comparison. It MUST remain silent, decorative,
+**Owner reflection acceptance, 2026-11-29:** after a requested slight whole-background
+blur trial, the owner explicitly requests removal of the blur and approves the
+design's reflections. Restore the unfiltered `scroll-r2-v3-accepted` presentation;
+the trial's display-blur permission is withdrawn. This accepts the existing rotating
+photographic reflections as reviewed, without claiming physical relighting or
+elimination of source lighting. Preserve accepted closer framing and speed. This
+earlier decision was followed by Photo 1 selection and background review closure
+above; integrated handling and physical-phone acceptance remain separate.
+[Attributed decision and retained trial evidence](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#blur-withdrawal-and-reflection-acceptance--2026-11-29).
+
+- **FR-001 — Study boundary**: The feature MUST remain within the standalone pickup
+  study: background, study-only comparison and the explicitly agreed inherited
+  handling clarification above. The background MUST remain silent, decorative,
   independent of album selection, and imply neither playback nor a vinyl release
   for the foreground discovery. Local-file and existing static-server use MUST work.
 - **FR-002 — Composition**: Both candidates MUST form an oversized photographic
@@ -287,13 +394,18 @@ phone review and production integration keep their existing scope and gates.
   Elastic overscroll beyond the usable document range MUST add no rotation or
   rebound. Background decoration MUST NOT intercept native scrolling or sleeve taps.
 - **FR-012 — Held freeze**: Immediately before pickup commits, apply the latest
-  eligible browsing pose, then freeze record and rim throughout pickup, wrapped
-  or closed hold, unwrap, fold, panel/held scrolling, gathering and return. Delayed
-  work MUST NOT move a frozen background.
+  eligible browsing pose, then freeze record and rim before any handling-owned page
+  movement or layout mutation. Keep them frozen through pickup positioning,
+  extraction, centering/veil, wrapped or closed hold, unwrap, fold, panel/held
+  scrolling, gathering, return positioning, approach/veil fade and insertion.
+  Owned page movement and delayed work MUST NOT turn a frozen background.
 - **FR-013 — Continuous return**: On completed return, preserve the frozen angle
-  and continue from the final document position, including selected-divider
-  recovery. There MUST be no catch-up turn. Wrapping-mode controls MUST preserve
-  current browse position and background pose.
+  and rebase only after handling-owned page positioning, current-slot insertion or
+  selected-divider recovery and final layout/control restoration settle. Continue
+  from that final document position; neither owned travel nor restoration of an old
+  offset may cause a catch-up turn. Wrapping-mode controls MUST preserve current
+  browse position and background pose; a held reset first completes return and
+  preserves its resulting position. Other suspension reasons still apply.
 - **FR-014 — Reduced motion**: Reduced motion at load MUST show a complete static
   composition. Enabling it MUST freeze the current pose without resetting it;
   disabling it MUST follow only subsequent browsing from that pose. All choices,
@@ -312,9 +424,16 @@ phone review and production integration keep their existing scope and gates.
   retain a dark base and usable collection, pickup, reading and return. Decoration
   MUST NOT become a prerequisite for any foreground action or disclosure.
 - **FR-018 — Inherited experience**: Preserve native page scrolling, square
-  proportionate covers, near-divider sizing and date tabs, stable neighbors,
-  automatic lift, direct sleeve-tap pickup, same-jacket identity/source gap, light
-  veil and outside-tap arbitration, current-slot return/recovery, accepted
+  proportionate covers, near-divider sizing and date tabs, stable relative neighboring
+  slots, automatic lift, direct sleeve-tap pickup and same-jacket identity/source gap.
+  Normal pickup MUST position the page for a fully visible holder/extraction path,
+  visibly extract with the collection unveiled, then center while adding the light
+  veil. Return MUST gather closed first if open, position the current selected holder,
+  approach while fading the veil, then visibly insert the same jacket. Page movement
+  may move the collection together; no independent neighboring-slot rearrangement.
+  Preserve wrapping state, outside-tap arbitration and its reachable hint/target even
+  without visible veil, repeated-return precedence, current-geometry return/recovery,
+  and reduced-motion instant placement/restrained fades. Preserve accepted
   unwrap/fold/handling, left-first reading, labelled panel travel, optional swipe,
   per-panel offsets and interruption rules. Study controls MUST remain distinct
   from product milestones. Trace: 002 FR-001/002/004–010/014/015/017 and contract
@@ -393,7 +512,11 @@ phone review and production integration keep their existing scope and gates.
   reduced-motion, visibility/focus, restored-scroll, orientation and zoom scenario
   preserves one usable scene with zero background catch-up turns or stale movement.
   The foreground journey succeeds through wrapped and unwrapped samples and both
-  inside panels without waiting for decoration.
+  inside panels without waiting for decoration. Handling-owned positioning before
+  pickup and reinsertion contributes no rotation; staged extraction/centering and
+  gather/approach/insertion retain one jacket and the selected date. Normal-motion
+  visibility, interrupted/reduced-motion settling and lost-geometry recovery require
+  their own affected evidence; historical direct-route checks do not establish them.
 - **SC-005 — Phone usability**: All critical study touch journeys complete in the
   two target orientations and actual visible-controls viewports on the intended
   phone, including long text and actual background/resume. There are zero clipped
@@ -433,8 +556,8 @@ phone review and production integration keep their existing scope and gates.
   behavior. Begin with existing centered sleeve geometry and compare both sources
   before proposing a layout change.
 - **Lighting:** Removing coloured rim illumination does not physically relight a
-  single photograph. Other baked-in reflections rotate with the material; their
-  believability is an explicit owner-review question, especially for Photo 2.
+  single photograph. Other baked-in reflections rotate with the material; the owner
+  accepts the existing unblurred reflections. Preserve this decision and its evidence.
 - **Dependencies and authorization:** Later planning and tasks must use the
   preparation brief and phase definitions in [research.md](research.md). This
   specification creates no image edits, runtime implementation or device evidence.

@@ -1,9 +1,9 @@
-// S03.2 static comparison. Calibration is local data, never fetched from file://.
+// S03.3 scroll-coupled comparison. Calibration is local data, never fetched from file://.
 // Source: preparation-r2.json, owner-accepted V3 material (2026-11-28).
 (() => {
   const path = "./assets/turntable/";
   const config = {
-    revision: "static-r1-v3-accepted",
+    revision: "scroll-r2-v3-accepted",
     playerExtent: [2000, 2000],
     playerPivot: [818, 982],
     player: `${path}player-source.webp`,
@@ -46,10 +46,10 @@
       portraitX: 0.8,
       landscapeX: 0.79,
       y: 0.52,
-      portraitRadius: 0.79,
-      landscapeRadius: 0.5,
+      portraitRadius: 0.9875,
+      landscapeRadius: 0.625,
     },
-    gain: 0,
+    gain: 0.18,
     tonalTreatment: "unchanged source colours; accepted neutral rim; localized heading backing",
   };
   window.turntableStudyConfig = config;
@@ -155,7 +155,20 @@
     let choiceState = "loading";
     let sharedState = "loading";
     let angle = 0;
-    const suspensions = new Set();
+    let anchorAngle = 0;
+    let anchorY = 0;
+    let maxScrollY = 0;
+    let frameGeneration = 0;
+    let geometrySignature = "";
+    let fallbackHeight;
+    let fallbackWidth;
+    let restoreFrame;
+    let restoreGeneration = 0;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const suspensions = new Set(["restoring"]);
+    if (reduced.matches) suspensions.add("reduced");
+    if (document.hidden) suspensions.add("hidden");
+    if (!document.hasFocus()) suspensions.add("unfocused");
     let candidateImage;
     const usable = valid(settings);
     const candidate = (id) => settings.candidates.find((v) => v.id === id);
@@ -163,6 +176,69 @@
       element.addEventListener(event, handler, { signal: abort.signal });
     assembly.hidden = true;
     controls.hidden = false;
+
+    function position() {
+      const page = document.scrollingElement;
+      const max = Math.max(0, page.scrollHeight - page.clientHeight);
+      return { max, y: Math.max(0, Math.min(max, page.scrollTop)) };
+    }
+
+    function rebase() {
+      const { max, y } = position();
+      anchorAngle = angle;
+      anchorY = y;
+      maxScrollY = max;
+      frameGeneration += 1;
+    }
+
+    function suspend(reason) {
+      suspensions.add(reason);
+      frameGeneration += 1;
+    }
+
+    function resume(reason) {
+      rebase();
+      suspensions.delete(reason);
+    }
+
+    function sample(own = frameGeneration) {
+      if (!alive || !usable || own !== frameGeneration || suspensions.size || inspection.open)
+        return;
+      const { max, y } = position();
+      // Layout/chrome changing the usable range is not browsing displacement.
+      if (max !== maxScrollY) return rebase();
+      angle = anchorAngle + (y - anchorY) * settings.gain;
+      paintAngle();
+    }
+
+    function preferences() {
+      const view = window.visualViewport;
+      for (const [reason, active] of [
+        ["reduced", reduced.matches],
+        // With no scale information, retain the complete static scene rather than
+        // risk mapping native pinch/pan into rotation.
+        ["zoomed", !view || !Number.isFinite(view.scale) || Math.abs(view.scale - 1) > 0.01],
+      ]) {
+        if (active && !suspensions.has(reason)) suspend(reason);
+        else if (!active && suspensions.has(reason)) resume(reason);
+      }
+    }
+
+    function restore() {
+      suspend("restoring");
+      const own = ++restoreGeneration;
+      cancelAnimationFrame(restoreFrame);
+      // Two bounded layout frames accommodate browser-restored scroll and font/slot
+      // layout. This is restoration work, not a decorative animation loop.
+      restoreFrame = requestAnimationFrame(() => {
+        if (!alive || own !== restoreGeneration) return;
+        restoreFrame = requestAnimationFrame(() => {
+          if (!alive || own !== restoreGeneration) return;
+          fit();
+          resume("restoring");
+        });
+      });
+    }
 
     function render() {
       scene.dataset.requested = requested;
@@ -196,14 +272,23 @@
     }
 
     function fit() {
-      if (!usable || !alive) return;
+      // An unavailable scale freezes coupling, but still needs an initial fitted
+      // composition. Once fitted, real zoom keeps that geometry until ordinary scale.
+      if (!usable || !alive || (suspensions.has("zoomed") && geometrySignature)) return;
       const width = document.documentElement.clientWidth;
       const probe = document.createElement("div");
       probe.style.cssText = "position:fixed;height:100svh;visibility:hidden;pointer-events:none";
       document.body.append(probe);
-      const height = probe.getBoundingClientRect().height || innerHeight;
+      if (fallbackWidth !== width) {
+        fallbackWidth = width;
+        fallbackHeight = innerHeight;
+      }
+      const height = probe.getBoundingClientRect().height || fallbackHeight;
       probe.remove();
       const landscape = width > height;
+      const signature = `${width}:${height}:${landscape}`;
+      if (signature === geometrySignature) return;
+      geometrySignature = signature;
       const p = settings.placement;
       const scale =
         (width * (landscape ? p.landscapeRadius : p.portraitRadius)) / settings.platterPlane.radius;
@@ -214,7 +299,7 @@
 
     function paintAngle() {
       moving.style.transform = `rotate(${angle}deg)`;
-      $("[data-angle-readout]").textContent = `${angle}°`;
+      $("[data-angle-readout]").textContent = `${Number(angle.toFixed(2))}°`;
     }
 
     function install(image, selector) {
@@ -310,19 +395,47 @@
 
     function finishInspection() {
       inspection.open = false;
-      suspensions.delete("inspection");
-      // Static milestone: preserve angle. Native-scroll rebase is T022's boundary.
+      resume("inspection");
     }
 
     const controller = {
+      sample,
+      rebase,
+      suspend,
+      resume,
+      ticket: () => frameGeneration,
+      restore,
+      beginRecovery(event) {
+        suspend("recovering");
+        const type = event?.type;
+        if (type === "blur") suspend("unfocused");
+        if (type === "focus") resume("unfocused");
+        if (type === "pagehide") suspend("page-hidden");
+        if (type === "pageshow") resume("page-hidden");
+        if (type === "visibilitychange") {
+          if (document.hidden) suspend("hidden");
+          else resume("hidden");
+        }
+        if (type === "pageshow" || type === "load") restore();
+        preferences();
+      },
+      endRecovery() {
+        fit();
+        resume("recovering");
+      },
       hold(value) {
         if (value) {
+          if (suspensions.has("held")) return;
+          sample();
+          suspend("held");
           controls.style.height = `${controls.getBoundingClientRect().height}px`;
           finishInspection();
-          suspensions.add("held");
         } else {
-          suspensions.delete("held");
           controls.style.height = "";
+          // Final foreground placement and any control-height clamp precede rebase.
+          suspensions.delete("held");
+          render();
+          rebase();
         }
         render();
       },
@@ -331,6 +444,8 @@
         alive = false;
         requestGeneration += 1;
         sharedGeneration += 1;
+        restoreGeneration += 1;
+        cancelAnimationFrame(restoreFrame);
         abort.abort();
       },
     };
@@ -352,14 +467,15 @@
         paintAngle();
       });
     on(inspection, "toggle", () => {
-      if (inspection.open && !suspensions.has("held")) suspensions.add("inspection");
-      else suspensions.delete("inspection");
+      if (inspection.open && !suspensions.has("held")) suspend("inspection");
+      else if (suspensions.has("inspection")) resume("inspection");
     });
     on($("[data-inspection-exit]"), "click", finishInspection);
     on(retry, "click", () => choose(requested));
     on(retryBackground, "click", shared);
-    on(window, "resize", fit);
+    preferences();
     fit();
+    rebase();
     paintAngle();
     // Both loaders handle their own failures and update recoverable UI states.
     void shared();

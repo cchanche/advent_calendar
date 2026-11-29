@@ -78,17 +78,31 @@ the current handoff for R3.C8's optional swipe over the owner-accepted R3.C6/R3.
 questions. The [geometry-first brief](specs/002-physical-record-opening/design/3d-study-brief.md)
 connects the exploration to feature requirements and acceptance gates.
 
-**Current review: [S03.2 static turntable comparison](tools/record-pickup-study/README.md)**.
+**Current review: [S03.4 staged pickup and reverse return](tools/record-pickup-study/README.md)**.
 Open `tools/record-pickup-study/index.html` directly or `/tools/record-pickup-study/`
 on the owner's existing server. Feature 003 replaces the blurred record-shop backdrop
 with a registered player and **Photo 1 / Photo 2** choice plus **Inspect full turn**
-manual steps. The selected V3 rim has owner acceptance with documented repair
-tradeoffs. Final photo/crop/framing and physical Safari review remain pending;
-native-scroll coupling awaits authorization for T021 onward. The ten reference album
+manual steps. Native scrolling now turns the record/rim together; pickup/reading/return,
+preferences, lifecycle and zoom preserve the pose. Framing enlarges the registered
+assembly 25%. The selected V3 rim has owner acceptance
+with documented repair tradeoffs. The owner authorized closer framing and T021–T034
+with required checks, then a stop for review. The owner accepted the closer framing
+on 2026-11-29 and subsequently accepted the rotation speed. After a slight blur trial,
+the owner requested removing the blur and **approved the design's reflections**.
+The unfiltered scene is restored, and **Photo 1 is approved as the final source choice**.
+The owner has now **closed background design review**, accepting the current result
+with no further adjustment requested. **S03.4 `staged-r1` handling is also implemented
+and owner-accepted as reviewed**, including positioned unveiled extraction before
+centering/veil, gather-first reverse return and compact browsing. [Latest acceptance
+and handoff](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#staged-handling-owner-acceptance-and-fresh-session-handoff--2026-11-29).
+Broader integrated review, full seven-quality review and physical Safari acceptance
+remain pending. The ten reference album
 covers, floating dated sleeves, automatic lift, direct pickup/outside return and
 accepted unwrap/fold/reading remain study fixtures. Follow the
-[current evidence and static review](tools/record-pickup-study/evidence/s03-macro-vinyl/r1/README.md)
-for feature 003's T020 handoff; feature 002's complete-journey gates remain separate.
+[current evidence and review](tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md)
+for feature 003's completed T034 scope, narrow S03.4 delivery and attributed decisions.
+T035–T040 remain unchecked; current authorization covers review intake/documentation. Feature 002's complete-journey
+gates remain separate.
 
 As of 2026-11-27, routine design iterations use concise repository decisions and
 evidence, without Penpot connection, uploads, boards, audits or exports. The
