@@ -285,6 +285,8 @@ bash tests/deploy.test.sh
 
 These mock tests do not create AWS resources or verify IAM, DNS, TLS, or a real deployment. CI uses `-lockfile=readonly` so it cannot change the committed provider lock files; normal local initialization can update them if needed. If Terraform asks to reinitialize the **same** backend after an earlier initialization or offline checks, use `terraform -chdir=infra init -reconfigure -backend-config=backend.s3.tfbackend`. `-reconfigure` forgets the previous local backend configuration; it does not migrate state. If the bucket, region, or key changes, follow the state migration procedure above instead of using it blindly.
 
+When updating the provider version, run `terraform -chdir=infra providers lock -platform=darwin_arm64 -platform=linux_amd64` and repeat with `-chdir=infra/bootstrap`. Commit both lock files so readonly initialization and validation work on the local Mac and Linux CI.
+
 The deployment uploads non-HTML files before switching `index.html` and retains old files rather than deleting them, so already-open builds can still fetch their hashed assets. AWS disables CloudFront caching and asks browsers to revalidate files. Retained files remain publicly retrievable and accumulate in S3; removing sensitive content requires an explicit S3 cleanup and verification. Do not reuse a previously built artifact after a failed build.
 
 Serve the **whole artifact** as static files; no application server or serving-time Node runtime is needed. Publish it as one unit or retain prior hashed assets during replacement. Revalidate HTML normally and allow immutable caching for hashed assets. Serve HTML, JavaScript, CSS, JSON, images, and the manifest with appropriate content types.
