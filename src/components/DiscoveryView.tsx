@@ -3,6 +3,8 @@ import type { MusicalDiscovery } from "../domain/edition";
 import { dateLabel } from "../domain/calendar";
 import { TouchAction } from "./TouchAction";
 import { RecordCover } from "./RecordCover";
+import { RecordInsidePanel } from "./RecordInside";
+import type { InsidePanel } from "../app/record-handling";
 
 export interface DiscoveryViewProps {
   date: string;
@@ -10,6 +12,9 @@ export interface DiscoveryViewProps {
   back: ReactNode;
   artworkUrl: (file: string) => string | undefined;
   onListen?: () => void;
+  /** Compatibility injection into the physical jacket; production defaults to RecordInsidePanel. */
+  panel?: InsidePanel;
+  activePanel?: InsidePanel;
 }
 
 export function selectionLabel(discovery: MusicalDiscovery): string {
@@ -25,8 +30,25 @@ export function selectionLabel(discovery: MusicalDiscovery): string {
   }
 }
 
-export function DiscoveryView({ date, discovery, back, artworkUrl, onListen }: DiscoveryViewProps) {
+export function DiscoveryView({
+  date,
+  discovery,
+  back,
+  artworkUrl,
+  onListen,
+  panel,
+  activePanel,
+}: DiscoveryViewProps) {
   const [listenFailed, setListenFailed] = useState(false);
+  if (panel)
+    return (
+      <RecordInsidePanel
+        date={date}
+        discovery={discovery}
+        panel={panel}
+        activePanel={activePanel}
+      />
+    );
   return (
     <article className="discovery record-gatefold">
       <div className="record-gatefold__cover">

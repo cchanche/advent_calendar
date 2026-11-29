@@ -41,6 +41,8 @@ export interface RecordSceneMotionOptions {
   travel: RefObject<HTMLElement | null>;
   tilt: RefObject<HTMLElement | null>;
   hinge: RefObject<HTMLElement | null>;
+  /** Connected spread: normalize panel translation before leaving the held position. */
+  body?: RefObject<HTMLElement | null>;
   veil: RefObject<HTMLElement | null>;
   /** Optional viewport-sized clipping wrapper outside travel. Keep the next
    * divider in front of extraction/insertion without cloning the jacket. */
@@ -432,7 +434,10 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     // the inserted endpoint (or recovery fade) on the still-mounted scene until
     // disposal/next capture, so completion cannot flash the frontal held jacket.
     write(options.veil.current, "opacity", destination === "held" ? "1" : "0");
-    if (returning) write(options.hinge.current, "transform", "rotateY(0deg)");
+    if (returning) {
+      write(options.hinge.current, "transform", "rotateY(0deg)");
+      write(options.body?.current ?? null, "transform", "none");
+    }
     phase = destination === "held" ? "held" : "idle";
     if (destination === "collection") {
       layoutObserver?.disconnect();
@@ -488,7 +493,14 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     if (own === revision && completed.every(Boolean)) finish("held");
   }
 
-  async function putBack({ inside = false }: { inside?: boolean } = {}) {
+  async function putBack({
+    inside = false,
+    fromInside,
+  }: {
+    inside?: boolean;
+    /** Sampled before opening/travel decoration is cancelled; same two real leaves. */
+    fromInside?: { body: string; hinge: string };
+  } = {}) {
     if (!geometry || phase === "idle") return;
     if (returning) return finish("collection");
     returning = true;
@@ -496,9 +508,28 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     const own = invalidate();
     const options = readOptions();
     if (inside) {
+      write(options.hinge.current, "transform", fromInside?.hinge ?? "rotateY(-180deg)");
+      if (fromInside) write(options.body?.current ?? null, "transform", fromInside.body);
       phase = "gathering";
       occlude(false);
-      if (!(await animate(options.hinge.current, "transform", "rotateY(0deg)", 420, own))) return;
+      // Both leaves first fit in the held viewport. Folding a full-size left
+      // reading pose in place sends its closed cover one whole panel offscreen.
+      if (
+        !(await animate(
+          options.body?.current ?? null,
+          "transform",
+          "translateX(25%) scale(.5)",
+          260,
+          own,
+        ))
+      )
+        return;
+      if (own !== revision) return;
+      const gathered = await Promise.all([
+        animate(options.hinge.current, "transform", "rotateY(0deg)", 520, own),
+        animate(options.body?.current ?? null, "transform", "none", 520, own),
+      ]);
+      if (!gathered.every(Boolean)) return;
       if (own !== revision) return;
     }
     phase = "positioning-return";

@@ -4,13 +4,40 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 # Tasks: Physical Record Opening
 
+**Current T021 disposition — 2026-11-29:** **complete by scoped owner review and
+explicit pre-integration evidence override**. The owner reports the requested checks
+passing in VS Code integrated-browser device emulation at 375 × 667 / 667 × 375 at
+2×, accepts the simpler unwrap, and defers the reported opening/closing/return and
+state-explanation revisions. Physical-phone review moves to production/pre-release;
+it no longer blocks this gate. This supersedes earlier pending/full-package T021
+wording below, without approving the defective choreography. [Decision, attribution
+and open T021-F1–F4 follow-ups](implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29).
+**Current continuation — 2026-11-29:** the owner's “proceed” explicitly authorizes
+**T022–T027, including T021-F1–F4**, stopping at the US1 MVP checkpoint. Work stays
+on `main`, without a new commit or push. Completion is based on the verified delivery
+below. [Authorization and post-pull baseline](implementation-evidence.md#t022t027-authorization-and-post-pull-baseline--2026-11-29).
+**Current delivery: T022–T027 and F1–F4 complete; stop at US1.** Independent lossless
+transition review verifies the approved content-bearing spread, visible gather and
+corrected continuous cover handoff. The owner approved the direction, not a reported
+observation of corrected runtime. Progress still follows actual usable presentation,
+never an animation timer. Checks: **594 tests / 21 files before cover-only CSS** with
+unaffected coverage reused; **117 / 3 targeted tests after CSS**, final `vp check`
+(one inherited warning), build (46 modules), **240 / 2** post-CSS root-development
+synthetic application checks. Pre-CSS **394 / 12** and **942 / 14** synthetic preview
+checks are reused for unaffected behavior; these do not verify a production artifact.
+Prior **574 / 21**, **212 / 100**, **232 / 2** results and visual failures retain their
+historical attribution. [Actual checks and visual acceptance](implementation-evidence.md#content-bearing-correction-automated-verification--2026-11-29).
+T028–T033 are proposed next, not executed or auto-completed. No commit or push.
+Separate S02 and production/release obligations remain; feature 003 stays closed.
+
 **Completed limited-demonstration batch — 2026-11-29:** after the completed foundation,
 the owner authorizes **T012–T020**, kept uncommitted on `main`. The coordinator confirms
 behavioral tests, shared components and the real-component demonstration complete:
 488 tests / 18 files and build pass; browser evidence combines reused unaffected checks
 with a passing final targeted rerun. Final repository formatting passes on 371 files;
 full `vp check` passes with only the inherited marker warning.
-**T021 actual live owner review still blocks T022–T027** broad integration.
+At delivery, T021 still blocked broad integration; the scoped decision above now
+completes that review prerequisite.
 See [batch allocation and seams](implementation-evidence.md#t012t020-authorization-and-allocation--2026-11-29).
 
 **Completed foundation batch — 2026-11-29:** the owner approves the explicit feature
@@ -225,18 +252,18 @@ or broader integration/device gate is completed by this clarification.
 - [x] T018 [US1] Implement the bounded scene-motion adapter in `src/browser/useRecordSceneMotion.ts` using the `SceneGeometry` and motion ownership in `specs/002-physical-record-opening/data-model.md` section 7 and the interaction contract's staged ordering: capture source bounds/tilt/origin/perspective before scroll locking; position/remeasure the current holder and visible path, extract unveiled, then center with veil; on outside return gather first if open, position/remeasure, approach with veil fade, then insert. Preserve relative neighbors and final selected-holder browsing position, separate travel/tilt/hinge transforms, cancellable basic WAAPI handles, repeated-return immediate settling and coherent missing-geometry recovery; motion follows semantics and never grants permission or acknowledges progress.
 - [x] T019 [US1] Compose `src/components/RecordScene.tsx` from the reducer, jacket, inside and motion boundaries for one visible object, controlled held/open/panel poses, atomic slot/scene ownership, immediate usable content/actions, book-like outward-cover hiding and brief two-panel cue; expose a controlled synthetic-demonstration seam before connecting application storage/routing.
 - [x] T020 [US1] Add a limited dev-only live demonstration in `tools/record-scene-preview/index.html` and `tools/record-scene-preview/main.tsx`, reusing `tests/fixtures/record-opening.ts` and the real scene components to show a scrolled fixed-slot collection, each stable/moving state, all types and long content. Keep it outside the production entry graph and include it in the existing `tsconfig.json` checks as needed; use `tools/record-material-study/README.md` as the design handoff, record decisions/evidence in the repository, and ask the owner to run the visible server. The standalone study does not complete this task; Penpot synchronization is not required.
-- [ ] T021 [US1] Obtain and record the full live owner review required by QR-005/SC-006 in `specs/002-physical-record-opening/implementation-evidence.md`: reviewed revision, both A2275 orientations at 2× and visible-controls viewports, normal-speed recordings, all types/custom label, five physical qualities, held pauses and immediately usable text/actions. Carry forward R3.C6's scoped approval; review the actual integrated panel/swipe/pickup/return journey. Revise T014–T020 until approved; this task blocks T022–T027 and subsequent broad UI integration.
+- [x] T021 [US1] Record QR-005/SC-006's scoped live owner review in [implementation evidence](implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29). Completed 2026-11-29 by owner-reported integrated-browser emulation checks in both target orientations, explicit acceptance of the simpler unwrap, and owner override of the earlier full pre-integration evidence package. Physical-phone review is deferred to production/pre-release; missing measurements/recordings are unrecorded. T021-F1–F4 track deferred T014–T020/T026–T027 revisions; faulty opening/fold/return is not approved. This clears the review prerequisite; the subsequent “proceed” separately authorizes T022–T027 including those corrections.
 
 ### Implementation for User Story 1 — Approved Integration
 
-- [ ] T022 [US1] Connect explicit pickup/unwrap/open/panel/outside-return commands, retaining internal gather/fold on return, in `src/app/useCalendarSession.ts` to the semantic reducer and two-set store after T021; recheck live permission and candidate currency before disclosure and each commit, synchronously revoke cancelled work, suppress hidden acknowledgements and keep already-earned milestones independent of current pose or decorative motion.
-- [ ] T023 [US1] Implement candidate-bound closed-presentation and complete-inside acknowledgements in `src/app/ReadableDiscovery.tsx`, covering both panels with `src/app/DiscoveryBoundary.tsx`; establish success from committed usable presentation, reject incomplete/hidden required descendants and render failures, expose the renderer/readiness seam for T013, and preserve applicable loading/retry/outside-return actions, including internal gathering, without image or animation waits.
-- [ ] T024 [US1] Connect deliberate pickup and return to the date-only adapter in `src/browser/navigation.ts` and `src/app/useCalendarSession.ts` under `specs/002-physical-record-opening/contracts/navigation.md`: inspection does not navigate, live pickup carries only transient held intent, same-date pickup adds no entry, internal handling adds no history, and cold wrapped/unwrapped routes cannot manufacture reveal intent.
-- [ ] T025 [US1] Integrate fixed dated footprints, modest automatic single-sleeve browsing lift, direct single-tap pickup, shared wrapping/covers and the active source gap in `src/components/Calendar.tsx` and `src/components/CalendarDoor.tsx`; preserve the `DatedSlot` identity/divider/wrapping seed rules and canonical fields [data-model.md — `DailyEntry.date`, `DailyEntry.discovery`](data-model.md#dailyentry--datedslot), with no neighboring expansion and no progress or navigation from inspection.
-- [ ] T026 [US1] Integrate the approved persistent scene and acknowledgement boundaries in `src/app/CalendarApp.tsx`, replacing pickup-immediately-reveals composition from `src/components/DiscoveryPreview.tsx` and `src/components/DiscoveryView.tsx`; keep the collection mounted, transfer rendering ownership in one paint, use one scroll-lock/return owner, and coordinate `src/browser/useRecordMotion.ts` and `src/components/CalendarModal.tsx` so collection motion pauses during handling and Help still works.
-- [ ] T027 [US1] Run the US1 targeted Vite+ tests and independent touch journey from `specs/002-physical-record-opening/quickstart.md`; record milestone counts, reload outcomes, failed-right cases, normal-speed continuity and usable presentation before motion completion in `specs/002-physical-record-opening/implementation-evidence.md`, resolving failures in the affected US1 modules before accepting the MVP checkpoint.
+- [x] T022 [US1] Connect explicit pickup/unwrap/open/panel/outside-return commands, retaining internal gather/fold on return, in `src/app/useCalendarSession.ts` to the semantic reducer and two-set store after T021; recheck live permission and candidate currency before disclosure and each commit, synchronously revoke cancelled work, suppress hidden acknowledgements and keep already-earned milestones independent of current pose or decorative motion.
+- [x] T023 [US1] Implement candidate-bound closed-presentation and complete-inside acknowledgements in `src/app/ReadableDiscovery.tsx`, covering both panels with `src/app/DiscoveryBoundary.tsx`; establish success from committed usable presentation, reject incomplete/hidden required descendants and render failures, expose the renderer/readiness seam for T013, and preserve applicable loading/retry/outside-return actions, including internal gathering, without image or animation waits.
+- [x] T024 [US1] Connect deliberate pickup and return to the date-only adapter in `src/browser/navigation.ts` and `src/app/useCalendarSession.ts` under `specs/002-physical-record-opening/contracts/navigation.md`: inspection does not navigate, live pickup carries only transient held intent, same-date pickup adds no entry, internal handling adds no history, and cold wrapped/unwrapped routes cannot manufacture reveal intent.
+- [x] T025 [US1] Integrate fixed dated footprints, modest automatic single-sleeve browsing lift, direct single-tap pickup, shared wrapping/covers and the active source gap in `src/components/Calendar.tsx` and `src/components/CalendarDoor.tsx`; preserve the `DatedSlot` identity/divider/wrapping seed rules and canonical fields [data-model.md — `DailyEntry.date`, `DailyEntry.discovery`](data-model.md#dailyentry--datedslot), with no neighboring expansion and no progress or navigation from inspection.
+- [x] T026 [US1] Integrate the approved persistent scene and acknowledgement boundaries in `src/app/CalendarApp.tsx`, replacing pickup-immediately-reveals composition from `src/components/DiscoveryPreview.tsx` and `src/components/DiscoveryView.tsx`; keep the collection mounted, transfer rendering ownership in one paint, use one scroll-lock/return owner, and coordinate `src/browser/useRecordMotion.ts` and `src/components/CalendarModal.tsx` so collection motion pauses during handling and Help still works.
+- [x] T027 [US1] Run the US1 targeted Vite+ tests and independent touch journey from `specs/002-physical-record-opening/quickstart.md`; record milestone counts, reload outcomes, failed-right cases, normal-speed continuity and usable presentation before motion completion in `specs/002-physical-record-opening/implementation-evidence.md`, resolving failures in the affected US1 modules before accepting the MVP checkpoint.
 
-**Checkpoint**: US1 works end to end with the owner-approved physical construction. The MVP is ready for an implementation demo; release still requires both remaining stories and applicable final gates.
+**Checkpoint — implementation accepted; authorized stop:** T022–T027 and F1–F4 are complete, supported by the owner's approved direction and actual automated/independent sampled transition verification. No owner observation of the corrected runtime or physical-phone pass is claimed. Stop at US1; T028–T033 are proposed next, without execution or automatic completion from retained tests. Release retains its separate stories and gates.
 
 ---
 

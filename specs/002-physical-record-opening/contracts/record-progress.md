@@ -116,6 +116,17 @@ new O. Artwork loading, motion completion, the brief spread preview, right-panel
 and reading every passage are not prerequisites. Reopening already-opened content creates
 no new successful-opening event. Cold/history opened access creates none either.
 
+The [2026-11-29 bounded fold correction](../spec.md#session-2026-11-29--approved-content-bearing-fold-correction)
+allows content to move with the brief spread and requires immediate full-size reading
+through fresh reading input, plus immediate swipe/outside-return interruption. It
+does not authorize a timer-based acknowledgement: establish O only from actual
+committed usable presentation satisfying the left/right conditions above. A small
+moving preview or the ability to request readable content is not itself that boundary.
+Natural settling may establish actual usable DOM presentation without another gesture;
+an independent readiness probe can acknowledge the current candidate only after the
+conditions above hold. Animation completion alone is not success, and return before
+that boundary must produce no new O.
+
 Cancellation before a boundary saves nothing for that operation. Failure after a boundary
 retains what was already earned; failed sleeve opening therefore preserves prior U.
 

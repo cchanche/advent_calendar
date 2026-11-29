@@ -8,7 +8,7 @@
 
 **Created**: 2026-11-24
 
-**Status**: Clarified and planned — canonical specification for this feature; owner decisions D1–D3 are resolved, and plan/task artifacts are prepared. Implementation requires explicit authorization; broad integration and release remain subject to the specified design-review and verification gates.
+**Status**: Implementation in progress — canonical specification for this feature; owner decisions D1–D3 are resolved. Scoped T021 review is complete; the owner's 2026-11-29 “proceed” authorizes T022–T027 including T021-F1–F4, stopping at the US1 MVP checkpoint without a new commit or push. Completion and release remain subject to the applicable verification gates.
 
 **Input**: Create a standalone physical-record opening redesign from the existing interaction draft. Preserve holding the closed record before opening, realistic materials, and continuous movement out of and back into its slot. Resolve proposed choices with the owner rather than assuming approval. Inherit the original calendar behavior and identify intentional changes. Owner clarifications add Christmas-wrapped gifts, separately remembered unwrapping, a book-like two-panel inside with left-first reading, and one shared jacket experience across all music types.
 
@@ -86,6 +86,13 @@ Identifiers qualified as **calendar** refer to the original specification; unqua
 Scope is collection → inspection → held wrapped (if not yet unwrapped) → deliberate unwrapping → held closed → open onto left inside → optional right/left inside viewing → return, including observable failure and interruption behavior. Previously unwrapped records skip the wrapped and unwrapping stages. Content authoring, release dates, edition identity, publication rules, and listening services remain inherited. Accounts, embedded playback, installation, offline operation, and new hosting capabilities are outside this feature. This task authorizes specification and its checklist only.
 
 ## Clarifications
+
+### Session 2026-11-29 — approved content-bearing fold correction
+
+- **Owner decision:** yes to content moving with the brief fold/spread, with full-size reading immediately available through a fresh reading gesture and swipe/outside return interrupting immediately. This approves the bounded correction of T021-F2 within the authorized T026–T027/F1–F3 work; it is not acceptance of delivered visuals or a new verification result.
+- **Readiness:** progress follows actual committed usable presentation, never an animation timer or completion event. The small/moving spread alone does not establish opened progress: the left must actually be readable and all right content successfully prepared/rendered and reachable. Fresh reading input must make full-size reading available immediately; swipe and outside return must not wait for the fold. Preserve candidate currency and cancellation/failure handling.
+- **Input and natural settling:** preserve the existing first-reading-contact rule: it settles immediately to full-size left reading and is consumed; a subsequent fresh swipe switches panels. Natural settling can also produce actual usable presentation, after which an independent readiness probe can establish O without another gesture. Completion alone is not success; return before that boundary produces no new O. The brief fold may temporarily move/reduce content while retaining immediate settling access under FR-008, QR-003 and SC-004.
+- **Scope:** keep the accepted simpler unwrap, T021's scoped completion and production/pre-release phone review, T022–T025 completion and F4 completion. T026/T027 and F1–F3 were open at approval; subsequent [implementation verification](implementation-evidence.md#content-bearing-correction-automated-verification--2026-11-29) completes them without claiming owner observation of corrected runtime. Stop at the US1 MVP checkpoint without a commit or push; separate S02 and production/release obligations remain, and feature 003 stays closed.
 
 ### Session 2026-11-24
 
@@ -248,6 +255,30 @@ retains no tuning and evidence reuse. Feature 002's real-component T020/T021, se
 S02 Safari and production/release gates retain their scope; this changes none of
 this feature's requirements or task checkboxes.
 
+### Session 2026-11-29 — scoped T021 review and deferred revisions
+
+The owner reports all asked real-component review questions passing in VS Code
+integrated-browser device emulation at 375 × 667 / 667 × 375 CSS pixels at 2×,
+subject to deferred opening/closing/return and state-explanation revisions, and
+explicitly accepts the simpler changed unwrap. Keep that unwrap rather than the
+earlier exact pacing. **T021 is complete by scoped owner review and explicit override
+of the earlier full pre-integration QR-005/SC-006 evidence package.** The owner
+declines phone review until production and instructs that it not impede progress.
+Physical-phone verification moves to production/pre-release; it no longer blocks
+the pre-integration review. Unrecorded engine/version, actual viewports/zoom and
+recordings remain unrecorded, without claiming agent visual or physical-device proof.
+
+[T021-F1–F4](implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29)
+track continuous current-slot return, book-like opening/two-panel cue, visible
+zoom-out/gather before return and removal of unnecessary state explanations in later
+authorized T014–T020/T026–T027 work. Desired choreography remains required; the
+reported faulty opening/fold/return is not approved. A later animation port is only
+a possible approach. The owner's subsequent “proceed” authorizes T022–T027 including
+T021-F1–F4, stopping at the US1 MVP checkpoint without a new commit or push.
+Task completion awaits actual verification. Separate
+S02 and production/release obligations and feature 003's closure retain their scope.
+[Current acceptance amendment](../acceptance-scope.md#feature-002-t021-scoped-review-override--2026-11-29).
+
 ## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Hold, Open, and Return One Physical Record (Priority: P1)
@@ -363,7 +394,7 @@ it adds no requirement or verification result.
 - **QR-002 — Acceptance environment**: Required support is iPhone SE (2nd generation, A2275), iOS 27.2.1 and its bundled Safari (27.2 release line), per [current acceptance scope](../acceptance-scope.md). Before release, verify the physical phone, recording actual viewports/density/zoom, installed iOS and Safari/WebKit versions, outcomes and console warnings, including actual background/resume. The former Safari 15.8+ floor and first-generation-SE matrix are retired. Desktop/emulated results are supplementary. Keyboard, assistive-technology, formal accessibility-conformance, other-device/browser and installation checks are outside required acceptance scope.
 - **QR-003 — Governance and usable response**: Constitution 3.0.0 applies to collection scrolling, wrapping/artwork, pickup/unwrapping/folding/panel movement/return and reading. Formal performance budgets and benchmark/timing gates are retired by owner decision. Decorative movement MUST NOT block reading, actions or interruption; SC-004 defines this functional outcome.
 - **QR-004 — Verification**: Later planning MUST map scenarios/edge cases to deterministic behavior checks for dates, progress, failures, content changes, navigation, and interruptions, plus recorded visual/touch evidence for materials and continuity. Motion duration/completion MUST NOT prove successful opening. Inherited calendar acceptance remains applicable.
-- **QR-005 — Owner design review**: Before broad integration, the owner MUST review a live limited demonstration of lift, wrapped hold, unwrapping, held cover, book-like fold, brief two-panel view, left-first reading, animated right/left panel switching, and return at target screen sizes. Approval concerns construction, Christmas-paper removal, cover study, movement, discovering the second inside panel, and readable composition. Still images or functional tests alone cannot approve physical feel. The draft plan's prototype implementation is not prescribed here.
+- **QR-005 — Owner design review**: Before broad integration, the owner MUST review a live limited demonstration of lift, wrapped hold, unwrapping, held cover, book-like fold, brief two-panel view, left-first reading, animated right/left panel switching, and return at target screen sizes. Approval concerns construction, Christmas-paper removal, cover study, movement, discovering the second inside panel, and readable composition. Still images or functional tests alone cannot approve physical feel. The draft plan's prototype implementation is not prescribed here. The 2026-11-29 scoped T021 decision above satisfies this pre-integration gate with deferred revisions and evidence; production/pre-release verification remains required.
 
 ### Open Decisions — Owner Clarification Required
 
@@ -417,7 +448,7 @@ D3 resolves FR-016, User Story 3 scenario 8, and SC-003/SC-006 type coverage. Th
 - **SC-003 — Small-screen completion**: All critical touch journeys succeed at 375 × 667 and 667 × 375 CSS layouts at 2× and the phone's actual visible-controls viewports, including long text, swipe-only switching both ways, artwork failures, rotation and reduced motion. Every supported selection type, including a custom label, completes the shared handling journey with its authored type readable inside and no missing content. The other panel remains reachable without the opening animation; **Listen** and outside-tap **Put back** work from either panel. There are zero clipped/unreachable essential controls, inaccessible passages or ordinary horizontal-scrolling requirements within a panel. Remaining control/object/return targets meet 44 × 44 CSS pixels. The physical A2275/iOS 27.2.1 bundled-Safari checks pass before release.
 - **SC-004 — Motion-independent usability**: Available content and actions remain usable without waiting for decorative motion. During opening or either panel transition, the visitor can settle immediately to readable content, select the other panel, or tap outside to gather and return; interruptions leave the correct usable destination. The intended visitor can reach both panels' complete discovery and Listen by touch without assistance. No numeric loading, action-response, timed first-use or benchmark batch is required; the previous timing gate was retired on 2026-11-27.
 - **SC-005 — Resilience**: Every defined interruption, navigation, reduced-motion, and inherited calendar-regression check reaches a correct usable state: zero unauthorized future disclosures, duplicate milestone events, wrong-record substitutions, or stranded reading/return actions. Retained progress and unavailable behavior agree with the original calendar and D1's separate unwrapped/opened milestones, including silent failed saves and recovery of valid older opened history.
-- **SC-006 — Physical-feel approval**: Before broad integration, owner review of normal-speed interaction records approval for all five qualities: believable cardboard construction/lighting, Christmas wrapping visibly removed from the same jacket to a closed resting state, a studyable closed cover, one recognizable object opening book-like into two discoverable inside panels with left-first focus and animated switching, and coherent return. Review must cover the shared treatment for songs, albums, live performances, and other supported types, including a custom label, without implying a vinyl release. This is owner design review, not a visitor survey or approval of a rendering technique.
+- **SC-006 — Physical-feel approval**: Before broad integration, owner review of normal-speed interaction records approval for all five qualities: believable cardboard construction/lighting, Christmas wrapping visibly removed from the same jacket to a closed resting state, a studyable closed cover, one recognizable object opening book-like into two discoverable inside panels with left-first focus and animated switching, and coherent return. Review must cover the shared treatment for songs, albums, live performances, and other supported types, including a custom label, without implying a vinyl release. This is owner design review, not a visitor survey or approval of a rendering technique. The 2026-11-29 scoped T021 decision above supersedes the full pre-integration package: simpler unwrap accepted, T021-F1–F4 deferred, phone review moved to production/pre-release, and missing evidence unrecorded. This does not approve the faulty choreography.
 
 ## Assumptions
 

@@ -842,9 +842,24 @@ html {
   z-index: 1;
 }
 .record-scene__reading {
+  position: relative;
   width: var(--record-scene-size);
   height: var(--record-scene-size);
   touch-action: pan-y pinch-zoom;
+  overflow: hidden;
+}
+/* One content pair stays attached through fold, spread, travel and gather. */
+.record-jacket [data-record-panel][data-active="true"] {
+  pointer-events: auto;
+}
+.record-jacket [data-record-panel][data-active="false"] {
+  pointer-events: none;
+}
+.record-scene__held[data-returning="true"] [data-record-panel] {
+  pointer-events: none;
+}
+.record-jacket__body {
+  transform-origin: center;
 }
 .record-scene__controls {
   position: absolute;
@@ -926,6 +941,41 @@ html {
   height: 100%;
   border: 0;
   border-radius: 0;
+  box-shadow: none;
+  container-type: inline-size;
+}
+/* The compact slot and the travelling jacket are the same printed object.
+   Size fallback ink against its own cover, just like the optional image, so
+   handing off a scaled actor cannot redraw viewport-sized type or fixed-px rings. */
+.record-jacket .record-cover__serial {
+  top: 2.9412cqw;
+  left: 3.5294cqw;
+  font-size: 2.9412cqw;
+}
+.record-jacket .record-cover__number {
+  top: 7.0588cqw;
+  left: 2.3529cqw;
+  font-size: 44.7059cqw;
+}
+.record-jacket .record-cover__caption {
+  bottom: 4.7059cqw;
+  left: 4.4118cqw;
+  font-size: 2.9412cqw;
+}
+.record-jacket .record-cover__print {
+  border-width: 0.2941cqw;
+  box-shadow:
+    0 0 0 3.8235cqw var(--sleeve),
+    0 0 0 4.1176cqw currentColor,
+    0 0 0 7.9412cqw var(--sleeve),
+    0 0 0 8.2353cqw currentColor;
+}
+.record-jacket .record-cover--1 .record-cover__print {
+  border-width: 3.2353cqw;
+  box-shadow: none;
+}
+.record-jacket .record-cover--5 .record-cover__print {
+  border: 0;
   box-shadow: none;
 }
 .record-jacket .record-cover__image {
@@ -1037,6 +1087,7 @@ html {
   left: 0;
   right: 0;
   width: auto;
+  transform: rotateY(-180deg);
 }
 .record-jacket[data-folding] .record-jacket__front-inner {
   transform: rotateY(180deg) translateZ(1px);
@@ -1290,7 +1341,7 @@ html {
   display: none;
 }
 
-/* Native per-face scroll containers: never scale or line-clamp authored text. */
+/* Native per-face scroll containers: full-size settled reading, never line-clamped. */
 .record-inside {
   color: #292a23;
   font-family: var(--calendar-font);

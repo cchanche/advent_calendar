@@ -19,6 +19,7 @@ import {
   type InsidePanel,
   type PresentationCandidate,
   type RecordHandlingEvent,
+  type RecordHandling,
   type RecordMilestone,
   type RecordPresentation,
   type RecordSnapshot,
@@ -31,9 +32,9 @@ import {
   doorLabel,
   type LocalDate,
 } from "../domain/calendar";
-import type { CalendarEdition, MusicalDiscovery } from "../domain/edition";
+import type { CalendarEdition } from "../domain/edition";
 import { mergeProgress, type RecordProgress } from "../domain/progress";
-import { selectionLabel } from "./DiscoveryView";
+import { panelReady, PresentationCheck } from "../app/ReadableDiscovery";
 import {
   RecordInsideActions,
   RecordInsidePanel,
@@ -57,6 +58,26 @@ export interface RecordSceneProps {
     signal: AbortSignal,
   ) => void | Promise<void>;
   onRetry?: () => void;
+  controller?: {
+    handling: RecordHandling;
+    dispatch: (event: RecordHandlingEvent) => RecordHandling;
+  };
+  renderCollection?: (context: {
+    listRef: RefObject<HTMLOListElement | null>;
+    activeDate: string | undefined;
+    inspectedDate: string | undefined;
+    paused: boolean;
+    helpOpen: boolean;
+    setHelpOpen: (open: boolean) => void;
+    pickUp: (date: string, event: MouseEvent<HTMLElement>) => void;
+  }) => ReactNode;
+  renderPresentation?: (context: {
+    candidate: PresentationCandidate | null;
+    root: RefObject<HTMLDivElement | null>;
+    children: ReactNode;
+    settleReading: () => void;
+  }) => ReactNode;
+  onListen?: () => void;
 }
 
 const targetStyle: CSSProperties = { minWidth: 44, minHeight: 44 };
@@ -109,254 +130,43 @@ function Jacket({
   return render ? render(props) : <RecordJacket {...props} />;
 }
 
-/** Inspect real committed descendants; an inactive panel may conceal only its whole root. */
-function exposed(element: HTMLElement, stop: HTMLElement, inactiveRoot = false): boolean {
-  if (!element.isConnected) return false;
-  for (let node: HTMLElement | null = element; node; node = node.parentElement) {
-    const style = getComputedStyle(node);
-    if (!(inactiveRoot && node === stop)) {
-      if (
-        node.hidden ||
-        node.getAttribute("aria-hidden") === "true" ||
-        node.getAttribute("aria-busy") === "true" ||
-        style.display === "none" ||
-        style.visibility === "hidden" ||
-        style.visibility === "collapse" ||
-        style.opacity === "0" ||
-        style.contentVisibility === "hidden" ||
-        Number.parseFloat(style.fontSize) === 0
-      )
-        return false;
-    }
-    if (node === stop) return true;
-  }
-  return false;
-}
-
-function panelReady(
-  root: HTMLElement,
-  panel: InsidePanel,
-  discovery: MusicalDiscovery,
-  contentOnly = false,
-): boolean {
-  const face = root.querySelector<HTMLElement>(`[data-record-panel="${panel}"]`);
-  if (!face) return false;
-  const inactive = face.dataset.active === "false";
-  if (!inactive && !contentOnly) {
-    // A box can occupy space while its painted face points away from the visitor.
-    for (
-      let surface: HTMLElement | null = face;
-      surface && surface !== root;
-      surface = surface.parentElement
-    ) {
-      if (surface.hasAttribute("data-folding")) return false;
-      if (
-        getComputedStyle(surface).backfaceVisibility !== "hidden" ||
-        typeof DOMMatrix === "undefined"
-      )
-        continue;
-      try {
-        let matrix = new DOMMatrix();
-        for (
-          let ancestor: HTMLElement | null = surface;
-          ancestor && ancestor !== root;
-          ancestor = ancestor.parentElement
-        ) {
-          const transform = getComputedStyle(ancestor).transform;
-          if (transform && transform !== "none") matrix = new DOMMatrix(transform).multiply(matrix);
-        }
-        if (matrix.m33 <= 0) return false;
-      } catch {
-        return false;
-      }
-    }
-  }
-  const fields: [string, readonly string[]][] =
-    panel === "left"
-      ? [
-          ["title", [discovery.title]],
-          ["creator", [discovery.creator]],
-          ["type", [selectionLabel(discovery)]],
-        ]
-      : [
-          ["trivia", discovery.trivia ?? []],
-          ["note", discovery.note ? [discovery.note] : []],
-        ];
-  for (const [field, expected] of fields) {
-    const nodes = [...face.querySelectorAll<HTMLElement>(`[data-readable="${field}"]`)];
-    if (nodes.length !== expected.length) return false;
-    for (const [index, node] of nodes.entries()) {
-      if (node.textContent !== expected[index] || !exposed(node, face, inactive)) return false;
-      if (
-        [...node.querySelectorAll<HTMLElement>("*")].some(
-          (child) => !exposed(child, face, inactive),
-        )
-      )
-        return false;
-    }
-  }
-  if (!inactive && !exposed(face, root)) return false;
-  if (inactive) {
-    // Inactive concealment belongs to the panel root, never a missing/hidden jacket face.
-    const parent = face.parentElement;
-    if (!parent || !exposed(parent, root)) return false;
-  }
-  // DOM-only runners have no layout. In a browser, zero-sized/clipped reading is not success.
-  if (document.documentElement.getBoundingClientRect().width > 0 && !inactive && !contentOnly) {
-    const bounds = face.getBoundingClientRect();
-    if (bounds.width < 44 || bounds.height < 44) return false;
-    const style = getComputedStyle(face);
-    if (face.scrollHeight > face.clientHeight + 1 && !["auto", "scroll"].includes(style.overflowY))
-      return false;
-    if (face.offsetWidth && bounds.width < face.offsetWidth * 0.9) return false;
-    // A committed scroller must expose a usable reading viewport, not just exist offscreen.
-    const view = window.visualViewport;
-    const left = view?.offsetLeft ?? 0;
-    const top = view?.offsetTop ?? 0;
-    if (
-      Math.min(bounds.right, left + (view?.width ?? window.innerWidth)) -
-        Math.max(bounds.left, left) <
-        44 ||
-      Math.min(bounds.bottom, top + (view?.height ?? window.innerHeight)) -
-        Math.max(bounds.top, top) <
-        44
-    )
-      return false;
-  }
-  return true;
-}
-
-function usable(element: HTMLElement | null, root: HTMLElement): boolean {
-  if (!element || !exposed(element, root) || element.getAttribute("aria-disabled") === "true")
-    return false;
-  if (element instanceof HTMLButtonElement && element.disabled) return false;
-  if (document.documentElement.getBoundingClientRect().width > 0) {
-    const bounds = element.getBoundingClientRect();
-    if (bounds.width < 44 || bounds.height < 44) return false;
-    if (getComputedStyle(element).pointerEvents === "none") return false;
-    const view = window.visualViewport;
-    const left = view?.offsetLeft ?? 0;
-    const top = view?.offsetTop ?? 0;
-    if (
-      Math.min(bounds.right, left + (view?.width ?? window.innerWidth)) -
-        Math.max(bounds.left, left) <
-        44 ||
-      Math.min(bounds.bottom, top + (view?.height ?? window.innerHeight)) -
-        Math.max(bounds.top, top) <
-        44
-    )
-      return false;
-  }
-  return true;
-}
-
-/** Preparation may fail or wait; only the subsequent committed DOM can establish readiness. */
-function PresentationCheck({
+function ScenePresentation({
+  props,
   candidate,
   root,
-  prepare,
-  settleReading,
-  onReady,
   onFailure,
+  settleReading,
+  children,
 }: {
-  candidate: PresentationCandidate;
+  props: RecordSceneProps;
+  candidate: PresentationCandidate | null;
   root: RefObject<HTMLDivElement | null>;
-  prepare?: RecordSceneProps["preparePresentation"];
-  settleReading: () => void;
-  onReady: (candidate: PresentationCandidate, presentation: RecordPresentation) => void;
   onFailure: (candidate: PresentationCandidate) => void;
+  settleReading: () => void;
+  children: ReactNode;
 }) {
-  useEffect(() => {
-    const controller = new AbortController();
-    let observer: MutationObserver | undefined;
-    let resize: ResizeObserver | undefined;
-    let prepared = false;
-    const inspect = () => {
-      const node = root.current?.querySelector<HTMLElement>(".record-scene__held");
-      if (controller.signal.aborted || !prepared || !node || document.hidden) return;
-      if (candidate.operation === "open") {
-        // Preparation and complete committed content come first. Decoration may
-        // continue while either is pending, but can never delay a usable success.
-        if (
-          !panelReady(node, "left", candidate.discovery, true) ||
-          !panelReady(node, "right", candidate.discovery, true)
-        )
-          return;
-        settleReading();
-      }
-      const returnUsable = usable(node.querySelector<HTMLElement>("[data-record-return]"), node);
-      if (candidate.operation === "unwrap") {
-        const cover = node.querySelector<HTMLElement>(".record-cover");
-        // Cover is intentionally decorative/aria-hidden, but must have a visible reserved surface.
-        let coverOrFallbackReady = !!cover && cover.isConnected;
-        for (let surface = cover; surface && surface !== node; surface = surface.parentElement) {
-          const style = getComputedStyle(surface);
-          if (
-            surface.hidden ||
-            style.display === "none" ||
-            style.visibility === "hidden" ||
-            style.opacity === "0"
-          )
-            coverOrFallbackReady = false;
-        }
-        if (cover && document.documentElement.getBoundingClientRect().width > 0) {
-          const bounds = cover.getBoundingClientRect();
-          if (bounds.width < 44 || bounds.height < 44) coverOrFallbackReady = false;
-        }
-        onReady(candidate, {
-          kind: "closed",
-          coverOrFallbackReady,
-          openActionUsable: usable(node.querySelector<HTMLElement>("[data-record-object]"), node),
-          returnUsable,
-        });
-      } else {
-        onReady(candidate, {
-          kind: "inside",
-          leftReadable: panelReady(node, "left", candidate.discovery),
-          rightComplete: panelReady(node, "right", candidate.discovery),
-          rightReachable:
-            usable(node.querySelector<HTMLElement>("[data-record-swipe]"), node) &&
-            panelReady(node, "right", candidate.discovery),
-          listenUsable: usable(node.querySelector<HTMLElement>("[data-readable=listen]"), node),
-          returnUsable,
-        });
-      }
-    };
-    const start = () => {
-      if (controller.signal.aborted) return;
-      prepared = true;
-      if (root.current) {
-        observer = new MutationObserver(inspect);
-        observer.observe(root.current, {
-          subtree: true,
-          childList: true,
-          attributes: true,
-          characterData: true,
-        });
-        if (typeof ResizeObserver !== "undefined") {
-          resize = new ResizeObserver(inspect);
-          resize.observe(root.current);
-        }
-      }
-      inspect();
-    };
-    try {
-      const result = prepare?.(candidate, controller.signal);
-      if (result)
-        void Promise.resolve(result).then(start, () => {
-          if (!controller.signal.aborted) onFailure(candidate);
-        });
-      else start();
-    } catch {
-      onFailure(candidate);
-    }
-    return () => {
-      controller.abort();
-      observer?.disconnect();
-      resize?.disconnect();
-    };
-  }, [candidate, root, prepare, settleReading, onReady, onFailure]);
-  return null;
+  if (props.renderPresentation)
+    return props.renderPresentation({ candidate, root, children, settleReading });
+  if (props.controller) return children;
+  return (
+    <PresentationBoundary
+      revision={candidate?.generation ?? 0}
+      onFailure={() => {
+        if (candidate) onFailure(candidate);
+      }}
+    >
+      <Suspense fallback={<p role="status">Preparing record…</p>}>{children}</Suspense>
+    </PresentationBoundary>
+  );
+}
+
+function SceneCollection({
+  render,
+  ...context
+}: Parameters<NonNullable<RecordSceneProps["renderCollection"]>>[0] & {
+  render: NonNullable<RecordSceneProps["renderCollection"]>;
+}) {
+  return render(context);
 }
 
 interface Contact {
@@ -372,7 +182,8 @@ interface Contact {
 }
 
 export function RecordScene(props: RecordSceneProps) {
-  const [handling, setHandling] = useState(createRecordHandling);
+  const [localHandling, setHandling] = useState(createRecordHandling);
+  const handling = props.controller?.handling ?? localHandling;
   const state = useRef(handling);
   const [earnedProgress, setEarnedProgress] = useState(() => mergeProgress(props.edition));
   const earned = useRef(earnedProgress);
@@ -383,14 +194,18 @@ export function RecordScene(props: RecordSceneProps) {
     date: string;
     inside: boolean;
     panel: InsidePanel;
+    generation: number;
+    fromInside?: { body: string; hinge: string };
   } | null>(null);
   const returningRef = useRef(returning);
   const [help, setHelp] = useState(false);
+  const [listenFailureGeneration, setListenFailureGeneration] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const travel = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
   const hinge = useRef<HTMLElement | null>(null);
+  const body = useRef<HTMLElement | null>(null);
   const veil = useRef<HTMLDivElement>(null);
   const clip = useRef<HTMLDivElement>(null);
   const contact = useRef<Contact | null>(null);
@@ -404,18 +219,24 @@ export function RecordScene(props: RecordSceneProps) {
   } | null>(null);
   const rejectClick = useRef(false);
   const decoration = useRef<Animation[]>([]);
+  const decorationDeadlines = useRef(new Map<Animation, ReturnType<typeof setTimeout>>());
   const priorPose = useRef<string>("collection");
   const cancelDecoration = useCallback(() => {
     for (const animation of decoration.current) {
       animation.onfinish = null;
+      animation.oncancel = null;
+      clearTimeout(decorationDeadlines.current.get(animation));
       animation.cancel();
     }
     decoration.current = [];
+    decorationDeadlines.current.clear();
     const jacket = tilt.current?.querySelector<HTMLElement>(".record-jacket");
     jacket?.removeAttribute("data-unwrapping");
     jacket?.removeAttribute("data-folding");
   }, []);
-  const progress = mergeProgress(props.edition, props.progress, earnedProgress);
+  const progress = props.controller
+    ? props.progress
+    : mergeProgress(props.edition, props.progress, earnedProgress);
   const snapshot: RecordSnapshot = {
     edition: props.edition,
     today: props.today,
@@ -425,7 +246,10 @@ export function RecordScene(props: RecordSceneProps) {
   // Permission changes suppress stale disclosure during render, before effects run.
   const current = reduceRecordHandling(handling, { type: "refresh" }, snapshot).state;
   const activeDate =
-    returning?.date ?? (current.pose.kind !== "collection" ? current.pose.date : undefined);
+    returning?.date ??
+    (current.pose.kind !== "collection" && current.pose.kind !== "date-preview"
+      ? current.pose.date
+      : undefined);
   const activeEntry = props.edition.doors.find((entry) => entry.date === activeDate);
   const activeDoor = activeEntry ? deriveRecordDoor(activeEntry, props.today, progress) : undefined;
   const candidate =
@@ -445,6 +269,7 @@ export function RecordScene(props: RecordSceneProps) {
 
   useLayoutEffect(() => {
     latest.current = props;
+    state.current = handling;
   });
   useLayoutEffect(() => {
     mounted.current = true;
@@ -457,7 +282,9 @@ export function RecordScene(props: RecordSceneProps) {
     return {
       edition: value.edition,
       today: value.today,
-      progress: mergeProgress(value.edition, value.progress, earned.current),
+      progress: value.controller
+        ? value.progress
+        : mergeProgress(value.edition, value.progress, earned.current),
       visible: value.visible !== false && !document.hidden,
     };
   }, []);
@@ -465,6 +292,10 @@ export function RecordScene(props: RecordSceneProps) {
     (event: RecordHandlingEvent) => {
       if (!mounted.current) return;
       const value = latest.current;
+      if (value.controller) {
+        state.current = value.controller.dispatch(event);
+        return;
+      }
       const result = reduceRecordHandling(state.current, event, freshSnapshot());
       state.current = result.state;
       if (result.milestone) {
@@ -506,14 +337,30 @@ export function RecordScene(props: RecordSceneProps) {
     },
     [dispatch],
   );
+  const authorize = useCallback(
+    (owner: PresentationCandidate) =>
+      !returningRef.current && authorizeCandidate(state.current, owner, freshSnapshot()),
+    [freshSnapshot],
+  );
   useLayoutEffect(() => {
-    dispatch({ type: "refresh" });
-  }, [dispatch, props.edition, props.today, props.progress, props.visible, pageVisible]);
+    // The controlled session alone owns clock/lifecycle permission refreshes.
+    if (!props.controller) dispatch({ type: "refresh" });
+  }, [
+    dispatch,
+    props.controller,
+    props.edition,
+    props.today,
+    props.progress,
+    props.visible,
+    pageVisible,
+  ]);
   useEffect(() => {
     const refresh = () => {
       setPageVisible(!document.hidden);
       contact.current = null;
-      dispatch({ type: "refresh" });
+      swipe.current = null;
+      cancelDecoration();
+      if (!latest.current.controller) dispatch({ type: "refresh" });
     };
     document.addEventListener("visibilitychange", refresh);
     window.addEventListener("pageshow", refresh);
@@ -521,7 +368,7 @@ export function RecordScene(props: RecordSceneProps) {
       document.removeEventListener("visibilitychange", refresh);
       window.removeEventListener("pageshow", refresh);
     };
-  }, [dispatch]);
+  }, [dispatch, cancelDecoration]);
 
   const getHolder = useCallback((date: string) => {
     const slot = [
@@ -535,6 +382,7 @@ export function RecordScene(props: RecordSceneProps) {
     travel,
     tilt,
     hinge,
+    body,
     veil,
     clip,
     getHolder,
@@ -560,21 +408,74 @@ export function RecordScene(props: RecordSceneProps) {
     },
   });
   useLayoutEffect(() => {
-    hinge.current = tilt.current?.querySelector<HTMLElement>(".record-jacket__front-leaf") ?? null;
+    const jacket = tilt.current?.querySelector<HTMLElement>(".record-jacket");
+    hinge.current = jacket?.querySelector<HTMLElement>(".record-jacket__front-leaf") ?? null;
+    body.current = jacket?.querySelector<HTMLElement>(".record-jacket__body") ?? null;
   });
+  const priorDate = useRef<string | undefined>(undefined);
+  const priorHandling = useRef(handling);
+  useLayoutEffect(() => {
+    const semanticDate =
+      current.pose.kind === "collection" || current.pose.kind === "date-preview"
+        ? undefined
+        : current.pose.date;
+    const staleReturn =
+      returningRef.current && returningRef.current.generation !== handling.generation;
+    const restoredInside =
+      current.pose.kind === "inside" &&
+      !current.candidate &&
+      handling.generation !== priorHandling.current.generation &&
+      priorHandling.current.candidate?.operation !== "open";
+    if (props.controller && handling.generation !== priorHandling.current.generation)
+      setHelp(false);
+    if (
+      staleReturn ||
+      restoredInside ||
+      (priorDate.current !== semanticDate &&
+        !returningRef.current &&
+        motion.getGeometry()?.sourceId !== semanticDate)
+    ) {
+      cancelDecoration();
+      contact.current = null;
+      swipe.current = null;
+      motion.dispose();
+      returningRef.current = null;
+      setReturning(null);
+    }
+    priorDate.current = semanticDate;
+    priorHandling.current = handling;
+  }, [current.pose, current.candidate, handling, props.controller, motion, cancelDecoration]);
   useLayoutEffect(() => {
     if (returning) {
+      // A disposed controller (for example after a lifecycle/HMR cleanup) has
+      // no asynchronous settlement left to hand this actor back. Never leave
+      // the retained React return state waiting for an animation that cannot run.
+      if (!motion.getGeometry() || motion.getPhase() === "idle") {
+        const holder = getHolder(returning.date);
+        const bounds = holder?.divider.getBoundingClientRect();
+        if (bounds) {
+          const delta =
+            bounds.top < 44
+              ? bounds.top - 44
+              : Math.max(0, bounds.bottom - window.innerHeight + 44);
+          if (Math.abs(delta) > 1)
+            window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "instant" });
+        }
+        returningRef.current = null;
+        // eslint-disable-next-line react/set-state-in-effect -- Synchronize the disposed external motion controller's ownership before paint; no settlement callback remains.
+        setReturning(null);
+        return;
+      }
       if (returning.inside) {
         tilt.current
           ?.querySelector<HTMLElement>(".record-jacket")
           ?.setAttribute("data-folding", "");
-        if (hinge.current) hinge.current.style.transform = "rotateY(-180deg)";
       }
-      void motion.putBack({ inside: returning.inside });
+      void motion.putBack({ inside: returning.inside, fromInside: returning.fromInside });
     } else if (activeDate) void motion.pickUp();
-  }, [activeDate, returning, motion]);
+  }, [activeDate, returning, motion, getHolder]);
   useLayoutEffect(() => {
-    if (!activeDate) return;
+    if (!activeDate && !help) return;
     const html = document.documentElement;
     const previous = html.style.overflow;
     html.style.overflow = "hidden";
@@ -582,7 +483,7 @@ export function RecordScene(props: RecordSceneProps) {
       // Keep the current positioned holder; never restore the departure scroll offset.
       html.style.overflow = previous;
     };
-  }, [activeDate]);
+  }, [activeDate, help]);
   useLayoutEffect(() => {
     contact.current = null;
     swipe.current = null;
@@ -618,7 +519,11 @@ export function RecordScene(props: RecordSceneProps) {
           easing: "cubic-bezier(.22,.7,.2,1)",
         });
         decoration.current.push(animation);
-        animation.onfinish = () => {
+        const finish = () => {
+          animation.onfinish = null;
+          animation.oncancel = null;
+          clearTimeout(decorationDeadlines.current.get(animation));
+          decorationDeadlines.current.delete(animation);
           animation.cancel();
           decoration.current = decoration.current.filter((item) => item !== animation);
           if (!decoration.current.length) {
@@ -626,6 +531,9 @@ export function RecordScene(props: RecordSceneProps) {
             jacket.removeAttribute("data-folding");
           }
         };
+        animation.onfinish = finish;
+        animation.oncancel = finish;
+        decorationDeadlines.current.set(animation, setTimeout(finish, duration + 180));
       } catch {
         cancelDecoration();
       }
@@ -640,7 +548,7 @@ export function RecordScene(props: RecordSceneProps) {
         ],
         1600,
       );
-    } else if (inside) {
+    } else if (inside && (previous.startsWith("held-closed") || previous.startsWith("inside"))) {
       const body = jacket.querySelector<HTMLElement>(".record-jacket__body");
       const destination = panel === "left" ? "translateX(100%)" : "translateX(0%)";
       // Fold the actual front leaf before the connected spread cue. It is always interruptible.
@@ -656,7 +564,8 @@ export function RecordScene(props: RecordSceneProps) {
           900,
         );
       }
-      // A brief connected spread cue is presentation only; ordinary reading contact settles it.
+      // Both real content-bearing leaves share this body. A fresh reading contact
+      // restores its full-size endpoint immediately; readiness observes geometry.
       animate(
         body,
         previous.startsWith("inside")
@@ -665,8 +574,9 @@ export function RecordScene(props: RecordSceneProps) {
               { transform: destination },
             ]
           : [
-              { transform: "translateX(50%)" },
-              { transform: "translateX(50%)", offset: 0.22 },
+              { transform: "translateX(0%) scale(1)" },
+              { transform: "translateX(25%) scale(.5)", offset: 0.5 },
+              { transform: "translateX(25%) scale(.5)", offset: 0.7 },
               { transform: destination },
             ],
         previous.startsWith("inside") ? 520 : 900,
@@ -827,11 +737,30 @@ export function RecordScene(props: RecordSceneProps) {
     const date = state.current.pose.date;
     if (!date) return;
     const wasInside = state.current.pose.kind === "inside";
+    const jacket = tilt.current?.querySelector<HTMLElement>(".record-jacket");
+    const fromInside =
+      wasInside && body.current && hinge.current
+        ? {
+            body: getComputedStyle(body.current).transform || "none",
+            hinge: jacket?.hasAttribute("data-folding")
+              ? getComputedStyle(hinge.current).transform || "rotateY(-180deg)"
+              : "rotateY(-180deg)",
+          }
+        : undefined;
     contact.current = null;
-    cancelDecoration();
+    swipe.current = null;
+    // Revoke the candidate synchronously before cancelling motion exposes a
+    // settled frame. A readiness observer can never earn opening on the way out.
     dispatch({ type: "put-back" });
+    cancelDecoration();
     if (motion.getGeometry() && motion.getPhase() !== "idle") {
-      const departing = { date, inside: wasInside, panel };
+      const departing = {
+        date,
+        inside: wasInside,
+        panel,
+        generation: state.current.generation,
+        fromInside,
+      };
       returningRef.current = departing;
       setReturning(departing);
     }
@@ -840,6 +769,15 @@ export function RecordScene(props: RecordSceneProps) {
   function swipeStart(event: PointerEvent<HTMLDivElement>) {
     if (!inside || returningRef.current || !(event.target instanceof HTMLElement)) return;
     const view = window.visualViewport;
+    if (
+      (motion.getPhase() !== "held" && motion.getPhase() !== "idle") ||
+      decoration.current.length
+    ) {
+      motion.settle();
+      cancelDecoration();
+      swipe.current = null;
+      return;
+    }
     const target = event.target.closest<HTMLElement>("[data-record-panel]");
     if (
       !target ||
@@ -849,15 +787,6 @@ export function RecordScene(props: RecordSceneProps) {
       (view?.scale ?? 1) !== 1 ||
       event.isPrimary === false
     ) {
-      swipe.current = null;
-      return;
-    }
-    if (
-      (motion.getPhase() !== "held" && motion.getPhase() !== "idle") ||
-      decoration.current.length
-    ) {
-      motion.settle();
-      cancelDecoration();
       swipe.current = null;
       return;
     }
@@ -946,81 +875,101 @@ export function RecordScene(props: RecordSceneProps) {
         rejectClick.current = true;
       }}
     >
-      <header className="record-scene__header">
-        <p>December / {props.edition.year}</p>
-        <h1>{props.edition.name}</h1>
-        <p>
-          {schedule.openedCount} of {props.edition.doors.length} opened
-        </p>
-        <button type="button" style={targetStyle} onClick={() => setHelp(!help)}>
-          Help
-        </button>
-        {help ? (
-          <p>
-            Each date opens at midnight. Browse by scrolling, then tap an available record to pick
-            it up. Earlier discoveries remain available for catch-up.
-          </p>
-        ) : null}
-      </header>
-      <ol className="record-scene__collection" ref={list} aria-label="December records">
-        {[...props.edition.doors]
-          .sort((a, b) => a.date.localeCompare(b.date))
-          .map((entry) => {
-            const door = deriveRecordDoor(entry, props.today, progress);
-            const gap = activeDate === entry.date;
-            const inspected = !activeDate && current.pose.date === entry.date;
-            return (
-              <li
-                className="record-scene__slot"
-                data-record-slot={entry.date}
-                data-inspected={inspected}
-                data-gap={gap}
-                data-available={door.capabilities.pickupAvailable}
-                key={entry.date}
-              >
-                <div className="record-scene__divider" data-record-divider>
-                  <time dateTime={entry.date} aria-label={dateLabel(entry.date)}>
-                    {entry.date.slice(8)}
-                  </time>
-                </div>
-                <div className="record-scene__anchor" data-record-anchor>
-                  {!gap ? (
-                    <button
-                      type="button"
-                      className="record-scene__pickup"
-                      style={targetStyle}
-                      aria-label={`Pick up record — ${dateLabel(entry.date)}`}
-                      aria-disabled={!door.capabilities.pickupAvailable}
-                      onClick={(event) => pickup(entry.date, event)}
-                    >
-                      <RecordJacket
-                        editionId={props.edition.id}
-                        date={entry.date}
-                        wrapped={door.wrapping === "wrapped"}
-                        artwork={door.capabilities.coverAvailable ? door.artwork : undefined}
-                        artworkAuthorized={door.capabilities.coverAvailable}
-                        artworkUrl={props.artworkUrl}
-                      />
-                    </button>
-                  ) : null}
-                </div>
-                <p className="record-scene__availability">
-                  {doorLabel(door)}
-                  {door.wrapping === "unwrapped" && !door.opened ? " · Unwrapped" : ""}
-                </p>
-                {inspected && door.state === "locked" ? (
-                  <p>Opens {dateLabel(entry.date)} at midnight.</p>
-                ) : null}
-                {inspected &&
-                (door.state === "unavailable" || door.state === "opened-unavailable") ? (
-                  <button type="button" style={targetStyle} onClick={props.onRetry}>
-                    Try again
-                  </button>
-                ) : null}
-              </li>
-            );
-          })}
-      </ol>
+      {props.renderCollection ? (
+        <SceneCollection
+          render={props.renderCollection}
+          listRef={list}
+          activeDate={activeDate}
+          inspectedDate={!activeDate ? current.pose.date : undefined}
+          paused={!!activeDate || help}
+          helpOpen={help}
+          setHelpOpen={setHelp}
+          pickUp={pickup}
+        />
+      ) : (
+        <>
+          <header className="record-scene__header">
+            <p>December / {props.edition.year}</p>
+            <h1>{props.edition.name}</h1>
+            <p>
+              {schedule.openedCount} of {props.edition.doors.length} opened
+            </p>
+            <button type="button" style={targetStyle} onClick={() => setHelp(!help)}>
+              Help
+            </button>
+            {help ? (
+              <p>
+                Each date opens at midnight. Browse by scrolling, then tap an available record to
+                pick it up. Earlier discoveries remain available for catch-up.
+              </p>
+            ) : null}
+          </header>
+          <ol className="record-scene__collection" ref={list} aria-label="December records">
+            {[...props.edition.doors]
+              .sort((a, b) => a.date.localeCompare(b.date))
+              .map((entry) => {
+                const door = deriveRecordDoor(entry, props.today, progress);
+                const gap = activeDate === entry.date;
+                const inspected = !activeDate && current.pose.date === entry.date;
+                return (
+                  <li
+                    className="record-scene__slot"
+                    data-record-slot={entry.date}
+                    data-inspected={inspected}
+                    data-gap={gap}
+                    data-available={door.capabilities.pickupAvailable}
+                    key={entry.date}
+                  >
+                    <div className="record-scene__divider" data-record-divider>
+                      <time dateTime={entry.date} aria-label={dateLabel(entry.date)}>
+                        {entry.date.slice(8)}
+                      </time>
+                    </div>
+                    <div className="record-scene__anchor" data-record-anchor>
+                      {!gap ? (
+                        <button
+                          type="button"
+                          className="record-scene__pickup"
+                          style={targetStyle}
+                          aria-label={`Pick up record — ${dateLabel(entry.date)}`}
+                          aria-disabled={!door.capabilities.pickupAvailable}
+                          onClick={(event) => pickup(entry.date, event)}
+                        >
+                          <RecordJacket
+                            editionId={props.edition.id}
+                            date={entry.date}
+                            wrapped={door.wrapping === "wrapped"}
+                            artwork={door.capabilities.coverAvailable ? door.artwork : undefined}
+                            artworkAuthorized={door.capabilities.coverAvailable}
+                            artworkUrl={props.artworkUrl}
+                          />
+                        </button>
+                      ) : null}
+                    </div>
+                    {inspected &&
+                    (door.state === "locked" ||
+                      door.state === "unavailable" ||
+                      door.state === "opened-unavailable") ? (
+                      <p className="record-scene__availability">
+                        {doorLabel(door)}
+                        {door.wrapping === "unwrapped" && !door.opened ? " · Unwrapped" : ""}
+                      </p>
+                    ) : null}
+                    {inspected && door.state === "locked" ? (
+                      <p>Opens {dateLabel(entry.date)} at midnight.</p>
+                    ) : null}
+                    {inspected &&
+                    (door.state === "unavailable" || door.state === "opened-unavailable") ? (
+                      <button type="button" style={targetStyle} onClick={props.onRetry}>
+                        Try again
+                      </button>
+                    ) : null}
+                  </li>
+                );
+              })}
+          </ol>
+        </>
+      )}
       {activeDate && jacketProps ? (
         <div className="record-scene__held" data-returning={!!returning}>
           <div className="record-scene__veil" ref={veil} aria-hidden="true" />
@@ -1039,80 +988,93 @@ export function RecordScene(props: RecordSceneProps) {
           >
             <div className="record-scene__travel" ref={travel}>
               <div className="record-scene__tilt" ref={tilt}>
-                <PresentationBoundary
+                <ScenePresentation
                   key={activeDate}
-                  revision={candidate?.generation ?? 0}
-                  onFailure={() => {
-                    if (candidate) onFailure(candidate);
-                  }}
+                  props={props}
+                  candidate={candidate}
+                  root={root}
+                  onFailure={onFailure}
+                  settleReading={cancelDecoration}
                 >
-                  <Suspense fallback={<p role="status">Preparing record…</p>}>
-                    <div
-                      className={showInside ? "record-scene__reading" : "record-scene__surface"}
-                      style={{ pointerEvents: "auto" }}
-                      data-record-swipe={inside ? "" : undefined}
-                      onPointerDown={swipeStart}
-                      onPointerUp={swipeEnd}
-                      onPointerMove={(event) => {
-                        const value = swipe.current;
-                        if (
-                          value &&
-                          Math.abs(event.clientY - value.y) > 12 &&
-                          Math.abs(event.clientY - value.y) >= Math.abs(event.clientX - value.x)
-                        )
-                          value.invalid = true;
-                      }}
-                      onWheel={() => {
-                        motion.settle();
-                        cancelDecoration();
-                      }}
-                    >
-                      <Jacket
-                        {...jacketProps}
-                        render={props.renderJacket}
-                        left={
-                          showInside && activeEntry?.discovery ? (
-                            <Panel
-                              date={activeDate}
-                              discovery={activeEntry.discovery}
-                              panel="left"
-                              activePanel={panel}
-                              render={props.renderPanel}
-                            />
-                          ) : null
-                        }
-                        right={
-                          showInside && activeEntry?.discovery ? (
-                            <Panel
-                              date={activeDate}
-                              discovery={activeEntry.discovery}
-                              panel="right"
-                              activePanel={panel}
-                              render={props.renderPanel}
-                            />
-                          ) : null
-                        }
+                  <div
+                    className={showInside ? "record-scene__reading" : "record-scene__surface"}
+                    style={{ pointerEvents: "auto" }}
+                    data-record-swipe={inside ? "" : undefined}
+                    onPointerDown={swipeStart}
+                    onPointerUp={swipeEnd}
+                    onPointerMove={(event) => {
+                      const value = swipe.current;
+                      if (
+                        value &&
+                        Math.abs(event.clientY - value.y) > 12 &&
+                        Math.abs(event.clientY - value.y) >= Math.abs(event.clientX - value.x)
+                      )
+                        value.invalid = true;
+                    }}
+                    onWheel={() => {
+                      motion.settle();
+                      cancelDecoration();
+                    }}
+                  >
+                    <Jacket
+                      {...jacketProps}
+                      render={props.renderJacket}
+                      left={
+                        showInside && activeEntry?.discovery ? (
+                          <Panel
+                            date={activeDate}
+                            discovery={activeEntry.discovery}
+                            panel="left"
+                            activePanel={panel}
+                            render={props.renderPanel}
+                          />
+                        ) : null
+                      }
+                      right={
+                        showInside && activeEntry?.discovery ? (
+                          <Panel
+                            date={activeDate}
+                            discovery={activeEntry.discovery}
+                            panel="right"
+                            activePanel={panel}
+                            render={props.renderPanel}
+                          />
+                        ) : null
+                      }
+                    />
+                    {!showInside ? (
+                      <button
+                        type="button"
+                        className="record-scene__object"
+                        data-record-object
+                        style={{ ...targetStyle, position: "absolute", inset: 0 }}
+                        aria-label={objectAction}
+                        aria-disabled={objectDisabled && candidate?.operation !== "unwrap"}
+                        onClick={activate}
                       />
-                      {!showInside ? (
-                        <button
-                          type="button"
-                          className="record-scene__object"
-                          data-record-object
-                          style={{ ...targetStyle, position: "absolute", inset: 0 }}
-                          aria-label={objectAction}
-                          aria-disabled={objectDisabled && candidate?.operation !== "unwrap"}
-                          onClick={activate}
-                        />
-                      ) : null}
-                    </div>
-                  </Suspense>
-                </PresentationBoundary>
+                    ) : null}
+                  </div>
+                </ScenePresentation>
               </div>
             </div>
           </div>
           <div className="record-scene__controls">
             {inside && activeEntry?.discovery ? (
-              <RecordInsideActions discovery={activeEntry.discovery} />
+              <RecordInsideActions
+                discovery={activeEntry.discovery}
+                onListen={(event) => {
+                  try {
+                    props.onListen?.();
+                    setListenFailureGeneration(null);
+                  } catch {
+                    event.preventDefault();
+                    setListenFailureGeneration(handling.generation);
+                  }
+                }}
+              />
+            ) : null}
+            {listenFailureGeneration === handling.generation ? (
+              <p role="status">The listening link could not open. Please try Listen again.</p>
             ) : null}
             {candidate ? <p role="status">Preparing record…</p> : null}
             {current.feedback === "locked" ? (
@@ -1125,6 +1087,10 @@ export function RecordScene(props: RecordSceneProps) {
                   type="button"
                   style={targetStyle}
                   onClick={() => {
+                    if (props.controller) {
+                      props.onRetry?.();
+                      return;
+                    }
                     props.onRetry?.();
                     dispatch({ type: "refresh" });
                     dispatch({
@@ -1137,12 +1103,13 @@ export function RecordScene(props: RecordSceneProps) {
               </div>
             ) : null}
           </div>
-          {candidate ? (
+          {candidate && !props.controller ? (
             <PresentationCheck
               candidate={candidate}
               root={root}
               prepare={props.preparePresentation}
               settleReading={cancelDecoration}
+              authorize={authorize}
               onReady={onReady}
               onFailure={onFailure}
             />

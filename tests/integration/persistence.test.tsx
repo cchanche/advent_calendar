@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { CalendarApp, type CalendarAppProps } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
 import { createNavigation } from "../../src/browser/navigation";
-import { DiscoveryView } from "../../src/components/DiscoveryView";
+import { RecordInsidePanel } from "../../src/components/RecordInside";
 import {
   createDeferred,
   createJsonResponse,
@@ -38,13 +38,22 @@ function start(overrides: CalendarAppProps = {}, clock = createLocalClock()) {
   const reload = vi.fn();
   const navigation = createNavigation({ reload });
   const onOpened = vi.fn();
-  const props = { loader, navigation, now: clock.now, onOpened, ...overrides };
+  const onUnwrapped = vi.fn();
+  const props = {
+    loader,
+    navigation,
+    now: clock.now,
+    onOpened,
+    onUnwrapped,
+    reducedMotion: true,
+    ...overrides,
+  };
   const mounted = render(
     <StrictMode>
       <CalendarApp {...props} />
     </StrictMode>,
   );
-  return { ...mounted, props, navigation, clock, onOpened, reload };
+  return { ...mounted, props, navigation, clock, onOpened, onUnwrapped, reload };
 }
 
 function expectSilent() {
@@ -53,12 +62,53 @@ function expectSilent() {
   );
 }
 
+async function pickup(day: number) {
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: new RegExp(`Pick up record.*December ${day}, 2026`),
+    }),
+  );
+}
+
+async function unwrap() {
+  fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+  await waitFor(() =>
+    expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
+  );
+  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+}
+
+function putBack() {
+  fireEvent.click(screen.getByRole("button", { name: "Put back" }));
+  if (document.querySelector('.record-scene[data-pose="returning"]')) {
+    fireEvent.click(screen.getByRole("button", { name: "Put back" }));
+  }
+  expect(document.querySelector(".record-scene__held")).toBeNull();
+}
+
+function stored() {
+  return JSON.parse(browser.storage.getItem(key)!);
+}
+
 async function open(day: number) {
-  fireEvent.click(await screen.findByRole("link", { name: new RegExp(`December ${day}, 2026`) }));
-  fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
+  await pickup(day);
+  await unwrap();
+  fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
   await screen.findByRole("link", { name: "Listen" });
-  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
-  expect(screen.getByRole("link", { name: `December ${day}, 2026 · Opened` })).toBeTruthy();
+  await waitFor(() =>
+    expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
+  );
+  putBack();
+  expect(
+    document
+      .querySelector(`[data-record-slot="2026-12-${String(day).padStart(2, "0")}"]`)
+      ?.getAttribute("data-opened"),
+  ).toBe("true");
+  expect(
+    document
+      .querySelector(`[data-record-slot="2026-12-${String(day).padStart(2, "0")}"] .record-jacket`)
+      ?.getAttribute("data-wrapped"),
+  ).toBe("false");
 }
 
 test.each([
@@ -72,7 +122,8 @@ test.each([
     const first = start({}, clock);
     for (const day of [8, 3, 1]) await open(day);
     expect(first.onOpened).toHaveBeenCalledTimes(3);
-    expect(browser.calls.writes).toHaveLength(3);
+    expect(first.onUnwrapped).toHaveBeenCalledTimes(3);
+    expect(browser.calls.writes).toHaveLength(6);
     expect(JSON.parse(browser.storage.getItem(key)!)).toEqual({
       schemaVersion: 2,
       editionId: "synthetic-music-2026",
@@ -83,52 +134,67 @@ test.each([
     clock.setLocal({ year: 2026, month: 11, day: 30 });
     for (let visit = 0; visit < 2; visit += 1) {
       const mounted = start({}, clock);
-      await screen.findByRole("link", { name: "December 8, 2026 · Opened" });
-      expect(screen.getByRole("link", { name: "December 9, 2026 · Locked" })).toBeTruthy();
+      await screen.findByRole("button", { name: /Pick up record.*December 8, 2026/ });
+      expect(stored().openedDates).toEqual(["2026-12-01", "2026-12-03", "2026-12-08"]);
+      expect(screen.getByRole("button", { name: /Locked.*December 9, 2026/ })).toBeTruthy();
       for (const day of [3, 8, 1]) {
-        fireEvent.click(screen.getByRole("link", { name: `December ${day}, 2026 · Opened` }));
-        fireEvent.click(screen.getByRole("button", { name: "Open record" }));
+        await pickup(day);
+        expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
         expect(
           screen.getByRole("heading", {
             name: `Synthetic Selection ${String(day).padStart(2, "0")}`,
           }),
         ).toBeTruthy();
-        expect(screen.queryByRole("button", { name: "Reveal discovery" })).toBeNull();
+        expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
         const listen = screen.getByRole("link", { name: "Listen" });
         expect(listen.getAttribute("target")).toBe("_blank");
         fireEvent.click(listen);
         expectSilent();
-        fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+        putBack();
       }
       expect(mounted.onOpened).not.toHaveBeenCalled();
+      expect(mounted.onUnwrapped).not.toHaveBeenCalled();
       mounted.unmount();
     }
-    expect(browser.calls.writes).toHaveLength(3);
+    expect(browser.calls.writes).toHaveLength(6);
   },
-  // Nine complete modal journeys across remounted visits exercise the larger record
+  // Nine complete held-record journeys across remounted visits exercise the larger record
   // collection DOM; allow headroom when publication tests build in parallel.
   15_000,
 );
 
-test("saves only the complete visible committed view, once through Strict Mode and repeated visits", async () => {
+test("writes unwrap and open separately, only after visible commitment, once through Strict Mode", async () => {
   const pending = createDeferred<void>();
   window.history.replaceState(null, "", "/#day/2026-12-10");
-  start({ prepareReveal: () => pending.promise });
-  const reveal = await screen.findByRole("button", { name: "Reveal discovery" });
+  const mounted = start({
+    preparePresentation: (candidate) =>
+      candidate.operation === "open" ? pending.promise : undefined,
+  });
+  await pickup(10);
   expect(browser.calls.writes).toEqual([]);
-  fireEvent.click(reveal);
-  fireEvent.click(reveal);
-  expect(browser.calls.writes).toEqual([]);
+  await unwrap();
+  expect(browser.calls.writes).toHaveLength(1);
+  expect(stored().unwrappedDates).toEqual(["2026-12-10"]);
+  expect(stored().openedDates).toEqual([]);
+  const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+  fireEvent.click(openSleeve);
+  fireEvent.click(openSleeve);
+  expect(browser.calls.writes).toHaveLength(1);
   act(() => visibility.set("hidden"));
   await act(async () => pending.resolve());
-  expect(browser.calls.writes).toEqual([]);
+  expect(browser.calls.writes).toHaveLength(1);
   act(() => visibility.set("visible"));
   await screen.findByRole("link", { name: "Listen" });
-  expect(browser.calls.writes).toHaveLength(1);
-  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
-  fireEvent.click(screen.getByRole("link", { name: "December 10, 2026 · Opened" }));
-  fireEvent.click(screen.getByRole("button", { name: "Open record" }));
-  expect(browser.calls.writes).toHaveLength(1);
+  await waitFor(() => expect(browser.calls.writes).toHaveLength(2));
+  expect(stored().openedDates).toEqual(["2026-12-10"]);
+  expect(mounted.onUnwrapped).toHaveBeenCalledOnce();
+  expect(mounted.onOpened).toHaveBeenCalledOnce();
+  putBack();
+  await pickup(10);
+  fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
+  await screen.findByRole("link", { name: "Listen" });
+  expect(browser.calls.writes).toHaveLength(2);
 });
 
 test.each(["getter", "read", "write"] as const)(
@@ -141,11 +207,11 @@ test.each(["getter", "read", "write"] as const)(
     await open(10);
     await open(3);
     clock.setLocal({ year: 2026, month: 11, day: 30 });
-    fireEvent.click(screen.getByRole("link", { name: "December 10, 2026 · Opened" }));
-    fireEvent.click(screen.getByRole("button", { name: "Open record" }));
+    await pickup(10);
+    fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
     expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
     fireEvent.click(screen.getByRole("link", { name: "Listen" }));
-    expect(screen.getByRole("link", { name: "Back to calendar" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     expectSilent();
     expect(warning).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
@@ -172,8 +238,13 @@ test.each(["cleared", "invalid", "unavailable", "wrong-edition"])(
         }),
       );
     start({}, createLocalClock({ year: 2027, month: 1, day: 1 }));
-    await screen.findByRole("link", { name: "December 10, 2026 · Available · catch up" });
-    expect(screen.getAllByRole("link", { name: /Available/ })).toHaveLength(24);
+    await screen.findByRole("button", { name: /Pick up record.*December 10, 2026/ });
+    expect(screen.getAllByRole("button", { name: /Pick up record/ })).toHaveLength(24);
+    expect(
+      document
+        .querySelector('[data-record-slot="2026-12-10"] .record-jacket')
+        ?.getAttribute("data-wrapped"),
+    ).toBe("true");
     expectSilent();
     await open(10);
     expectSilent();
@@ -190,7 +261,7 @@ test("partial salvage restores future and empty opened dates before the first ca
     }),
   );
   browser.calls.writes.length = 0;
-  start(
+  const restored = start(
     {
       loader: createEditionLoader({
         fetch: async () => createJsonResponse(createEdition({ emptyDays: [24] })),
@@ -198,12 +269,14 @@ test("partial salvage restores future and empty opened dates before the first ca
     },
     createLocalClock({ year: 2026, month: 11, day: 30 }),
   );
-  await screen.findByRole("link", { name: "December 10, 2026 · Opened" });
+  await screen.findByRole("button", { name: /Pick up record.*December 10, 2026/ });
   expect(
-    screen.getByRole("link", { name: "December 24, 2026 · Opened · unavailable" }),
+    screen.getByRole("button", { name: /Opened · unavailable.*December 24, 2026/ }),
   ).toBeTruthy();
-  expect(screen.getAllByRole("link", { name: /Locked/ })).toHaveLength(22);
+  expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(22);
   expect(browser.calls.writes).toEqual([]);
+  expect(restored.onUnwrapped).not.toHaveBeenCalled();
+  expect(restored.onOpened).not.toHaveBeenCalled();
   expectSilent();
 });
 
@@ -219,39 +292,43 @@ test("progress observed before a new save updates the calendar and remains usabl
     }),
   );
   await open(3);
-  expect(screen.getByRole("link", { name: "December 24, 2026 · Opened" })).toBeTruthy();
+  expect(stored().openedDates).toEqual(["2026-12-01", "2026-12-03", "2026-12-24"]);
   browser.failures.read = true;
   browser.failures.write = true;
   await open(8);
   for (const day of [1, 3, 8, 24]) {
-    fireEvent.click(screen.getByRole("link", { name: `December ${day}, 2026 · Opened` }));
-    fireEvent.click(screen.getByRole("button", { name: "Open record" }));
+    await pickup(day);
+    expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
     expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
     expectSilent();
-    fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+    putBack();
   }
 });
 
 test.each(["rejected", "cancelled", "rollback", "render", "incomplete", "replacement", "unmount"])(
-  "%s reveal does not persist progress",
+  "%s open does not persist O or erase an already committed U",
   async (failure) => {
     const pending = createDeferred<void>();
     vi.spyOn(console, "error").mockImplementation(() => {});
     window.history.replaceState(null, "", "/#day/2026-12-10");
     const mounted = start({
-      prepareReveal: () => pending.promise,
-      Discovery:
+      preparePresentation: (candidate) =>
+        candidate.operation === "open" ? pending.promise : undefined,
+      renderPanel:
         failure === "render"
           ? () => {
               throw new Error("Synthetic render failure");
             }
           : failure === "incomplete"
             ? () => <p>Incomplete synthetic view</p>
-            : DiscoveryView,
+            : (props) => <RecordInsidePanel {...props} />,
     });
-    fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
-    if (failure === "cancelled")
-      fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+    await pickup(10);
+    await unwrap();
+    expect(browser.calls.writes).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
+    if (failure === "cancelled") putBack();
     if (failure === "rollback") mounted.clock.setLocal({ year: 2026, month: 11, day: 30 });
     if (failure === "unmount") mounted.unmount();
     if (failure === "replacement") {
@@ -272,9 +349,11 @@ test.each(["rejected", "cancelled", "rollback", "render", "incomplete", "replace
       if (failure === "rejected") pending.reject(new Error("Synthetic reveal failure"));
       else pending.resolve();
     });
-    expect(browser.calls.writes).toEqual([]);
-    expect(browser.storage.getItem(key)).toBeNull();
-    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(browser.calls.writes).toHaveLength(1);
+    expect(stored().unwrappedDates).toEqual(["2026-12-10"]);
+    expect(stored().openedDates).toEqual([]);
+    expect(mounted.onUnwrapped).toHaveBeenCalledOnce();
+    expect(mounted.onOpened).not.toHaveBeenCalled();
   },
 );
 
@@ -286,12 +365,76 @@ test("artwork failure preserves saved success independently of listening", async
     }),
     artworkUrl: () => "/synthetic.svg",
   });
-  fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
+  await pickup(10);
+  await unwrap();
+  fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
   await screen.findByRole("link", { name: "Listen" });
-  const image = screen.getByRole("dialog").querySelector("img");
+  const image = document.querySelector(".record-scene__held img");
   if (!image) throw new Error("Missing synthetic image");
   fireEvent.error(image);
-  expect(browser.calls.writes).toHaveLength(1);
+  expect(browser.calls.writes).toHaveLength(2);
   expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
   expectSilent();
 });
+
+test("U-only remount restores the closed cover without O or restore events, including rollback", async () => {
+  const first = start();
+  await pickup(10);
+  expect(browser.calls.writes).toHaveLength(0);
+  await unwrap();
+  expect(first.onUnwrapped).toHaveBeenCalledExactlyOnceWith("synthetic-music-2026", "2026-12-10");
+  expect(first.onOpened).not.toHaveBeenCalled();
+  first.unmount();
+  window.history.replaceState(null, "", "/#calendar");
+  const second = start({}, createLocalClock({ year: 2026, month: 11, day: 30 }));
+  await pickup(10);
+  expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+  const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+  expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
+  fireEvent.click(openSleeve);
+  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(document.querySelector(".record-scene__held [data-readable]")).toBeNull();
+  expect(browser.calls.writes).toHaveLength(1);
+  expect(second.onUnwrapped).not.toHaveBeenCalled();
+  expect(second.onOpened).not.toHaveBeenCalled();
+  second.unmount();
+  const third = start();
+  await pickup(10);
+  fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
+  await waitFor(() => expect(third.onOpened).toHaveBeenCalledOnce());
+  expect(third.onUnwrapped).not.toHaveBeenCalled();
+  expect(browser.calls.writes).toHaveLength(2);
+});
+
+test("cold O restore is readable immediately and emits neither milestone nor write", async () => {
+  const first = start();
+  await open(10);
+  first.unmount();
+  window.history.replaceState(null, "", "/#day/2026-12-10");
+  const restored = start({}, createLocalClock({ year: 2026, month: 11, day: 30 }));
+  await screen.findByRole("link", { name: "Listen" });
+  expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
+  expect(restored.onUnwrapped).not.toHaveBeenCalled();
+  expect(restored.onOpened).not.toHaveBeenCalled();
+  expect(browser.calls.writes).toHaveLength(2);
+});
+
+test.each(["cancelled", "rejected", "unmount"])(
+  "%s unwrap writes neither U nor O",
+  async (failure) => {
+    const pending = createDeferred<void>();
+    const mounted = start({ preparePresentation: () => pending.promise });
+    await pickup(10);
+    fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+    if (failure === "cancelled") putBack();
+    if (failure === "unmount") mounted.unmount();
+    await act(async () => {
+      if (failure === "rejected") pending.reject(new Error("Synthetic unwrap failure"));
+      else pending.resolve();
+    });
+    expect(browser.calls.writes).toEqual([]);
+    expect(browser.storage.getItem(key)).toBeNull();
+    expect(mounted.onUnwrapped).not.toHaveBeenCalled();
+    expect(mounted.onOpened).not.toHaveBeenCalled();
+  },
+);

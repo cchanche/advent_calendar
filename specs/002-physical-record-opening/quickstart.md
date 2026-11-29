@@ -2,6 +2,27 @@
 
 ## Status and prerequisites
 
+**Current T021 amendment — 2026-11-29:** the [scoped owner decision](implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29)
+completes the limited review using owner-reported VS Code integrated-browser emulation
+at both target sizes at 2×, accepting the simpler unwrap and deferring T021-F1–F4.
+The explicit owner override supersedes the earlier full pre-integration evidence
+package and pending T021 wording below. Phone verification moves to production/
+pre-release; unrecorded measurements/recordings are not claimed as passes.
+The owner's subsequent “proceed” authorizes T022–T027 including T021-F1–F4,
+stopping at the US1 MVP checkpoint without a new commit or push. Task completion
+awaits actual verification. Separate S02, production/
+release obligations and feature 003's closure retain their scope.
+
+**Subsequent bounded correction approval:** the owner says yes to content moving
+with the brief fold/spread, full-size reading immediately available through a fresh
+reading gesture, and immediate swipe/outside-return interruption. Verify these at
+normal speed in both target orientations, including return before actual usable
+presentation and failed/incomplete right content. Check that progress follows actual
+committed usable presentation, never an animation timer. [Decision](spec.md#session-2026-11-29--approved-content-bearing-fold-correction).
+T022–T027/F1–F4 are now complete by [implementation verification](implementation-evidence.md#content-bearing-correction-automated-verification--2026-11-29),
+with the authorized stop at US1. The prior 574-test,
+212-production-check and 100-preview-check results are not a rerun of this correction.
+
 This is the validation procedure for the planned redesign, not evidence that the feature
 is implemented or accepted. Use [plan.md](plan.md), the [data model](data-model.md),
 [interaction contract](contracts/record-interaction.md), [navigation contract](contracts/navigation.md),
@@ -130,6 +151,12 @@ maintenance and build-content regression checks. Update old pickup-immediately-r
 and opened-only-artwork assertions to the explicitly superseding 002 contract.
 
 ## 3. Limited live owner design review
+
+**T021 disposition:** the scoped decision above completes this pre-integration gate.
+The route below remains the desired choreography and later verification reference;
+T021-F1–F4 track the owner's deferred corrections. Its previously mandatory complete
+pre-integration recording/measurement package is superseded for T021 only. Physical
+phone review belongs to production/pre-release, not another blocking T021 review.
 
 Before broad integration, provide a limited scene using synthetic records and the planned
 real controls/state transitions. Use the existing toolchain and owner-run server. Record

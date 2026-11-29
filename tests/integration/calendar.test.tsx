@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { CalendarApp } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
@@ -35,16 +35,69 @@ function start(
       now={clock.now}
       navigation={navigation}
       getProgressStorage={memoryOnly}
+      reducedMotion
     />,
   );
   return { clock, reload, navigation };
 }
 
 async function select(day: string) {
-  const divider = await screen.findByRole("link", {
+  const record = await screen.findByRole("button", {
     name: new RegExp(`December ${Number(day)}, 2026`),
   });
-  if (divider.getAttribute("aria-expanded") !== "true") fireEvent.click(divider);
+  fireEvent.click(record);
+}
+
+async function openHeld() {
+  const unwrap = screen.queryByRole("button", { name: "Unwrap gift" });
+  if (unwrap) {
+    fireEvent.click(unwrap);
+    await waitFor(() =>
+      expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
+    );
+    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
+  await screen.findByRole("link", { name: "Listen" });
+}
+
+function putBack() {
+  const tapOutside = () => {
+    const outside = screen.getByRole("button", { name: "Put back" });
+    for (const type of ["pointerdown", "pointerup"]) {
+      const event = new Event(type, { bubbles: true });
+      Object.assign(event, { pointerId: 2, isPrimary: true, button: 0, clientX: 20, clientY: 40 });
+      fireEvent(outside, event);
+    }
+    fireEvent.click(outside, { detail: 1 });
+  };
+  tapOutside();
+  // A fresh outside contact settles the accepted reverse-return decoration.
+  if (document.querySelector('.record-scene[data-pose="returning"]')) {
+    tapOutside();
+  }
+  expect(document.querySelector(".record-scene__held")).toBeNull();
+}
+
+function panel(side: "left" | "right") {
+  const element = document.querySelector<HTMLElement>(
+    `.record-scene__held [data-record-panel="${side}"]`,
+  );
+  if (!element) throw new Error(`Missing synthetic ${side} panel`);
+  return element;
+}
+
+function swipeRight() {
+  const left = panel("left");
+  for (const [type, x] of [
+    ["pointerdown", 220],
+    ["pointerup", 100],
+  ] as const) {
+    const event = new Event(type, { bubbles: true });
+    Object.assign(event, { pointerId: 1, isPrimary: true, button: 0, clientX: x, clientY: 150 });
+    fireEvent(left, event);
+  }
+  expect(panel("right").dataset.active).toBe("true");
 }
 
 function expectNoSpoilers() {
@@ -57,43 +110,60 @@ function expectNoSpoilers() {
 test("independent reveal/listen/return journey and repeated any-order catch-up", async () => {
   const { clock } = start();
   await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
-  expect(screen.getAllByRole("link")).toHaveLength(24);
-  expect(screen.getByRole("link", { name: "December 10, 2026 · Available today" })).toBeTruthy();
-  expect(screen.getByRole("link", { name: "December 11, 2026 · Locked" })).toBeTruthy();
+  expect(screen.getAllByRole("button", { name: /December \d+, 2026/ })).toHaveLength(24);
+  expect(
+    screen
+      .getByRole("button", { name: /Pick up record.*December 10, 2026/ })
+      .getAttribute("aria-disabled"),
+  ).toBe("false");
+  expect(
+    screen.getByRole("button", { name: /Locked.*December 11, 2026/ }).getAttribute("aria-disabled"),
+  ).toBe("true");
   expectNoSpoilers();
   await select("10");
   expectNoSpoilers();
-  expect(window.location.hash).toBe("");
+  expect(window.location.hash).toBe("#day/2026-12-10");
   expect(screen.queryByRole("dialog")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
+  expect(screen.queryByRole("button", { name: "Pick up record" })).toBeNull();
+  await openHeld();
   await screen.findByRole("heading", { name: "Synthetic Selection 10" });
   expect(screen.getByText("Synthetic Creator 10")).toBeTruthy();
   expect(screen.getByText("Album")).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "Trivia" })).toBeTruthy();
-  expect(screen.getByText("Synthetic trivia 10 B.")).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "A note for you" })).toBeTruthy();
+  expect(within(panel("left")).getByText("Album")).toBeTruthy();
+  expect(panel("right").dataset.active).toBe("false");
+  swipeRight();
+  expect(within(panel("right")).getByRole("heading", { name: "Trivia" })).toBeTruthy();
+  expect(within(panel("right")).getByText("Synthetic trivia 10 B.")).toBeTruthy();
+  expect(within(panel("right")).getByRole("heading", { name: "A note for you" })).toBeTruthy();
   const listen = screen.getByRole("link", { name: "Listen" });
   expect(listen.getAttribute("href")).toBe("https://example.com/listen/10");
   expect(listen.getAttribute("target")).toBe("_blank");
   expect(listen.getAttribute("rel")).toBe("noopener noreferrer");
   fireEvent.click(listen);
-  expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
-  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
-  expect(screen.getByRole("link", { name: "December 10, 2026 · Opened" })).toBeTruthy();
+  expect(panel("left").querySelector('[data-readable="title"]')?.textContent).toBe(
+    "Synthetic Selection 10",
+  );
+  putBack();
+  expect(
+    document.querySelector('[data-record-slot="2026-12-10"]')?.getAttribute("data-opened"),
+  ).toBe("true");
+  expect(
+    document
+      .querySelector('[data-record-slot="2026-12-10"] .record-jacket')
+      ?.getAttribute("data-wrapped"),
+  ).toBe("false");
   for (const day of ["03", "08", "01", "10"]) {
     await select(day);
-    const reveal = screen.queryByRole("button", { name: "Pick up record" });
-    if (day === "10") expect(reveal).toBeNull();
-    if (reveal) fireEvent.click(reveal);
-    else fireEvent.click(screen.getByRole("button", { name: "Open record" }));
+    if (day === "10") expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
+    await openHeld();
     await screen.findByRole("heading", { name: `Synthetic Selection ${day}` });
-    fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+    putBack();
   }
   clock.setLocal({ year: 2026, month: 11, day: 30 });
   await select("10");
-  fireEvent.click(screen.getByRole("button", { name: "Open record" }));
+  await openHeld();
   expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
-  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+  putBack();
   await select("09");
   expect(screen.getByRole("status").textContent).toMatch(/Opens December 9/);
   expectNoSpoilers();
@@ -108,12 +178,12 @@ test.each([1, 10, 23])(
       createLocalClock({ year: 2026, month: 12, day }),
     );
     await select(String(day));
-    fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
+    await openHeld();
     await screen.findByRole("link", { name: "Listen" });
     const next = new RegExp(`Next opening: ${day + 1} Dec · midnight`);
     expect(screen.getByText(next)).toBeTruthy();
     expect(screen.queryByText(/earlier.*any order.*no daily limit/i)).toBeNull();
-    fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+    putBack();
     expect(screen.getByText(next)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Help" }));
     expect(screen.getByText(/earlier.*any order.*no daily limit/i)).toBeTruthy();
@@ -147,28 +217,34 @@ test.each([
   expect(screen.queryByText(/Next opening/)).toBeNull();
   expect(screen.queryByText(/all.*doors.*opened/i)).toBeNull();
   if (month === 11) {
-    expect(screen.getAllByRole("link", { name: /Locked/ })).toHaveLength(24);
+    expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(24);
     return;
   }
-  expect(screen.getByRole("link", { name: "December 2, 2026 · Unavailable" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: /Unavailable.*December 2, 2026/ })).toBeTruthy();
   for (const date of ["24", "03", "01"]) {
     await select(date);
-    fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
+    await openHeld();
     await screen.findByRole("heading", { name: `Synthetic Selection ${date}` });
     expect(screen.getByText(message)).toBeTruthy();
-    fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+    putBack();
   }
   await select("24");
-  fireEvent.click(screen.getByRole("button", { name: "Open record" }));
+  await openHeld();
   expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "Reveal discovery" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
 });
 
 test.each(["#day/2026-12-11", "#day/2026-12-12"])(
   "guards future direct route %s without disclosing content presence",
   async (fragment) => {
     start(createEdition({ emptyDays: [12] }), fragment);
-    await screen.findByText(/Locked · Opens/);
+    await screen.findByText(/Opens December \d+, 2026 at midnight\./);
+    const day = fragment.slice(-2);
+    expect(
+      document
+        .querySelector(`[data-record-slot="2026-12-${day}"]`)
+        ?.getAttribute("data-availability"),
+    ).toBe("locked");
     expectNoSpoilers();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   },
@@ -206,36 +282,47 @@ test.each([
   [4, "Synthetic session"],
 ])("renders the complete type for day %s", async (day, label) => {
   start(createEdition(), `#day/2026-12-0${day}`);
-  fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
+  await select(String(day));
+  await openHeld();
   await screen.findByText(label);
 });
 
 test("renders long text literally without concealed paragraphs", async () => {
   const source = createEdition({ longDays: [10] });
   start(source, "#day/2026-12-10");
-  fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
+  await select("10");
+  await openHeld();
   const heading = await screen.findByRole("heading", {
     level: 1,
     name: source.doors[9].discovery?.title,
   });
   expect(heading.textContent).toBe(source.doors[9].discovery?.title);
+  swipeRight();
   expect(document.querySelector('[data-readable="note"]')?.textContent).toBe(
     source.doors[9].discovery?.note,
   );
   expect(document.querySelector('[data-readable="note"] strong')).toBeNull();
 });
 
-test("return restores calendar offset; rotated layout and cold detail return locate the door", async () => {
+test("scene return preserves native position; rotated and cold routes locate the selected door", async () => {
   const { navigation } = start();
   await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
   vi.spyOn(window, "scrollY", "get").mockReturnValue(420);
-  act(() => navigation.toDay("2026-12-10"));
-  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
-  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 420);
-  act(() => navigation.toDay("2026-12-10"));
+  await select("10");
+  putBack();
+  expect(window.scrollY).toBe(420);
+  expect(window.scrollTo).not.toHaveBeenCalledWith(0, 420);
+  await select("10");
   vi.spyOn(window, "innerWidth", "get").mockReturnValue(667);
-  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
-  expect(scrollIntoView).toHaveBeenCalled();
+  fireEvent(window, new Event("resize"));
+  putBack();
+  expect(window.scrollY).toBe(420);
+  expect(document.querySelector(".record-scene__held")).toBeNull();
+  expect(document.querySelector('[data-record-slot="2026-12-10"]')?.getAttribute("data-gap")).toBe(
+    "false",
+  );
+  expect(screen.getByRole("button", { name: /December 10, 2026/ })).toBeTruthy();
+  act(() => navigation.toDay("2026-12-10"));
   cleanup();
   scrollIntoView.mockClear();
   start(createEdition(), "#day/2026-12-10");
@@ -250,11 +337,17 @@ test("browser back and forward guard the date and restore the calendar", async (
   act(() => {
     window.history.back();
   });
+  await waitFor(() => expect(window.location.hash).toBe(""));
   await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
   clock.setLocal({ year: 2026, month: 11, day: 30 });
   act(() => {
     window.history.forward();
   });
-  await waitFor(() => expect(screen.getByText(/Locked · Opens/)).toBeTruthy());
+  await waitFor(() =>
+    expect(screen.getByText(/Opens December 10, 2026 at midnight\./)).toBeTruthy(),
+  );
+  expect(
+    document.querySelector('[data-record-slot="2026-12-10"]')?.getAttribute("data-availability"),
+  ).toBe("locked");
   expectNoSpoilers();
 });

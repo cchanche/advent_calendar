@@ -17,6 +17,33 @@ closure do not supply T021 approval.
 
 ## Verification · 2026-11-29
 
+**Current integration:** [integration-checks.json](evidence/integration-checks.json)
+records **T022–T027/F1–F4 complete; authorized stop at US1**. Independent lossless
+PNG transition review verifies content attached to both panels in the brief spread,
+visible zoom-out/gather and the final corrected cover handoff from either panel in
+both orientations. The coordinator corroborated sampled sheets; this is sampled
+static evidence, not continuous playback or an owner-observed/physical-phone pass.
+The owner's approved direction and actual implementation verification support closure.
+
+Checks: **594 tests / 21 files passed before the cover-only CSS fix**, with unaffected
+coverage reused; **117 / 3 targeted tests passed after CSS**, final `vp check` passed
+(one inherited marker warning), build passed (46 modules), **240 / 2** post-CSS
+root-development synthetic application checks. Pre-CSS **394 / 12** and **942 / 14**
+development synthetic preview checks are reused for unaffected behavior. These browser
+campaigns are not production-artifact verification. Progress follows actual usable
+presentation, never animation timing. [Current checks and visual findings](../../specs/002-physical-record-opening/implementation-evidence.md#content-bearing-correction-automated-verification--2026-11-29).
+
+The structured historical stationary-layer section preserves **574 / 21**, **212**
+root-development synthetic application checks (then labelled production), **100**
+failed-right preview checks, the F2 visual failure and old JPEG limitations. Those
+results are distinct from the correction's new runs and lossless PNG review. The
+pre-cover-fix **232 / 2** campaign and its subsequently observed cover scale/crop jump
+also remain historical; the post-CSS 240-check campaign and new handoff sheets verify
+that correction. T028–T033 are proposed next, not executed or marked complete.
+
+The automated/browser results below retain their pre-pull/pre-rebase implementation
+attribution; they are not reruns for the newly authorized T022–T027 batch.
+
 The integrating session reports **488 tests / 18 files passed** and **build passed
 (43 modules)**. Final targeted browser verification passed **14 cases / 780 checks**
 (`f6hzRf`): both target sizes at 2×, normal/reduced motion, staged pickup/return,
@@ -28,16 +55,30 @@ its historical incorrect scroll assertions remain preserved. It is not a full-ma
 pass or a final-revision rerun of all cases. Final formatting/check status belongs
 in the shared [implementation evidence](../../specs/002-physical-record-opening/implementation-evidence.md).
 
-**T021 live owner review remains pending**, including the actual intended iPhone
-in both orientations, visible Safari controls, normal-speed recordings, installed
-versions, actual viewports/zoom, console outcomes and real background/resume.
-Separate S02 Safari verification and broad production integration remain pending.
-Feature 003's completed standalone acceptance and waiver remain closed.
+**T021 complete by scoped owner review — 2026-11-29.** At checkpoint `f9edb5b`,
+the owner reports all asked checks passing in VS Code integrated-browser device
+emulation in both requested orientations at 2×, with the exceptions below. The
+owner explicitly defers physical-phone review to production/pre-release so it does
+not block progress. Engine/version, actual viewports/zoom, recordings and the exact
+loaded revision are unrecorded; this is owner report, not agent visual proof.
 
-**T021 review topic:** immediately prepared inside content settles an obstructing
-fold to a readable pose before O can be acknowledged. Readiness comes from usable
-committed content/actions; animation completion is not a milestone gate. Review
-that immediate-reading behavior alongside the normal-motion fold/spread cue.
+**Keep the simpler unwrap**, which the owner prefers. Deferred revisions:
+**T021-F1** return from left parks right of the slot then teleports;
+**T021-F2** opening jumps straight left instead of showing the fold/spread cue;
+**T021-F3** closing lacks the earlier zoom-out and may happen offscreen;
+**T021-F4** unnecessary per-record state explanations should be removed (their
+possible effect on animation is unverified). That prose belongs to shared
+`RecordScene`, separate from the preview guide/counters; retain necessary
+locked/unavailable feedback and retry. F1–F4 are now verified complete in the current
+delivery above. Desired continuous handling remains
+required; faulty opening/fold/return is not approved. Readiness still comes from
+usable committed content/actions, independently of animation completion.
+[Decision and task allocations](../../specs/002-physical-record-opening/implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29).
+
+The owner's subsequent “proceed” authorizes T022–T027 including T021-F1–F4,
+stopping at the US1 MVP checkpoint without a new commit or push. Current completion
+and verification are recorded above. Separate S02 Safari and
+production/pre-release phone verification remain required; feature 003 stays closed.
 
 ## Review route
 
@@ -52,8 +93,9 @@ that immediate-reading behavior alongside the normal-motion fold/spread cue.
    for all four music types including a custom label; 13–16 for artwork cases.
 4. Repeat at 375 × 667 and 667 × 375 CSS pixels at 2×, including short visible-controls
    viewports, scrolling, rotation, return during motion and reduced motion. Phone
-   acceptance must record actual installed versions, viewports/zoom, console
-   findings and real background/resume. Desktop checks alone cannot supply it.
+   acceptance is deferred to production/pre-release and must record actual installed
+   versions, viewports/zoom, console findings and real background/resume. Desktop
+   checks alone cannot supply it; it no longer blocks T021.
 
 The fixture is `tests/fixtures/record-opening.ts`; date/progress overrides are
 visit-local demo inputs. Reset starts a new synthetic visit. Review instructions

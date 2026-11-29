@@ -5,7 +5,7 @@ import { CalendarApp, type CalendarAppProps } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
 import { createNavigation } from "../../src/browser/navigation";
 import { createClock } from "../../src/browser/clock";
-import { DiscoveryView } from "../../src/components/DiscoveryView";
+import { RecordInsidePanel } from "../../src/components/RecordInside";
 import {
   createDeferred,
   createJsonResponse,
@@ -44,6 +44,7 @@ async function start(overrides: CalendarAppProps = {}, fragment = "#calendar") {
   });
   const now = vi.fn(local.now);
   const onOpened = vi.fn();
+  const onUnwrapped = vi.fn();
   const loader = createEditionLoader({ fetch: async () => createJsonResponse(createEdition()) });
   const navigation = createNavigation();
   let mounted!: ReturnType<typeof render>;
@@ -55,17 +56,53 @@ async function start(overrides: CalendarAppProps = {}, fragment = "#calendar") {
           now={now}
           navigation={navigation}
           onOpened={onOpened}
+          onUnwrapped={onUnwrapped}
+          reducedMotion
           getProgressStorage={memoryOnly}
           {...overrides}
         />
       </StrictMode>,
     );
   });
-  return { ...mounted, local, now, onOpened, navigation };
+  return { ...mounted, local, now, onOpened, onUnwrapped, navigation };
 }
 
 function door(day: number, state: string) {
-  return screen.getByRole("link", { name: `December ${day}, 2026 · ${state}` });
+  const button = screen.getByRole("button", { name: new RegExp(`December ${day}, 2026`) });
+  const available = state.startsWith("Available") || state === "Opened";
+  expect(button.getAttribute("aria-disabled")).toBe(String(!available));
+  if (!available) expect(button.getAttribute("aria-label")).toContain(state);
+  if (state === "Opened") {
+    expect(button.querySelector(".record-jacket")?.getAttribute("data-wrapped")).toBe("false");
+    expect(button.closest("[data-record-slot]")?.getAttribute("data-opened")).toBe("true");
+  }
+  return button;
+}
+
+async function unwrap(day = 10) {
+  fireEvent.click(
+    screen.getByRole("button", { name: new RegExp(`Pick up record.*December ${day}, 2026`) }),
+  );
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" })));
+  expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle");
+  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+}
+
+async function open() {
+  await unwrap();
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Open sleeve" })));
+}
+
+function prepareOpen(pending: Promise<void>): NonNullable<CalendarAppProps["preparePresentation"]> {
+  return (candidate) => (candidate.operation === "open" ? pending : undefined);
+}
+
+function putBack() {
+  fireEvent.click(screen.getByRole("button", { name: "Put back" }));
+  if (document.querySelector('.record-scene[data-pose="returning"]')) {
+    fireEvent.click(screen.getByRole("button", { name: "Put back" }));
+  }
+  expect(document.querySelector(".record-scene__held")).toBeNull();
 }
 
 function expectNoDiscovery() {
@@ -152,7 +189,7 @@ test.each(["focus", "visibility", "pageshow"] as const)(
     expect(screen.getByText(/All opening dates have passed/)).toBeTruthy();
     local.setLocal({ year: 2026, month: 11, day: 30 });
     act(() => resume(event));
-    expect(screen.getAllByRole("link", { name: /Locked/ })).toHaveLength(24);
+    expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(24);
     expect(onOpened).not.toHaveBeenCalled();
   },
 );
@@ -180,14 +217,25 @@ test("time-zone correction rereads local components at the same instant", async 
 
 test("resume refreshes an already visible locked detail and navigation guards before polling", async () => {
   const { local, onOpened } = await start({}, "#day/2026-12-11");
-  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
+  expect(screen.getByText(/Opens December 11, 2026 at midnight\./)).toBeTruthy();
+  expect(door(11, "Locked")).toBeTruthy();
   local.advance(1_000);
   act(() => resume("pageshow"));
-  expect(screen.getByRole("button", { name: "Reveal discovery" })).toBeTruthy();
+  expect(door(11, "Available today")).toBeTruthy();
   expectNoDiscovery();
+  const holder = document.querySelector('[data-record-slot="2026-12-11"]');
+  if (!holder) throw new Error("Missing synthetic December 11 holder");
+  // jsdom has no layout: keep the selected holder nearest the inspection line
+  // when revoked pickup returns to collection, rather than tying all 24 at zero.
+  vi.spyOn(holder, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, window.innerHeight * 0.45 - 100, 300, 200),
+  );
+  fireEvent.click(door(11, "Available today"));
   local.setLocal({ year: 2026, month: 11, day: 30 });
-  fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
-  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+  expect(screen.getByText(/Opens December 11/)).toBeTruthy();
+  expect(door(11, "Locked")).toBeTruthy();
+  expectNoDiscovery();
   expect(onOpened).not.toHaveBeenCalled();
 });
 
@@ -207,7 +255,8 @@ test("history restoration reauthorizes the selected date with no timer dependenc
     window.dispatchEvent(new PopStateEvent("popstate"));
     resume("pageshow");
   });
-  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
+  expect(screen.getByText(/Opens December 10, 2026 at midnight\./)).toBeTruthy();
+  expect(door(10, "Locked")).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
   expectNoDiscovery();
 });
@@ -215,18 +264,19 @@ test("history restoration reauthorizes the selected date with no timer dependenc
 test("polling and focus preserve an eligible pending reveal rather than cancelling intention", async () => {
   const pending = createDeferred<void>();
   const { local, onOpened } = await start(
-    { prepareReveal: () => pending.promise },
+    { preparePresentation: prepareOpen(pending.promise) },
     "#day/2026-12-10",
   );
-  fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
+  await open();
   local.advance(1_000);
   act(() => {
     vi.advanceTimersByTime(30_000);
     resume("focus");
   });
-  expect(
-    screen.getByRole("button", { name: "Revealing discovery…" }).hasAttribute("disabled"),
-  ).toBe(true);
+  expect(screen.getByText("Preparing record…")).toBeTruthy();
+  expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe(
+    "preparing-open",
+  );
   await act(async () => pending.resolve());
   expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
   expect(onOpened).toHaveBeenCalledOnce();
@@ -235,33 +285,34 @@ test("polling and focus preserve an eligible pending reveal rather than cancelli
 test("rollback cancels a pending reveal immediately and a late completion cannot resurrect it", async () => {
   const pending = createDeferred<void>();
   const { local, onOpened } = await start(
-    { prepareReveal: () => pending.promise },
+    { preparePresentation: prepareOpen(pending.promise) },
     "#day/2026-12-10",
   );
-  fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
+  await open();
   local.setLocal({ year: 2026, month: 11, day: 30 });
   act(() => resume("focus"));
-  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
+  expect(screen.getByText(/Opens December 10/)).toBeTruthy();
   local.setLocal({ year: 2026, month: 12, day: 10 });
   act(() => resume("focus"));
   await act(async () => pending.resolve());
-  expect(screen.getByRole("button", { name: "Reveal discovery" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Open sleeve" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
   expect(onOpened).not.toHaveBeenCalled();
   expectNoDiscovery();
 });
 
 test("rollback after candidate rendering is rejected by the pre-paint layout guard", async () => {
   const local = createLocalClock();
-  function RollbackDiscovery(props: Parameters<typeof DiscoveryView>[0]) {
+  function RollbackDiscovery(props: Parameters<typeof RecordInsidePanel>[0]) {
     useLayoutEffect(() => local.setLocal({ year: 2026, month: 11, day: 30 }), []);
-    return <DiscoveryView {...props} />;
+    return <RecordInsidePanel {...props} />;
   }
   const { onOpened } = await start(
-    { now: local.now, Discovery: RollbackDiscovery },
+    { now: local.now, renderPanel: (props) => <RollbackDiscovery {...props} /> },
     "#day/2026-12-10",
   );
-  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" })));
-  expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
+  await open();
+  expect(screen.getByText(/Opens December 10/)).toBeTruthy();
   expect(onOpened).not.toHaveBeenCalled();
   expectNoDiscovery();
 });
@@ -271,18 +322,18 @@ test.each([false, true])(
   async (rollback) => {
     const pending = createDeferred<void>();
     const { local, onOpened } = await start(
-      { prepareReveal: () => pending.promise },
+      { preparePresentation: prepareOpen(pending.promise) },
       "#day/2026-12-10",
     );
-    fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" }));
+    await open();
     act(() => visibility.set("hidden"));
     await act(async () => pending.resolve());
     expectNoDiscovery();
     expect(onOpened).not.toHaveBeenCalled();
     local.setLocal({ year: 2026, month: rollback ? 11 : 12, day: rollback ? 30 : 11 });
-    act(() => visibility.set("visible"));
+    await act(async () => visibility.set("visible"));
     if (rollback) {
-      expect(screen.getByText(/Locked · Opens/)).toBeTruthy();
+      expect(screen.getByText(/Opens December 10/)).toBeTruthy();
       expectNoDiscovery();
       expect(onOpened).not.toHaveBeenCalled();
     } else {
@@ -300,9 +351,9 @@ test("successful readable content and image failure survive refresh, resume, and
     { loader, artworkUrl: () => "/synthetic.svg" },
     "#day/2026-12-10",
   );
-  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Reveal discovery" })));
+  await open();
   const listen = screen.getByRole("link", { name: "Listen" });
-  const image = screen.getByRole("dialog").querySelector("img");
+  const image = document.querySelector(".record-scene__held img");
   if (!image) throw new Error("Missing synthetic image");
   fireEvent.error(image);
   local.setLocal({ year: 2026, month: 11, day: 30 });
@@ -312,9 +363,9 @@ test("successful readable content and image failure survive refresh, resume, and
     resume("pageshow");
   });
   expect(screen.getByRole("link", { name: "Listen" })).toBe(listen);
-  expect(screen.getByRole("dialog").querySelector("img")).toBeNull();
+  expect(document.querySelector(".record-scene__held img")).toBeNull();
   expect(onOpened).toHaveBeenCalledOnce();
-  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+  putBack();
   expect(door(10, "Opened")).toBeTruthy();
   expect(door(9, "Locked")).toBeTruthy();
 });
@@ -340,6 +391,36 @@ test("Strict Mode replay leaves one visible timer and unmount removes clock list
   expect(now).not.toHaveBeenCalled();
   expect(onOpened).not.toHaveBeenCalled();
 });
+
+test.each(["focus", "visibility", "pageshow"] as const)(
+  "%s rollback preserves U's cover but withholds its first O",
+  async (event) => {
+    const { local, onUnwrapped, onOpened } = await start();
+    await unwrap();
+    expect(onUnwrapped).toHaveBeenCalledOnce();
+    expect(onOpened).not.toHaveBeenCalled();
+    local.setLocal({ year: 2026, month: 11, day: 30 });
+    act(() => resume(event));
+    expect(
+      document.querySelector(".record-scene__held .record-jacket")?.getAttribute("data-wrapped"),
+    ).toBe("false");
+    const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
+    expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(openSleeve);
+    expectNoDiscovery();
+    expect(onUnwrapped).toHaveBeenCalledOnce();
+    expect(onOpened).not.toHaveBeenCalled();
+    local.setLocal({ year: 2026, month: 12, day: 10 });
+    act(() => resume(event));
+    expect(screen.getByRole("button", { name: "Open sleeve" }).getAttribute("aria-disabled")).toBe(
+      "false",
+    );
+    expect(onOpened).not.toHaveBeenCalled();
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Open sleeve" })));
+    expect(onOpened).toHaveBeenCalledOnce();
+    expect(onUnwrapped).toHaveBeenCalledOnce();
+  },
+);
 
 test("injectable clock starts hidden without polling and cleanup removes every subscription", () => {
   visibility.set("hidden");

@@ -2,16 +2,30 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { EditionLoader } from "../browser/edition-loader";
 import type { CalendarNavigation } from "../browser/navigation";
 import { createProgressStore, type GetProgressStorage } from "../browser/progress-store";
-import { createClock, isVisible } from "../browser/clock";
+import { createClock, isVisible, subscribeVisibility } from "../browser/clock";
 import {
-  deriveDoor,
   deriveDoors,
+  deriveRecordDoor,
   deriveSchedule,
   type CalendarSchedule,
   type DoorPresentation,
+  type LocalDate,
 } from "../domain/calendar";
 import type { CalendarEdition, MusicalDiscovery } from "../domain/edition";
+import type { RecordProgress } from "../domain/progress";
+import {
+  authorizeCandidate,
+  createRecordHandling,
+  reduceRecordHandling,
+  type InsidePanel,
+  type PresentationCandidate,
+  type RecordHandling,
+  type RecordHandlingEvent,
+  type RecordPresentation,
+  type RecordSnapshot,
+} from "./record-handling";
 
+/** Compatibility for the retained-readable view; new operations use PresentationCandidate. */
 export interface ReadableCandidate {
   readonly generation: number;
   readonly date: string;
@@ -35,99 +49,183 @@ interface SessionOptions {
   loader: EditionLoader;
   now: () => Date;
   navigation: CalendarNavigation;
-  prepareReveal: () => Promise<void>;
+  /** Retained caller compatibility; presentation preparation belongs to the scene. */
+  prepareReveal?: () => Promise<void>;
   onOpened?: (editionId: string, date: string) => void;
+  onUnwrapped?: (editionId: string, date: string) => void;
   getProgressStorage?: GetProgressStorage;
 }
 
-/** Imperative browser/commit events own mutations; renders only read snapshots. */
-function createSession(options: SessionOptions, progress: Map<string, ReadonlySet<string>>) {
+interface SessionRecord {
+  readonly edition: CalendarEdition;
+  readonly today: LocalDate;
+  readonly progress: RecordProgress;
+  readonly handling: RecordHandling;
+}
+
+/** Browser commands own semantic state and progress; the scene owns presentation evidence. */
+function createSession(options: SessionOptions, progress: Map<string, RecordProgress>) {
   const clock = createClock({ now: options.now });
   let view: SessionView = { kind: "loading" };
   let snapshot: {
     view: SessionView;
+    record?: SessionRecord;
     schedule?: CalendarSchedule;
     year?: number;
     calendar?: { name: string; year: number; doors: readonly DoorPresentation[] };
   } = { view };
   let edition: CalendarEdition | undefined;
-  let opened: ReadonlySet<string> = new Set();
   let progressStore: ReturnType<typeof createProgressStore> | undefined;
-  let generation = 0;
+  let handling = createRecordHandling();
+  let loadGeneration = 0;
   let active = false;
   let loadPending = false;
+  let livePickup: { date: string; edition: CalendarEdition; generation: number } | undefined;
   const listeners = new Set<() => void>();
 
-  function publish(next: SessionView, today = clock.today()) {
+  function context(): RecordSnapshot | undefined {
+    return edition && progressStore
+      ? { edition, today: clock.today(), progress: progressStore.progress, visible: isVisible() }
+      : undefined;
+  }
+
+  function publish(next: SessionView = view, today = clock.today()) {
     view = next;
+    const currentProgress = progressStore?.progress;
+    const doors =
+      edition && currentProgress ? deriveDoors(edition, today, currentProgress.opened) : [];
     snapshot = {
       view,
-      schedule: edition ? deriveSchedule(edition, today, opened) : undefined,
+      record:
+        edition && currentProgress
+          ? { edition, today, progress: currentProgress, handling }
+          : undefined,
+      schedule:
+        edition && currentProgress
+          ? deriveSchedule(edition, today, currentProgress.opened)
+          : undefined,
       year: edition?.year,
-      calendar: edition
-        ? { name: edition.name, year: edition.year, doors: deriveDoors(edition, today, opened) }
-        : undefined,
+      calendar: edition ? { name: edition.name, year: edition.year, doors } : undefined,
     };
     for (const listener of listeners) listener();
   }
 
-  function select() {
-    generation += 1;
-    if (!edition) return;
+  function publishHandling(today = clock.today()) {
+    if (!edition || !progressStore) return;
     const route = options.navigation.getRoute();
-    const today = clock.today();
     if (route.kind === "calendar") {
-      publish({ kind: "calendar", edition, doors: deriveDoors(edition, today, opened) }, today);
+      publish(
+        { kind: "calendar", edition, doors: deriveDoors(edition, today, progressStore.opened) },
+        today,
+      );
       return;
     }
     const entry =
       route.kind === "day" ? edition.doors.find((door) => door.date === route.date) : undefined;
     if (!entry) {
-      publish({ kind: "invalid" });
+      publish({ kind: "invalid" }, today);
       return;
     }
-    const door = deriveDoor(entry, today, opened);
-    if (door.state === "opened" && entry.discovery) {
-      publish({
-        kind: "readable",
-        candidate: { generation, date: entry.date, discovery: entry.discovery },
-      });
-    } else if (door.state === "available") {
-      publish({ kind: "preview", door });
+    const door = deriveRecordDoor(entry, today, progressStore.progress);
+    if (handling.stage === "failed" || handling.stage === "unavailable") {
+      publish({ kind: "unavailable", door }, today);
+    } else if (
+      handling.pose.kind === "inside" &&
+      entry.discovery &&
+      progressStore.opened.has(entry.date)
+    ) {
+      const candidate =
+        view.kind === "readable" &&
+        view.candidate.generation === handling.generation &&
+        view.candidate.date === entry.date
+          ? view.candidate
+          : { generation: handling.generation, date: entry.date, discovery: entry.discovery };
+      publish({ kind: "readable", candidate }, today);
     } else {
-      publish({ kind: door.state === "locked" ? "locked" : "unavailable", door });
+      publish(
+        {
+          kind:
+            door.state === "locked"
+              ? "locked"
+              : door.state === "unavailable" || door.state === "opened-unavailable"
+                ? "unavailable"
+                : "preview",
+          door,
+        },
+        today,
+      );
+    }
+  }
+
+  function dispatch(event: RecordHandlingEvent): boolean {
+    const current = context();
+    if (!active || !current || !progressStore) return false;
+    const previous = handling;
+    const transition = reduceRecordHandling(previous, event, current);
+    handling = transition.state;
+    // Acceptance is distinct from earning a new milestone (notably a deliberate reopen).
+    const accepted =
+      event.type === "acknowledge" &&
+      previous.candidate === event.candidate &&
+      handling.candidate === null &&
+      handling.stage === "idle" &&
+      handling.generation === previous.generation + 1 &&
+      handling.pose.kind === previous.pose.kind;
+    const milestone = transition.milestone;
+    let committed = false;
+    if (milestone) {
+      committed =
+        milestone.operation === "unwrap"
+          ? progressStore.unwrap(milestone.date)
+          : progressStore.open(milestone.date);
+    }
+    publishHandling(current.today);
+    if (milestone && committed) {
+      const callback = milestone.operation === "unwrap" ? options.onUnwrapped : options.onOpened;
+      callback?.(milestone.editionId, milestone.date);
+    }
+    return accepted;
+  }
+
+  function select() {
+    const current = context();
+    if (!active || !current) return;
+    const route = options.navigation.getRoute();
+    const intent = livePickup;
+    livePickup = undefined;
+    if (
+      intent &&
+      route.kind === "day" &&
+      route.date === intent.date &&
+      intent.edition === edition &&
+      intent.generation === handling.generation
+    ) {
+      dispatch({ type: "pickup", date: intent.date });
+      return;
+    }
+    // A return already revoked the candidate before changing its address. Preserve its slot.
+    if (route.kind === "calendar" && handling.pose.kind === "collection") {
+      dispatch({ type: "refresh" });
+    } else {
+      dispatch({ type: "navigate", date: route.kind === "day" ? route.date : null });
     }
   }
 
   function refresh() {
-    if (!active || !edition) return;
-    const today = clock.today();
-    const route = options.navigation.getRoute();
-    if (view.kind === "readable" || view.kind === "revealing" || view.kind === "unavailable") {
-      const date = view.kind === "readable" ? view.candidate.date : view.door.date;
-      const entry = edition.doors.find((door) => door.date === date);
-      if (route.kind === "day" && route.date === date && entry) {
-        const door = deriveDoor(entry, today, opened);
-        if (door.state !== "locked") {
-          // Refresh messages/labels without cancelling intention, remounting a
-          // successful discovery, or silently retrying a failed readable view.
-          publish(view.kind === "readable" ? view : { ...view, door }, today);
-          return;
-        }
-      }
-    }
-    // A newly locked pending candidate is cancelled by select's generation bump.
-    select();
+    if (active && edition) dispatch({ type: "refresh" });
   }
 
   async function load() {
-    if (loadPending) return;
+    if (!active || loadPending) return;
     loadPending = true;
-    const request = ++generation;
+    livePickup = undefined;
+    const oldContext = context();
+    if (oldContext) handling = reduceRecordHandling(handling, { type: "cancel" }, oldContext).state;
+    const request = ++loadGeneration;
     publish({ kind: "loading" });
     try {
       const result = await options.loader.load();
-      if (!active || request !== generation) return;
+      if (!active || request !== loadGeneration) return;
       if (result.status !== "ready") {
         publish({ kind: "load-unavailable" });
         return;
@@ -140,40 +238,156 @@ function createSession(options: SessionOptions, progress: Map<string, ReadonlySe
         progress.get(identity),
       );
       progressStore.restore();
-      opened = progressStore.opened;
-      progress.set(identity, opened);
+      progress.set(identity, progressStore.progress);
       select();
     } catch {
-      if (active && request === generation) publish({ kind: "load-unavailable" });
+      if (active && request === loadGeneration) publish({ kind: "load-unavailable" });
     } finally {
-      if (active && (request === generation || edition)) loadPending = false;
+      if (request === loadGeneration) loadPending = false;
     }
   }
 
-  function current(candidate: ReadableCandidate): boolean {
+  function currentRoute(date: string): boolean {
     const route = options.navigation.getRoute();
+    return active && route.kind === "day" && route.date === date;
+  }
+
+  function authorize(candidate: ReadableCandidate | PresentationCandidate): boolean {
+    const current = context();
+    if (!current || !currentRoute(candidate.date)) return false;
+    if ("operation" in candidate) {
+      const allowed = authorizeCandidate(handling, candidate, current);
+      if (!allowed && handling.candidate === candidate) {
+        // Recover revoked permission immediately, but only an explicit visible lifecycle
+        // refresh may lift the background barrier.
+        const next = reduceRecordHandling(handling, { type: "rebase-motion" }, current).state;
+        if (
+          next.candidate !== handling.candidate ||
+          next.needsVisibleRefresh !== handling.needsVisibleRefresh
+        ) {
+          handling = next;
+          publishHandling(current.today);
+        }
+      }
+      return allowed;
+    }
     return (
-      active &&
-      candidate.generation === generation &&
+      current.visible &&
+      !handling.needsVisibleRefresh &&
       view.kind === "readable" &&
       view.candidate === candidate &&
-      route.kind === "day" &&
-      route.date === candidate.date
+      handling.pose.kind === "inside" &&
+      handling.pose.date === candidate.date &&
+      handling.generation === candidate.generation &&
+      current.progress.opened.has(candidate.date) &&
+      current.edition.doors.some(
+        (entry) => entry.date === candidate.date && entry.discovery === candidate.discovery,
+      )
     );
   }
 
-  function authorize(candidate: ReadableCandidate): boolean {
-    if (!current(candidate) || !edition) return false;
-    const entry = edition.doors.find((door) => door.date === candidate.date);
-    if (!entry || entry.discovery !== candidate.discovery) return false;
-    if (!opened.has(candidate.date) && candidate.date > clock.today()) {
-      select();
-      return false;
+  function pickup(date: string) {
+    const current = context();
+    if (!active || !current) return;
+    const proposed = reduceRecordHandling(handling, { type: "pickup", date }, current).state;
+    if (
+      (handling.pose.kind !== "collection" && handling.pose.kind !== "date-preview") ||
+      proposed.pose.date !== date ||
+      (proposed.pose.kind !== "held-wrapped" && proposed.pose.kind !== "held-closed") ||
+      proposed.generation === handling.generation
+    ) {
+      // Even rejected input must revoke work whose permission disappeared since the last frame.
+      handling = proposed;
+      publishHandling(current.today);
+      return;
     }
-    return true;
+    livePickup = { date, edition: current.edition, generation: handling.generation };
+    try {
+      if (currentRoute(date)) select();
+      else options.navigation.toDay(date);
+    } finally {
+      // Only the synchronous navigation notification can consume this live action.
+      livePickup = undefined;
+    }
+  }
+
+  function putBack() {
+    livePickup = undefined;
+    dispatch({ type: "put-back" });
+    if (active) options.navigation.toCalendar();
+  }
+
+  function acknowledge(
+    candidate: ReadableCandidate | PresentationCandidate,
+    presentation?: RecordPresentation,
+  ): boolean {
+    if (!isVisible() || !authorize(candidate)) return false;
+    if (!("operation" in candidate)) return true; // Restored opened history only, no write.
+    return presentation ? dispatch({ type: "acknowledge", candidate, presentation }) : false;
+  }
+
+  function fail(candidate: ReadableCandidate | PresentationCandidate) {
+    if (!currentRoute(candidate.date)) return;
+    if ("operation" in candidate) dispatch({ type: "presentation-failed", candidate });
+    else if (authorize(candidate)) {
+      const current = context();
+      if (!current) return;
+      // Retained readable access has no pending presentation candidate. Revoke its
+      // generation through the reducer, then publish one failed held destination,
+      // keeping the jacket and its return/retry controls owned by the scene.
+      const cancelled = reduceRecordHandling(handling, { type: "cancel" }, current).state;
+      handling = {
+        ...cancelled,
+        pose: { kind: "held-closed", date: candidate.date },
+        stage: "failed",
+        feedback: "failed",
+      };
+      publishHandling(current.today);
+    }
+  }
+
+  /** Controlled scenes receive the actual synchronous result, including navigation effects. */
+  function dispatchRecord(event: RecordHandlingEvent): RecordHandling {
+    if (!active) return handling;
+    switch (event.type) {
+      case "pickup":
+        pickup(event.date);
+        break;
+      case "put-back":
+        putBack();
+        break;
+      case "acknowledge":
+        acknowledge(event.candidate, event.presentation);
+        break;
+      case "presentation-failed":
+        fail(event.candidate);
+        break;
+      case "navigate":
+        // Scene route requests have cold-route semantics, never live pickup intent.
+        livePickup = undefined;
+        if (event.date === null) putBack();
+        else if (currentRoute(event.date)) select();
+        else options.navigation.toDay(event.date);
+        break;
+      case "unwrap":
+      case "open":
+      case "view-panel":
+        if (handling.pose.date && currentRoute(handling.pose.date)) dispatch(event);
+        break;
+      case "cancel":
+        livePickup = undefined;
+        dispatch(event);
+        break;
+      default:
+        dispatch(event);
+    }
+    return handling;
   }
 
   return {
+    get record() {
+      return snapshot.record;
+    },
     getSnapshot: () => snapshot,
     subscribe(this: void, listener: () => void) {
       listeners.add(listener);
@@ -183,80 +397,64 @@ function createSession(options: SessionOptions, progress: Map<string, ReadonlySe
     },
     start() {
       active = true;
-      const unsubscribe = options.navigation.subscribe(() => {
-        if (edition) select();
-      });
+      const unsubscribe = options.navigation.subscribe(select);
       if (edition) select();
       else void load();
+      // The clock only calls back while visible; hidden changes must also reach the reducer.
+      const unsubscribeVisibility = subscribeVisibility(() => {
+        if (!isVisible()) refresh();
+      });
       const unsubscribeClock = clock.subscribe(refresh);
       return () => {
         active = false;
-        generation += 1;
+        livePickup = undefined;
+        loadGeneration += 1;
         loadPending = false;
+        const current = context();
+        if (current) handling = reduceRecordHandling(handling, { type: "cancel" }, current).state;
         unsubscribe();
+        unsubscribeVisibility();
         unsubscribeClock();
       };
     },
     load,
     refresh,
+    dispatchRecord,
+    inspect(date: string) {
+      dispatch({ type: "inspect", date });
+    },
+    pickup,
+    unwrap() {
+      dispatchRecord({ type: "unwrap" });
+    },
+    open() {
+      dispatchRecord({ type: "open" });
+    },
+    viewPanel(panel: InsidePanel, destinationReady: boolean) {
+      dispatchRecord({ type: "view-panel", panel, destinationReady });
+    },
+    putBack,
+    /** Legacy pickup callers may not bypass the explicit unwrap/open commands. */
     reveal(this: void) {
-      if (!active || view.kind !== "preview" || !edition) return;
-      const date = view.door.date;
-      // Navigation and the activation itself both read the fresh local clock.
-      select();
-      if (view.kind !== "preview") return;
-      const entry = edition.doors.find((door) => door.date === date);
-      if (!entry?.discovery) return;
-      const candidate = { generation, date, discovery: entry.discovery };
-      publish({ kind: "revealing", door: view.door });
-      void (async () => {
-        try {
-          await options.prepareReveal();
-          if (!active || candidate.generation !== generation) return;
-          if (!opened.has(date) && date > clock.today()) {
-            select();
-            return;
-          }
-          publish({ kind: "readable", candidate });
-        } catch {
-          if (active && candidate.generation === generation) {
-            const door = deriveDoor(entry, clock.today(), opened);
-            publish({ kind: door.state === "locked" ? "locked" : "unavailable", door });
-          }
-        }
-      })();
+      const route = options.navigation.getRoute();
+      if (route.kind === "day") pickup(route.date);
     },
     authorize,
-    acknowledge(candidate: ReadableCandidate): boolean {
-      if (!isVisible() || !authorize(candidate) || !edition || !progressStore) return false;
-      if (!opened.has(candidate.date)) {
-        progressStore.open(candidate.date);
-        options.onOpened?.(edition.id, candidate.date);
-        publish(view);
-      }
-      return true;
-    },
-    fail(candidate: ReadableCandidate) {
-      if (!current(candidate) || !edition) return;
-      const entry = edition.doors.find((door) => door.date === candidate.date);
-      if (entry) {
-        const door = deriveDoor(entry, clock.today(), opened);
-        publish({ kind: door.state === "locked" ? "locked" : "unavailable", door });
-      }
-    },
+    acknowledge,
+    fail,
   };
 }
 
 export function useCalendarSession(options: SessionOptions) {
-  const [progress] = useState(() => new Map<string, ReadonlySet<string>>());
-  const { loader, now, navigation, prepareReveal, onOpened, getProgressStorage } = options;
+  const [progress] = useState(() => new Map<string, RecordProgress>());
+  const { loader, now, navigation, onOpened, onUnwrapped, getProgressStorage } = options;
   const session = useMemo(
     () =>
       createSession(
-        { loader, now, navigation, prepareReveal, onOpened, getProgressStorage },
+        { loader, now, navigation, onOpened, onUnwrapped, getProgressStorage },
         progress,
       ),
-    [loader, now, navigation, prepareReveal, onOpened, getProgressStorage, progress],
+    [loader, now, navigation, onOpened, onUnwrapped, getProgressStorage, progress],
   );
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
   useEffect(() => session.start(), [session]);

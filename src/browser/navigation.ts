@@ -46,17 +46,22 @@ export function createNavigation(options: { reload?: () => void } = {}) {
       };
     },
     toDay(this: void, date: string) {
-      if (parseRoute(window.location.hash).kind === "calendar") {
+      const route = parseRoute(window.location.hash);
+      if (route.kind === "day" && route.date === date) return;
+      if (route.kind === "calendar") {
         position = { y: window.scrollY, width: window.innerWidth, height: window.innerHeight };
       }
       window.history.pushState(null, "", `#day/${date}`);
       notify();
     },
     toCalendar() {
+      if (parseRoute(window.location.hash).kind === "calendar") return;
       window.history.pushState(null, "", "#calendar");
       notify();
     },
-    restoreCalendar() {
+    restoreCalendar({ sceneOwnsPosition = false }: { sceneOwnsPosition?: boolean } = {}) {
+      // The scene's final holder position supersedes the pre-pickup offset and anchor.
+      if (sceneOwnsPosition) return;
       const door = sourceDate ? document.getElementById(`door-${sourceDate}`) : null;
       const sameLayout =
         position && position.width === window.innerWidth && position.height === window.innerHeight;

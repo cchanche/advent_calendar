@@ -1,16 +1,18 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-/** A Safari-15-compatible sheet; native page scroll stays parked behind it. */
+/** A collection utility sheet; a containing scene may own the page scroll lock. */
 export function CalendarModal({
   children,
   label,
   onClose,
   className = "",
+  manageScroll = true,
 }: {
   children: ReactNode;
   label: string;
   onClose: () => void;
   className?: string;
+  manageScroll?: boolean;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
@@ -27,10 +29,12 @@ export function CalendarModal({
     };
     const y = window.scrollY;
     const source = document.activeElement;
-    body.style.position = "fixed";
-    body.style.top = `-${y}px`;
-    body.style.width = "100%";
-    body.style.overflow = "hidden";
+    if (manageScroll) {
+      body.style.position = "fixed";
+      body.style.top = `-${y}px`;
+      body.style.width = "100%";
+      body.style.overflow = "hidden";
+    }
     panel.current?.focus({ preventScroll: true });
     function keydown(event: KeyboardEvent) {
       if (event.key === "Escape") close.current();
@@ -60,12 +64,14 @@ export function CalendarModal({
     document.addEventListener("keydown", keydown);
     return () => {
       document.removeEventListener("keydown", keydown);
-      Object.assign(body.style, previous);
-      window.scrollTo(0, y);
+      if (manageScroll) {
+        Object.assign(body.style, previous);
+        window.scrollTo(0, y);
+      }
       if (source instanceof HTMLElement && source.isConnected)
         source.focus({ preventScroll: true });
     };
-  }, []);
+  }, [manageScroll]);
   return (
     <div
       className={`calendar-overlay ${className}`}

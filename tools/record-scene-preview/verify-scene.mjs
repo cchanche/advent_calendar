@@ -7,6 +7,7 @@
  * Launcher-only diagnostic (no app navigation): --startup-only
  * Core settled journey plus normal pickup interruption, both sizes: --core
  * Core plus long/unbroken text in both motion modes: --final-targeted
+ * Bounded opening/interruption and failed/incomplete right-panel checks: --t027-preview
  * Or import { verifyScene } and supply the same plan as a JS object.
  * The parent supplies selectors once the preview contract is ready:
  * {
@@ -359,7 +360,440 @@ function failure(category) {
   return error;
 }
 
-function safeError(error, phase) {
+/** Passive rAF observations: no animation seeking, speed changes, or presentation mutation. */
+function observeMotion(selectors = {}, probe, readingGeometry) {
+  window.__t027Motion?.stop();
+  const samples = [];
+  const start = performance.now();
+  let stopped = false;
+  let frame;
+  const rect = (node) => {
+    const r = node?.getBoundingClientRect();
+    return r ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
+  };
+  const matrix = (node) => {
+    if (!node) return null;
+    const m = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+    return { a: m.m11, b: m.m12, c: m.m13, x: m.m41, y: m.m42 };
+  };
+  const sample = () => {
+    if (stopped || samples.length >= 900) return;
+    const scene = document.querySelector(".record-scene");
+    const held = scene?.querySelector(".record-scene__held");
+    const active = held?.querySelector('[data-record-panel][data-active="true"]');
+    const gap = scene?.querySelector('[data-gap="true"]');
+    const front = held?.querySelector(selectors.front ?? ".record-jacket__front-leaf");
+    const back = held?.querySelector(selectors.back ?? ".record-jacket__back-leaf");
+    samples.push({
+      time: performance.now() - start,
+      timestamp: (performance.timeOrigin + performance.now()) / 1000,
+      pose: ["collection", "held-closed", "inside", "returning"].includes(scene?.dataset.pose)
+        ? scene.dataset.pose
+        : "other",
+      panel: ["left", "right"].includes(active?.dataset.recordPanel)
+        ? active.dataset.recordPanel
+        : null,
+      sameSource: !gap || gap === window.__t027Motion.source,
+      tilt: rect(held?.querySelector(".record-scene__tilt")),
+      active: rect(active),
+      left: rect(held?.querySelector('[data-record-panel="left"]')),
+      right: rect(held?.querySelector('[data-record-panel="right"]')),
+      front: rect(front),
+      back: rect(back),
+      materialVisible:
+        !!front?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) &&
+        !!back?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }),
+      anchor: rect(gap?.querySelector("[data-record-anchor]")),
+      leaf: matrix(front),
+      body: matrix(held?.querySelector(selectors.body ?? ".record-jacket__body")),
+      folding: !!held?.querySelector("[data-folding]"),
+      opened: probe?.()?.opened ?? null,
+      reading: readingGeometry(),
+      width: innerWidth,
+      height: innerHeight,
+    });
+    frame = requestAnimationFrame(sample);
+  };
+  window.__t027Motion = {
+    source: document.querySelector('[data-gap="true"]'),
+    stop() {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      return samples;
+    },
+  };
+  sample();
+}
+
+/** Inspect the actual content-bearing leaves, never an independent reading overlay. */
+function readingGeometry() {
+  const held = document.querySelector(".record-scene__held");
+  const jacket = held?.querySelector(".record-jacket");
+  const left = jacket?.querySelector('[data-record-panel="left"]');
+  const right = jacket?.querySelector('[data-record-panel="right"]');
+  const active = jacket?.querySelector('[data-record-panel][data-active="true"]');
+  const r = active?.getBoundingClientRect();
+  const body = jacket?.querySelector(".record-jacket__body");
+  const matrix = body && new DOMMatrixReadOnly(getComputedStyle(body).transform);
+  return {
+    attached:
+      held?.querySelectorAll(".record-jacket").length === 1 &&
+      held?.querySelectorAll("[data-record-panel]").length === 2 &&
+      !!left?.closest(".record-jacket__front-leaf") &&
+      !!right?.closest(".record-jacket__back-leaf"),
+    fullSize:
+      !!r &&
+      !!matrix &&
+      Math.abs(matrix.m11 - 1) < 0.01 &&
+      Math.abs(matrix.m22 - 1) < 0.01 &&
+      active.offsetWidth > 0 &&
+      active.offsetHeight > 0 &&
+      Math.abs(r.width - active.offsetWidth) <= 2 &&
+      Math.abs(r.height - active.offsetHeight) <= 2 &&
+      r.left >= -2 &&
+      r.top >= -2 &&
+      r.right <= innerWidth + 2 &&
+      r.bottom <= innerHeight + 2 &&
+      active.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }),
+  };
+}
+
+/** Synthetic cover geometry only: never collect text, image URLs, or authored attributes. */
+function coverGeometry(root) {
+  const cover = root?.querySelector(".record-cover");
+  if (!cover) return null;
+  const r = cover.getBoundingClientRect();
+  if (r.width <= 0 || r.height <= 0 || cover.offsetHeight <= 0) return null;
+  const relative = (box) => ({
+    x: (box.x - r.x) / r.width,
+    y: (box.y - r.y) / r.height,
+    width: box.width / r.width,
+    height: box.height / r.height,
+  });
+  const glyph = (selector) => {
+    const element = cover.querySelector(selector);
+    if (!element) return null;
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const box = range.getBoundingClientRect();
+    const fontSize = parseFloat(getComputedStyle(element).fontSize);
+    return { ...relative(box), fontSize, fontRatio: fontSize / cover.offsetHeight };
+  };
+  const image = cover.querySelector(".record-cover__image");
+  const style = image && getComputedStyle(image);
+  return {
+    width: r.width,
+    height: r.height,
+    number: glyph(".record-cover__number"),
+    serial: glyph(".record-cover__serial"),
+    image: image
+      ? {
+          ...relative(image.getBoundingClientRect()),
+          objectFit: ["fill", "contain", "cover", "none", "scale-down"].includes(style.objectFit)
+            ? style.objectFit
+            : "other",
+          centered: style.objectPosition === "50% 50%",
+        }
+      : null,
+  };
+}
+
+function coverContinuity(before, after) {
+  const checks = [];
+  for (const part of ["number", "serial", "image"]) {
+    const a = before?.[part],
+      b = after?.[part];
+    if (part === "image" && before && after && !a && !b) continue;
+    const divergence =
+      a && b
+        ? Math.max(
+            ...["x", "width"].map((key) => Math.abs(a[key] - b[key]) * after.width),
+            ...["y", "height"].map((key) => Math.abs(a[key] - b[key]) * after.height),
+            ...(part === "image" ? [] : [Math.abs(a.fontRatio - b.fontRatio) * after.height]),
+          )
+        : null;
+    checks.push({
+      category: `F1-return-cover-${part}-proportional-handoff`,
+      pass:
+        divergence !== null &&
+        divergence <= 1 &&
+        (part !== "image" || (a.objectFit === b.objectFit && a.centered === b.centered)),
+      divergenceCssPixels: divergence,
+      toleranceCssPixels: 1,
+    });
+  }
+  return checks;
+}
+
+function motionChecks(samples, operation) {
+  const intersects = (r, s) =>
+    r &&
+    r.width > 2 &&
+    r.height > 2 &&
+    r.x < s.width &&
+    r.y < s.height &&
+    r.x + r.width > 0 &&
+    r.y + r.height > 0;
+  const onScreen = (r, s) =>
+    intersects(r, s) &&
+    r.x >= -2 &&
+    r.y >= -2 &&
+    r.x + r.width <= s.width + 2 &&
+    r.y + r.height <= s.height + 2;
+  if (operation === "opening") {
+    const during = samples.filter((s) => s.pose === "inside" && s.folding);
+    const fold = during.filter((s) => s.materialVisible && s.leaf && Math.abs(s.leaf.a) < 0.95);
+    const spread = during.filter(
+      (s) =>
+        s.materialVisible &&
+        s.leaf?.a < -0.8 &&
+        intersects(s.front, s) &&
+        intersects(s.back, s) &&
+        s.reading.attached &&
+        onScreen(s.left, s) &&
+        onScreen(s.right, s),
+    );
+    const bodyPositions = during.map((s) => s.body?.x).filter(Number.isFinite);
+    return [
+      {
+        category: "opening-content-attached-to-single-jacket",
+        pass: during.length >= 2 && during.every((s) => s.reading.attached),
+      },
+      {
+        category: "opening-O-only-at-actual-fullsize-reading",
+        pass:
+          Number.isFinite(samples[0]?.opened) &&
+          samples.some((s) => s.opened > samples[0].opened && s.reading.fullSize) &&
+          samples.every((s) => s.opened <= samples[0].opened || s.reading.fullSize),
+      },
+      {
+        category: "F2-normal-speed-intermediate-fold",
+        pass: fold.length >= 2,
+        samples: fold.length,
+      },
+      {
+        category: "F2-connected-spread-during-opening",
+        pass: spread.length >= 2 && Math.max(...bodyPositions) - Math.min(...bodyPositions) > 8,
+        samples: spread.length,
+      },
+    ];
+  }
+  const before = samples[0];
+  const returning = samples.filter((s) => s.pose === "returning" && s.tilt);
+  const first = returning[0];
+  const last = returning.at(-1);
+  const distance = (a, b) =>
+    a && b ? Math.hypot(a.x - b.x, a.y - b.y, a.width - b.width, a.height - b.height) : Infinity;
+  // Content and material share one leaf; preserve its actual return-start geometry.
+  const leaf = operation === "left" ? "front" : "back";
+  const startDelta = distance(before?.[leaf], first?.[leaf]);
+  const startScale = Math.max(before?.[leaf]?.width ?? 0, before?.[leaf]?.height ?? 0, 1);
+  let maxNormalizedJump = 0;
+  for (let index = 1; index < returning.length; index++) {
+    const previous = returning[index - 1],
+      current = returning[index];
+    if (current.time - previous.time <= 80)
+      maxNormalizedJump = Math.max(
+        maxNormalizedJump,
+        distance(previous.tilt, current.tilt) /
+          Math.max(previous.tilt.width, previous.tilt.height, 1),
+      );
+  }
+  const gathered = returning.filter(
+    (s) => onScreen(s.tilt, s) && s.tilt.width < (before?.tilt?.width ?? 0) * 0.92,
+  );
+  return [
+    {
+      category: `F1-${operation}-return-start-continuity`,
+      pass:
+        before?.panel === operation &&
+        !!first &&
+        first.time < 150 &&
+        startDelta <= Math.max(16, startScale * 0.15),
+      startDelta,
+      elapsed: first?.time ?? null,
+    },
+    {
+      category: `F1-${operation}-return-path-continuity`,
+      pass:
+        returning.length >= 3 && returning.every((s) => s.sameSource) && maxNormalizedJump < 0.45,
+      samples: returning.length,
+      maxNormalizedJump,
+    },
+    {
+      category: `F1-${operation}-return-holder-endpoint`,
+      pass: !!last && distance(last.tilt, last.anchor) <= 20,
+      endpointDelta: last ? distance(last.tilt, last.anchor) : null,
+    },
+    {
+      category: `F3-${operation}-visible-gather-zoom-out`,
+      pass: gathered.length >= 2,
+      samples: gathered.length,
+    },
+  ];
+}
+
+/** Narrow complement to the production journey, not another full preview matrix. */
+export function t027PreviewPlan() {
+  const plan = defaultPlan();
+  plan.recording = true;
+  const initial = plan.scenarios.find((s) => s.id === "fail-open" && s.motion === "normal");
+  const closed = initial.steps.slice(1, 4);
+  const open = {
+    action: "click",
+    selector: "[data-record-object]",
+    skipSettleAfter: true,
+    expect: { pose: "inside", stage: "preparing-open", panel: "left", unwrapped: 3, opened: 1 },
+  };
+  const outside = "[data-record-return]";
+  const reading = "[data-record-swipe]";
+  plan.scenarios = [
+    {
+      id: "opening-fresh-reading-consumed",
+      motion: "normal",
+      steps: [
+        ...closed,
+        open,
+        {
+          action: "swipe",
+          selector: reading,
+          direction: "left",
+          skipSettleBefore: true,
+          requireOpeningActive: true,
+          requireReadingSettlement: true,
+          expect: { pose: "inside", stage: "idle", panel: "left", unwrapped: 3, opened: 2 },
+          readingGeometry: true,
+          screenshot: true,
+        },
+        {
+          action: "swipe",
+          selector: '[data-record-panel="left"]',
+          direction: "left",
+          expect: { panel: "right", opened: 2 },
+          readingGeometry: true,
+          screenshot: true,
+        },
+        {
+          action: "click",
+          selector: outside,
+          observeMotion: "right",
+          returnGeometry: true,
+          expect: { pose: "collection", gapCount: 0, unwrapped: 3, opened: 2 },
+        },
+      ],
+    },
+    {
+      id: "opening-early-outside-no-O",
+      motion: "normal",
+      steps: [
+        ...closed,
+        open,
+        {
+          action: "click",
+          selector: outside,
+          skipSettleBefore: true,
+          requireOpeningActive: true,
+          returnGeometry: true,
+          expect: { pose: "collection", gapCount: 0, unwrapped: 3, opened: 1 },
+          screenshot: true,
+        },
+        { action: "check", expect: { pose: "collection", unwrapped: 3, opened: 1 } },
+      ],
+    },
+    {
+      id: "opening-natural-fullsize-auto-O",
+      motion: "normal",
+      steps: [
+        ...closed,
+        {
+          action: "click",
+          selector: "[data-record-object]",
+          observeMotion: "opening",
+          expect: { pose: "inside", stage: "idle", panel: "left", unwrapped: 3, opened: 2 },
+          readingGeometry: true,
+          screenshot: true,
+        },
+        {
+          action: "click",
+          selector: outside,
+          observeMotion: "left",
+          returnGeometry: true,
+          expect: { pose: "collection", gapCount: 0, unwrapped: 3, opened: 2 },
+        },
+      ],
+    },
+    plan.scenarios.find((s) => s.id === "wait-open" && s.motion === "normal"),
+    ...["missing-right", "throw-right"].map((value) => ({
+      id: value,
+      motion: "normal",
+      expectedRenderFailure: value === "throw-right",
+      steps: initial.steps.map((step, index) => {
+        if (index === 0) return { ...step, value };
+        if (value === "missing-right" && step.expect?.stage === "failed")
+          return { ...step, expect: { ...step.expect, stage: "preparing-open" } };
+        return step;
+      }),
+    })),
+  ];
+  return plan;
+}
+
+export function safeError(error, phase) {
+  const categories = new Set([
+    "harness-error",
+    "browser-cache-unavailable",
+    "browser-candidate-count",
+    "browser-profile-create-error",
+    "browser-launch-error",
+    "browser-launch-exit",
+    "devtools-endpoint-timeout",
+    "cdp-command-error",
+    "cdp-command-timeout",
+    "cdp-connection-closed",
+    "cdp-connect-timeout",
+    "cdp-connect-error",
+    "cdp-send-error",
+    "fixture-contract-required",
+    "invalid-probe",
+    "invalid-artwork-pattern",
+    "scenario-steps-required",
+    "invalid-action",
+    "action-selector-required",
+    "expect-requires-probe",
+    "invalid-swipe-direction",
+    "invalid-scroll-offset",
+    "invalid-selector-list",
+    "preview-http-status",
+    "preview-unavailable",
+    "fixture-evaluation-error",
+    "fixture-state-timeout",
+    "invalid-synthetic-route",
+    "delayed-artwork-request-missing",
+    "action-target-occluded",
+    "action-target-not-visible",
+    "invalid-cli-arguments",
+    "invalid-plan-json",
+  ]);
+  const phases = new Set([
+    "cli",
+    "default-plan",
+    "plan-validation",
+    "preview-preflight",
+    "browser-launch",
+    "evidence-directory",
+    "cdp-connect",
+    "target-create",
+    "context-create",
+    "target-attach",
+    "screenshot-write",
+    "scenario",
+    "recording-finalize",
+    "target-close",
+    "context-dispose",
+    "browser-cleanup",
+    "checkpoint-write",
+    "report-write",
+  ]);
   const names = [
     "Error",
     "TypeError",
@@ -381,13 +815,18 @@ function safeError(error, phase) {
     "ECONNREFUSED",
     "ECONNRESET",
   ];
-  const frame = String(error?.stack ?? "").match(/verify-scene\.mjs:(\d+):(\d+)/);
+  const frame = String(error?.stack ?? "").match(/verify-(scene|production)\.mjs:(\d+):(\d+)/);
+  const resolvedPhase = phases.has(error?.phase)
+    ? error.phase
+    : phases.has(phase)
+      ? phase
+      : "unknown";
   return {
-    category: error?.category ?? "harness-error",
-    phase: error?.phase ?? phase,
+    category: categories.has(error?.category) ? error.category : "harness-error",
+    phase: resolvedPhase,
     errorName: names.includes(error?.name) ? error.name : "OtherError",
     ...(codes.includes(error?.code) ? { code: error.code } : {}),
-    ...(frame ? { harnessLine: Number(frame[1]) } : {}),
+    ...(frame ? { harnessFile: `verify-${frame[1]}.mjs`, harnessLine: Number(frame[2]) } : {}),
   };
 }
 
@@ -517,6 +956,13 @@ export async function startupDiagnostic() {
 }
 
 async function browserBinary() {
+  const pinned = join(homedir(), ".cache/ms-playwright/chromium-1255/chrome-linux64/chrome");
+  try {
+    await access(pinned, constants.X_OK);
+    return pinned;
+  } catch {
+    // Retain cache discovery for machines with a different single installed build.
+  }
   const root = join(homedir(), ".cache/ms-playwright");
   const found = [];
   async function walk(directory, depth = 0) {
@@ -735,6 +1181,8 @@ function checkPlan(plan) {
           "rememberScroll",
           "artworkPending",
           "releaseArtwork",
+          "reload",
+          "navigate",
         ].includes(step.action)
       )
         throw failure("invalid-action");
@@ -771,10 +1219,12 @@ export async function verifyScene(plan = defaultPlan()) {
 
 async function runScene(plan, status) {
   checkPlan(plan);
+  const production = plan.syntheticProduction;
+  const baseUrl = production ? "http://localhost:5173/#calendar" : BASE_URL;
   status.phase = "preview-preflight";
-  // Only the fixed, existing local synthetic preview may be navigated by this harness.
+  // Fixed owner-server URLs only; production content is intercepted before navigation.
   try {
-    const response = await fetch(BASE_URL, {
+    const response = await fetch(baseUrl, {
       signal: AbortSignal.timeout(5_000),
       redirect: "error",
     });
@@ -788,6 +1238,13 @@ async function runScene(plan, status) {
   let cdp;
   let evidenceDirectory;
   const results = [];
+  const reportSnapshot = () => ({
+    kind: production ? "synthetic-production-route-chromium-only" : "synthetic-chromium-only",
+    evidenceDirectory,
+    pass:
+      results.length > 0 && results.every((result) => result.checks.every((check) => check.pass)),
+    results,
+  });
   const shutdown = () => {
     void browser.stop();
   };
@@ -795,13 +1252,24 @@ async function runScene(plan, status) {
   process.once("SIGTERM", shutdown);
   try {
     status.phase = "evidence-directory";
-    if (plan.screenshots) evidenceDirectory = await mkdtemp("/tmp/opencode/record-scene-evidence-");
+    if (plan.screenshots || plan.recording)
+      evidenceDirectory = await mkdtemp(
+        production
+          ? "/tmp/opencode/record-production-current-"
+          : "/tmp/opencode/record-scene-current-",
+      );
     status.phase = "cdp-connect";
     cdp = await CDP.connect(browser.endpoint);
     for (const [width, height] of SIZES) {
       for (const [scenarioIndex, scenario] of plan.scenarios.entries()) {
+        status.phase = "context-create";
+        const { browserContextId } = await cdp.send("Target.createBrowserContext");
         status.phase = "target-create";
-        const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank" });
+        const { targetId } = await cdp.send("Target.createTarget", {
+          url: "about:blank",
+          browserContextId,
+        });
+        status.phase = "target-attach";
         const { sessionId } = await cdp.send("Target.attachToTarget", { targetId, flatten: true });
         const send = (method, params) => cdp.send(method, params, sessionId);
         const evaluate = async (expression) => {
@@ -825,10 +1293,26 @@ async function runScene(plan, status) {
           consoleErrors: 0,
           consoleWarnings: 0,
           exceptions: 0,
+          expectedRenderErrors: 0,
+          expectedRenderExceptions: 0,
+          typeErrors: 0,
+          referenceErrors: 0,
+          resizeObserverWarnings: 0,
+          reactWarnings: 0,
+          otherWarnings: 0,
+          hmrUpdates: 0,
+          hmrReloads: 0,
           networkFailures: 0,
           artworkHeld: 0,
           interceptionErrors: 0,
+          syntheticEditions: 0,
+          blockedRequests: 0,
+          recordingErrors: 0,
         };
+        let recording = false;
+        let frameCount = 0;
+        let frameWrites = Promise.resolve();
+        const frames = [];
         const held = new Set();
         let releasing = false;
         let currentWidth = width;
@@ -847,15 +1331,136 @@ async function runScene(plan, status) {
             : send("Fetch.continueRequest", { requestId });
         const listener = (event) => {
           if (event.sessionId !== sessionId) return;
-          if (event.method === "Runtime.consoleAPICalled") {
-            if (event.params.type === "error") counts.consoleErrors++;
-            if (event.params.type === "warning") counts.consoleWarnings++;
+          if (event.method === "Page.screencastFrame") {
+            const { data, sessionId: frameSession, metadata } = event.params;
+            const index = ++frameCount;
+            const step = currentStep;
+            frameWrites = frameWrites
+              .then(async () => {
+                if (index <= 2400 && evidenceDirectory) {
+                  const filename = `${width}x${height}-scenario-${scenarioIndex + 1}-frame-${String(index).padStart(4, "0")}.png`;
+                  await writeFile(join(evidenceDirectory, filename), Buffer.from(data, "base64"));
+                  frames.push({
+                    file: filename,
+                    step,
+                    timestamp: metadata.timestamp,
+                    width: metadata.deviceWidth,
+                    height: metadata.deviceHeight,
+                  });
+                }
+              })
+              .catch(() => {
+                counts.recordingErrors++;
+              })
+              .finally(async () => {
+                try {
+                  await send("Page.screencastFrameAck", { sessionId: frameSession });
+                } catch {
+                  counts.recordingErrors++;
+                }
+              });
           }
-          if (event.method === "Runtime.exceptionThrown") counts.exceptions++;
+          if (event.method === "Runtime.consoleAPICalled") {
+            if (event.params.type === "error") {
+              if (
+                scenario.expectedRenderFailure &&
+                JSON.stringify(event.params.args).includes("Synthetic right-panel render failure")
+              )
+                counts.expectedRenderErrors++;
+              else counts.consoleErrors++;
+            }
+            if (event.params.type === "warning") {
+              counts.consoleWarnings++;
+              // Inspect locally, return only closed-vocabulary counters.
+              const text = JSON.stringify(event.params.args);
+              if (text.includes("ResizeObserver")) counts.resizeObserverWarnings++;
+              else if (/React|react|ErrorBoundary|error boundary/.test(text))
+                counts.reactWarnings++;
+              else counts.otherWarnings++;
+            }
+          }
+          if (event.method === "Runtime.exceptionThrown") {
+            const name = event.params.exceptionDetails?.exception?.className;
+            if (name === "TypeError") counts.typeErrors++;
+            if (name === "ReferenceError") counts.referenceErrors++;
+            if (
+              scenario.expectedRenderFailure &&
+              JSON.stringify(event.params.exceptionDetails).includes(
+                "Synthetic right-panel render failure",
+              )
+            )
+              counts.expectedRenderExceptions++;
+            else counts.exceptions++;
+          }
+          if (event.method === "Network.webSocketFrameReceived") {
+            try {
+              const message = JSON.parse(event.params.response.payloadData);
+              if (message.type === "update") counts.hmrUpdates++;
+              if (message.type === "full-reload") counts.hmrReloads++;
+            } catch {
+              // Non-Vite websocket data has no diagnostic output.
+            }
+          }
           if (event.method === "Network.loadingFailed" && !event.params.canceled)
             counts.networkFailures++;
           if (event.method === "Fetch.requestPaused") {
             const { requestId } = event.params;
+            if (production) {
+              // Request-stage interception: never request the real edition payload.
+              // No URL, body, error text or authored data is returned in diagnostics.
+              void (async () => {
+                const url = new URL(event.params.request.url);
+                const fulfill = (text, type) =>
+                  send("Fetch.fulfillRequest", {
+                    requestId,
+                    responseCode: 200,
+                    responseHeaders: [
+                      { name: "Content-Type", value: type },
+                      { name: "Cache-Control", value: "no-store" },
+                    ],
+                    body: Buffer.from(text).toString("base64"),
+                  });
+                if (url.origin !== "http://localhost:5173") {
+                  counts.blockedRequests++;
+                  await send("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" });
+                } else if (
+                  url.pathname === "/src/content/edition.json" &&
+                  url.searchParams.has("url")
+                ) {
+                  await fulfill(
+                    'export default "/__synthetic_t027_edition.json";',
+                    "application/javascript",
+                  );
+                } else if (url.pathname === "/src/content/artwork.ts") {
+                  // Synthetic edition has no artwork; avoid expanding the real eager asset map.
+                  await fulfill(
+                    "export function getArtworkUrl() { return undefined; }",
+                    "application/javascript",
+                  );
+                } else if (
+                  url.pathname === "/__synthetic_t027_edition.json" ||
+                  url.pathname === "/src/content/edition.json"
+                ) {
+                  counts.syntheticEditions++;
+                  await fulfill(JSON.stringify(production.edition), "application/json");
+                } else if (event.params.resourceType === "Image") {
+                  await send("Fetch.fulfillRequest", {
+                    requestId,
+                    responseCode: 200,
+                    responseHeaders: [{ name: "Content-Type", value: "image/svg+xml" }],
+                    body: SYNTHETIC_ARTWORK,
+                  });
+                } else if (url.pathname.startsWith("/src/content/")) {
+                  counts.blockedRequests++;
+                  await send("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" });
+                } else {
+                  await send("Fetch.continueRequest", { requestId });
+                }
+              })().catch(() => {
+                counts.interceptionErrors++;
+              });
+              return;
+            }
             if (releasing)
               void releaseRequest(requestId).catch(() => {
                 counts.interceptionErrors++;
@@ -875,6 +1480,27 @@ async function runScene(plan, status) {
           await send("Network.enable");
           await send("Network.setCacheDisabled", { cacheDisabled: true });
           await send("Page.enable");
+          if (production) {
+            await send("Emulation.setTimezoneOverride", { timezoneId: "UTC" });
+            await send("Page.addScriptToEvaluateOnNewDocument", {
+              source: `(() => {
+              const NativeDate = Date;
+              const fixed = NativeDate.parse('2026-12-24T12:00:00Z');
+              window.Date = class extends NativeDate {
+                constructor(...args) { super(...(args.length ? args : [fixed])); }
+                static now() { return fixed; }
+              };
+              // Isolated browser context owns storage; reload deliberately retains it.
+              const key = ${JSON.stringify(production.storageKey)};
+              const original = Storage.prototype.setItem;
+              window.__t027Writes = 0;
+              Storage.prototype.setItem = function(name, value) {
+                if (this === localStorage && name === key) window.__t027Writes++;
+                return original.call(this, name, value);
+              };
+            })()`,
+            });
+          }
           await send("Emulation.setDeviceMetricsOverride", {
             width,
             height,
@@ -890,14 +1516,27 @@ async function runScene(plan, status) {
               },
             ],
           });
-          if (plan.artworkPattern)
+          if (production)
+            await send("Fetch.enable", {
+              patterns: [{ urlPattern: "*", requestStage: "Request" }],
+            });
+          else if (plan.artworkPattern)
             await send("Fetch.enable", {
               patterns: [
                 { urlPattern: plan.artworkPattern, resourceType: "Image", requestStage: "Request" },
               ],
             });
-          await send("Page.navigate", { url: BASE_URL });
+          await send("Page.navigate", { url: baseUrl });
           await waitFor(`Boolean(document.querySelector(${JSON.stringify(plan.ready)}))`);
+          if (plan.recording && scenario.motion !== "reduced") {
+            await send("Page.startScreencast", {
+              format: "png",
+              maxWidth: width * 2,
+              maxHeight: height * 2,
+              everyNthFrame: 1,
+            });
+            recording = true;
+          }
           for (const [stepIndex, step] of scenario.steps.entries()) {
             currentStep = stepIndex + 1;
             let gestureScrollBefore;
@@ -905,7 +1544,18 @@ async function runScene(plan, status) {
               await waitFor(
                 `document.getAnimations().every(animation => animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity)`,
               );
-            if (step.action === "configure") {
+            if (step.observeMotion)
+              await evaluate(
+                `(${observeMotion.toString()})(${JSON.stringify(plan.motionSelectors ?? {})}, () => (${plan.probe}), ${readingGeometry.toString()})`,
+              );
+            if (step.action === "reload") {
+              await send("Page.reload", { ignoreCache: true });
+              await waitFor(`Boolean(document.querySelector(${JSON.stringify(plan.ready)}))`);
+            } else if (step.action === "navigate") {
+              if (!/^#(?:calendar|day\/2026-12-(?:0[1-9]|1\d|2[0-4]))$/.test(step.hash))
+                throw failure("invalid-synthetic-route");
+              await evaluate(`location.hash = ${JSON.stringify(step.hash)}`);
+            } else if (step.action === "configure") {
               await evaluate(`(() => {
                 const select = [...document.querySelectorAll('select')].find(e => [...e.options].some(o => o.value === 'wait-unwrap'));
                 if (!select) throw new Error('fixture-control-missing');
@@ -996,7 +1646,7 @@ async function runScene(plan, status) {
                           const a=anchor?.getBoundingClientRect(),d=divider?.getBoundingClientRect();
                           const releaseDistance=a&&d?Math.max(0,a.bottom-d.top+8):null;
                           const envelope=a&&d?{top:Math.min(a.top-releaseDistance-4,d.top),bottom:Math.max(a.bottom+4,d.bottom),left:Math.min(a.left-4,d.left),right:Math.max(a.right+4,d.right)}:null;
-                          return {anchor:rect(anchor),divider:rect(divider),tilt:rect(tilt),travel:rect(travel),viewport:{width:innerWidth,height:innerHeight,scrollY},releaseDistance,envelope,travelTransform: travel ? getComputedStyle(travel).transform : null,tiltTransform:tilt ? getComputedStyle(tilt).transform : null};
+                          return {anchor:rect(anchor),divider:rect(divider),tilt:rect(tilt),travel:rect(travel),cover:(${coverGeometry.toString()})(tilt),viewport:{width:innerWidth,height:innerHeight,scrollY},releaseDistance,envelope,travelTransform: travel ? getComputedStyle(travel).transform : null,tiltTransform:tilt ? getComputedStyle(tilt).transform : null};
                         };
                         entry.start = snapshot();
                         record.animations.push(entry);
@@ -1010,6 +1660,7 @@ async function runScene(plan, status) {
                   const source = slot?.dataset.recordSlot;
                   const record = { samples:0, sameSource:true, last:null, maxCenterError:0, animations:[] };
                   window.__recordSceneReturnSample = record;
+                  window.__recordSceneSeatedCover = () => (${coverGeometry.toString()})(slot?.querySelector('[data-record-anchor]'));
                   const sample = () => {
                     const gap = document.querySelector('[data-gap="true"]');
                     const tilt = document.querySelector('.record-scene__tilt');
@@ -1071,9 +1722,38 @@ async function runScene(plan, status) {
                     pass: active,
                   });
                 }
+                if (step.requireOpeningActive) {
+                  const active = await evaluate(`(() => {
+                    const actual = (${plan.probe});
+                    return actual.stage === 'preparing-open' &&
+                      !!document.querySelector('.record-scene__held [data-folding]') &&
+                      document.getAnimations().some(animation => animation.playState === 'running' &&
+                        animation.effect?.target?.closest('.record-jacket'));
+                  })()`);
+                  checks.push({
+                    step: currentStep,
+                    category: "fresh-action-before-usable-opening",
+                    pass: active,
+                  });
+                }
                 if (step.pageScrollUnchanged)
                   gestureScrollBefore = await evaluate("window.scrollY");
                 await touch("touchStart", x, y);
+                if (step.requireReadingSettlement) {
+                  const settled = await evaluate(`(() => {
+                    const actual = (${plan.probe});
+                    const reading = (${readingGeometry.toString()})();
+                    return actual.panel === 'left' && reading.attached && reading.fullSize &&
+                      !document.querySelector('.record-scene__held [data-folding]') &&
+                      !document.getAnimations().some(animation => animation.playState === 'running' &&
+                        animation.effect?.target?.closest('.record-jacket'));
+                  })()`);
+                  checks.push({
+                    step: currentStep,
+                    category: "fresh-reading-contact-immediate-fullsize-left",
+                    pass: settled,
+                  });
+                }
                 if (step.action === "swipe") {
                   const horizontal = ["left", "right"].includes(step.direction);
                   const sign = ["left", "up"].includes(step.direction) ? -1 : 1;
@@ -1113,6 +1793,119 @@ async function runScene(plan, status) {
             await evaluate(
               "new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))",
             );
+            if (step.expect && plan.settle && !step.skipSettleAfter) {
+              const stable = await evaluate(
+                `(() => { const actual = (${plan.probe}); return Object.entries(${JSON.stringify(step.expect)}).every(([key,value]) => JSON.stringify(actual?.[key]) === JSON.stringify(value)); })()`,
+              );
+              checks.push({
+                step: currentStep,
+                category: "fixture-state-retained-after-settlement",
+                pass: stable,
+              });
+            }
+            if (step.observeMotion) {
+              const samples = await evaluate("window.__t027Motion.stop()");
+              checks.push(
+                ...motionChecks(samples, step.observeMotion).map((check) => ({
+                  step: currentStep,
+                  ...check,
+                })),
+              );
+              if (recording) {
+                await frameWrites;
+                const captured = (predicate) => {
+                  const matching = samples.filter(predicate);
+                  return frames.filter((frame) =>
+                    matching.some((sample) => Math.abs(frame.timestamp - sample.timestamp) <= 0.04),
+                  ).length;
+                };
+                const phases =
+                  step.observeMotion === "opening"
+                    ? [
+                        ["fold", (s) => s.folding && s.leaf && Math.abs(s.leaf.a) < 0.95],
+                        [
+                          "spread",
+                          (s) =>
+                            s.folding &&
+                            s.leaf?.a < -0.8 &&
+                            s.body?.a < 0.9 &&
+                            s.reading.attached &&
+                            [s.left, s.right].every(
+                              (r) =>
+                                r &&
+                                r.width > 2 &&
+                                r.height > 2 &&
+                                r.x >= -2 &&
+                                r.y >= -2 &&
+                                r.x + r.width <= s.width + 2 &&
+                                r.y + r.height <= s.height + 2,
+                            ),
+                        ],
+                      ]
+                    : [
+                        ["return", (s) => s.pose === "returning"],
+                        [
+                          "gather",
+                          (s) =>
+                            s.pose === "returning" &&
+                            s.tilt &&
+                            s.tilt.width < (samples[0]?.tilt?.width ?? 0) * 0.92 &&
+                            s.tilt.x >= -2 &&
+                            s.tilt.y >= -2 &&
+                            s.tilt.x + s.tilt.width <= s.width + 2 &&
+                            s.tilt.y + s.tilt.height <= s.height + 2,
+                        ],
+                      ];
+                for (const [phase, predicate] of phases) {
+                  const count = captured(predicate);
+                  checks.push({
+                    step: currentStep,
+                    category: `lossless-normal-speed-${String(phase)}-frames`,
+                    pass: count >= 2,
+                    frames: count,
+                  });
+                }
+              }
+              if (evidenceDirectory)
+                await writeFile(
+                  join(
+                    evidenceDirectory,
+                    `${width}x${height}-scenario-${scenarioIndex + 1}-step-${currentStep}-motion.json`,
+                  ),
+                  JSON.stringify(samples),
+                );
+            }
+            if (step.readingGeometry) {
+              const reading = await evaluate(`(${readingGeometry.toString()})()`);
+              checks.push({
+                step: currentStep,
+                category: "committed-fullsize-content-attached-reading",
+                pass: reading.attached && reading.fullSize,
+              });
+            }
+            if (step.quietStates) {
+              const quiet = await evaluate(`(() => {
+                const slots = [...document.querySelectorAll('[data-record-slot][data-available="true"]')];
+                const routine = /\\b(?:available|unwrapped|opened|wrapped|ready)\\b/i;
+                return slots.length > 0 && slots.every(slot => !routine.test(slot.innerText));
+              })()`);
+              checks.push({
+                step: currentStep,
+                category: "F4-no-routine-per-record-state-prose",
+                pass: quiet,
+              });
+            }
+            if (step.unavailableState) {
+              const unavailable = await evaluate(`(() => {
+                const slot = document.querySelector(${JSON.stringify(step.unavailableState)});
+                return !!slot && /unavailable|isn't available|not available/i.test(slot.innerText);
+              })()`);
+              checks.push({
+                step: currentStep,
+                category: "F4-necessary-unavailable-retained",
+                pass: unavailable,
+              });
+            }
             if (
               step.stagedMotion &&
               scenario.motion === "normal" &&
@@ -1156,6 +1949,23 @@ async function runScene(plan, status) {
             }
             if (step.returnGeometry) {
               const sample = await evaluate("window.__recordSceneReturnSample");
+              if (["left", "right"].includes(step.observeMotion)) {
+                const endpoint = sample.animations
+                  .filter(
+                    (animation) =>
+                      animation.role === "travel" &&
+                      animation.property === "transform" &&
+                      animation.outcome === "finish",
+                  )
+                  .at(-1)?.end?.cover;
+                const seated = await evaluate("window.__recordSceneSeatedCover()");
+                checks.push(
+                  ...coverContinuity(endpoint, seated).map((check) => ({
+                    step: currentStep,
+                    ...check,
+                  })),
+                );
+              }
               checks.push({
                 step: stepIndex + 1,
                 category: "return-animation-evidence",
@@ -1276,6 +2086,21 @@ async function runScene(plan, status) {
           checks.push({ step: currentStep, ...safeError(error, "scenario"), pass: false });
           if (evidenceDirectory) {
             try {
+              const samples = await evaluate("window.__t027Motion?.stop() ?? []");
+              if (samples.length)
+                await writeFile(
+                  join(
+                    evidenceDirectory,
+                    `${width}x${height}-scenario-${scenarioIndex + 1}-failure-motion.json`,
+                  ),
+                  JSON.stringify(samples),
+                );
+            } catch {
+              // Failure category already recorded; never emit raw evaluation details.
+            }
+          }
+          if (evidenceDirectory) {
+            try {
               const image = await send("Page.captureScreenshot", {
                 format: "png",
                 captureBeyondViewport: false,
@@ -1292,9 +2117,58 @@ async function runScene(plan, status) {
             }
           }
         } finally {
+          status.phase = "recording-finalize";
+          if (recording) {
+            try {
+              await send("Page.stopScreencast");
+            } catch {
+              counts.recordingErrors++;
+            }
+          }
+          await frameWrites;
+          if (recording && evidenceDirectory) {
+            await writeFile(
+              join(
+                evidenceDirectory,
+                `${width}x${height}-scenario-${scenarioIndex + 1}-frames.json`,
+              ),
+              JSON.stringify(
+                { format: "png", normalSpeed: true, truncated: frameCount > 2400, frames },
+                null,
+                2,
+              ),
+            );
+            checks.push({
+              category: "normal-speed-recording",
+              pass: frames.length > 2 && frameCount <= 2400 && counts.recordingErrors === 0,
+              frames: frames.length,
+            });
+          }
           cdp.listeners.delete(listener);
+          if (evidenceDirectory) {
+            status.phase = "checkpoint-write";
+            await writeFile(
+              join(
+                evidenceDirectory,
+                `${width}x${height}-scenario-${scenarioIndex + 1}-checkpoint.json`,
+              ),
+              JSON.stringify(
+                {
+                  complete: false,
+                  cleanupComplete: false,
+                  size: { width, height, dpr: 2 },
+                  counts,
+                  checks,
+                },
+                null,
+                2,
+              ),
+            );
+          }
           status.phase = "target-close";
           await cdp.send("Target.closeTarget", { targetId });
+          status.phase = "context-dispose";
+          await cdp.send("Target.disposeBrowserContext", { browserContextId });
         }
         checks.push({
           category: "console-clean",
@@ -1302,6 +2176,15 @@ async function runScene(plan, status) {
             counts.consoleErrors === 0 && counts.consoleWarnings === 0 && counts.exceptions === 0,
         });
         checks.push({ category: "interception-clean", pass: counts.interceptionErrors === 0 });
+        checks.push({
+          category: "no-dev-source-update-during-journey",
+          pass: counts.hmrUpdates === 0 && counts.hmrReloads === 0,
+        });
+        if (production)
+          checks.push({
+            category: "synthetic-edition-intercepted",
+            pass: counts.syntheticEditions > 0 && counts.blockedRequests === 0,
+          });
         results.push({
           size: { width, height, dpr: 2 },
           scenario: scenarioIndex + 1,
@@ -1309,6 +2192,21 @@ async function runScene(plan, status) {
           counts,
           checks,
         });
+        if (evidenceDirectory) {
+          status.phase = "checkpoint-write";
+          await writeFile(
+            join(evidenceDirectory, "checkpoint.json"),
+            JSON.stringify(
+              {
+                ...reportSnapshot(),
+                complete: false,
+                cleanupComplete: false,
+              },
+              null,
+              2,
+            ),
+          );
+        }
       }
     }
   } catch (error) {
@@ -1321,12 +2219,8 @@ async function runScene(plan, status) {
     process.removeListener("SIGINT", shutdown);
     process.removeListener("SIGTERM", shutdown);
   }
-  const report = {
-    kind: "synthetic-chromium-only",
-    evidenceDirectory,
-    pass: results.every((result) => result.checks.every((check) => check.pass)),
-    results,
-  };
+  status.phase = "report-write";
+  const report = { ...reportSnapshot(), complete: true, cleanupComplete: true };
   if (evidenceDirectory)
     await writeFile(join(evidenceDirectory, "report.json"), JSON.stringify(report, null, 2));
   return report;
@@ -1342,10 +2236,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     } else {
       const coreOnly = args.length === 1 && args[0] === "--core";
       const finalTargeted = args.length === 1 && args[0] === "--final-targeted";
-      if (args.length && !coreOnly && !finalTargeted && (args.length !== 2 || args[0] !== "--plan"))
+      const t027Preview = args.length === 1 && args[0] === "--t027-preview";
+      if (
+        args.length &&
+        !coreOnly &&
+        !finalTargeted &&
+        !t027Preview &&
+        (args.length !== 2 || args[0] !== "--plan")
+      )
         throw failure("invalid-cli-arguments");
       let plan = defaultPlan();
-      if (coreOnly || finalTargeted) {
+      if (t027Preview) plan = t027PreviewPlan();
+      else if (coreOnly || finalTargeted) {
         const selected = finalTargeted
           ? ["fixture-1", "fixture-7", "fixture-8", "pickup-interruption"]
           : ["fixture-1", "pickup-interruption"];

@@ -216,6 +216,14 @@ Long/unbroken titles, credits and prose wrap fully. Both panels contain discover
 for valid note-only/trivia-only discoveries. The selected panel is a reading position,
 not another discovery or an additional saved milestone.
 
+**Approved bounded correction, 2026-11-29:** content may move with the brief
+fold/spread. A fresh reading gesture makes full-size reading immediately available;
+swipe and outside return interrupt immediately without waiting for animation.
+The small/moving spread does not itself establish usable presentation or progress.
+This [owner approval](../spec.md#session-2026-11-29--approved-content-bearing-fold-correction)
+authorizes the correction; subsequent [implementation verification](../implementation-evidence.md#content-bearing-correction-automated-verification--2026-11-29)
+records delivery and sampled transition acceptance without a new owner-runtime observation.
+
 Provide horizontal swipe through the existing panel commands (FR-017): leftward
 from left to right, rightward back. No pickup left/right/overview buttons. Recognize
 deliberate horizontal intent without a precision drag or minimum flick speed; preserve
@@ -240,6 +248,11 @@ action without another fallible loading step. An intentionally inactive right pa
 be concealed as a whole; missing text, render failure, pending content or hidden descendants
 cannot masquerade as complete readiness. Both panels share the current discovery snapshot
 and render-error boundary. A data-only ready flag, brief preview or motion event is insufficient.
+
+Natural settling may produce that actual usable DOM presentation without an extra
+gesture. An independent presentation-readiness probe may then establish O for the
+current candidate; animation completion alone never establishes success. Return
+before the usable-presentation boundary cancels the candidate without new O.
 
 Use an injectable renderer/readiness seam to exercise failure/incomplete-content cases.
 Real-browser checks must verify actual visibility/layout; DOM tests cannot certify painted
@@ -286,9 +299,13 @@ another record. Retry behavior follows the navigation contract and fresh permiss
 Normal motion differentiates in-box lift, positioning → unveiled extraction → centering/veil,
 paper removal, spine fold/spread cue, left/right movement and reverse return
 (gather if open → position → approach/veil fade → insertion), with
-departure/travel/deceleration/settle. Decoration
-must coexist with immediately readable content and usable actions. Input may supersede or
-settle the decorative movement immediately; required text/actions cannot wait for its end.
+departure/travel/deceleration/settle. Decoration must coexist with immediately
+available reading and usable actions. Under the bounded correction above, content
+may temporarily move or reduce with the brief opening fold/spread; fresh reading
+contact immediately settles full-size left reading, consuming that contact, and a
+subsequent fresh swipe switches panels. Swipe interruption and outside return do not
+wait for the fold to end. This immediate settling access satisfies FR-008/QR-003 and
+SC-004; the temporary spread alone does not satisfy the progress-readiness boundary.
 
 Reduced motion preserves all stable states, explicit unwrap/open actions, left-first reading,
 persistent right discovery and return destination through instant placement or restrained

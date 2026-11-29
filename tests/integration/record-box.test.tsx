@@ -1,7 +1,8 @@
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
-import { CalendarApp } from "../../src/app/CalendarApp";
+import { CalendarApp, type CalendarAppProps } from "../../src/app/CalendarApp";
 import { createEditionLoader } from "../../src/browser/edition-loader";
+import { createNavigation } from "../../src/browser/navigation";
 import { createJsonResponse, createLocalClock, createStorageDouble } from "../fixtures/browser";
 import { createEdition } from "../fixtures/editions";
 
@@ -15,88 +16,189 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function start() {
+function start(overrides: CalendarAppProps = {}) {
   const clock = createLocalClock();
   const storage = createStorageDouble();
   const onOpened = vi.fn();
+  const onUnwrapped = vi.fn();
   const artworkUrl = vi.fn(() => "/synthetic-artwork.svg");
   const loader = createEditionLoader({
     fetch: async () => createJsonResponse(createEdition({ artworkDays: [10, 11], emptyDays: [9] })),
   });
-  render(
+  const result = render(
     <CalendarApp
       loader={loader}
       now={clock.now}
       onOpened={onOpened}
+      onUnwrapped={onUnwrapped}
       artworkUrl={artworkUrl}
       getProgressStorage={() => storage.storage}
+      reducedMotion
+      {...overrides}
     />,
   );
-  return { clock, storage, onOpened, artworkUrl };
+  return { ...result, clock, storage, onOpened, onUnwrapped, artworkUrl };
 }
 
-test("inspection is reversible and spoiler-free; only pickup saves and exposes opened artwork", async () => {
-  const { storage, onOpened, artworkUrl } = start();
-  const divider = await screen.findByRole("link", { name: "December 10, 2026 · Available today" });
+function holder(date = "2026-12-10") {
+  const value = document.querySelector<HTMLElement>(`[data-record-slot="${date}"]`);
+  if (!value) throw new Error("Missing synthetic holder");
+  return value;
+}
+
+async function tap(label: string) {
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: label }));
+  });
+}
+
+test("one persistent collection transfers one jacket and earns unwrap separately from opening", async () => {
+  const { storage, onOpened, onUnwrapped, artworkUrl } = start();
+  await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
   const collection = screen.getByRole("list", { name: "December doors" });
-  fireEvent.click(divider);
-  expect(divider.getAttribute("aria-expanded")).toBe("true");
-  expect(window.location.hash).toBe("#calendar");
-  expect(screen.queryByRole("dialog")).toBeNull();
+  const slot = holder();
+  const anchor = slot.querySelector("[data-record-anchor]");
+  expect(document.querySelectorAll(".record-jacket")).toHaveLength(24);
   expect(document.querySelector("img, [data-readable]")).toBeNull();
   expect(artworkUrl).not.toHaveBeenCalled();
-  expect(storage.calls.writes).toHaveLength(0);
-  fireEvent.click(screen.getByRole("button", { name: "Put back" }));
-  expect(divider.getAttribute("aria-expanded")).toBe("false");
-  fireEvent.click(divider);
-  fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
-  const dialog = await screen.findByRole("dialog", { name: "Record discovery" });
-  await within(dialog).findByRole("link", { name: "Listen" });
+  await tap("Pick up record — December 10, 2026");
+  expect(window.location.hash).toBe("#day/2026-12-10");
   expect(collection.isConnected).toBe(true);
-  expect(onOpened).toHaveBeenCalledOnce();
-  expect(storage.calls.writes).toHaveLength(1);
-  expect(within(dialog).getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
-  expect(dialog.querySelector("img")?.getAttribute("src")).toBe("/synthetic-artwork.svg");
-  expect(document.body.style.position).toBe("fixed");
-  fireEvent.click(within(dialog).getByRole("button", { name: "Close record" }));
-  expect(document.body.style.position).toBe("");
+  expect(slot.querySelector("[data-record-anchor]")).toBe(anchor);
+  expect(slot.dataset.gap).toBe("true");
+  expect(slot.querySelector(".record-jacket")).toBeNull();
+  expect(document.querySelectorAll(".record-jacket")).toHaveLength(24);
+  expect(document.querySelectorAll(".record-scene")).toHaveLength(1);
+  expect(document.querySelectorAll("ol")).toHaveLength(1);
+  expect(storage.calls.writes).toHaveLength(0);
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(screen.getByRole("list", { name: "December doors" })).toBe(collection);
-  expect(divider.getAttribute("aria-expanded")).toBe("true");
-  expect(divider.querySelector("img")).toBeTruthy();
-  expect(
-    screen.getByRole("link", { name: "December 11, 2026 · Locked" }).querySelector("img"),
-  ).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Open record" }));
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(document.documentElement.style.overflow).toBe("hidden");
+  expect(document.body.style.position).toBe("");
+  await tap("Unwrap gift");
+  await waitFor(() => expect(onUnwrapped).toHaveBeenCalledOnce());
+  expect(onOpened).not.toHaveBeenCalled();
   expect(storage.calls.writes).toHaveLength(1);
+  expect(document.querySelector("[data-readable]")).toBeNull();
+  await tap("Put back");
+  expect(screen.getByRole("list", { name: "December doors" })).toBe(collection);
+  expect(slot.dataset.gap).toBe("false");
+  expect(slot.querySelector('.record-jacket[data-wrapped="false"]')).toBeTruthy();
+  expect(slot.querySelector('[aria-label="Opened"]')).toBeNull();
+  expect(slot.querySelector("img")).toBeTruthy();
+  expect(holder("2026-12-11").querySelector("img")).toBeNull();
+  expect(document.documentElement.style.overflow).toBe("");
+  await tap("Pick up record — December 10, 2026");
+  await tap("Open sleeve");
+  await waitFor(() => expect(onOpened).toHaveBeenCalledOnce());
+  expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(storage.calls.writes).toHaveLength(2);
+  expect(slot.querySelector('[aria-label="Opened"]')).toBeTruthy();
 });
 
-test("locked and unavailable inspections never offer pickup or request artwork", async () => {
-  const { artworkUrl, onOpened } = start();
-  fireEvent.click(await screen.findByRole("link", { name: "December 11, 2026 · Locked" }));
-  expect(screen.getByRole("status").textContent).toMatch(/December 11, 2026 at midnight/);
-  expect(screen.queryByRole("button", { name: /Pick up|Open record/ })).toBeNull();
+test("cold later-date inspection locates its current holder once without return-offset restoration", async () => {
+  const scrollIntoView = vi.fn();
+  Element.prototype.scrollIntoView = scrollIntoView;
+  window.history.replaceState(null, "", "/#day/2026-12-24");
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    const top = this.getAttribute("data-record-slot") === "2026-12-24" ? 2400 : 0;
+    return {
+      x: 0,
+      y: top,
+      top,
+      bottom: top + 184,
+      left: 0,
+      right: 305,
+      width: 305,
+      height: 184,
+      toJSON: () => ({}),
+    };
+  });
+  start();
+  await screen.findByRole("button", { name: "Locked — December 24, 2026" });
+  expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({
+    block: "center",
+    behavior: "instant",
+  });
+  expect(scrollIntoView.mock.contexts[0]).toBe(holder("2026-12-24"));
+  expect(within(holder("2026-12-24")).getByRole("status").textContent).toMatch(/December 24/);
+  await tap("Help");
+  await tap("Back to the box");
+  expect(scrollIntoView).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
+  expect(window.scrollTo).not.toHaveBeenCalled();
+  expect(scrollIntoView).toHaveBeenCalledOnce();
+});
+
+test("locked and unavailable inspections offer feedback without pickup or artwork", async () => {
+  const { artworkUrl, onOpened, storage } = start();
+  await screen.findByRole("button", { name: "Locked — December 11, 2026" });
+  await tap("Locked — December 11, 2026");
+  expect(within(holder("2026-12-11")).getByRole("status").textContent).toMatch(
+    /December 11, 2026 at midnight/,
+  );
   expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
-  fireEvent.click(screen.getByRole("link", { name: "December 9, 2026 · Unavailable" }));
-  expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
-  expect(screen.queryByRole("button", { name: /Pick up|Open record/ })).toBeNull();
-  expect(document.querySelector("img, [data-readable]")).toBeNull();
+  await tap("Unavailable — December 9, 2026");
+  expect(within(holder("2026-12-09")).getByRole("button", { name: "Try again" })).toBeTruthy();
+  expect(window.location.hash).toBe("#calendar");
+  expect(document.querySelector(".record-scene__held, img, [data-readable]")).toBeNull();
   expect(artworkUrl).not.toHaveBeenCalled();
   expect(onOpened).not.toHaveBeenCalled();
+  expect(storage.calls.writes).toHaveLength(0);
 });
 
-test("pickup rechecks the clock after inspection, before revealing or saving", async () => {
+test("pickup rechecks the live clock before route entry or disclosure", async () => {
   const { clock, onOpened, storage } = start();
-  fireEvent.click(await screen.findByRole("link", { name: "December 10, 2026 · Available today" }));
+  await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
   clock.setLocal({ year: 2026, month: 11, day: 30 });
-  fireEvent.click(screen.getByRole("button", { name: "Pick up record" }));
-  expect(within(screen.getByRole("dialog")).getByRole("status").textContent).toMatch(/Locked/);
-  expect(document.querySelector("img, [data-readable]")).toBeNull();
+  await tap("Pick up record — December 10, 2026");
+  expect(window.location.hash).toBe("#calendar");
+  expect(document.querySelector(".record-scene__held, img, [data-readable]")).toBeNull();
   expect(storage.calls.writes).toHaveLength(0);
   expect(onOpened).not.toHaveBeenCalled();
-  act(() => {
+  await act(async () => {
     window.dispatchEvent(new Event("focus"));
   });
-  expect(screen.queryByRole("button", { name: /Pick up|Reveal discovery/ })).toBeNull();
+  expect(screen.queryByRole("button", { name: /^Pick up record/ })).toBeNull();
+});
+
+test("Help shares the scene lock and never restores a departure scroll offset", async () => {
+  start();
+  await screen.findByRole("button", { name: "Help" });
+  const collection = screen.getByRole("list", { name: "December doors" });
+  vi.mocked(window.scrollTo).mockClear();
+  await tap("Help");
+  const dialog = screen.getByRole("dialog", { name: "Inside the record box" });
+  expect(within(dialog).getByText(/Scroll to browse/)).toBeTruthy();
+  expect(document.documentElement.style.overflow).toBe("hidden");
+  expect(document.body.style.position).toBe("");
+  expect(collection.closest("[inert]")).toBeTruthy();
+  expect(document.querySelector(".record-scene__held")).toBeNull();
+  await tap("Back to the box");
+  expect(document.documentElement.style.overflow).toBe("");
+  expect(window.scrollTo).not.toHaveBeenCalled();
+  expect(screen.getByRole("list", { name: "December doors" })).toBe(collection);
+});
+
+test("Help and a restored opened route are mutually exclusive", async () => {
+  const edition = createEdition();
+  const storage = createStorageDouble({
+    [`music-advent:progress:v2:${edition.id}`]: JSON.stringify({
+      schemaVersion: 2,
+      editionId: edition.id,
+      unwrappedDates: ["2026-12-10"],
+      openedDates: ["2026-12-10"],
+    }),
+  });
+  const navigation = createNavigation();
+  start({ navigation, getProgressStorage: () => storage.storage });
+  await screen.findByRole("button", { name: "Help" });
+  await tap("Help");
+  act(() => navigation.toDay("2026-12-10"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(await screen.findByRole("link", { name: "Listen" })).toBeTruthy();
+  await tap("Put back");
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(document.documentElement.style.overflow).toBe("");
+  expect(storage.calls.writes).toHaveLength(0);
 });

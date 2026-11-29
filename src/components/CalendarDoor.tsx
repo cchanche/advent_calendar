@@ -1,77 +1,89 @@
-import { dateLabel, doorLabel, type DoorPresentation } from "../domain/calendar";
-import { RecordCover } from "./RecordCover";
+import type { MouseEvent } from "react";
+import { dateLabel, doorLabel, type RecordDoorPresentation } from "../domain/calendar";
+import { RecordJacket } from "./RecordJacket";
 import { TouchAction } from "./TouchAction";
 
 export function CalendarDoor({
+  editionId,
   door,
   selected,
+  gap,
   onSelect,
   onPickUp,
   onRetry,
   artworkUrl,
 }: {
-  door: DoorPresentation;
+  editionId: string;
+  door: RecordDoorPresentation;
   selected: boolean;
+  gap: boolean;
   onSelect: (date: string) => void;
-  onPickUp: (date: string) => void;
+  onPickUp: (date: string, event: MouseEvent<HTMLElement>) => void;
   onRetry: (date: string) => void;
   artworkUrl: (file: string) => string | undefined;
 }) {
-  const eligible = door.state === "available" || door.state === "opened";
   const unavailable = door.state === "unavailable" || door.state === "opened-unavailable";
   return (
     <li
       id={`door-${door.date}`}
-      className={`calendar-door calendar-door--${door.state}${selected ? " calendar-door--selected" : ""}${door.availability === "today" ? " calendar-door--today" : ""}`}
+      className="record-scene__slot"
+      data-record-slot={door.date}
+      data-inspected={selected}
+      data-gap={gap}
+      data-available={door.capabilities.pickupAvailable}
+      data-opened={door.opened}
+      data-availability={door.state}
     >
-      <a
-        href={`#day/${door.date}`}
-        className="record-divider"
-        aria-label={`${dateLabel(door.date)} · ${doorLabel(door)}`}
-        aria-expanded={selected}
-        onClick={(event) => {
-          event.preventDefault();
-          onSelect(door.date);
-        }}
-      >
-        <span className="record-folder" />
-        <span className="record-tab">
-          {door.date.slice(8)} <span>DEC</span>
-        </span>
-        <span className="record-state">{doorLabel(door)}</span>
-        <span className="record-sleeve">
-          <RecordCover
-            date={door.date}
-            artwork={door.state === "opened" ? door.artwork : undefined}
-            artworkUrl={artworkUrl}
-          />
-        </span>
-      </a>
-      {selected ? (
-        <div className="record-inspection">
-          {eligible ? (
-            <TouchAction
-              label={door.state === "opened" ? "Open record" : "Pick up record"}
-              onClick={() => onPickUp(door.date)}
+      <div className="record-scene__divider" data-record-divider>
+        <time dateTime={door.date} aria-label={dateLabel(door.date)}>
+          {door.date.slice(8)}
+          {door.opened ? (
+            <span
+              role="img"
+              aria-label="Opened"
+              title="Opened"
+              style={{ marginInlineStart: 6, fontSize: 12, lineHeight: 1 }}
+            >
+              ✓
+            </span>
+          ) : null}
+        </time>
+      </div>
+      <div className="record-scene__anchor" data-record-anchor>
+        {!gap ? (
+          <button
+            type="button"
+            className="record-scene__pickup"
+            style={{ minWidth: 44, minHeight: 44 }}
+            aria-label={`${door.capabilities.pickupAvailable ? "Pick up record" : doorLabel(door)} — ${dateLabel(door.date)}`}
+            aria-disabled={!door.capabilities.pickupAvailable}
+            onClick={(event) => {
+              if (door.capabilities.pickupAvailable) onPickUp(door.date, event);
+              else onSelect(door.date);
+            }}
+          >
+            <RecordJacket
+              editionId={editionId}
+              date={door.date}
+              wrapped={door.wrapping === "wrapped"}
+              artwork={door.capabilities.coverAvailable ? door.artwork : undefined}
+              artworkAuthorized={door.capabilities.coverAvailable}
+              artworkUrl={artworkUrl}
             />
-          ) : (
-            <>
-              <p className="calendar-text" role="status">
-                {door.state === "locked"
-                  ? `Opens ${dateLabel(door.date)} at midnight.`
-                  : "This discovery isn't available right now."}
-              </p>
-              {unavailable ? (
-                <TouchAction
-                  label="Try again"
-                  variant="secondary"
-                  onClick={() => onRetry(door.date)}
-                />
-              ) : null}
-            </>
-          )}
-          <TouchAction label="Put back" variant="secondary" onClick={() => onSelect(door.date)} />
-        </div>
+          </button>
+        ) : null}
+      </div>
+      {selected && !door.capabilities.pickupAvailable ? (
+        <>
+          <p role="status">
+            {door.state === "locked"
+              ? `Opens ${dateLabel(door.date)} at midnight.`
+              : "This discovery isn't available right now."}
+          </p>
+          {unavailable ? (
+            <TouchAction label="Try again" variant="secondary" onClick={() => onRetry(door.date)} />
+          ) : null}
+        </>
       ) : null}
     </li>
   );

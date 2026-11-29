@@ -1,7 +1,12 @@
-import { StrictMode } from "react";
+import { StrictMode, useRef, type ReactNode } from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import type { PresentationCandidate } from "../../src/app/record-handling";
+import type { ReadableCandidate } from "../../src/app/useCalendarSession";
+import {
+  ReadableRecordPresentation,
+  type PrepareRecordPresentation,
+} from "../../src/app/ReadableDiscovery";
 import { RecordScene, type RecordSceneProps } from "../../src/components/RecordScene";
 import { RecordJacket } from "../../src/components/RecordJacket";
 import calendarStyles from "../../src/styles/calendar.css?raw";
@@ -499,26 +504,43 @@ test.each(["pending", "failed"] as const)(
   },
 );
 
-test("§§5, 7: unfinished WAAPI motion cannot delay usable cover, inside readiness or return", async () => {
+test("§§5, 7: opening decoration survives preparation; fresh reading contact settles before acknowledgement", async () => {
   vi.useFakeTimers();
   // Use the actual jacket fold rules: a nonzero bounding box alone does not
   // establish readability when an inner face points away from the visitor.
   const stylesheet = document.createElement("style");
   stylesheet.textContent = calendarStyles;
   document.head.append(stylesheet);
-  vi.stubGlobal(
-    "DOMMatrix",
-    class {
-      m41 = 0;
-      m42 = 0;
-      m43 = 0;
-      toString() {
-        return "matrix(1, 0, 0, 1, 0, 0)";
-      }
-    },
-  );
+  class SyntheticMatrix {
+    m11 = 1;
+    m12 = 0;
+    m21 = 0;
+    m22 = 1;
+    m33 = 1;
+    m41 = 0;
+    m42 = 0;
+    m43 = 0;
+    constructor(transform = "") {
+      const angle = [...transform.matchAll(/rotateY\((-?[\d.]+)deg\)/g)].reduce(
+        (sum, match) => sum + Number(match[1]),
+        0,
+      );
+      this.m11 = this.m33 = Math.cos((angle * Math.PI) / 180);
+    }
+    multiply(other: SyntheticMatrix) {
+      this.m11 *= other.m11;
+      this.m22 *= other.m22;
+      this.m33 *= other.m33;
+      return this;
+    }
+    toString() {
+      return "matrix(1, 0, 0, 1, 0, 0)";
+    }
+  }
+  vi.stubGlobal("DOMMatrix", SyntheticMatrix);
   vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(305);
   vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(305);
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(305);
   vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(305);
   vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockImplementation(function (
     this: HTMLElement,
@@ -539,6 +561,22 @@ test("§§5, 7: unfinished WAAPI motion cannot delay usable cover, inside readin
       };
     },
   });
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    const scaled =
+      this.matches('[data-record-panel="left"]') && !!this.closest(".record-jacket[data-folding]");
+    const width = scaled ? 152.5 : 305;
+    return {
+      x: 35,
+      y: 170,
+      width,
+      height: width,
+      top: 170,
+      right: 35 + width,
+      bottom: 170 + width,
+      left: 35,
+      toJSON: () => ({}),
+    };
+  });
   try {
     const scene = setup({ reducedMotion: false });
     await scene.pickup();
@@ -549,7 +587,15 @@ test("§§5, 7: unfinished WAAPI motion cannot delay usable cover, inside readin
     const jacket = requiredElement(".record-scene__held .record-jacket");
     await completeInside(scene.open());
     expect(requiredElement(".record-scene__held .record-jacket")).toBe(jacket);
+    expect(jacket.hasAttribute("data-folding")).toBe(true);
+    expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
+    // First fresh reading contact is consumed by settlement, not a panel change.
+    await act(async () => swipeLeft());
+    expect(activePanel().dataset.recordPanel).toBe("left");
+    expect(jacket.hasAttribute("data-folding")).toBe(false);
     expect(milestones(scene.onMilestone)).toEqual(["unwrap", "open"]);
+    await act(async () => swipeLeft());
+    expect(activePanel().dataset.recordPanel).toBe("right");
     const leaf = requiredElement(".record-scene__held .record-jacket__front-leaf");
     const inner = requiredElement(".record-scene__held .record-jacket__front-inner");
     const rotations = [leaf, inner].flatMap((element) =>
@@ -563,7 +609,10 @@ test("§§5, 7: unfinished WAAPI motion cannot delay usable cover, inside readin
     );
     expect(facing).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Put back" }));
+    const outside = screen.getByRole("button", { name: "Put back" });
+    fireEvent.pointerDown(outside, { pointerId: 2, clientX: 10, clientY: 100 });
+    fireEvent.pointerUp(outside, { pointerId: 2, clientX: 10, clientY: 100 });
+    fireEvent.click(outside);
     expect(requiredElement("[data-pose]").dataset.pose).toBe("returning");
     expect(requiredElement(".record-scene__held .record-jacket")).toBe(jacket);
     await putBack();
@@ -621,7 +670,11 @@ test.each(["left", "right"] as const)(
 test("§4: deliberate inactive right-root concealment is allowed and becomes reachable on swipe", async () => {
   const scene = setup({
     renderPanel: (props) => (
-      <RecordInsidePanel {...props} hidden={props.panel !== props.activePanel} />
+      <RecordInsidePanel
+        {...props}
+        hidden={props.panel !== props.activePanel}
+        style={{ overflowY: "auto" }}
+      />
     ),
   });
   await scene.pickup();
@@ -687,5 +740,715 @@ test.each(["left", "right"] as const)(
     await completeInside(scene.open());
     expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+  },
+);
+
+function sharedPresentation({
+  operation = "open",
+  prepare,
+  mutate,
+  hidden = false,
+  restored = false,
+}: {
+  operation?: "unwrap" | "open";
+  prepare?: PrepareRecordPresentation;
+  mutate?: (element: HTMLDivElement) => void;
+  hidden?: boolean;
+  restored?: boolean;
+} = {}) {
+  const fixture = createRecordOpeningFixture();
+  const result = validateEdition(fixture.edition);
+  if (!result.ok) throw new Error("Invalid synthetic edition");
+  const { edition } = result;
+  const entry = edition.doors.find((door) => door.date === fixture.dates.artworkAbsent);
+  if (!entry?.discovery) throw new Error("Missing synthetic discovery");
+  const discovery = entry.discovery;
+  const date = entry.date;
+  const candidate: PresentationCandidate = {
+    edition,
+    editionId: edition.id,
+    discovery,
+    date,
+    generation: 1,
+    ...(operation === "open"
+      ? { operation: "open", expectedStage: "preparing-open" }
+      : { operation: "unwrap", expectedStage: "preparing-unwrap" }),
+  };
+  const initialReadable: ReadableCandidate | undefined = restored
+    ? { date: candidate.date, discovery, generation: candidate.generation }
+    : undefined;
+  let authorized = true;
+  let currentIdentity: PresentationCandidate | ReadableCandidate = initialReadable ?? candidate;
+  const session = {
+    authorize: vi.fn(
+      (value: PresentationCandidate | ReadableCandidate) => authorized && value === currentIdentity,
+    ),
+    acknowledge: vi.fn(() => {
+      if (!authorized) return false;
+      authorized = false;
+      return true;
+    }),
+    fail: vi.fn(),
+  };
+  const settleReading = vi.fn();
+  function Scene({
+    children,
+    readableCandidate = initialReadable,
+  }: {
+    children?: ReactNode;
+    readableCandidate?: ReadableCandidate;
+  }) {
+    const root = useRef<HTMLDivElement>(null);
+    return (
+      <div ref={root} hidden={hidden}>
+        <div className="record-scene__held">
+          <button data-record-return>Put back</button>
+          <ReadableRecordPresentation
+            candidate={readableCandidate ? null : candidate}
+            readableCandidate={readableCandidate}
+            root={root}
+            session={session}
+            preparePresentation={prepare}
+            settleReading={settleReading}
+          >
+            <div
+              data-record-swipe
+              ref={(element) => {
+                if (element) mutate?.(element);
+              }}
+            >
+              <RecordJacket
+                editionId={edition.id}
+                date={date}
+                wrapped={false}
+                open={operation === "open"}
+                artworkUrl={() => undefined}
+                left={<RecordInsidePanel date={date} discovery={discovery} panel="left" />}
+                right={
+                  <RecordInsidePanel
+                    date={date}
+                    discovery={discovery}
+                    panel="right"
+                    hidden
+                    style={{ overflowY: "auto" }}
+                  />
+                }
+              />
+              {operation === "unwrap" ? <button data-record-object>Open sleeve</button> : null}
+              {operation === "open" ? (
+                <a href={discovery.listeningUrl} data-readable="listen">
+                  Listen
+                </a>
+              ) : null}
+              {children}
+            </div>
+          </ReadableRecordPresentation>
+        </div>
+      </div>
+    );
+  }
+  const rendered = render(
+    <StrictMode>
+      <Scene />
+    </StrictMode>,
+  );
+  return {
+    ...rendered,
+    Scene,
+    candidate,
+    retain: (identity: ReadableCandidate) => {
+      currentIdentity = identity;
+      authorized = true;
+    },
+    session,
+    settleReading,
+    invalidate: () => {
+      authorized = false;
+    },
+  };
+}
+
+test.each(["unwrap", "open"] as const)(
+  "shared production seam acknowledges committed %s once in Strict Mode",
+  (operation) => {
+    const scene = sharedPresentation({ operation });
+    expect(scene.session.acknowledge).toHaveBeenCalledOnce();
+    expect(scene.session.acknowledge).toHaveBeenCalledWith(
+      scene.candidate,
+      operation === "unwrap"
+        ? { kind: "closed", coverOrFallbackReady: true, openActionUsable: true, returnUsable: true }
+        : {
+            kind: "inside",
+            leftReadable: true,
+            rightComplete: true,
+            rightReachable: true,
+            listenUsable: true,
+            returnUsable: true,
+          },
+    );
+    expect(scene.settleReading).not.toHaveBeenCalled();
+  },
+);
+
+test.each([
+  "wrong-link",
+  "hidden-listen-text",
+  "inactive-left",
+  "hidden-right-child",
+  "busy-right-child",
+] as const)(
+  "shared production seam rejects %s despite complete matching authored text",
+  (condition) => {
+    const scene = sharedPresentation({
+      mutate: (element) => {
+        const link = element.querySelector<HTMLAnchorElement>('a[data-readable="listen"]');
+        const left = element.querySelector<HTMLElement>('[data-record-panel="left"]');
+        const note = element.querySelector<HTMLElement>('[data-readable="note"]');
+        if (!link || !left || !note) throw new Error("Missing synthetic readiness field");
+        if (condition === "wrong-link") link.href = "https://example.com/wrong";
+        if (condition === "hidden-listen-text") link.innerHTML = "<span hidden>Listen</span>";
+        if (condition === "inactive-left") left.dataset.active = "false";
+        if (condition === "hidden-right-child") note.hidden = true;
+        if (condition === "busy-right-child") note.setAttribute("aria-busy", "true");
+      },
+    });
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  },
+);
+
+test.each(["unwrap", "open"] as const)(
+  "shared production seam rejects a hidden scene ancestor for %s",
+  (operation) => {
+    const scene = sharedPresentation({ operation, hidden: true });
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  },
+);
+
+test.each(["success", "failure"] as const)(
+  "shared production seam discards stale preparation %s and aborts on unmount",
+  async (outcome) => {
+    let resolve = () => {};
+    let reject = (_error: Error) => {};
+    const pending = new Promise<void>((yes, no) => {
+      resolve = yes;
+      reject = no;
+    });
+    const signals: AbortSignal[] = [];
+    const scene = sharedPresentation({
+      prepare: (_candidate, signal) => {
+        signals.push(signal);
+        return pending;
+      },
+    });
+    scene.invalidate();
+    await act(async () => {
+      if (outcome === "success") resolve();
+      else reject(new Error("Synthetic obsolete preparation"));
+    });
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+    expect(scene.session.fail).not.toHaveBeenCalled();
+    scene.unmount();
+    expect(signals.every((signal) => signal.aborted)).toBe(true);
+  },
+);
+
+test("shared production boundary catches either-panel render failure before acknowledgement", () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  // Keep preparation pending while replacing the committed subtree with a failing renderer.
+  const scene = sharedPresentation({ prepare: () => new Promise<void>(() => {}) });
+  function BrokenPanel(): ReactNode {
+    throw new Error("Synthetic panel failure");
+  }
+  scene.rerender(
+    <StrictMode>
+      <scene.Scene>
+        <BrokenPanel />
+      </scene.Scene>
+    </StrictMode>,
+  );
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  expect(scene.session.fail).toHaveBeenCalledWith(scene.candidate);
+  expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+});
+
+test.each(["hidden-cover", "wrapped-cover", "disabled-open", "hidden-return"] as const)(
+  "shared closed-presentation seam rejects %s",
+  (condition) => {
+    const scene = sharedPresentation({
+      operation: "unwrap",
+      mutate: (element) => {
+        const jacket = element.querySelector<HTMLElement>(".record-jacket");
+        const cover = element.querySelector<HTMLElement>(".record-cover");
+        const open = element.querySelector<HTMLButtonElement>("[data-record-object]");
+        const outside = element
+          .closest(".record-scene__held")
+          ?.querySelector<HTMLButtonElement>("[data-record-return]");
+        if (!jacket || !cover || !open || !outside)
+          throw new Error("Missing synthetic closed presentation");
+        if (condition === "hidden-cover") cover.hidden = true;
+        if (condition === "wrapped-cover") jacket.dataset.wrapped = "true";
+        if (condition === "disabled-open") open.disabled = true;
+        if (condition === "hidden-return") outside.hidden = true;
+      },
+    });
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  },
+);
+
+test("shared production seam aborts background preparation and requires a fresh candidate", async () => {
+  let resolve = () => {};
+  const pending = new Promise<void>((yes) => {
+    resolve = yes;
+  });
+  const signals: AbortSignal[] = [];
+  const scene = sharedPresentation({
+    prepare: (_candidate, signal) => {
+      signals.push(signal);
+      return pending;
+    },
+  });
+  const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+  fireEvent(document, new Event("visibilitychange"));
+  await act(async () => {
+    resolve();
+  });
+  hidden.mockReturnValue(false);
+  fireEvent(document, new Event("visibilitychange"));
+  await act(async () => {});
+  expect(signals.every((signal) => signal.aborted)).toBe(true);
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  expect(scene.session.fail).not.toHaveBeenCalled();
+});
+
+test("shared probe preserves a harmless fold cue when the real left remains readable", () => {
+  const scene = sharedPresentation({
+    mutate: (element) => element.querySelector(".record-jacket")?.setAttribute("data-folding", ""),
+  });
+  expect(scene.session.acknowledge).toHaveBeenCalledOnce();
+  expect(scene.settleReading).not.toHaveBeenCalled();
+});
+
+test("shared probe cannot acknowledge matching content on a back-facing left panel", () => {
+  class SyntheticMatrix {
+    m11 = 1;
+    m12 = 0;
+    m21 = 0;
+    m22 = 1;
+    m33: number;
+    constructor(transform?: string) {
+      this.m33 = transform?.includes("180deg") ? -1 : 1;
+    }
+    multiply(other: SyntheticMatrix) {
+      this.m33 *= other.m33;
+      return this;
+    }
+  }
+  vi.stubGlobal("DOMMatrix", SyntheticMatrix);
+  const scene = sharedPresentation({
+    mutate: (element) => {
+      const face = element.querySelector<HTMLElement>('[data-record-panel="left"]');
+      if (!face) throw new Error("Missing synthetic left face");
+      face.style.backfaceVisibility = "hidden";
+      face.style.transform = "rotateY(180deg)";
+    },
+  });
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  expect(scene.settleReading).not.toHaveBeenCalled();
+});
+
+test.each(["small-spread", "mirrored", "skewed", "individual-scale", "individual-rotate"] as const)(
+  "full-size left rejects a %s plane despite an unchanged bounding box",
+  (condition) => {
+    class SyntheticMatrix {
+      m11 = 1;
+      m12 = 0;
+      m13 = 0;
+      m21 = 0;
+      m22 = 1;
+      m23 = 0;
+      m33 = 1;
+      constructor(value?: string) {
+        if (value?.match(/^scale\(0?\.5\)$/)) this.m11 = this.m22 = 0.5;
+        if (value === "scaleX(-1)") this.m11 = -1;
+        if (value === "skewX(20deg)") this.m21 = 0.36;
+      }
+      multiply(other: SyntheticMatrix) {
+        this.m21 += other.m21;
+        this.m11 *= other.m11;
+        this.m22 *= other.m22;
+        return this;
+      }
+    }
+    vi.stubGlobal("DOMMatrix", SyntheticMatrix);
+    const scene = sharedPresentation({
+      mutate: (element) => {
+        const left = element.querySelector<HTMLElement>('[data-record-panel="left"]');
+        if (!left) throw new Error("Missing synthetic left panel");
+        if (condition === "small-spread") left.style.transform = "scale(.5)";
+        if (condition === "mirrored") left.style.transform = "scaleX(-1)";
+        if (condition === "skewed") left.style.transform = "skewX(20deg)";
+        if (condition === "individual-scale") left.style.scale = ".5";
+        if (condition === "individual-rotate") left.style.rotate = "y 30deg";
+      },
+    });
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+    expect(scene.settleReading).not.toHaveBeenCalled();
+  },
+);
+
+test.each(["viewport", "clipping-ancestor"] as const)(
+  "full-size left requires its reading aperture to fit the %s",
+  (condition) => {
+    const scene = sharedPresentation({
+      mutate: (element) => {
+        const left = element.querySelector<HTMLElement>('[data-record-panel="left"]');
+        if (!left) throw new Error("Missing synthetic left panel");
+        const target = condition === "viewport" ? left : element;
+        const bounds = target.getBoundingClientRect();
+        target.getBoundingClientRect = () => ({
+          x: condition === "viewport" ? -100 : bounds.x,
+          y: bounds.y,
+          left: condition === "viewport" ? -100 : bounds.left,
+          right: condition === "viewport" ? 205 : 200,
+          top: bounds.top,
+          bottom: bounds.bottom,
+          width: condition === "viewport" ? bounds.width : 165,
+          height: bounds.height,
+          toJSON: () => ({}),
+        });
+        if (condition === "clipping-ancestor") element.style.overflowX = "hidden";
+      },
+    });
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  },
+);
+
+test("opposing jacket half-turns compose to a full-size frontal reading plane", () => {
+  class SyntheticMatrix {
+    m11 = 1;
+    m12 = 0;
+    m13 = 0;
+    m21 = 0;
+    m22 = 1;
+    m23 = 0;
+    m33 = 1;
+    constructor(value?: string) {
+      if (value?.includes("180deg")) this.m11 = this.m33 = -1;
+    }
+    multiply(other: SyntheticMatrix) {
+      this.m11 *= other.m11;
+      this.m33 *= other.m33;
+      return this;
+    }
+  }
+  vi.stubGlobal("DOMMatrix", SyntheticMatrix);
+  const scene = sharedPresentation({
+    mutate: (element) => {
+      const leaf = element.querySelector<HTMLElement>(".record-jacket__front-leaf");
+      const inner = element.querySelector<HTMLElement>(".record-jacket__front-inner");
+      if (!leaf || !inner) throw new Error("Missing synthetic folding jacket");
+      leaf.style.transform = "rotateY(-180deg)";
+      inner.style.transform = "rotateY(180deg)";
+      inner.style.backfaceVisibility = "hidden";
+    },
+  });
+  expect(scene.session.acknowledge).toHaveBeenCalledOnce();
+  expect(scene.settleReading).not.toHaveBeenCalled();
+});
+
+test("clipping uses the client scrollport rather than the larger border box", () => {
+  const scene = sharedPresentation({
+    mutate: (element) => {
+      element.style.overflowX = "auto";
+      Object.defineProperties(element, {
+        offsetWidth: { configurable: true, value: 305 },
+        clientWidth: { configurable: true, value: 285 },
+        clientLeft: { configurable: true, value: 2 },
+      });
+    },
+  });
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+});
+
+function movingPresentation({ incompleteRight = false }: { incompleteRight?: boolean } = {}) {
+  let fullSize = false;
+  let frameId = 0;
+  const frames = new Map<number, FrameRequestCallback>();
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+    frames.set(++frameId, callback);
+    return frameId;
+  });
+  vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
+  const animation = Object.assign(new EventTarget(), {
+    pending: false,
+    playState: "running",
+    playbackRate: 1,
+    effect: { getComputedTiming: () => ({ endTime: 900 }) },
+  });
+  const scene = sharedPresentation({
+    mutate: (element) => {
+      const root = element.closest(".record-scene__held")?.parentElement;
+      const left = element.querySelector<HTMLElement>('[data-record-panel="left"]');
+      const note = element.querySelector<HTMLElement>('[data-readable="note"]');
+      if (!root || !left || !note) throw new Error("Missing synthetic moving presentation");
+      Object.assign(root, { getAnimations: () => [animation] });
+      Object.defineProperty(left, "offsetWidth", { configurable: true, value: 305 });
+      Object.defineProperty(left, "offsetHeight", { configurable: true, value: 305 });
+      left.getBoundingClientRect = () => {
+        const size = fullSize ? 305 : 152.5;
+        return {
+          x: 35,
+          y: 170,
+          left: 35,
+          top: 170,
+          right: 35 + size,
+          bottom: 170 + size,
+          width: size,
+          height: size,
+          toJSON: () => ({}),
+        };
+      };
+      if (incompleteRight) note.hidden = true;
+    },
+  });
+  const sample = () => {
+    const pending = [...frames.values()];
+    frames.clear();
+    act(() => pending.forEach((callback) => callback(0)));
+  };
+  return {
+    ...scene,
+    animation,
+    frames,
+    sample,
+    presentFullSize: () => {
+      fullSize = true;
+    },
+  };
+}
+
+test("natural layout settlement grants O from a sampled full-size presentation without an animation completion", () => {
+  const scene = movingPresentation();
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  scene.sample();
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  expect(scene.settleReading).not.toHaveBeenCalled();
+  scene.presentFullSize();
+  scene.sample();
+  expect(scene.animation.playState).toBe("running");
+  expect(scene.session.acknowledge).toHaveBeenCalledOnce();
+  expect(scene.frames.size).toBe(0);
+});
+
+test("bounded geometry sampling keeps late natural settlement observable without treating completion as truth", async () => {
+  const scene = movingPresentation();
+  for (let index = 0; index < 300; index++) scene.sample();
+  expect(scene.frames.size).toBe(0);
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  scene.animation.playState = "finished";
+  await act(async () => {
+    scene.animation.dispatchEvent(new Event("finish"));
+  });
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  scene.presentFullSize();
+  await act(async () => {
+    scene.animation.dispatchEvent(new Event("cancel"));
+  });
+  expect(scene.session.acknowledge).toHaveBeenCalledOnce();
+});
+
+test("full-size natural settlement still rejects incomplete right content and rechecks its repair", async () => {
+  const scene = movingPresentation({ incompleteRight: true });
+  scene.presentFullSize();
+  scene.sample();
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  scene.animation.playState = "finished";
+  scene.sample();
+  expect(scene.frames.size).toBe(0);
+  await act(async () => {
+    requiredElement('[data-readable="note"]').hidden = false;
+  });
+  expect(scene.session.acknowledge).toHaveBeenCalledOnce();
+});
+
+test.each(["viewport-resize", "viewport-scroll", "scroll", "resize"] as const)(
+  "%s rechecks actual geometry after motion sampling has stopped",
+  (event) => {
+    const viewport = Object.assign(new EventTarget(), {
+      offsetLeft: 0,
+      offsetTop: 0,
+      width: 375,
+      height: 667,
+      scale: 1,
+    });
+    vi.stubGlobal("visualViewport", viewport);
+    const scene = movingPresentation();
+    scene.animation.playState = "finished";
+    scene.sample();
+    expect(scene.frames.size).toBe(0);
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+    scene.presentFullSize();
+    act(() => {
+      if (event.startsWith("viewport-")) viewport.dispatchEvent(new Event(event.slice(9)));
+      else if (event === "scroll")
+        requiredElement('[data-record-panel="left"]').dispatchEvent(new Event("scroll"));
+      else window.dispatchEvent(new Event("resize"));
+    });
+    expect(scene.session.acknowledge).toHaveBeenCalledOnce();
+    scene.session.authorize.mockClear();
+    act(() => {
+      viewport.dispatchEvent(new Event("resize"));
+      viewport.dispatchEvent(new Event("scroll"));
+      window.dispatchEvent(new Event("resize"));
+      document.dispatchEvent(new Event("scroll"));
+      document.dispatchEvent(new Event("visibilitychange"));
+      requiredElement(".record-scene__held").dispatchEvent(
+        new Event("animationend", { bubbles: true }),
+      );
+    });
+    expect(scene.session.authorize).not.toHaveBeenCalled();
+  },
+);
+
+test.each(["invalidated", "hidden", "unmounted"] as const)(
+  "%s moving presentation cannot gain O from late geometry or completion",
+  async (condition) => {
+    const scene = movingPresentation();
+    if (condition === "invalidated") scene.invalidate();
+    if (condition === "hidden") {
+      vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+      fireEvent(document, new Event("visibilitychange"));
+    }
+    if (condition === "unmounted") scene.unmount();
+    scene.presentFullSize();
+    scene.sample();
+    scene.animation.playState = "finished";
+    await act(async () => {
+      scene.animation.dispatchEvent(new Event("finish"));
+    });
+    expect(scene.frames.size).toBe(0);
+    expect(scene.session.acknowledge).not.toHaveBeenCalled();
+  },
+);
+
+test.each(["after-acknowledgement", "restored"] as const)(
+  "retained %s rendering failure reports its fresh readable identity without another milestone",
+  (origin) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const scene = sharedPresentation({ restored: origin === "restored" });
+    const earned = scene.session.acknowledge.mock.calls.length;
+    expect(earned).toBe(origin === "restored" ? 0 : 1);
+    const readable: ReadableCandidate = {
+      date: scene.candidate.date,
+      discovery: scene.candidate.discovery,
+      generation: scene.candidate.generation,
+    };
+    scene.retain(readable);
+    function BrokenPanel(): ReactNode {
+      throw new Error("Synthetic retained renderer failure");
+    }
+    scene.rerender(
+      <StrictMode>
+        <scene.Scene readableCandidate={readable}>
+          <BrokenPanel />
+        </scene.Scene>
+      </StrictMode>,
+    );
+    expect(scene.session.fail).toHaveBeenCalledOnce();
+    expect(scene.session.fail).toHaveBeenCalledWith(readable);
+    expect(scene.session.fail).not.toHaveBeenCalledWith(scene.candidate);
+    expect(scene.session.acknowledge).toHaveBeenCalledTimes(earned);
+    expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+    expect(screen.getByText("This record could not be presented.")).toBeTruthy();
+
+    // The same generation does not identify a new retained view; object identity does.
+    const refreshed: ReadableCandidate = { ...readable };
+    scene.retain(refreshed);
+    scene.rerender(
+      <StrictMode>
+        <scene.Scene readableCandidate={refreshed} />
+      </StrictMode>,
+    );
+    expect(screen.queryByText("This record could not be presented.")).toBeNull();
+    expect(requiredElement('[data-record-panel="left"]')).toBeTruthy();
+    expect(scene.session.acknowledge).toHaveBeenCalledTimes(earned);
+    expect(scene.session.fail).toHaveBeenCalledOnce();
+  },
+);
+
+test.each(
+  (["title", "nested-title", "right-note"] as const).flatMap((field) =>
+    (["collapsed", "back-facing"] as const).map((transform) => ({ field, transform })),
+  ),
+)("required $field cannot acknowledge with a $transform text plane", ({ field, transform }) => {
+  class SyntheticTextMatrix {
+    m11 = 1;
+    m12 = 0;
+    m21 = 0;
+    m22 = 1;
+    m33 = 1;
+    constructor(value?: string) {
+      if (value === "scale(0)") this.m11 = this.m22 = 0;
+      if (value === "rotateY(180deg)") this.m11 = this.m33 = -1;
+    }
+    multiply(other: SyntheticTextMatrix) {
+      this.m11 *= other.m11;
+      this.m22 *= other.m22;
+      this.m33 *= other.m33;
+      return this;
+    }
+  }
+  vi.stubGlobal("DOMMatrix", SyntheticTextMatrix);
+  const scene = sharedPresentation({
+    mutate: (element) => {
+      const target = element.querySelector<HTMLElement>(
+        field === "right-note" ? '[data-readable="note"]' : '[data-readable="title"]',
+      );
+      if (!target) throw new Error("Missing synthetic required field");
+      let surface = target;
+      if (field === "nested-title") {
+        surface = document.createElement("span");
+        surface.textContent = target.textContent;
+        target.replaceChildren(surface);
+      }
+      surface.style.transform = transform === "collapsed" ? "scale(0)" : "rotateY(180deg)";
+      surface.style.backfaceVisibility = "hidden";
+    },
+  });
+  expect(scene.session.acknowledge).not.toHaveBeenCalled();
+});
+
+test.each(["hidden", "clip", "auto", "scroll"] as const)(
+  "inactive right content with overflow-y:%s is acknowledged only when fully scroll-reachable",
+  (overflowY) => {
+    const scene = sharedPresentation({
+      mutate: (element) => {
+        const right = element.querySelector<HTMLElement>('[data-record-panel="right"]');
+        if (!right) throw new Error("Missing synthetic right panel");
+        right.style.overflowY = overflowY;
+        Object.defineProperty(right, "clientHeight", { configurable: true, value: 305 });
+        Object.defineProperty(right, "scrollHeight", { configurable: true, value: 900 });
+      },
+    });
+    expect(scene.session.acknowledge).toHaveBeenCalledTimes(
+      overflowY === "auto" || overflowY === "scroll" ? 1 : 0,
+    );
+  },
+);
+
+test.each(["hidden", "auto"] as const)(
+  "zero-metric concealed right with overflow-y:%s requires scroll-capable styling",
+  (overflowY) => {
+    const scene = sharedPresentation({
+      mutate: (element) => {
+        const right = element.querySelector<HTMLElement>('[data-record-panel="right"]');
+        if (!right) throw new Error("Missing synthetic right panel");
+        right.hidden = true;
+        right.style.overflowY = overflowY;
+        Object.defineProperty(right, "clientHeight", { configurable: true, value: 0 });
+        Object.defineProperty(right, "scrollHeight", { configurable: true, value: 0 });
+      },
+    });
+    expect(scene.session.acknowledge).toHaveBeenCalledTimes(overflowY === "auto" ? 1 : 0);
   },
 );

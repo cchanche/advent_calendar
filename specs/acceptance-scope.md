@@ -1,6 +1,6 @@
 # Current acceptance scope
 
-**Owner decision: 2026-11-27; feature 003 amendment: 2026-11-29.** Applies to the
+**Owner decision: 2026-11-27; feature 002/003 amendments: 2026-11-29.** Applies to the
 calendar foundation and physical-record redesign under [constitution 3.1.0](../.specify/memory/constitution.md).
 This is current guidance; older device matrices and performance protocols remain
 historical evidence.
@@ -26,6 +26,26 @@ both orientations, long/unbroken text, visible Safari controls, ≥44 × 44 CSS-
 labelled targets, reduced motion, rotation, actual background/resume and console
 warnings. Desktop emulation remains supplementary. This decision identifies the target;
 it does not claim a device check has occurred.
+
+### Feature 002 T021 scoped review override — 2026-11-29
+
+The owner reports all asked T021 review questions passing in VS Code integrated-browser
+device emulation at 375 × 667 / 667 × 375 CSS pixels at 2×, with specific deferred
+opening/closing/return and presentation revisions, and explicitly prefers the simpler
+unwrap. **T021 is complete by scoped owner review**, superseding the earlier full
+pre-integration QR-005/SC-006 evidence package. The owner declines physical-phone review
+until production and instructs that it not block progress: intended-phone review is
+deferred to production/pre-release, not a prerequisite to broad integration.
+
+The [attributed decision and T021-F1–F4 follow-ups](002-physical-record-opening/implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29)
+preserve desired choreography without approving its reported faults. Engine/version,
+actual viewports/zoom and recordings remain unrecorded; no agent visual proof or
+physical-device result is claimed. The owner's subsequent “proceed” authorizes
+T022–T027 including T021-F1–F4, stopping at the US1 MVP checkpoint without a new
+commit or push. Completion remains subject to actual verification.
+This changes pre-integration acceptance timing only: the production/pre-release phone
+requirements above and separate S02 obligations remain, and feature 003's permanent
+closure below is untouched.
 
 ### Feature 003 standalone-study acceptance waiver — 2026-11-29
 

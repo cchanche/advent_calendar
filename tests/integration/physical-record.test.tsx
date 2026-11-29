@@ -4,6 +4,18 @@ import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { validateEdition } from "../../src/domain/edition";
 import { RecordJacket } from "../../src/components/RecordJacket";
 import { RecordScene } from "../../src/components/RecordScene";
+import { RecordInsidePanel } from "../../src/components/RecordInside";
+import { CalendarApp, type CalendarAppProps } from "../../src/app/CalendarApp";
+import type { PresentationCandidate } from "../../src/app/record-handling";
+import { createEditionLoader } from "../../src/browser/edition-loader";
+import { createNavigation } from "../../src/browser/navigation";
+import {
+  createDeferred,
+  createJsonResponse,
+  createLocalClock,
+  createStorageDouble,
+} from "../fixtures/browser";
+import { createEdition } from "../fixtures/editions";
 import { createRecordOpeningFixture, createRecordProgress } from "../fixtures/record-opening";
 import { createRecordOpeningBrowser } from "../fixtures/record-opening-browser";
 
@@ -110,10 +122,25 @@ beforeEach(() => {
   vi.stubGlobal("PointerEvent", SyntheticPointerEvent);
   vi.stubGlobal(
     "DOMMatrix",
-    class {
+    class SyntheticMatrix {
+      // This reduced-motion fixture models a settled, frontal reading plane.
+      // Readiness composes its transforms and requires a full-size identity basis.
+      m11 = 1;
+      m12 = 0;
+      m13 = 0;
+      m21 = 0;
+      m22 = 1;
+      m23 = 0;
+      m33 = 1;
       m41 = 0;
       m42 = 0;
       m43 = 0;
+      multiply(other: SyntheticMatrix) {
+        this.m11 *= other.m11;
+        this.m22 *= other.m22;
+        this.m33 *= other.m33;
+        return this;
+      }
       toString() {
         return "matrix(1, 0, 0, 1, 0, 0)";
       }
@@ -134,6 +161,8 @@ beforeEach(() => {
   });
   vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(305);
   vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(305);
+  // Borderless reading ancestors expose the same aperture as their bounds.
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(305);
   vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(305);
   vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockImplementation(function (
     this: HTMLElement,
@@ -406,3 +435,169 @@ test.each(["horizontal", "vertical", "short", "cancelled"] as const)(
     expect(onMilestone.mock.calls.map(([event]) => event.operation)).toEqual(["unwrap", "open"]);
   },
 );
+
+function production(overrides: CalendarAppProps = {}) {
+  const edition = createEdition({ artworkDays: [10] });
+  const storage = createStorageDouble();
+  const onOpened = vi.fn();
+  const onUnwrapped = vi.fn();
+  const navigation = createNavigation();
+  const props: CalendarAppProps = {
+    loader: createEditionLoader({ fetch: async () => createJsonResponse(edition) }),
+    now: createLocalClock().now,
+    navigation,
+    getProgressStorage: () => storage.storage,
+    artworkUrl: () => "/synthetic-cover.svg",
+    onOpened,
+    onUnwrapped,
+    reducedMotion: true,
+    ...overrides,
+  };
+  const result = render(
+    <StrictMode>
+      <CalendarApp {...props} />
+    </StrictMode>,
+  );
+  return { ...result, props, edition, storage, navigation, onOpened, onUnwrapped };
+}
+
+async function productionPickup() {
+  const target = await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
+  await act(async () => contact(target));
+}
+
+test("production: v2 unwrap survives reload without opening; opened route restores left without another write", async () => {
+  const app = production();
+  await productionPickup();
+  await act(async () => contact(object(), 2));
+  expect(app.onUnwrapped).toHaveBeenCalledOnce();
+  expect(app.onOpened).not.toHaveBeenCalled();
+  expect(app.storage.calls.writes).toHaveLength(1);
+  expect(JSON.parse(app.storage.calls.writes[0].value)).toMatchObject({
+    schemaVersion: 2,
+    unwrappedDates: ["2026-12-10"],
+    openedDates: [],
+  });
+  app.unmount();
+  const restored = render(<CalendarApp {...app.props} />);
+  await productionPickup();
+  expect(pose()).toBe("held-closed");
+  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  await act(async () => contact(object(), 3));
+  expect(app.onOpened).toHaveBeenCalledOnce();
+  expect(app.storage.calls.writes).toHaveLength(2);
+  expect(JSON.parse(app.storage.calls.writes[1].value)).toMatchObject({
+    unwrappedDates: ["2026-12-10"],
+    openedDates: ["2026-12-10"],
+  });
+  restored.unmount();
+  render(<CalendarApp {...app.props} />);
+  await screen.findByRole("link", { name: "Listen" });
+  expect(pose()).toBe("inside");
+  expect(panel("left").dataset.active).toBe("true");
+  expect(app.onOpened).toHaveBeenCalledOnce();
+  expect(app.onUnwrapped).toHaveBeenCalledOnce();
+  expect(app.storage.calls.writes).toHaveLength(2);
+});
+
+test("production: failed right rendering retains U and leaves retry and return usable without O", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const app = production({
+    renderPanel: (props) => {
+      if (props.panel === "right") throw new Error("Synthetic right-panel render failure");
+      return <RecordInsidePanel {...props} />;
+    },
+  });
+  await productionPickup();
+  await act(async () => contact(object(), 2));
+  expect(app.onUnwrapped).toHaveBeenCalledOnce();
+  await act(async () => contact(object(), 3));
+  expect(app.onOpened).not.toHaveBeenCalled();
+  expect(app.storage.calls.writes).toHaveLength(1);
+  expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+  await returnRecord();
+  expect(slot("2026-12-10").querySelector('.record-jacket[data-wrapped="false"]')).toBeTruthy();
+});
+
+test("production: incomplete hidden right prose cannot earn O despite readable left and live Listen", async () => {
+  const app = production({
+    renderPanel: (props) => (
+      <RecordInsidePanel
+        {...props}
+        discovery={
+          props.panel === "right"
+            ? { ...props.discovery, note: "Synthetic incomplete note" }
+            : props.discovery
+        }
+      />
+    ),
+  });
+  await productionPickup();
+  await act(async () => contact(object(), 2));
+  await act(async () => contact(object(), 3));
+  expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(app.onOpened).not.toHaveBeenCalled();
+  expect(app.storage.calls.writes).toHaveLength(1);
+  await returnRecord();
+  expect(app.onOpened).not.toHaveBeenCalled();
+});
+
+test("production: departed preparation stays stale after same-date reentry and history notifications", async () => {
+  const first = createDeferred<void>();
+  const second = createDeferred<void>();
+  const preparations = new Map<PresentationCandidate, Promise<void>>();
+  const prepare = vi.fn((candidate: PresentationCandidate) => {
+    if (!preparations.has(candidate))
+      preparations.set(candidate, preparations.size === 0 ? first.promise : second.promise);
+    return preparations.get(candidate);
+  });
+  const app = production({ preparePresentation: prepare });
+  await productionPickup();
+  await act(async () => contact(object(), 2));
+  expect(app.storage.calls.writes).toHaveLength(0);
+  await returnRecord();
+  act(() => {
+    window.history.replaceState(null, "", "#day/2026-12-10");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
+  expect(pose()).toBe("date-preview");
+  await productionPickup();
+  await act(async () => contact(object(), 3));
+  await act(async () => first.resolve());
+  expect(app.onUnwrapped).not.toHaveBeenCalled();
+  expect(app.storage.calls.writes).toHaveLength(0);
+  await act(async () => second.resolve());
+  expect(app.onUnwrapped).toHaveBeenCalledOnce();
+  expect(app.onOpened).not.toHaveBeenCalled();
+  expect(app.storage.calls.writes).toHaveLength(1);
+  expect(document.querySelectorAll(".record-scene")).toHaveLength(1);
+  expect(document.querySelectorAll(".record-jacket")).toHaveLength(24);
+});
+
+test("production: a later renderer failure preserves earned O and retains retry and return", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const app = production();
+  await productionPickup();
+  await act(async () => contact(object(), 2));
+  await act(async () => contact(object(), 3));
+  expect(app.onOpened).toHaveBeenCalledOnce();
+  app.rerender(
+    <StrictMode>
+      <CalendarApp
+        {...app.props}
+        renderPanel={() => {
+          throw new Error("Synthetic retained presentation failure");
+        }}
+      />
+    </StrictMode>,
+  );
+  expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
+  expect(app.storage.calls.writes).toHaveLength(2);
+  await returnRecord();
+  expect(app.onOpened).toHaveBeenCalledOnce();
+  expect(app.storage.calls.writes).toHaveLength(2);
+});

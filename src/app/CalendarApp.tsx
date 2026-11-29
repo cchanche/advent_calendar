@@ -1,34 +1,40 @@
-import { useState, type ComponentType, type ReactNode } from "react";
+import { useCallback, useState, type ComponentType, type ReactNode } from "react";
 import { createEditionLoader, type EditionLoader } from "../browser/edition-loader";
 import { createNavigation, type CalendarNavigation } from "../browser/navigation";
 import type { GetProgressStorage } from "../browser/progress-store";
 import { getArtworkUrl } from "../content/artwork";
-import { dateLabel, doorLabel } from "../domain/calendar";
+import { deriveRecordDoor } from "../domain/calendar";
 import { Calendar } from "../components/Calendar";
-import { CalendarModal } from "../components/CalendarModal";
-import { DiscoveryPreview } from "../components/DiscoveryPreview";
-import { DiscoveryView, type DiscoveryViewProps } from "../components/DiscoveryView";
+import type { DiscoveryViewProps } from "../components/DiscoveryView";
+import { RecordScene, type RecordSceneProps } from "../components/RecordScene";
 import { StatusMessage } from "../components/StatusMessage";
 import { ScheduleMessage } from "../components/ScheduleMessage";
 import { TouchAction } from "../components/TouchAction";
-import { DiscoveryBoundary } from "./DiscoveryBoundary";
-import { ReadableDiscovery } from "./ReadableDiscovery";
+import { ReadableRecordPresentation, type PrepareRecordPresentation } from "./ReadableDiscovery";
 import { useCalendarSession } from "./useCalendarSession";
+import type { PresentationCandidate } from "./record-handling";
 
 export interface CalendarAppProps {
   loader?: EditionLoader;
   now?: () => Date;
   navigation?: CalendarNavigation;
   prepareReveal?: () => Promise<void>;
+  preparePresentation?: PrepareRecordPresentation;
   onOpened?: (editionId: string, date: string) => void;
+  onUnwrapped?: (editionId: string, date: string) => void;
   getProgressStorage?: GetProgressStorage;
   Discovery?: ComponentType<DiscoveryViewProps>;
+  renderPanel?: RecordSceneProps["renderPanel"];
+  renderJacket?: RecordSceneProps["renderJacket"];
+  reducedMotion?: boolean;
   artworkUrl?: (file: string) => string | undefined;
   onListen?: () => void;
 }
 
 const nowDefault = () => new Date();
-const prepareDefault = () => Promise.resolve();
+const noMilestone = () => {
+  // Controlled scene acknowledgements are committed exclusively by the session.
+};
 
 export function CalendarApp(props: CalendarAppProps) {
   const [defaults] = useState(() => ({
@@ -36,14 +42,25 @@ export function CalendarApp(props: CalendarAppProps) {
     navigation: createNavigation(),
   }));
   const navigation = props.navigation ?? defaults.navigation;
-  const { view, session, schedule, year, calendar } = useCalendarSession({
+  const { prepareReveal } = props;
+  const prepareLegacy = useCallback(
+    (candidate: PresentationCandidate) => {
+      if (candidate.operation === "open") return prepareReveal?.();
+    },
+    [prepareReveal],
+  );
+  const { view, session, schedule, year } = useCalendarSession({
     loader: props.loader ?? defaults.loader,
     navigation,
     now: props.now ?? nowDefault,
-    prepareReveal: props.prepareReveal ?? prepareDefault,
     onOpened: props.onOpened,
+    onUnwrapped: props.onUnwrapped,
     getProgressStorage: props.getProgressStorage,
   });
+  const record = session.record;
+  const browsing =
+    record?.handling.pose.kind === "collection" || record?.handling.pose.kind === "date-preview";
+  const artworkUrl = props.artworkUrl ?? getArtworkUrl;
   const scheduleMessage =
     schedule && year ? <ScheduleMessage schedule={schedule} year={year} /> : null;
   const back = (
@@ -53,12 +70,9 @@ export function CalendarApp(props: CalendarAppProps) {
       variant="secondary"
       onClick={(event) => {
         event.preventDefault();
-        navigation.toCalendar();
+        session.putBack();
       }}
     />
-  );
-  const retry = (date: string) => (
-    <TouchAction label="Try again" onClick={() => navigation.retryDay(date)} />
   );
   const unavailable = (date?: string) => (
     <StatusMessage
@@ -66,129 +80,116 @@ export function CalendarApp(props: CalendarAppProps) {
       message="This discovery isn't available right now."
       actions={
         <>
-          {date ? retry(date) : null}
+          {date ? (
+            <TouchAction label="Try again" onClick={() => navigation.retryDay(date)} />
+          ) : null}
           {back}
         </>
       }
     />
   );
-  let content: ReactNode;
-  switch (view.kind) {
-    case "loading":
-      content = <StatusMessage state="loading" message="Loading your calendar…" />;
-      break;
-    case "load-unavailable":
-      content = (
-        <StatusMessage
-          state="unavailable"
-          message="The calendar isn't available right now."
-          actions={
-            <TouchAction
-              label="Try again"
-              onClick={() => {
-                void session.load();
-              }}
-            />
-          }
-        />
-      );
-      break;
-    case "calendar":
-      content = null;
-      break;
-    case "invalid":
-      content = unavailable();
-      break;
-    case "preview":
-    case "revealing":
-      content = (
-        <DiscoveryPreview
-          door={view.door}
-          pending={view.kind === "revealing"}
-          reveal={session.reveal}
-          back={back}
-          artworkUrl={props.artworkUrl ?? getArtworkUrl}
-        />
-      );
-      break;
-    case "locked":
-      content = (
-        <>
-          <h1 className="calendar-title">{dateLabel(view.door.date)}</h1>
-          <StatusMessage message={`Locked · Opens ${dateLabel(view.door.date)}.`} actions={back} />
-        </>
-      );
-      break;
-    case "unavailable":
-      content = (
-        <>
-          <h1 className="calendar-title">{dateLabel(view.door.date)}</h1>
-          <p className="calendar-text">{doorLabel(view.door)}</p>
-          {unavailable(view.door.date)}
-        </>
-      );
-      break;
-    case "readable":
-      content = (
-        <DiscoveryBoundary
-          key={view.candidate.generation}
-          onFailure={() => session.fail(view.candidate)}
-          fallback={unavailable(view.candidate.date)}
-        >
-          <ReadableDiscovery
-            candidate={view.candidate}
-            session={session}
-            date={view.candidate.date}
-            discovery={view.candidate.discovery}
-            back={back}
-            Discovery={props.Discovery ?? DiscoveryView}
-            artworkUrl={props.artworkUrl ?? getArtworkUrl}
-            onListen={props.onListen}
+  let content: ReactNode = null;
+  if (view.kind === "loading") {
+    content = <StatusMessage state="loading" message="Loading your calendar…" />;
+  } else if (view.kind === "load-unavailable") {
+    content = (
+      <StatusMessage
+        state="unavailable"
+        message="The calendar isn't available right now."
+        actions={
+          <TouchAction
+            label="Try again"
+            onClick={() => {
+              void session.load();
+            }}
           />
-        </DiscoveryBoundary>
-      );
-      break;
+        }
+      />
+    );
+  } else if (view.kind === "invalid") {
+    content = unavailable();
+  } else if (
+    browsing &&
+    (view.kind === "locked" || view.kind === "unavailable" || view.kind === "preview")
+  ) {
+    // The inspected holder owns date feedback and same-date retry, including cold routes.
+    content = back;
   }
-  const inCollection = view.kind === "calendar";
-  const overlay =
-    calendar && !inCollection && view.kind !== "loading" && view.kind !== "load-unavailable";
+  const Discovery = props.Discovery;
+  const sceneVisible =
+    view.kind !== "loading" && view.kind !== "load-unavailable" && view.kind !== "invalid";
   return (
     <main className="calendar-page">
       <div className="calendar-surface">
-        {calendar ? (
-          <Calendar
-            name={calendar.name}
-            year={calendar.year}
-            doors={calendar.doors}
-            navigation={navigation}
-            schedule={scheduleMessage}
-            active={inCollection}
-            onInspect={() => session.refresh()}
-            artworkUrl={props.artworkUrl ?? getArtworkUrl}
-            onPickUp={(date) => {
-              navigation.toDay(date);
-              session.reveal();
-            }}
-          />
+        {content}
+        {record ? (
+          <div hidden={!sceneVisible}>
+            <RecordScene
+              edition={record.edition}
+              today={record.today}
+              progress={record.progress}
+              controller={{ handling: record.handling, dispatch: session.dispatchRecord }}
+              artworkUrl={artworkUrl}
+              onMilestone={noMilestone}
+              visible={sceneVisible}
+              reducedMotion={props.reducedMotion}
+              onListen={props.onListen}
+              onRetry={() => {
+                const date = session.record?.handling.pose.date;
+                if (date) navigation.retryDay(date);
+              }}
+              renderJacket={props.renderJacket}
+              renderPanel={
+                props.renderPanel ??
+                (Discovery
+                  ? (panelProps) => (
+                      <Discovery
+                        date={panelProps.date}
+                        discovery={panelProps.discovery}
+                        panel={panelProps.panel}
+                        activePanel={panelProps.activePanel}
+                        back={null}
+                        artworkUrl={artworkUrl}
+                        onListen={props.onListen}
+                      />
+                    )
+                  : undefined)
+              }
+              renderCollection={(collection) => (
+                <Calendar
+                  editionId={record.edition.id}
+                  name={record.edition.name}
+                  year={record.edition.year}
+                  doors={[...record.edition.doors]
+                    .sort((a, b) => a.date.localeCompare(b.date))
+                    .map((entry) => deriveRecordDoor(entry, record.today, record.progress))}
+                  navigation={navigation}
+                  schedule={scheduleMessage}
+                  collection={collection}
+                  previewDate={
+                    record.handling.pose.kind === "date-preview"
+                      ? record.handling.pose.date
+                      : undefined
+                  }
+                  onInspect={(date) => session.inspect(date)}
+                  artworkUrl={artworkUrl}
+                />
+              )}
+              renderPresentation={({ candidate, root, children, settleReading }) => (
+                <ReadableRecordPresentation
+                  candidate={candidate}
+                  readableCandidate={view.kind === "readable" ? view.candidate : null}
+                  root={root}
+                  session={session}
+                  preparePresentation={props.preparePresentation ?? prepareLegacy}
+                  settleReading={settleReading}
+                >
+                  {children}
+                </ReadableRecordPresentation>
+              )}
+            />
+          </div>
         ) : null}
-        {overlay ? (
-          <CalendarModal
-            label="Record discovery"
-            onClose={() => navigation.toCalendar()}
-            className="calendar-overlay--record"
-          >
-            <div className="record-modal-top">
-              <TouchAction
-                label="Close record"
-                variant="secondary"
-                onClick={() => navigation.toCalendar()}
-              />
-            </div>
-            {content}
-          </CalendarModal>
-        ) : (
-          content
-        )}
       </div>
     </main>
   );

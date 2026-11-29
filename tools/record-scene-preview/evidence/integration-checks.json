@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-29",
+  "attribution": "Coordinator-reported checks and independent visual review; documentation writer did not rerun campaigns",
+  "revision": {
+    "head": "8f27d5c",
+    "implementation": "uncommitted working tree",
+    "commitOrPush": false,
+    "trackedModifiedFiles": 30,
+    "newFiles": 5,
+    "stagedFiles": 0,
+    "scopeCountAttribution": "Coordinator source-freeze checkpoint before final documentation reconciliation"
+  },
+  "environment": {
+    "node": "24.22.3",
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "olderRunBrowserVersions": "unrecorded"
+  },
+  "historicalStationaryLayer": {
+    "attribution": "Original coordinator-reported stationary-layer checks and independent visual review; predates the approved correction. Original production scope label denotes the root development app with synthetic data, not a production-artifact campaign.",
+    "automated": {
+      "fullSuite": { "status": "passed", "tests": 574, "files": 21 },
+      "check": {
+        "status": "passed with inherited warning",
+        "formattedFiles": 375,
+        "checkedSourceFiles": 76,
+        "errors": 0,
+        "warnings": ["inherited marker warning"],
+        "finalChange": "Comment-only narrow suppression documenting disposed external controller before paint and ownership restoration; runtime unchanged from passing tests, browser campaigns and build"
+      },
+      "build": { "status": "passed", "modules": 46 },
+      "targetedRuns": [
+        { "scope": "navigation and record session", "tests": 28, "files": 2, "status": "passed" },
+        {
+          "scope": "readiness, session, physical record and record box",
+          "tests": 112,
+          "files": 4,
+          "status": "passed"
+        },
+        {
+          "scope": "calendar, lifecycle and decoration",
+          "tests": 50,
+          "files": 3,
+          "status": "passed"
+        }
+      ]
+    },
+    "browserCampaigns": [
+      {
+        "scope": "production",
+        "run": "/tmp/opencode/record-production-current-SVV5Fw",
+        "status": "passed",
+        "checks": 212,
+        "checksPerOrientation": 106,
+        "viewports": [
+          { "width": 375, "height": 667 },
+          { "width": 667, "height": 375 }
+        ],
+        "density": 2,
+        "consoleWarnings": 0,
+        "consoleErrors": 0,
+        "exceptions": 0,
+        "hmrEvents": 0
+      },
+      {
+        "scope": "preview missing or throwing right panel",
+        "run": "/tmp/opencode/record-scene-current-MqVGhm",
+        "status": "passed",
+        "checks": 100,
+        "cases": 4
+      }
+    ],
+    "visualReview": {
+      "scope": "Independent samples of openings and left/right returns in both orientations",
+      "F1": "Geometry passes; smoothness assessment limited; open",
+      "F2": "Unsatisfactory: upright readable plane with smaller blank leaf crossing; clean PNG shows readable left beside blank right material, not a content-bearing spread; open",
+      "F3": "Visible gather supported; no owner reapproval; open",
+      "F4": "Unnecessary per-record state explanations removed; verified complete",
+      "captureLimit": "Severe green banding in JPEG screencast limits smoothness judgments; clean PNG composition samples usable"
+    }
+  },
+  "automated": {
+    "fullSuite": {
+      "status": "passed",
+      "tests": 594,
+      "files": 21,
+      "attribution": "Before final cover-only CSS fix; unaffected coverage reused, not a post-CSS full rerun"
+    },
+    "check": {
+      "status": "passed with inherited warning",
+      "formattedFiles": 376,
+      "checkedSourceFiles": 76,
+      "errors": 0,
+      "warnings": ["inherited marker warning"],
+      "attribution": "Final post-CSS check"
+    },
+    "build": { "status": "passed", "modules": 46, "attribution": "Final post-CSS build" },
+    "targetedRuns": [
+      {
+        "scope": "readiness, decoration and motion before cover-only CSS",
+        "tests": 108,
+        "files": 3,
+        "status": "passed"
+      },
+      {
+        "scope": "affected targeted coverage after cover-only CSS",
+        "tests": 117,
+        "files": 3,
+        "status": "passed"
+      }
+    ],
+    "finalChange": "Seven interim physical-record failures resolved only through synthetic DOMMatrix/clientWidth fixtures. Subsequent cover-only CSS uses container-relative fonts/offsets; post-CSS targeted tests, check/build and 240-check campaign verify the affected surface."
+  },
+  "browserCampaigns": [
+    {
+      "scope": "root development app with synthetic data; not production-artifact verification",
+      "run": "/tmp/opencode/record-production-current-SU9acl",
+      "attribution": "Historical pre-cover-CSS campaign; passing checks preceded an observed F1 cover scale/crop handoff jump, not visual acceptance",
+      "status": "passed",
+      "checks": 232,
+      "cases": 2,
+      "checksPerOrientation": 116,
+      "viewports": [
+        { "width": 375, "height": 667 },
+        { "width": 667, "height": 375 }
+      ],
+      "density": 2,
+      "consoleWarnings": 0,
+      "consoleErrors": 0,
+      "exceptions": 0,
+      "hmrEvents": 0
+    },
+    {
+      "scope": "development real-scene preview with synthetic scenarios; not production-artifact verification",
+      "run": "/tmp/opencode/record-scene-current-rXVt7h",
+      "attribution": "Before cover-only CSS; unaffected behavior reused",
+      "status": "passed",
+      "checks": 394,
+      "cases": 12,
+      "captureFormat": "lossless PNG",
+      "console": "Coordinator reports clean campaign"
+    },
+    {
+      "scope": "development synthetic preview normal/reduced motion, long text and rotation; not production-artifact verification",
+      "run": "/tmp/opencode/record-scene-current-dS258C",
+      "attribution": "Before cover-only CSS; unaffected behavior reused",
+      "status": "passed",
+      "checks": 942,
+      "cases": 14
+    },
+    {
+      "scope": "root development app with synthetic data after cover-only CSS; not production-artifact verification",
+      "run": "/tmp/opencode/record-production-current-Fl8dPL",
+      "status": "passed",
+      "checks": 240,
+      "cases": 2,
+      "checksPerOrientation": 120,
+      "viewports": [
+        { "width": 375, "height": 667 },
+        { "width": 667, "height": 375 }
+      ],
+      "density": 2,
+      "consoleWarnings": 0,
+      "consoleErrors": 0,
+      "exceptions": 0,
+      "hmrEvents": 0,
+      "normalizedCoverFontGlyphHandoffMaxDifferencePx": 1,
+      "motionSamples": 516,
+      "sourceIdentity": "consistent",
+      "finalCenterErrorPx": 0
+    }
+  ],
+  "visualReview": {
+    "status": "Passed independent sampled transition review; implementation acceptance supports US1 stop",
+    "F1": "Complete: post-CSS 24 PNG frames/two sheets show stable artwork/serial/ring scale and placement, no visible side parking or teleport, both panels/orientations",
+    "F2": "Complete: SU9acl lossless frames show content attached to both inside panels during brief spread, portrait 0196–0201 and landscape 0204–0209; unaffected finding reused after cover-only CSS",
+    "F3": "Complete: SU9acl lossless frames show visible zoom-out/gather from both panels/orientations, including portrait 0295→0316→0331 and landscape 0303→0324→0339; unaffected finding reused after cover-only CSS",
+    "F4": "Unnecessary per-record state explanations removed; verified complete",
+    "initialReview": "Four lossless sheets/48 frames plus two endpoints under /tmp/opencode/record-current-independent-visual/. F2/F3 supported; F1 cover scale/crop jump found at portrait 0331→0356 and landscape 0339→0364/0603→0628; subsequently fixed, not relabelled as an original pass.",
+    "handoffSheets": [
+      "/tmp/opencode/record-current-handoff-rereview/375x667-handoffs.png",
+      "/tmp/opencode/record-current-handoff-rereview/667x375-handoffs.png"
+    ],
+    "captureAttribution": "Independent lossless PNG review plus coordinator inspection of portrait SU9acl opening and landscape Fl8dPL handoff sheets. Sampled static observations, not continuous playback or physical-phone proof. Owner approved direction but did not report observing corrected runtime. Temporary captures may expire; findings are preserved here."
+  },
+  "taskStatus": {
+    "T022": "complete",
+    "T023": "complete",
+    "T024": "complete",
+    "T025": "complete",
+    "T026": "complete",
+    "T027": "complete"
+  },
+  "historicalAttempts": {
+    "fullSuitePassingCounts": ["530/572", "571/574", "573/574"],
+    "browser": "Earlier failed attempts included disruption/HMR and a disposed return actor. Current clean campaigns supersede them without changing their failed status."
+  },
+  "next": "T022–T027/F1–F4 complete by approved direction and actual implementation verification. Stop at authorized US1 checkpoint. Propose T028–T033 only, without execution or automatic completion. Preserve actual usable-presentation readiness, consumed first reading contact/subsequent fresh swipe, simpler unwrap, scoped T021, separate S02/production-phone obligations and feature 003 closure.",
+  "phone": "Deferred to production/pre-release by owner; no phone result or renewed pre-integration blocker",
+  "historicalEvidence": "Original browser-checks.json retained unchanged"
+}
