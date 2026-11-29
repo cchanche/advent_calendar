@@ -1,4 +1,5 @@
 import type { CalendarEdition, DailyEntry, MusicalDiscovery } from "./edition";
+import type { RecordProgress } from "./progress";
 
 export type LocalDate = string;
 export type DoorState = "locked" | "available" | "opened" | "unavailable" | "opened-unavailable";
@@ -9,6 +10,21 @@ export interface DoorPresentation {
   readonly state: DoorState;
   readonly availability?: "today" | "catch-up";
   readonly artwork?: MusicalDiscovery["artwork"];
+}
+
+/** Current date/content permissions; handling separately requires explicit held-state intent. */
+export interface RecordCapabilities {
+  readonly coverAvailable: boolean;
+  readonly pickupAvailable: boolean;
+  readonly unwrapAvailable: boolean;
+  readonly openAvailable: boolean;
+  readonly restoreReadable: boolean;
+}
+
+export interface RecordDoorPresentation extends DoorPresentation {
+  readonly wrapping: "wrapped" | "unwrapped";
+  readonly opened: boolean;
+  readonly capabilities: RecordCapabilities;
 }
 
 export interface CalendarSchedule {
@@ -54,6 +70,50 @@ export function deriveDoor(
     date: entry.date,
     state: "available",
     availability: entry.date === today ? "today" : "catch-up",
+  };
+}
+
+export function deriveRecordCapabilities(
+  entry: DailyEntry,
+  today: LocalDate,
+  progress: RecordProgress,
+): RecordCapabilities {
+  const supplied = entry.discovery !== null;
+  const released = entry.date <= today;
+  const opened = progress.opened.has(entry.date);
+  const unwrapped = opened || progress.unwrapped.has(entry.date);
+
+  return {
+    coverAvailable: supplied && unwrapped,
+    pickupAvailable: supplied && (released || unwrapped),
+    unwrapAvailable: supplied && released && !unwrapped,
+    openAvailable: supplied && unwrapped && (released || opened),
+    restoreReadable: supplied && opened,
+  };
+}
+
+export function deriveRecordDoor(
+  entry: DailyEntry,
+  today: LocalDate,
+  progress: RecordProgress,
+): RecordDoorPresentation {
+  const opened = progress.opened.has(entry.date);
+  const unwrapped = opened || progress.unwrapped.has(entry.date);
+  const capabilities = deriveRecordCapabilities(entry, today, progress);
+  // Retained unwrapping reveals unavailable feedback even before the release date.
+  const presentation: DoorPresentation =
+    unwrapped && !entry.discovery
+      ? { date: entry.date, state: opened ? "opened-unavailable" : "unavailable" }
+      : deriveDoor(entry, today, progress.opened);
+
+  return {
+    ...presentation,
+    ...(capabilities.coverAvailable && entry.discovery?.artwork
+      ? { artwork: entry.discovery.artwork }
+      : {}),
+    wrapping: unwrapped ? "unwrapped" : "wrapped",
+    opened,
+    capabilities,
   };
 }
 

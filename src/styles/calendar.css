@@ -581,3 +581,838 @@ html {
     animation: none;
   }
 }
+
+/* Feature 002 limited scene. Materials and construction follow the accepted
+   R3.C6/C7 material and quiet/swipe pickup studies; visual tuning awaits T021.
+   Clipping belongs outside perspective; utility controls never enter this rig. */
+.record-scene {
+  --record-scene-size: min(340px, calc(100vw - 64px));
+  --record-browse-base: calc(min(512px, 100vw) - 72px);
+  --record-browse-center: calc(50% - 42px);
+  --record-browse-top-inset: 52px;
+  --record-browse-available: calc(
+    var(--record-browse-height, 100dvh) - var(--record-browse-top-inset) - 84px
+  );
+  --record-browse-factor: min(
+    1,
+    calc((min(512px, 100vw) - 132px) / var(--record-browse-base)),
+    max(
+      calc(64px / var(--record-browse-base)),
+      calc(var(--record-browse-available) / (2.04 * var(--record-browse-base) + 64px))
+    )
+  );
+  --record-browse-size: calc(var(--record-browse-base) * var(--record-browse-factor));
+  --record-browse-width: calc(
+    (var(--record-browse-base) + 36px) * var(--record-browse-factor) + 36px
+  );
+  --record-browse-pitch: max(
+    calc(96px + 24px * var(--record-browse-factor)),
+    calc(184px * var(--record-browse-factor))
+  );
+  --record-browse-before: max(62px, calc(var(--record-browse-size) + 84px));
+  --record-browse-after: max(
+    0px,
+    calc(
+      var(--record-browse-size) + 48px * var(--record-browse-factor) - var(--record-browse-pitch) +
+        84px
+    )
+  );
+  --record-scene-held-top: max(52px, calc((100dvh - var(--record-scene-size) - 72px) / 2));
+  min-width: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  color: #292a23;
+  font-family: var(--calendar-font);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.record-scene__header {
+  max-width: 512px;
+  margin: 0 auto;
+  padding: 24px 20px 52px;
+}
+.record-scene__header h1 {
+  margin: 8px 0 16px;
+  font-size: 36px;
+  line-height: 1.1;
+}
+.record-scene__header p {
+  margin: 0 0 12px;
+}
+.record-scene__header button,
+.record-scene__slot > button,
+.record-scene__controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #9c9786;
+  border-radius: 3px;
+  background: #f6f5ed;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.record-scene__collection {
+  box-sizing: border-box;
+  width: min(100%, 512px);
+  margin: 0 auto;
+  padding: var(--record-browse-before, 62px) 18px
+    calc(var(--record-browse-after, 320px) + env(safe-area-inset-bottom, 0px));
+  list-style: none;
+}
+.record-scene__slot {
+  --record-scene-size: var(--record-browse-size, min(340px, calc(100vw - 64px)));
+  position: relative;
+  height: var(--record-browse-pitch, 184px);
+  isolation: isolate;
+}
+.record-scene__divider {
+  position: absolute;
+  top: 0;
+  left: var(--record-browse-center);
+  width: calc(var(--record-browse-width, 512px) - 36px);
+  max-width: 100%;
+  transform: translateX(-50%);
+  height: calc(var(--record-scene-size) + 48px * var(--record-browse-factor, 1));
+  border: 1px solid #d5d5cc;
+  border-radius: 2px;
+  background: #e7e8e1;
+  box-shadow: 0 -6px 20px #10171636;
+}
+.record-scene__divider time {
+  box-sizing: border-box;
+  position: absolute;
+  left: 10px;
+  top: -44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: calc(100% - 20px);
+  padding: 6px 10px;
+  border: 1px solid #d5d5cc;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: #e7e8e1;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.record-scene__slot:nth-child(3n + 2) .record-scene__divider time {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.record-scene__slot:nth-child(3n) .record-scene__divider time {
+  left: auto;
+  right: 10px;
+}
+.record-scene__anchor {
+  position: absolute;
+  left: calc(var(--record-browse-center) - var(--record-scene-size) / 2);
+  top: calc(24px * var(--record-browse-factor, 1));
+  width: var(--record-scene-size);
+  height: var(--record-scene-size);
+  transform: rotate(-1deg);
+  transform-origin: center;
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+  transition: transform 180ms ease-out;
+}
+.record-scene__slot[data-inspected="true"] .record-scene__anchor {
+  transform: translateY(calc(-12px * var(--record-browse-factor, 1))) rotate(-1deg);
+}
+.record-scene__slot[data-inspected="true"][data-available="false"] .record-scene__anchor {
+  transform: translateY(calc(-3px * var(--record-browse-factor, 1))) rotate(-1deg);
+}
+.record-scene__slot[data-gap="true"] .record-scene__anchor {
+  transition: none;
+}
+.record-scene__availability,
+.record-scene__slot > p:not(.record-scene__availability),
+.record-scene__slot > button {
+  position: relative;
+  z-index: 1;
+  margin: 0 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.record-scene__availability {
+  position: absolute;
+  left: calc(var(--record-browse-center) + var(--record-scene-size) / 2 + 12px);
+  right: 0;
+  top: calc(24px * var(--record-browse-factor, 1));
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: #62675b;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: normal;
+  pointer-events: none;
+}
+.record-scene__slot > p:not(.record-scene__availability) {
+  width: fit-content;
+  padding: 4px 8px;
+  background: #f6f5ed;
+}
+.record-scene__pickup,
+.record-scene__object {
+  display: block;
+  width: var(--record-scene-size);
+  height: var(--record-scene-size);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.record-scene__held {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+}
+.record-scene__veil,
+.record-scene__outside {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.record-scene__veil {
+  background: #f4f3edef;
+  pointer-events: none;
+}
+.record-scene__outside {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.record-scene__travel {
+  position: absolute;
+  left: calc(50% - var(--record-scene-size) / 2);
+  top: var(--record-scene-held-top);
+  width: var(--record-scene-size);
+  height: var(--record-scene-size);
+  transform-origin: center;
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+  pointer-events: none;
+}
+.record-scene__tilt {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center;
+}
+.record-scene__reading,
+.record-scene__object {
+  pointer-events: auto;
+}
+.record-scene__surface {
+  position: relative;
+}
+.record-scene__surface > .record-jacket {
+  pointer-events: none;
+}
+.record-scene__surface > .record-scene__object {
+  z-index: 1;
+}
+.record-scene__reading {
+  width: var(--record-scene-size);
+  height: var(--record-scene-size);
+  touch-action: pan-y pinch-zoom;
+}
+.record-scene__controls {
+  position: absolute;
+  top: calc(var(--record-scene-held-top) + var(--record-scene-size) + 8px);
+  left: 44px;
+  right: 44px;
+  max-height: max(
+    44px,
+    calc(100dvh - var(--record-scene-held-top) - var(--record-scene-size) - 8px)
+  );
+  overflow-y: auto;
+  text-align: center;
+  pointer-events: none;
+}
+.record-scene__controls > *,
+.record-scene__controls button,
+.record-scene__controls a {
+  pointer-events: auto;
+}
+.record-scene__controls p {
+  margin: 0 0 8px;
+}
+.record-scene__controls .record-inside__actions {
+  margin-top: 0;
+}
+.record-jacket {
+  --record-paper-pattern-x: 24px;
+  --record-paper-pattern-y: 38px;
+  position: relative;
+  width: var(--record-scene-size, min(340px, calc(100vw - 64px)));
+  aspect-ratio: 1;
+  color: #292a23;
+  font-family: var(--calendar-font);
+  transform-style: preserve-3d;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.record-jacket,
+.record-jacket *,
+.record-inside,
+.record-inside * {
+  box-sizing: border-box;
+}
+.record-jacket__body,
+.record-jacket__front-leaf,
+.record-jacket__back-leaf,
+.record-jacket__wrapping {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.record-jacket__back-leaf {
+  transform: translateZ(-2px);
+}
+.record-jacket__front-leaf {
+  transform-origin: left center;
+  transform: translateZ(2px);
+}
+.record-jacket__front-outer,
+.record-jacket__front-inner,
+.record-jacket__back-inner,
+.record-jacket__back-outer {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #c6c8bf;
+  background: #f6f5ed;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.record-jacket__front-outer {
+  transform: translateZ(1px);
+  border-color: #ffffff40;
+  background: #181d1b;
+}
+.record-jacket__front-outer > .record-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.record-jacket .record-cover__image {
+  display: block;
+  object-fit: contain;
+}
+.record-jacket__front-inner {
+  transform: rotateY(180deg) translateZ(1px);
+  box-shadow:
+    inset -1px 0 0 #fff8e3,
+    inset -5px 0 5px #6751371f,
+    inset -18px 0 22px -13px #3b291c40;
+}
+.record-jacket__back-inner {
+  transform: translateZ(1px);
+  box-shadow:
+    inset 1px 0 0 #5b493554,
+    inset 7px 0 6px #56442e12,
+    inset 18px 0 22px -13px #3b291c40;
+}
+.record-jacket__back-outer {
+  transform: rotateY(180deg) translateZ(1px);
+  background: #e2d8bf;
+}
+.record-jacket__back-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  transform: translateZ(-2px);
+  pointer-events: none;
+  box-shadow:
+    1px 2px 2px #30231626,
+    6px 10px 12px -6px #30231626,
+    18px 27px 30px -15px #3023163d;
+}
+.record-jacket__edge {
+  position: absolute;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    #c7bba0 0 0.7px,
+    #94836b 0.7px 1.2px,
+    #e1d4b8 1.2px 2px
+  );
+}
+.record-jacket__edge--front,
+.record-jacket__edge--back {
+  width: 2px;
+  height: 100%;
+  right: -1px;
+  transform: rotateY(90deg);
+}
+.record-jacket__edge--top {
+  width: 100%;
+  height: 2px;
+  top: -1px;
+  transform: rotateX(90deg);
+}
+.record-jacket__spine {
+  position: absolute;
+  width: 4px;
+  height: 100%;
+  left: -2px;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #73644f, #cdbf9e 60%, #ebddbd);
+  pointer-events: none;
+}
+.record-jacket__hinge-shadow {
+  position: absolute;
+  width: 6px;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  transform: translateZ(1.2px);
+  background: linear-gradient(90deg, #f8edda, #63523b80 45%, #e8dbc0);
+  pointer-events: none;
+}
+
+/* The settled spread uses equivalent flat leaves for native Safari scrolling.
+   Both panels remain attached at 1:1 reading size; selection moves the body. */
+.record-jacket[data-open="true"] .record-jacket__front-leaf {
+  left: -100%;
+  right: auto;
+  width: 100%;
+  transform: none;
+}
+.record-jacket[data-open="true"] .record-jacket__front-inner,
+.record-jacket[data-open="true"] .record-jacket__back-leaf,
+.record-jacket[data-open="true"] .record-jacket__back-inner {
+  transform: none;
+}
+.record-jacket[data-open="true"] .record-jacket__front-outer,
+.record-jacket[data-open="true"] .record-jacket__back-outer {
+  display: none;
+}
+.record-jacket[data-open="true"][data-panel="left"] .record-jacket__body {
+  transform: translateX(100%);
+}
+.record-jacket[data-open="true"][data-panel="left"] .record-jacket__front-inner {
+  box-shadow:
+    inset -1px 0 0 #fff8e3,
+    inset -5px 0 5px #6751371f,
+    inset -18px 0 22px -13px #3b291c40,
+    -2px 3px 3px #30231614,
+    10px 18px 22px -12px #3023163d;
+}
+/* The motion adapter owns timing and the leaf transform during a physical fold. */
+.record-jacket[data-folding] .record-jacket__front-leaf {
+  left: 0;
+  right: 0;
+  width: auto;
+}
+.record-jacket[data-folding] .record-jacket__front-inner {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.record-jacket[data-folding] .record-jacket__front-outer,
+.record-jacket[data-folding] .record-jacket__back-outer {
+  display: block;
+}
+
+/* Deterministic edition/date pattern spacing; the accepted kraft/green palette
+   and enclosing folds are shared across all selection types. */
+.record-jacket[data-paper-variant="1"],
+.record-jacket[data-paper-variant="4"] {
+  --record-paper-pattern-x: 28px;
+}
+.record-jacket[data-paper-variant="2"],
+.record-jacket[data-paper-variant="5"] {
+  --record-paper-pattern-x: 32px;
+}
+.record-jacket[data-paper-variant="3"],
+.record-jacket[data-paper-variant="4"],
+.record-jacket[data-paper-variant="5"] {
+  --record-paper-pattern-y: 32px;
+}
+.record-jacket__wrapping {
+  transform: translateZ(7px);
+  pointer-events: none;
+}
+.record-jacket[data-wrapped="false"] .record-jacket__wrapping {
+  display: none;
+}
+.record-jacket[data-wrapped="true"] .record-jacket__front-outer > .record-cover {
+  visibility: hidden;
+}
+.record-jacket__paper-face {
+  position: absolute;
+  inset: -2px;
+  transform: translateZ(1px);
+  background:
+    url("../../tools/record-material-study/paper-grain.svg"),
+    radial-gradient(ellipse at 50% 34%, #50614666 0 1px, transparent 1.8px),
+    linear-gradient(115deg, #c4ae8b, #b79d75);
+  background-size:
+    128px 128px,
+    var(--record-paper-pattern-x) var(--record-paper-pattern-y),
+    100% 100%;
+  border: 1px solid #baa27a;
+  box-shadow:
+    inset 1px 1px 1px #dfc9a080,
+    inset -1px -1px #8e775526;
+}
+.record-jacket__paper-underlay {
+  position: absolute;
+  inset: -2px;
+  transform: translateZ(-13px);
+  background: #a18c68;
+  box-shadow:
+    1px 2px 2px #3f2d1e24,
+    8px 13px 16px -8px #3f2d1e40,
+    15px 24px 27px -16px #3f2d1e2b;
+}
+.record-jacket__paper-wall {
+  position: absolute;
+  background: linear-gradient(110deg, #baa17b, #8e7755);
+}
+.record-jacket__paper-wall--left,
+.record-jacket__paper-wall--right {
+  top: -2px;
+  bottom: -2px;
+  width: 13px;
+  transform: rotateY(90deg);
+  transform-origin: left;
+}
+.record-jacket__paper-wall--left {
+  left: -2px;
+}
+.record-jacket__paper-wall--right {
+  right: -15px;
+}
+.record-jacket__paper-wall--top,
+.record-jacket__paper-wall--bottom {
+  left: -2px;
+  right: -2px;
+  height: 13px;
+  transform: rotateX(-90deg);
+  transform-origin: top;
+}
+.record-jacket__paper-wall--top {
+  top: -2px;
+}
+.record-jacket__paper-wall--bottom {
+  bottom: -15px;
+}
+.record-jacket__paper-flap,
+.record-jacket__paper-segment {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform-origin: left;
+  height: 100%;
+}
+.record-jacket__paper-flap {
+  display: none;
+  top: -2px;
+  height: calc(100% + 4px);
+  width: 53%;
+}
+.record-jacket__paper-flap--left {
+  left: -2px;
+}
+.record-jacket__paper-flap--right {
+  right: -2px;
+  transform: translateZ(0.8px);
+  transform-origin: right;
+}
+.record-jacket__paper-segment {
+  width: 16.9%;
+  left: 0;
+  background: linear-gradient(110deg, #c0aa86, #baa27e);
+}
+.record-jacket__paper-segment::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 50% 34%, #50614699 0 1px, transparent 1.8px),
+    radial-gradient(ellipse at 57% 41%, #50614680 0 1px, transparent 1.8px);
+  background-size: var(--record-paper-pattern-x) var(--record-paper-pattern-y);
+  pointer-events: none;
+}
+.record-jacket__paper-segment::after,
+.record-jacket__paper-fold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../tools/record-material-study/paper-grain.svg");
+  opacity: 0.22;
+  pointer-events: none;
+}
+.record-jacket__paper-segment .record-jacket__paper-segment {
+  left: 99.5%;
+  width: 100.5%;
+}
+.record-jacket__paper-flap--right > .record-jacket__paper-segment {
+  left: auto;
+  right: 0;
+}
+.record-jacket__paper-flap--right .record-jacket__paper-segment {
+  transform-origin: right;
+}
+.record-jacket__paper-flap--right .record-jacket__paper-segment .record-jacket__paper-segment {
+  left: auto;
+  right: 99.5%;
+}
+.record-jacket__paper-segment--6 {
+  box-shadow:
+    1px 0 0 #f2dcaa99,
+    3px 0 3px #61442226;
+}
+.record-jacket__paper-flap--right .record-jacket__paper-segment--6 {
+  box-shadow:
+    -1px 0 0 #dfc699b3,
+    -3px 1px 3px #49331d26;
+}
+.record-jacket__paper-fold {
+  position: absolute;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 23%;
+  background: linear-gradient(
+    180deg,
+    #d1b992 0%,
+    #c2a77e 5%,
+    #baa078 94%,
+    #927b58 98%,
+    #ddc397 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 77% 100%, 23% 100%);
+  transform: translateZ(2px) rotateX(-1deg);
+  transform-origin: top;
+}
+.record-jacket__paper-fold--top {
+  top: -2px;
+}
+.record-jacket__paper-fold--bottom {
+  bottom: -2px;
+  clip-path: polygon(23% 0, 77% 0, 100% 100%, 0 100%);
+  background: linear-gradient(0deg, #b89e74, #c5ab82 92%, #806c4c 98%, #dfc69b);
+  transform: translateZ(2px) rotateX(1deg);
+  transform-origin: bottom;
+}
+.record-jacket__gift-band {
+  position: absolute;
+  height: calc(100% + 4px);
+  width: 7%;
+  left: 63%;
+  top: -2px;
+  transform: translateZ(3px);
+  background:
+    repeating-linear-gradient(90deg, #fff3d80d 0 0.7px, transparent 0.7px 2px),
+    linear-gradient(90deg, #46503b, #72775b 6%, #60694f 70%, #454f3a);
+  border-left: 1px solid #c7ca9a80;
+  border-right: 1px solid #3f4a35;
+  box-shadow:
+    2px 1px 2px #3e2e2330,
+    4px 2px 4px #3e2e2314;
+}
+.record-jacket__gift-tag {
+  position: absolute;
+  width: 23%;
+  height: 28%;
+  left: 55%;
+  top: 19%;
+  padding-top: 13px;
+  transform: translateZ(5px) rotateZ(-7deg);
+  background: url("../../tools/record-material-study/paper-grain.svg"), #eee2c6;
+  border: 1px solid #ccba93;
+  border-radius: 1px;
+  box-shadow:
+    0 1px 1px #624a2b33,
+    2px 4px 4px #624a2b33,
+    4px 8px 8px #624a2b1a;
+  text-align: center;
+  font:
+    36px Georgia,
+    serif;
+}
+.record-jacket__gift-tag::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  left: calc(50% - 2px);
+  top: 6px;
+  background: #786744;
+  box-shadow: 0 1px 0 #fff8db;
+}
+.record-jacket__gift-tag small {
+  display: block;
+  margin-top: 5px;
+  font:
+    7px Arial,
+    sans-serif;
+  letter-spacing: 1px;
+}
+.record-jacket[data-unwrapping] .record-jacket__wrapping,
+.record-jacket[data-unwrapping] .record-jacket__paper-flap {
+  display: block;
+}
+.record-jacket[data-unwrapping] .record-jacket__paper-face {
+  display: none;
+}
+
+/* Native per-face scroll containers: never scale or line-clamp authored text. */
+.record-inside {
+  color: #292a23;
+  font-family: var(--calendar-font);
+}
+.record-inside__panels {
+  position: relative;
+  width: var(--record-scene-size, min(340px, calc(100vw - 64px)));
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f6f5ed;
+}
+.record-inside__scroll {
+  position: absolute;
+  inset: 1px;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 26px 25px 22px;
+  touch-action: pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #a89b82 transparent;
+}
+.record-inside__scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.record-inside__scroll::-webkit-scrollbar-thumb {
+  background: #a89b8280;
+  border-radius: 2px;
+}
+.record-inside__panel[data-active="false"] {
+  pointer-events: none;
+}
+.record-inside__panels > .record-inside__panel[data-active="false"] {
+  transform: translateX(100%);
+}
+.record-inside__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.record-inside__content p,
+.record-inside__title,
+.record-inside__section h2 {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.record-inside__content p {
+  margin: 0 0 16px;
+}
+.record-inside__content .record-inside__date {
+  margin-bottom: 22px;
+  color: #62675b;
+  font:
+    12px/1.55 "Courier New",
+    monospace;
+  letter-spacing: 0.06em;
+}
+.record-inside__title {
+  margin: 0 0 16px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.record-inside__creator {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.record-inside__type {
+  color: #62675b;
+}
+.record-inside__section + .record-inside__section {
+  margin-top: 24px;
+}
+.record-inside__section h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.record-inside__actions {
+  justify-content: center;
+  margin: 4px 0 12px;
+}
+.record-inside__actions .calendar-action,
+.record-scene__utility .calendar-action {
+  min-width: 44px;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.record-jacket:focus-visible,
+.record-inside__scroll:focus-visible {
+  outline: 2px solid #9b432e;
+  outline-offset: -3px;
+}
+@media (max-width: 420px) {
+  .record-inside__scroll {
+    padding: 22px 20px;
+  }
+  .record-jacket__gift-tag {
+    padding-top: 12px;
+    font-size: 30px;
+  }
+}
+@media (max-height: 420px) and (min-width: 421px) {
+  .record-scene {
+    --record-scene-size: min(270px, calc(100vw - 88px));
+    --record-browse-top-inset: 44px;
+    --record-scene-held-top: 44px;
+  }
+  .record-jacket,
+  .record-inside__panels {
+    width: var(--record-scene-size, 270px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .record-scene__anchor {
+    transition: none;
+  }
+}

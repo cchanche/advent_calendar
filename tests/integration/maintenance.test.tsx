@@ -12,7 +12,7 @@ import {
 } from "../fixtures/editions";
 
 let browser: ReturnType<typeof createStorageDouble>;
-const key = "music-advent:progress:v1:synthetic-music-2026";
+const key = "music-advent:progress:v2:synthetic-music-2026";
 beforeEach(() => {
   browser = createStorageDouble();
   vi.spyOn(window, "localStorage", "get").mockImplementation(() => browser.host.localStorage);
@@ -182,9 +182,10 @@ test("a new edition cannot borrow openings and saving it leaves the old edition'
   fireEvent.click(await screen.findByRole("button", { name: "Reveal discovery" }));
   await screen.findByRole("link", { name: "Listen" });
   expect(browser.storage.getItem(key)).toBe(original);
-  expect(JSON.parse(browser.storage.getItem("music-advent:progress:v1:another-edition")!)).toEqual({
-    schemaVersion: 1,
+  expect(JSON.parse(browser.storage.getItem("music-advent:progress:v2:another-edition")!)).toEqual({
+    schemaVersion: 2,
     editionId: "another-edition",
+    unwrappedDates: ["2026-12-07"],
     openedDates: ["2026-12-07"],
   });
 });

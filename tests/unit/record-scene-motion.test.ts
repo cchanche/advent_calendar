@@ -1,0 +1,283 @@
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
+import {
+  useRecordSceneMotion,
+  type RecordSceneHolder,
+} from "../../src/browser/useRecordSceneMotion";
+
+interface ControlledAnimation {
+  element: HTMLElement;
+  frames: Keyframe[];
+  finish: () => void;
+}
+
+let fixture: HTMLDivElement;
+let animations: ControlledAnimation[];
+
+beforeEach(() => {
+  fixture = document.createElement("div");
+  document.body.append(fixture);
+  animations = [];
+  vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+  vi.stubGlobal("visualViewport", {
+    offsetLeft: 0,
+    offsetTop: 0,
+    width: 375,
+    height: 667,
+    scale: 1,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  });
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+  // These regressions exercise endpoint ownership and displacement, not matrix
+  // projection. All fixture surfaces have an identity orientation.
+  vi.stubGlobal(
+    "DOMMatrix",
+    class {
+      m41 = 0;
+      m42 = 0;
+      m43 = 0;
+      toString() {
+        return `matrix(1, 0, 0, 1, ${this.m41}, ${this.m42})`;
+      }
+    },
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  fixture.remove();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+function element(rect: () => DOMRect): HTMLDivElement {
+  const node = document.createElement("div");
+  node.style.transform = "none";
+  node.style.transformOrigin = "50px 50px";
+  fixture.append(node);
+  node.getBoundingClientRect = rect;
+  Object.defineProperties(node, {
+    offsetWidth: { get: () => rect().width },
+    offsetHeight: { get: () => rect().height },
+  });
+  node.animate = (frames) => {
+    const animation = {
+      onfinish: null,
+      oncancel: null,
+      cancel: vi.fn(),
+    } as unknown as Animation;
+    animations.push({
+      element: node,
+      frames: frames as Keyframe[],
+      finish: () => {
+        animation.onfinish?.call(animation, new Event("finish") as AnimationPlaybackEvent);
+      },
+    });
+    return animation;
+  };
+  return node;
+}
+
+async function finishAnimations() {
+  const running = animations.splice(0);
+  await act(async () => {
+    running.forEach((animation) => animation.finish());
+  });
+  return running;
+}
+
+async function inserting(interruptPickup = false) {
+  let displacement = 0;
+  let scrollTop = 100;
+  const makeHolder = (): RecordSceneHolder => ({
+    id: "synthetic-date",
+    anchor: element(() => new DOMRect(100, 250 + displacement, 100, 100)),
+    divider: element(() => new DOMRect(90, 300 + displacement, 120, 80)),
+  });
+  let current: RecordSceneHolder | null = makeHolder();
+  const source = current;
+  if (interruptPickup) {
+    const style = document.createElement("style");
+    style.textContent = ".synthetic-source-anchor { transform: translateY(-12px); }";
+    fixture.append(style);
+    source.anchor.className = "synthetic-source-anchor";
+    source.anchor.style.removeProperty("transform");
+  }
+  const travel = element(() => new DOMRect(50, 200, 200, 200));
+  const tilt = element(() => new DOMRect(50, 200, 200, 200));
+  const hinge = element(() => new DOMRect(50, 200, 200, 200));
+  const veil = element(() => new DOMRect(0, 0, 375, 667));
+  const onSettled = vi.fn();
+  const getHolder = vi.fn((id: string) => (id === "synthetic-date" ? current : null));
+  const scrollTo = vi.fn((top: number) => {
+    scrollTop = top;
+  });
+  const { result, unmount } = renderHook(() =>
+    useRecordSceneMotion({
+      travel: { current: travel },
+      tilt: { current: tilt },
+      hinge: { current: hinge },
+      veil: { current: veil },
+      getHolder,
+      collection: {
+        getScrollTop: () => scrollTop,
+        getMaxScrollTop: () => 1000,
+        scrollTo,
+      },
+      onSettled,
+    }),
+  );
+  let pickup: Promise<void> | undefined;
+  act(() => {
+    result.current.captureSource(source);
+    pickup = result.current.pickUp();
+  });
+  if (interruptPickup) {
+    expect(result.current.getPhase()).toBe("extracting");
+    expect(source.anchor.style.transform).toBe("translateY(-12px)");
+  } else {
+    await act(async () => {
+      result.current.settle();
+      await pickup;
+    });
+    expect(result.current.getPhase()).toBe("held");
+  }
+  animations = [];
+  onSettled.mockClear();
+  let returning: Promise<void> | undefined;
+  act(() => {
+    returning = result.current.putBack();
+  });
+  await pickup;
+  expect(result.current.getPhase()).toBe("approaching");
+  await finishAnimations();
+  expect(result.current.getPhase()).toBe("inserting");
+  expect(animations).toHaveLength(1);
+  return {
+    motion: result.current,
+    source,
+    returning,
+    onSettled,
+    getHolder,
+    scrollTo,
+    travel,
+    tilt,
+    unmount,
+    shift() {
+      displacement = 40;
+    },
+    replace() {
+      current?.anchor.remove();
+      current?.divider.remove();
+      current = makeHolder();
+    },
+    disconnect() {
+      current?.anchor.remove();
+    },
+    lose() {
+      current = null;
+    },
+    wrongDate() {
+      current = { ...makeHolder(), id: "different-date" };
+    },
+  };
+}
+
+describe("record scene insertion endpoint ownership", () => {
+  test("return during extraction releases source lift while preserving the scene endpoint", async () => {
+    const scene = await inserting(true);
+    const endpoint = scene.travel.style.transform;
+    expect(scene.source.anchor.style.transform).toBe("translateY(-12px)");
+    await finishAnimations();
+    await scene.returning;
+    expect(scene.onSettled.mock.calls).toEqual([["collection"]]);
+    expect(scene.source.anchor.style.transform).toBe("");
+    expect(getComputedStyle(scene.source.anchor).transform).toBe("translateY(-12px)");
+    expect(scene.travel.style.transform).toBe(endpoint);
+    scene.unmount();
+    expect(scene.source.anchor.style.transform).toBe("");
+    expect(scene.travel.style.transform).toBe("none");
+  });
+
+  test("hands back an unchanged selected holder once after insertion", async () => {
+    const scene = await inserting();
+    const endpoint = scene.travel.style.transform;
+    const orientation = scene.tilt.style.transform;
+    expect(endpoint).not.toBe("none");
+    const completed = await finishAnimations();
+    await scene.returning;
+    expect(scene.motion.getPhase()).toBe("idle");
+    expect(scene.onSettled.mock.calls).toEqual([["collection"]]);
+    completed.forEach((animation) => animation.finish());
+    expect(scene.onSettled).toHaveBeenCalledTimes(1);
+    // The coordinator may commit unmount on a later frame. Until then the
+    // inserted jacket must stay at its endpoint, not flash frontal/centered.
+    expect(scene.travel.style.transform).toBe(endpoint);
+    expect(scene.tilt.style.transform).toBe(orientation);
+    expect(scene.travel.style.opacity).toBe("1");
+    scene.unmount();
+    expect(scene.travel.style.transform).toBe("none");
+    expect(scene.tilt.style.transform).toBe("none");
+    expect(scene.travel.style.opacity).toBe("");
+  });
+
+  test.each(["shift", "replace", "disconnect", "lose", "wrongDate"] as const)(
+    "%s during insertion recovers before handing back the selected date",
+    async (change) => {
+      const scene = await inserting();
+      scene.scrollTo.mockClear();
+      scene[change]();
+      const obsolete = await finishAnimations();
+      expect(scene.motion.getPhase()).toBe("recovery");
+      expect(scene.onSettled).not.toHaveBeenCalled();
+      expect(
+        animations.find((animation) => animation.element === scene.travel)?.frames.at(-1),
+      ).toEqual({ opacity: "0" });
+      expect(scene.getHolder.mock.calls.every(([id]) => id === "synthetic-date")).toBe(true);
+      await finishAnimations();
+      await scene.returning;
+      expect(scene.motion.getPhase()).toBe("idle");
+      expect(scene.onSettled.mock.calls).toEqual([["collection"]]);
+      if (change === "lose" || change === "wrongDate") {
+        expect(scene.scrollTo).not.toHaveBeenCalled();
+        expect(scene.motion.getGeometry()?.returnTarget).toBeNull();
+      }
+      obsolete.forEach((animation) => animation.finish());
+      expect(scene.onSettled).toHaveBeenCalledTimes(1);
+      expect(scene.travel.style.opacity).toBe("0");
+      scene.unmount();
+      expect(scene.travel.style.opacity).toBe("");
+      expect(scene.travel.style.transform).toBe("none");
+    },
+  );
+
+  test("repeated return settles recovery immediately and rejects stale completion", async () => {
+    const scene = await inserting();
+    scene.shift();
+    await finishAnimations();
+    expect(scene.motion.getPhase()).toBe("recovery");
+    const obsolete = animations.splice(0);
+    await act(async () => {
+      await scene.motion.putBack();
+    });
+    obsolete.forEach((animation) => animation.finish());
+    await scene.returning;
+    expect(scene.motion.getPhase()).toBe("idle");
+    expect(scene.onSettled.mock.calls).toEqual([["collection"]]);
+  });
+
+  test("unmount during recovery cancels completion without an ownership handoff", async () => {
+    const scene = await inserting();
+    scene.replace();
+    await finishAnimations();
+    scene.unmount();
+    await finishAnimations();
+    await scene.returning;
+    expect(scene.onSettled).not.toHaveBeenCalled();
+  });
+});

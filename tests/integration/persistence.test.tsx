@@ -14,7 +14,8 @@ import {
 } from "../fixtures/browser";
 import { createEdition } from "../fixtures/editions";
 
-const key = "music-advent:progress:v1:synthetic-music-2026";
+const key = "music-advent:progress:v2:synthetic-music-2026";
+const legacyKey = "music-advent:progress:v1:synthetic-music-2026";
 let browser: ReturnType<typeof createStorageDouble>;
 let visibility: ReturnType<typeof installVisibility>;
 
@@ -73,8 +74,9 @@ test.each([
     expect(first.onOpened).toHaveBeenCalledTimes(3);
     expect(browser.calls.writes).toHaveLength(3);
     expect(JSON.parse(browser.storage.getItem(key)!)).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       editionId: "synthetic-music-2026",
+      unwrappedDates: ["2026-12-01", "2026-12-03", "2026-12-08"],
       openedDates: ["2026-12-01", "2026-12-03", "2026-12-08"],
     });
     first.unmount();
@@ -162,7 +164,12 @@ test.each(["cleared", "invalid", "unavailable", "wrong-edition"])(
     if (scenario === "wrong-edition")
       browser.storage.setItem(
         key,
-        JSON.stringify({ schemaVersion: 1, editionId: "other", openedDates: ["2026-12-10"] }),
+        JSON.stringify({
+          schemaVersion: 2,
+          editionId: "other",
+          unwrappedDates: ["2026-12-10"],
+          openedDates: ["2026-12-10"],
+        }),
       );
     start({}, createLocalClock({ year: 2027, month: 1, day: 1 }));
     await screen.findByRole("link", { name: "December 10, 2026 · Available · catch up" });
@@ -175,7 +182,7 @@ test.each(["cleared", "invalid", "unavailable", "wrong-edition"])(
 
 test("partial salvage restores future and empty opened dates before the first calendar derivation", async () => {
   browser.storage.setItem(
-    key,
+    legacyKey,
     JSON.stringify({
       schemaVersion: 1,
       editionId: "synthetic-music-2026",
@@ -204,7 +211,7 @@ test("progress observed before a new save updates the calendar and remains usabl
   start();
   await open(1);
   browser.storage.setItem(
-    key,
+    legacyKey,
     JSON.stringify({
       schemaVersion: 1,
       editionId: "synthetic-music-2026",

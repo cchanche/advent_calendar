@@ -4,8 +4,22 @@
 
 **Input**: Clarified specification in `specs/002-physical-record-opening/spec.md`.
 
-**Status**: Phase 0 research and Phase 1 design form the baseline plan;
-implementation, live owner review and release verification are subsequent work.
+**Status — 2026-11-29**: The owner authorizes the explicit feature transition and
+T001/T003–T011 foundation batch, kept uncommitted on `main`. T001 readiness is complete;
+T003–T011 implementation, automated gates and independent review are complete. See
+[implementation evidence](implementation-evidence.md). The owner subsequently authorizes
+T012–T020, now complete with the real-component preview, reviewed source, passing tests/build
+and reconciled browser evidence. Final repository formatting passes on 371 files;
+full `vp check` passes with only the inherited marker warning.
+Actual T021 live owner approval still precedes T022–T027 broad integration.
+
+**T001 renderer decision — 2026-11-29:** retain the accepted HTML/CSS study and the
+CSS/native WAAPI plan with existing runtime dependencies. The
+[specification's R3.C6 acceptance](spec.md#session-2026-11-27) and
+[geometry-first brief](design/3d-study-brief.md) resolve the earlier renderer
+evaluation below: WebGL remains an unselected research candidate, with no mandatory
+comparison and no completed WebGL experiment claimed. Preserve accepted materials,
+paper exit, pacing and handling; T020/T021 still verify the real-component journey.
 
 **Rendering follow-up (2026-11-24):** The owner found the R2 visual study too flat.
 [Realism research](design/realism-research.md) recommends evaluating a limited
@@ -26,9 +40,10 @@ are not completed by the existing study approval.
 Routine Penpot synchronization is retired; retain concise repository decisions and
 evidence, with [archived designs](../../design/archive/README.md) as optional history.
 
-Setup resolved the feature through `.specify/feature.json`. Its JSON `BRANCH` value was
+Historical setup resolved the feature through `.specify/feature.json`. Its JSON `BRANCH` value was
 `002-physical-record-opening`, a feature identifier; the verified Git branch is `main`.
-All work stays on that trunk.
+The authorized 2026-11-29 transition sets the current `feature_directory` field to
+`specs/002-physical-record-opening`. All work stays on that trunk.
 
 ## Summary
 
@@ -87,7 +102,10 @@ later review gates rather than assumed outcomes.
 
 ## Constitution Check
 
-Updated for owner-approved constitution 3.0.0 on 2026-11-27. Re-evaluate before implementation.
+The table records the 2026-11-27 planning assessment under constitution 3.0.0.
+T001 rechecked it against current constitution 3.1.0 and the current acceptance scope
+on 2026-11-29; see [implementation evidence](implementation-evidence.md). Feature 003's
+permanent standalone-study exception remains scoped to that completed feature.
 
 | Principle / constraint      | Pre-research                                                       | Post-design assessment and evidence obligation                                                                                                                                                                                                                 |
 | --------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -100,8 +118,8 @@ Updated for owner-approved constitution 3.0.0 on 2026-11-27. Re-evaluate before 
 | Design/release gates        | PASS: QR-005/SC-006 and device gates identified                    | R3.C6 baseline accepted; full real-scene owner approval precedes broad integration; selected-phone and publication evidence precede release                                                                                                                    |
 
 **Result:** Both planning reviews PASS, with no unjustified violation or exception.
-These results assess the design, not delivered behavior. Before implementation begins,
-repeat this review against the current specification and any selected visual handoff.
+These historical results assess the design, not delivered behavior. The T001 recheck
+records the accepted visual handoff, authorized foundation scope and remaining gates.
 Missing live-review/device/measurement evidence blocks its applicable later gate.
 
 ## Project Structure

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Record scene · synthetic preview</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      .preview-controls {
+        box-sizing: border-box;
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 24px 16px;
+        color: #292a23;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .preview-controls h1 {
+        font-size: 1.5rem;
+      }
+      .preview-controls button,
+      .preview-controls select,
+      .preview-controls summary {
+        box-sizing: border-box;
+        min-height: 44px;
+        min-width: 44px;
+        max-width: 100%;
+        padding: 10px;
+        font: inherit;
+      }
+      .preview-controls label {
+        display: grid;
+        gap: 4px;
+        margin-block: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

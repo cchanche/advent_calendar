@@ -1,12 +1,27 @@
 import { describe, expect, test } from "vite-plus/test";
-import { deriveDoors, deriveSchedule, localDate } from "../../src/domain/calendar";
-import { validateEdition } from "../../src/domain/edition";
+import {
+  deriveDoors,
+  deriveRecordCapabilities,
+  deriveRecordDoor,
+  deriveSchedule,
+  localDate,
+} from "../../src/domain/calendar";
+import { type CalendarEdition, validateEdition } from "../../src/domain/edition";
+import type { RecordProgress } from "../../src/domain/progress";
 import { createEdition } from "../fixtures/editions";
 
-function edition(emptyDays: number[] = []) {
-  const result = validateEdition(createEdition({ emptyDays }));
+function edition(emptyDays: number[] = [], artworkDays: number[] = []) {
+  const result = validateEdition(createEdition({ emptyDays, artworkDays }));
   if (!result.ok) throw new Error("Invalid synthetic edition");
   return result.edition;
+}
+
+function recordProgress(
+  source: CalendarEdition,
+  unwrapped: readonly string[] = [],
+  opened: readonly string[] = [],
+): RecordProgress {
+  return { editionId: source.id, unwrapped: new Set(unwrapped), opened: new Set(opened) };
 }
 
 describe("local dates and spoiler-free doors", () => {
@@ -130,5 +145,230 @@ describe("fixed-edition schedule and progress counts", () => {
       openedCount: 23,
       allDoorsOpened: false,
     });
+  });
+});
+
+describe("record capabilities and safe presentation", () => {
+  // Expected permissions are cover, pickup, unwrap, open, and direct readable restore.
+  // Opened-only input exercises opened-implies-unwrapped without mutating its source.
+  test.each([
+    [false, false, "neither", "locked", [false, false, false, false, false]],
+    [false, false, "unwrapped", "unavailable", [false, false, false, false, false]],
+    [false, false, "opened", "opened-unavailable", [false, false, false, false, false]],
+    [false, false, "opened-only", "opened-unavailable", [false, false, false, false, false]],
+    [false, true, "neither", "unavailable", [false, false, false, false, false]],
+    [false, true, "unwrapped", "unavailable", [false, false, false, false, false]],
+    [false, true, "opened", "opened-unavailable", [false, false, false, false, false]],
+    [false, true, "opened-only", "opened-unavailable", [false, false, false, false, false]],
+    [true, false, "neither", "locked", [false, false, false, false, false]],
+    [true, false, "unwrapped", "locked", [true, true, false, false, false]],
+    [true, false, "opened", "opened", [true, true, false, true, true]],
+    [true, false, "opened-only", "opened", [true, true, false, true, true]],
+    [true, true, "neither", "available", [false, true, true, false, false]],
+    [true, true, "unwrapped", "available", [true, true, false, true, false]],
+    [true, true, "opened", "opened", [true, true, false, true, true]],
+    [true, true, "opened-only", "opened", [true, true, false, true, true]],
+  ] as const)(
+    "supplied=%s released=%s progress=%s → %s",
+    (supplied, released, milestone, state, permissions) => {
+      const source = edition(supplied ? [] : [10], [10]);
+      const entry = source.doors[9];
+      const progress = recordProgress(
+        source,
+        milestone === "unwrapped" || milestone === "opened" ? [entry.date] : [],
+        milestone === "opened" || milestone === "opened-only" ? [entry.date] : [],
+      );
+      const before = { unwrapped: [...progress.unwrapped], opened: [...progress.opened] };
+      const today = released ? entry.date : "2026-11-30";
+      const [coverAvailable, pickupAvailable, unwrapAvailable, openAvailable, restoreReadable] =
+        permissions;
+      const capabilities = {
+        coverAvailable,
+        pickupAvailable,
+        unwrapAvailable,
+        openAvailable,
+        restoreReadable,
+      };
+
+      expect(deriveRecordCapabilities(entry, today, progress)).toEqual(capabilities);
+      expect(deriveRecordDoor(entry, today, progress)).toEqual({
+        date: entry.date,
+        state,
+        ...(state === "available" ? { availability: "today" } : {}),
+        ...(coverAvailable ? { artwork: entry.discovery?.artwork } : {}),
+        wrapping: milestone === "neither" ? "wrapped" : "unwrapped",
+        opened: milestone === "opened" || milestone === "opened-only",
+        capabilities,
+      });
+      expect({ unwrapped: [...progress.unwrapped], opened: [...progress.opened] }).toEqual(before);
+    },
+  );
+
+  test("future wrapped supplied and empty entries serialize identically, including capabilities", () => {
+    const days = Array.from({ length: 24 }, (_, index) => index + 1);
+    const supplied = edition([], days);
+    const empty = edition(days);
+    const progress = recordProgress(supplied);
+    const suppliedDoors = supplied.doors.map((entry) =>
+      deriveRecordDoor(entry, "2026-11-30", progress),
+    );
+    const emptyDoors = empty.doors.map((entry) => deriveRecordDoor(entry, "2026-11-30", progress));
+
+    expect(suppliedDoors).toEqual(emptyDoors);
+    expect(JSON.stringify(suppliedDoors)).toBe(JSON.stringify(emptyDoors));
+    expect(JSON.stringify(suppliedDoors)).not.toMatch(
+      /Synthetic|example\.(com|svg)|discovery|artwork|note/,
+    );
+  });
+
+  test.each([false, true])(
+    "retains unwrapping and opened=%s through rollback, deletion, edits and restoration",
+    (opened) => {
+      const source = edition([], [10]);
+      const entry = source.doors[9];
+      if (!entry.discovery) throw new Error("Missing synthetic discovery");
+      const progress = recordProgress(source, [entry.date], opened ? [entry.date] : []);
+      const revisedArtwork = { file: "replacement.svg", width: 400, height: 600 };
+      const restored = {
+        ...entry,
+        discovery: { ...entry.discovery, artwork: revisedArtwork },
+      };
+
+      expect(deriveRecordDoor(entry, entry.date, progress).artwork).toEqual(
+        entry.discovery.artwork,
+      );
+      for (const today of ["2026-11-30", entry.date, "2027-12-24"]) {
+        expect(deriveRecordDoor({ ...entry, discovery: null }, today, progress)).toEqual({
+          date: entry.date,
+          state: opened ? "opened-unavailable" : "unavailable",
+          wrapping: "unwrapped",
+          opened,
+          capabilities: {
+            coverAvailable: false,
+            pickupAvailable: false,
+            unwrapAvailable: false,
+            openAvailable: false,
+            restoreReadable: false,
+          },
+        });
+        expect(deriveRecordDoor(restored, today, progress)).toMatchObject({
+          artwork: revisedArtwork,
+          wrapping: "unwrapped",
+          opened,
+          capabilities: {
+            coverAvailable: true,
+            pickupAvailable: true,
+            unwrapAvailable: false,
+            openAvailable: opened || today >= entry.date,
+            restoreReadable: opened,
+          },
+        });
+        expect([...progress.unwrapped]).toEqual([entry.date]);
+        expect([...progress.opened]).toEqual(opened ? [entry.date] : []);
+      }
+    },
+  );
+
+  test.each([false, true])(
+    "supplied unwrapped fallback keeps capabilities with opened=%s",
+    (opened) => {
+      const source = edition();
+      const entry = source.doors[9];
+      const progress = recordProgress(source, [entry.date], opened ? [entry.date] : []);
+      const door = deriveRecordDoor(entry, entry.date, progress);
+
+      expect(door).not.toHaveProperty("artwork");
+      expect(door).toMatchObject({
+        wrapping: "unwrapped",
+        opened,
+        capabilities: {
+          coverAvailable: true,
+          pickupAvailable: true,
+          unwrapAvailable: false,
+          openAvailable: true,
+          restoreReadable: opened,
+        },
+      });
+    },
+  );
+
+  test("midnight enables first unwrap or first opening without discarding retained covers", () => {
+    const source = edition([], [10]);
+    const entry = source.doors[9];
+    const wrapped = recordProgress(source);
+    const unwrapped = recordProgress(source, [entry.date]);
+    const beforeMidnight = localDate(new Date(2026, 11, 9, 23, 59, 59));
+    const midnight = localDate(new Date(2026, 11, 10, 0, 0, 0));
+
+    expect(deriveRecordCapabilities(entry, beforeMidnight, wrapped)).toMatchObject({
+      pickupAvailable: false,
+      unwrapAvailable: false,
+      openAvailable: false,
+    });
+    expect(deriveRecordCapabilities(entry, beforeMidnight, unwrapped)).toMatchObject({
+      coverAvailable: true,
+      pickupAvailable: true,
+      unwrapAvailable: false,
+      openAvailable: false,
+    });
+    expect(deriveRecordCapabilities(entry, midnight, wrapped)).toMatchObject({
+      pickupAvailable: true,
+      unwrapAvailable: true,
+      openAvailable: false,
+    });
+    expect(deriveRecordCapabilities(entry, midnight, unwrapped)).toMatchObject({
+      coverAvailable: true,
+      pickupAvailable: true,
+      unwrapAvailable: false,
+      openAvailable: true,
+    });
+    expect(deriveRecordDoor(entry, midnight, wrapped).availability).toBe("today");
+    expect(deriveRecordDoor(entry, midnight, unwrapped).availability).toBe("today");
+  });
+
+  test.each(["2026-12-11", "2026-12-25", "2027-01-01", "2028-12-24"])(
+    "first unwrap and first opening retain unrestricted catch-up on %s",
+    (today) => {
+      const source = edition();
+      const entry = source.doors[9];
+      for (const progress of [recordProgress(source), recordProgress(source, [entry.date])]) {
+        const door = deriveRecordDoor(entry, today, progress);
+        expect(door).toMatchObject({ state: "available", availability: "catch-up", opened: false });
+        expect(door.capabilities).toMatchObject({
+          pickupAvailable: true,
+          restoreReadable: false,
+        });
+        expect(door.capabilities.unwrapAvailable).toBe(!progress.unwrapped.has(entry.date));
+        expect(door.capabilities.openAvailable).toBe(progress.unwrapped.has(entry.date));
+      }
+    },
+  );
+
+  test("only opened progress changes counts and completion, independently of wrapping and content", () => {
+    const source = edition([24]);
+    const dates = source.doors.map((entry) => entry.date);
+    for (const today of ["2026-11-30", "2026-12-10", "2027-12-24"]) {
+      const unwrapped = recordProgress(source, dates);
+      expect(deriveSchedule(source, today, unwrapped.opened)).toEqual(
+        deriveSchedule(source, today, new Set()),
+      );
+      expect(deriveSchedule(source, today, unwrapped.opened)).toMatchObject({
+        openedCount: 0,
+        allDoorsOpened: false,
+      });
+      const partlyOpened = recordProgress(source, dates, ["2026-12-01", "2026-12-24"]);
+      expect(deriveSchedule(source, today, partlyOpened.opened)).toMatchObject({
+        openedCount: 2,
+        allDoorsOpened: false,
+      });
+      const fullyOpened = recordProgress(source, dates, dates);
+      expect(deriveSchedule(source, today, fullyOpened.opened)).toMatchObject({
+        openedCount: 24,
+        allDoorsOpened: true,
+      });
+      expect(deriveSchedule(source, today, fullyOpened.opened).nextOpeningDate).toBe(
+        deriveSchedule(source, today, unwrapped.opened).nextOpeningDate,
+      );
+    }
   });
 });

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "T012-T020 real-component synthetic preview; supplementary desktop Chromium touch emulation",
+  "revision": {
+    "base": "b1434b8",
+    "workingTree": "uncommitted implementation and verification changes",
+    "exactTestedTreeHash": "unrecorded"
+  },
+  "environment": {
+    "runtime": "Node 24.22.3 selected for harness commands",
+    "browser": "cached Chromium; separate harness-owned headless process",
+    "browserVersion": "unrecorded",
+    "operatingSystem": "Linux",
+    "input": "CDP trusted touch events; one touch point",
+    "motionModes": ["normal", "reduced"],
+    "observedViewports": [
+      {
+        "layoutWidth": 375,
+        "layoutHeight": 667,
+        "visualWidth": 375,
+        "visualHeight": 667,
+        "scale": 1,
+        "devicePixelRatio": 2
+      },
+      {
+        "layoutWidth": 667,
+        "layoutHeight": 375,
+        "visualWidth": 667,
+        "visualHeight": 375,
+        "scale": 1,
+        "devicePixelRatio": 2
+      }
+    ]
+  },
+  "finalTargeted": {
+    "report": "/tmp/opencode/record-scene-evidence-f6hzRf/report.json",
+    "command": "node tools/record-scene-preview/verify-scene.mjs --final-targeted",
+    "context": "After final portrait gutter adjustment and correction of the per-gesture page-scroll baseline",
+    "outcome": "pass",
+    "cases": 14,
+    "checks": 780,
+    "failedChecks": 0,
+    "coverage": [
+      "Wrapped pickup, separate unwrap/open, both panel swipe directions, outside return and retained-progress repick",
+      "Long and unbroken content in both motion modes and target sizes",
+      "Mid-session orientation change with retained source ownership",
+      "One deliberately fresh unwrap during active normal pickup motion per target size",
+      "Clear viewport-clipped 44-by-44 action regions sampled at nine points per candidate",
+      "Width overflow, text readability, control labels, visibility and hit testing"
+    ],
+    "checkCounts": {
+      "fixtureState": 150,
+      "widthOverflow": 190,
+      "viewport": 190,
+      "controls": 76,
+      "visible": 40,
+      "text": 24,
+      "returnAnimationEvidence": 24,
+      "returnSourceOwnership": 24,
+      "projectedReturnEndpoint": 12,
+      "stagedPickupMotion": 2,
+      "stagedReturnMotion": 2,
+      "consoleClean": 14,
+      "interceptionClean": 14,
+      "panelScrollIsolation": 16,
+      "freshActionDuringPickupMotion": 2
+    },
+    "panelScrollIsolation": {
+      "checks": 16,
+      "baseline": "Current page scroll captured immediately before each panel gesture touchStart",
+      "observedDeltasCssPixels": [0],
+      "maximumAllowedAbsoluteDeltaCssPixels": 2
+    },
+    "normalMotion": {
+      "dedicatedFixedGeometryPairs": 2,
+      "completedTravelTransformStagesPerPickup": 2,
+      "completedTravelTransformStagesPerReturn": 2,
+      "recoveryFadeInDedicatedPairs": false,
+      "maximumObservedReturnCenterErrorCssPixels": 0.0003207976690922338,
+      "maximumObservedReturnWidthErrorCssPixels": 0.142974853515625,
+      "maximumObservedReturnHeightErrorCssPixels": 0.14306640625,
+      "endpointToleranceCssPixels": 8,
+      "timingBudget": "none; bounded completion waits only"
+    },
+    "counts": {
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "runtimeExceptions": 0,
+      "networkFailures": 0,
+      "artworkRequestsHeld": 0,
+      "interceptionErrors": 0
+    }
+  },
+  "reusedFullMatrix": {
+    "report": "/tmp/opencode/record-scene-evidence-OMrA4d/report.json",
+    "context": "Before final portrait gutter adjustment and corrected panel-scroll assertion",
+    "recordedOutcome": "fail",
+    "cases": 50,
+    "checks": 2168,
+    "passedChecks": 2152,
+    "failedChecks": 16,
+    "failureCategory": "source-scroll-preserved",
+    "failureDiagnosis": "Long-content panel gestures compared page scroll against a pre-pickup baseline; authorized pickup positioning can change that baseline",
+    "reuse": "Unaffected passing behavior retained as historical evidence; corrected isolation and final CSS delta covered by finalTargeted",
+    "fullMatrixRerunAfterFinalDelta": false,
+    "passingCoverage": [
+      "Previously wrapped, unwrapped and opened fixtures",
+      "Delayed artwork interception and completion, failed artwork fallback and wide artwork",
+      "Delayed and failed unwrap/open preparation, cancellation and late completion without extra milestones",
+      "Normal return projection, current source ownership, panel swipes, text/control checks and console counts"
+    ],
+    "passingCheckCounts": {
+      "projectedReturnEndpoint": 32,
+      "returnSourceOwnership": 64,
+      "stagedPickupMotion": 2,
+      "stagedReturnMotion": 2,
+      "delayedArtworkObserved": 4,
+      "freshActionDuringPickupMotion": 2,
+      "consoleClean": 50
+    },
+    "counts": {
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "runtimeExceptions": 0,
+      "networkFailures": 16,
+      "artworkRequestsHeld": 4,
+      "interceptionErrors": 0
+    },
+    "networkFailureAttribution": "Aggregate recorded only; individual request causes were not retained in this summary and were not a harness pass gate"
+  },
+  "priorCorePass": {
+    "report": "/tmp/opencode/record-scene-evidence-yeJs8p/report.json",
+    "context": "Before final portrait gutter adjustment",
+    "outcome": "pass",
+    "cases": 6,
+    "checks": 284
+  },
+  "historicalFailures": [
+    {
+      "report": "/tmp/opencode/record-scene-evidence-srp6PG/report.json",
+      "outcome": "fail",
+      "finding": "Closed/wrapped jacket face intercepted the sibling action surface in both motion modes and sizes"
+    },
+    {
+      "report": "/tmp/opencode/record-scene-evidence-3ww17P/report.json",
+      "outcome": "fail",
+      "projectionFailures": 32,
+      "invalidDepartureScrollBaselineFailures": 14,
+      "finding": "Projection failures preserved; return-time departure-scroll equality was an incorrect requirement and removed"
+    },
+    {
+      "report": "/tmp/opencode/record-scene-evidence-hMgRw2/report.json",
+      "outcome": "fail",
+      "finding": "Animation instrumentation showed opacity-only recovery without travel-transform approach/insertion because full-size collection geometry could not fit the extraction envelope",
+      "requiredEnvelopeHeightCssPixels": { "portrait": 689.38, "landscape": 606.67 },
+      "availableHeightCssPixels": { "portrait": 547, "landscape": 255 }
+    },
+    {
+      "report": "/tmp/opencode/record-scene-evidence-15sacz/report.json",
+      "outcome": "fail",
+      "finding": "Compact geometry enabled accurate projected return, but landscape availability/date labels blocked pickup and repick"
+    },
+    {
+      "report": "/tmp/opencode/record-scene-evidence-rMbXiK/report.json",
+      "outcome": "fail",
+      "finding": "Focused hit testing confirmed landscape pickup occlusion by availability text and divider date text rather than viewport clipping"
+    }
+  ],
+  "retention": {
+    "durableArtifact": "This allowlisted summary",
+    "rawReportsAndScreenshots": "Local temporary evidence directories referenced above; not copied into the repository and not guaranteed to survive cleanup",
+    "screenshots": "Viewport PNGs alongside each report; visual inspection is separate from automated checks"
+  },
+  "acceptanceLimits": {
+    "realPhoneProof": false,
+    "T021Approval": false,
+    "visualDesignApproval": false,
+    "productionIntegrationApproval": false,
+    "overallClaim": "Final targeted checks pass with explicitly reused unaffected historical full-matrix results; no claim that the historical full matrix passed"
+  }
+}

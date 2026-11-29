@@ -11,5 +11,12 @@
     "types": ["node", "vite/client"],
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "tests", "tooling", "vite.config.ts", "tailwind.config.ts"]
+  "include": [
+    "src",
+    "tests",
+    "tooling",
+    "tools/record-scene-preview",
+    "vite.config.ts",
+    "tailwind.config.ts"
+  ]
 }
