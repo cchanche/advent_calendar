@@ -1,14 +1,14 @@
 {
   "kind": "synthetic-us3-root-chromium-only",
-  "pass": false,
-  "startedAt": "2026-11-29T21:39:58.329Z",
-  "scope": "attributed-rerun-type-art-absent",
+  "pass": true,
+  "startedAt": "2026-11-29T22:06:53.081Z",
+  "scope": "attributed-rerun-long-scroll-rotation-listen",
   "node": "v24.22.3",
   "browser": "Chrome/159.0.8154.6",
   "source": {
-    "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+    "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
     "dirty": true,
-    "changedEntryCount": 25,
+    "changedEntryCount": 3,
     "runtimeDirty": true
   },
   "runtimeStableDuringRun": true,
@@ -23,6 +23,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 19,
+      "scenarioSummaries": [],
       "failures": [
         { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
         {
@@ -195,6 +196,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 2,
+      "scenarioSummaries": [],
       "failures": [
         { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
         {
@@ -217,6 +219,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 2,
+      "scenarioSummaries": [],
       "failures": [
         { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
         {
@@ -239,6 +242,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 2,
+      "scenarioSummaries": [],
       "failures": [
         { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
         {
@@ -261,6 +265,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 1,
+      "scenarioSummaries": [],
       "failures": [
         {
           "id": "type-art-absent",
@@ -276,6 +281,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 2,
+      "scenarioSummaries": [],
       "failures": [
         { "id": "restored-live-history", "size": [375, 667], "category": "return-collection" },
         { "id": "restored-live-history", "size": [667, 375], "category": "return-collection" }
@@ -288,6 +294,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 1,
+      "scenarioSummaries": [],
       "failures": [
         {
           "id": "type-art-absent",
@@ -303,6 +310,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 1,
+      "scenarioSummaries": [],
       "failures": [
         {
           "id": "type-art-absent",
@@ -318,6 +326,7 @@
       "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
       "runtimeStableDuringRun": true,
       "scenarioCount": 1,
+      "scenarioSummaries": [],
       "failures": [
         {
           "id": "type-art-absent",
@@ -326,93 +335,901 @@
         },
         { "id": "type-art-absent", "size": [375, 667], "category": "post-drain-safe-diagnostics" }
       ]
+    },
+    {
+      "startedAt": "2026-11-29T21:39:58.329Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        },
+        { "id": "type-art-absent", "size": [375, 667], "category": "post-drain-safe-diagnostics" }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:50:17.600Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [{ "id": "type-art-absent", "size": [375, 667], "category": "protocol-timeout" }]
+    },
+    {
+      "startedAt": "2026-11-29T21:50:50.733Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:51:15.116Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:51:49.088Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "type-art-return-for-visible-cover"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:52:31.822Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:53:09.186Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "explicit-listen-intercepted-before-contact"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:53:30.760Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "type-art-absent",
+          "size": [375, 667],
+          "category": "listen-sandbox-blocks-synthetic-script"
+        },
+        { "id": "type-art-absent", "size": [375, 667], "category": "post-drain-safe-diagnostics" }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:54:15.285Z",
+      "pass": true,
+      "scope": "attributed-rerun-type-art-absent",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:54:59.104Z",
+      "pass": false,
+      "scope": "attributed-rerun-distant-permitted-artwork",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "distant-permitted-artwork",
+          "size": [667, 375],
+          "category": "distant-permitted-url-resolved-lazy"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:55:26.586Z",
+      "pass": true,
+      "scope": "attributed-rerun-distant-permitted-artwork",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:55:30.588Z",
+      "pass": false,
+      "scope": "attributed-rerun-type-art-failed",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        { "id": "type-art-failed", "size": [375, 667], "category": "same-url-retry-image-loaded" }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:55:43.883Z",
+      "pass": false,
+      "scope": "attributed-rerun-long-scroll-rotation-listen",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "category": "reading-layout-proxy-full-size-right"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "category": "reading-layout-proxy-full-size-right"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:56:12.185Z",
+      "pass": true,
+      "scope": "attributed-rerun-restored-live-history",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:56:25.749Z",
+      "pass": false,
+      "scope": "attributed-rerun-changed-deleted-restored-snapshots",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "changed-deleted-restored-snapshots",
+          "size": [375, 667],
+          "category": "deleted-unavailable-no-substitution-art-pickup"
+        },
+        {
+          "id": "changed-deleted-restored-snapshots",
+          "size": [667, 375],
+          "category": "deleted-unavailable-no-substitution-art-pickup"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:57:34.664Z",
+      "pass": false,
+      "scope": "attributed-rerun-long-scroll-rotation-listen",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "category": "reading-layout-proxy-full-size-right"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "category": "reading-layout-proxy-full-size-right"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:58:01.996Z",
+      "pass": true,
+      "scope": "attributed-rerun-type-art-failed",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:58:38.551Z",
+      "pass": true,
+      "scope": "attributed-rerun-changed-deleted-restored-snapshots",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:58:44.643Z",
+      "pass": false,
+      "scope": "attributed-rerun-pending-stale-hidden-resume",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [375, 667],
+          "category": "touch-target-unavailable"
+        },
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [667, 375],
+          "category": "touch-target-unavailable"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:58:53.429Z",
+      "pass": false,
+      "scope": "attributed-rerun-fresh-normal-motion-opposite-return",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "fresh-normal-motion-opposite-return",
+          "size": [375, 667],
+          "category": "swipe-surface-unavailable"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:58:56.829Z",
+      "pass": false,
+      "scope": "attributed-rerun-motion-api-rejected",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        { "id": "motion-api-rejected", "size": [375, 667], "category": "motion-fallback-return" }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:59:09.284Z",
+      "pass": false,
+      "scope": "attributed-rerun-motion-api-missing",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        { "id": "motion-api-missing", "size": [667, 375], "category": "motion-fallback-return" }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T21:59:21.621Z",
+      "pass": true,
+      "scope": "attributed-rerun-u-only-reload-rollback",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:59:34.207Z",
+      "pass": true,
+      "scope": "attributed-rerun-wrapped-cold-history",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:59:39.681Z",
+      "pass": true,
+      "scope": "attributed-rerun-type-art-delayed",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T21:59:49.665Z",
+      "pass": true,
+      "scope": "attributed-rerun-type-art-nonsquare",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T22:00:26.270Z",
+      "pass": false,
+      "scope": "attributed-rerun-pending-stale-hidden-resume",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [375, 667],
+          "category": "pending-repeat-does-not-queue"
+        },
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [667, 375],
+          "category": "pending-repeat-does-not-queue"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T22:00:51.386Z",
+      "pass": false,
+      "scope": "attributed-rerun-fresh-normal-motion-opposite-return",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": [
+        {
+          "id": "fresh-normal-motion-opposite-return",
+          "size": [375, 667],
+          "category": "return-supersedes-panel-travel"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T22:00:57.326Z",
+      "pass": true,
+      "scope": "attributed-rerun-motion-api-rejected",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T22:01:02.943Z",
+      "pass": true,
+      "scope": "attributed-rerun-motion-api-missing",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [
+        {
+          "id": "motion-api-missing",
+          "size": [667, 375],
+          "passedChecks": 15,
+          "failedChecks": 0,
+          "network": {
+            "interceptionErrors": null,
+            "blockedRequests": null,
+            "externalAttempts": null,
+            "popupTargets": null,
+            "interceptedListens": null,
+            "verifiedListenDocuments": null,
+            "editionRequests": null,
+            "documentRequests": null,
+            "artworkRequests": null,
+            "failedImages": null
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T22:01:41.265Z",
+      "pass": true,
+      "scope": "attributed-rerun-pending-stale-hidden-resume",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [375, 667],
+          "passedChecks": 20,
+          "failedChecks": 0,
+          "network": {
+            "interceptionErrors": null,
+            "blockedRequests": null,
+            "externalAttempts": null,
+            "popupTargets": null,
+            "interceptedListens": null,
+            "verifiedListenDocuments": null,
+            "editionRequests": null,
+            "documentRequests": null,
+            "artworkRequests": null,
+            "failedImages": null
+          }
+        },
+        {
+          "id": "pending-stale-hidden-resume",
+          "size": [667, 375],
+          "passedChecks": 20,
+          "failedChecks": 0,
+          "network": {
+            "interceptionErrors": null,
+            "blockedRequests": null,
+            "externalAttempts": null,
+            "popupTargets": null,
+            "interceptedListens": null,
+            "verifiedListenDocuments": null,
+            "editionRequests": null,
+            "documentRequests": null,
+            "artworkRequests": null,
+            "failedImages": null
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T22:02:17.683Z",
+      "pass": true,
+      "scope": "attributed-rerun-fresh-normal-motion-opposite-return",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 1,
+      "scenarioSummaries": [
+        {
+          "id": "fresh-normal-motion-opposite-return",
+          "size": [375, 667],
+          "passedChecks": 32,
+          "failedChecks": 0,
+          "network": {
+            "interceptionErrors": 0,
+            "blockedRequests": 0,
+            "externalAttempts": 0,
+            "popupTargets": 0,
+            "interceptedListens": 0,
+            "verifiedListenDocuments": 0,
+            "editionRequests": 1,
+            "documentRequests": 1,
+            "artworkRequests": 1,
+            "failedImages": 0
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "startedAt": "2026-11-29T22:04:48.375Z",
+      "pass": false,
+      "scope": "attributed-rerun-long-scroll-rotation-listen",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "passedChecks": 35,
+          "failedChecks": 1,
+          "network": {
+            "interceptionErrors": 0,
+            "blockedRequests": 0,
+            "externalAttempts": 0,
+            "popupTargets": 0,
+            "interceptedListens": 0,
+            "verifiedListenDocuments": 0,
+            "editionRequests": 1,
+            "documentRequests": 1,
+            "artworkRequests": 5,
+            "failedImages": 0
+          }
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "passedChecks": 52,
+          "failedChecks": 1,
+          "network": {
+            "interceptionErrors": 0,
+            "blockedRequests": 0,
+            "externalAttempts": 0,
+            "popupTargets": 0,
+            "interceptedListens": 0,
+            "verifiedListenDocuments": 0,
+            "editionRequests": 1,
+            "documentRequests": 1,
+            "artworkRequests": 5,
+            "failedImages": 0
+          }
+        }
+      ],
+      "failures": [
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "category": "short-viewport-selected-right-clamped"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "category": "synthetic-probe-error"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T22:05:38.144Z",
+      "pass": false,
+      "scope": "attributed-rerun-long-scroll-rotation-listen",
+      "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
+      "runtimeStableDuringRun": true,
+      "scenarioCount": 2,
+      "scenarioSummaries": [
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "passedChecks": 86,
+          "failedChecks": 1,
+          "network": {
+            "interceptionErrors": 0,
+            "blockedRequests": 0,
+            "externalAttempts": 0,
+            "popupTargets": 2,
+            "interceptedListens": 2,
+            "verifiedListenDocuments": 2,
+            "editionRequests": 1,
+            "documentRequests": 1,
+            "artworkRequests": 6,
+            "failedImages": 0
+          }
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "passedChecks": 86,
+          "failedChecks": 1,
+          "network": {
+            "interceptionErrors": 0,
+            "blockedRequests": 0,
+            "externalAttempts": 0,
+            "popupTargets": 2,
+            "interceptedListens": 2,
+            "verifiedListenDocuments": 2,
+            "editionRequests": 1,
+            "documentRequests": 1,
+            "artworkRequests": 6,
+            "failedImages": 0
+          }
+        }
+      ],
+      "failures": [
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [375, 667],
+          "category": "observable-listen-failure-retains-reading"
+        },
+        {
+          "id": "long-scroll-rotation-listen",
+          "size": [667, 375],
+          "category": "observable-listen-failure-retains-reading"
+        }
+      ]
     }
   ],
   "results": [
     {
-      "id": "type-art-absent",
-      "group": "partitioned-supplement",
+      "id": "long-scroll-rotation-listen",
+      "group": "two-viewport-core",
       "size": [375, 667],
       "density": 2,
       "motion": "reduced",
-      "startedAt": "2026-11-29T21:39:58.617Z",
+      "startedAt": "2026-11-29T22:06:53.289Z",
       "checks": [
         { "category": "root-real-calendar-ready", "pass": true },
         { "category": "dpr-two-visible-scale-one", "pass": true },
-        { "category": "type-art-restored-left", "pass": true },
-        { "category": "type-art-return-for-visible-cover", "pass": true },
-        { "category": "inspected-3", "pass": true },
-        { "category": "type-art-visible-held-cover", "pass": true },
-        { "category": "fallback-reserves-square-shape", "pass": true },
-        { "category": "optional-art-independent-opening", "pass": true },
+        { "category": "long-direct-left", "pass": true },
         { "category": "complete-current-synthetic-content", "pass": true },
         { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
         { "category": "reading-layout-proxy-full-size-left", "pass": true },
         { "category": "reading-ancestor-clipping-hit-proxy-left", "pass": true },
         { "category": "listen-clear-forty-four-square", "pass": true },
         { "category": "outside-return-clear-forty-four-square", "pass": true },
-        { "category": "absent-art-fallback", "pass": true },
-        { "category": "absent-art-no-image-resolution", "pass": true },
+        { "category": "native-touch-scroll-left", "pass": true },
         { "category": "selected-right", "pass": true },
         { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
         { "category": "reading-layout-proxy-full-size-right", "pass": true },
         { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
         { "category": "listen-clear-forty-four-square", "pass": true },
         { "category": "outside-return-clear-forty-four-square", "pass": true },
-        { "category": "type-art-no-new-milestones", "pass": true },
+        { "category": "native-touch-scroll-right", "pass": true },
+        { "category": "independent-nonzero-distinct-panel-offsets", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "left-offset-retained", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "right-offset-retained", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "native-final-passage-end-left", "pass": true },
+        { "category": "last-credit-vertically-reachable", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "resume-preserves-right-and-offset", "pass": true },
+        { "category": "rotation-preserves-selected-right", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-right", "pass": true },
+        { "category": "short-viewport-selected-right-valid-scroll-bounds", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-right", "pass": true },
+        { "category": "last-passage-vertically-reachable", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-left", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-left", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-left", "pass": true },
+        { "category": "final-passage-visible-left", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "resize-growth-reduces-maximum-left", "pass": true },
+        { "category": "resize-growth-native-clamps-bottom-left", "pass": true },
+        { "category": "resize-growth-reduces-maximum-right", "pass": true },
+        { "category": "resize-growth-native-clamps-bottom-right", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-right", "pass": true },
+        { "category": "final-passage-visible-right", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-left", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-left", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-left", "pass": true },
+        { "category": "final-passage-visible-left", "pass": true },
+        { "category": "long-return", "pass": true },
+        { "category": "inspected-3", "pass": true },
+        { "category": "fresh-open-left-reset", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "fresh-open-right-reset", "pass": true },
+        { "category": "reading-never-adds-progress", "pass": true },
         { "category": "no-music-contact-before-explicit-listen", "pass": true },
         { "category": "no-music-preconnect-prefetch-player", "pass": true },
-        { "category": "explicit-listen-intercepted-before-contact", "pass": false },
-        { "category": "post-drain-safe-diagnostics", "pass": false }
+        { "category": "explicit-listen-intercepted-before-contact", "pass": true },
+        { "category": "listen-sandbox-blocks-synthetic-script", "pass": true },
+        { "category": "listen-preserves-right", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "explicit-listen-intercepted-before-contact", "pass": true },
+        { "category": "listen-sandbox-blocks-synthetic-script", "pass": true },
+        { "category": "listen-preserves-left", "pass": true },
+        { "category": "observable-listen-failure-retains-reading", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "listen-failure-return-usable", "pass": true },
+        { "category": "no-forbidden-artwork-resolution", "pass": true },
+        { "category": "no-unhandled-rejections", "pass": true },
+        { "category": "clean-safe-diagnostics", "pass": true },
+        { "category": "post-drain-safe-diagnostics", "pass": true }
       ],
       "diagnostics": {
         "consoleErrors": 0,
         "consoleWarnings": 0,
         "exceptions": 0,
-        "interceptionErrors": 1,
+        "interceptionErrors": 0,
+        "interceptionKinds": {},
         "blockedRequests": 0,
         "editionRequests": 1,
         "documentRequests": 1,
-        "artworkRequests": 0,
+        "artworkRequests": 6,
         "hmrUpdates": 0,
         "hmrReloads": 0,
-        "popupTargets": 1,
-        "interceptedListens": 0,
+        "popupTargets": 2,
+        "interceptedListens": 2,
+        "verifiedListenDocuments": 2,
         "externalAttempts": 0,
         "failedImages": 0,
-        "targetTypes": { "page": 1 },
-        "targetOrigins": { "other": 1 },
+        "targetTypes": { "page": 2 },
+        "targetOrigins": { "other": 2 },
         "consoleKinds": {},
-        "popupSetupStage": "disable-script"
+        "popupSetupStage": "ready"
       },
-      "failureState": {
-        "pose": "inside",
-        "stage": "idle",
-        "active": "right",
-        "returnPresent": true,
-        "panels": 2,
-        "events": 0,
-        "writes": 0,
-        "selection": false,
-        "touch": [
-          { "type": "pointerdown", "prevented": false, "target": "other" },
-          { "type": "touchstart", "prevented": false, "target": "other" },
-          { "type": "pointerup", "prevented": false, "target": "other" },
-          { "type": "touchend", "prevented": false, "target": "other" },
-          { "type": "click", "prevented": false, "target": "other" },
-          { "type": "click", "prevented": false, "target": "other" },
-          { "type": "click", "prevented": false, "target": "other" },
-          { "type": "click", "prevented": false, "target": "other" }
-        ]
+      "completedAt": "2026-11-29T22:07:14.699Z"
+    },
+    {
+      "id": "long-scroll-rotation-listen",
+      "group": "two-viewport-core",
+      "size": [667, 375],
+      "density": 2,
+      "motion": "reduced",
+      "startedAt": "2026-11-29T22:07:14.713Z",
+      "checks": [
+        { "category": "root-real-calendar-ready", "pass": true },
+        { "category": "dpr-two-visible-scale-one", "pass": true },
+        { "category": "long-direct-left", "pass": true },
+        { "category": "complete-current-synthetic-content", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-left", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-left", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-touch-scroll-left", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-touch-scroll-right", "pass": true },
+        { "category": "independent-nonzero-distinct-panel-offsets", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "left-offset-retained", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "right-offset-retained", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "native-final-passage-end-left", "pass": true },
+        { "category": "last-credit-vertically-reachable", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "resume-preserves-right-and-offset", "pass": true },
+        { "category": "rotation-preserves-selected-right", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-right", "pass": true },
+        { "category": "short-viewport-selected-right-valid-scroll-bounds", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-right", "pass": true },
+        { "category": "last-passage-vertically-reachable", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-left", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-left", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-left", "pass": true },
+        { "category": "final-passage-visible-left", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "resize-growth-reduces-maximum-left", "pass": true },
+        { "category": "resize-growth-native-clamps-bottom-left", "pass": true },
+        { "category": "resize-growth-reduces-maximum-right", "pass": true },
+        { "category": "resize-growth-native-clamps-bottom-right", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-right", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-right", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-right", "pass": true },
+        { "category": "final-passage-visible-right", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "zero-offset-chromium-viewport-proxy", "pass": true },
+        { "category": "reading-layout-proxy-full-size-left", "pass": true },
+        { "category": "reading-ancestor-clipping-hit-proxy-left", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "native-final-passage-end-left", "pass": true },
+        { "category": "final-passage-visible-left", "pass": true },
+        { "category": "long-return", "pass": true },
+        { "category": "inspected-3", "pass": true },
+        { "category": "fresh-open-left-reset", "pass": true },
+        { "category": "selected-right", "pass": true },
+        { "category": "fresh-open-right-reset", "pass": true },
+        { "category": "reading-never-adds-progress", "pass": true },
+        { "category": "no-music-contact-before-explicit-listen", "pass": true },
+        { "category": "no-music-preconnect-prefetch-player", "pass": true },
+        { "category": "explicit-listen-intercepted-before-contact", "pass": true },
+        { "category": "listen-sandbox-blocks-synthetic-script", "pass": true },
+        { "category": "listen-preserves-right", "pass": true },
+        { "category": "selected-left", "pass": true },
+        { "category": "explicit-listen-intercepted-before-contact", "pass": true },
+        { "category": "listen-sandbox-blocks-synthetic-script", "pass": true },
+        { "category": "listen-preserves-left", "pass": true },
+        { "category": "observable-listen-failure-retains-reading", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "listen-failure-return-usable", "pass": true },
+        { "category": "no-forbidden-artwork-resolution", "pass": true },
+        { "category": "no-unhandled-rejections", "pass": true },
+        { "category": "clean-safe-diagnostics", "pass": true },
+        { "category": "post-drain-safe-diagnostics", "pass": true }
+      ],
+      "diagnostics": {
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "exceptions": 0,
+        "interceptionErrors": 0,
+        "interceptionKinds": {},
+        "blockedRequests": 0,
+        "editionRequests": 1,
+        "documentRequests": 1,
+        "artworkRequests": 6,
+        "hmrUpdates": 0,
+        "hmrReloads": 0,
+        "popupTargets": 2,
+        "interceptedListens": 2,
+        "verifiedListenDocuments": 2,
+        "externalAttempts": 0,
+        "failedImages": 0,
+        "targetTypes": { "page": 2 },
+        "targetOrigins": { "other": 2 },
+        "consoleKinds": {},
+        "popupSetupStage": "ready"
       },
-      "completedAt": "2026-11-29T21:40:17.183Z"
+      "completedAt": "2026-11-29T22:07:36.016Z"
     }
   ],
   "sourceAfter": {
-    "commit": "10f0283ba45cb22d38b0172324795c1295d3cabf",
+    "commit": "30e6e79d989099c69240e0135000cffeeecd96f2",
     "dirty": true,
-    "changedEntryCount": 25,
+    "changedEntryCount": 3,
     "runtimeDirty": true
   },
-  "completedAt": "2026-11-29T21:40:17.272Z"
+  "completedAt": "2026-11-29T22:07:36.109Z"
 }

@@ -1,5 +1,134 @@
 # Physical Record Opening — Implementation Evidence
 
+## Resumed US3 verification and evidence reconciliation — 2026-11-29
+
+**T034–T045 are complete. Independent final T045 review passes with no blocker
+within the owner's scope.** Fresh full-suite/build checks pass after the CSS
+correction; final global formatting/static checks pass. Scope stops at T045.
+This documentation writer has not run tests or browser checks; fresh results below
+are supplied by the coordinator and browser writer, with reuse explicitly attributed.
+
+### Actual starting state and bounded correction
+
+The coordinator confirmed clean `main` at
+`30e6e79d989099c69240e0135000cffeeecd96f2`, one worktree, active feature 002,
+pinned/active Node **24.22.3**, and HTTP 200 for both the root and scene-preview
+routes on the existing local port 5173 server. Earlier US2/US3 edits were committed
+into that checkpoint. The historical tests below ran against `10f0283` plus those
+then-uncommitted edits; committing them did not rerun verification.
+
+The sole resumed runtime correction is in `src/styles/calendar.css`: cap the reading
+layout for short landscape. Two actual long-reading executions at **667 × 300**
+exposed a right panel at y=46, height=266, bottom=312: a **12 px viewport overshoot**.
+The affected executions pass after the correction. Other resumed writes concern
+the browser harness, its evidence and these records.
+
+### Attributed browser results and reuse
+
+**674 passing checks / 21 scenario executions across focused runs** comprise
+**488 / 19 reused pre-CSS results** plus **186 / 2 fresh post-CSS long-reading
+results**. This is not one combined campaign or a full post-CSS rerun. The browser
+writer confirms the earlier counts and zero external attempts from actual
+tool-returned run outputs. Older successful JSON summaries omit counts and network
+diagnostics, so that aggregate and their both-panel zero-contact outcomes are
+**browser-agent-reported**, not independently reconstructable from JSON alone.
+
+Confirmed passing pre-CSS focused results (portrait/landscape describe the run's
+orientation; “both” contributes two scenario executions):
+
+- `type-art-absent`, portrait: **35 checks**.
+- `distant-permitted-artwork`, both: **38 checks**.
+- `type-art-failed`, portrait: **47 checks**, including same-URL artwork retry after a new snapshot.
+- `restored-live-history`, both: **62 checks**.
+- `changed-deleted-restored-snapshots`, both: **52 checks**.
+- `pending-stale-hidden-resume`, both: **40 checks**.
+- `fresh-normal-motion-opposite-return`, portrait: **32 checks**.
+- `motion-api-rejected`, portrait: **15 checks**.
+- `motion-api-missing`, landscape: **15 checks**.
+- `u-only-reload-rollback`, both: **38 checks**.
+- `wrapped-cold-history`, both: **40 checks**.
+- `type-art-delayed`, landscape: **40 checks**.
+- `type-art-nonsquare`, landscape: **34 checks**.
+
+The two fresh affected long-reading executions pass **93 checks each / 186 total**.
+The browser is **Chrome 159.0.8154.6**; the latest JSON contains **2 scenarios /
+186 passed / 0 failed**, with **43 prior attempt summaries** retained.
+They verify native-touch reachability of both final passages, distinct nonzero
+retained panel offsets, both prior offsets exceeding newly reduced maxima followed
+by actual native clamping, and both offsets resetting on a fresh opening. At
+**667 × 300**, reading stays contained and controls remain at least **44 × 44 CSS
+pixels**. Both-panel Listen and listening-failure recovery pass. Fresh detailed
+diagnostics report **4 interceptions / 4 sandbox documents**, **zero external
+attempts**, and zero errors, unexpected blocks, console warnings/errors or exceptions.
+
+The [US3 browser record](../../tools/record-scene-preview/evidence/us3-checks.json)
+retains failed-attempt summaries. Its top-level `pass` describes **only the latest
+focused run**. Future summaries retain counts and allowlisted diagnostics; unknown
+historical values remain null rather than being backfilled as measured facts.
+
+### Failure attribution and popup isolation
+
+The browser writer attributes earlier failures to harness behavior: a command issued
+to a paused renderer, popup foreground/context replacement, tap spacing/fling,
+moving-panel targeting, a StrictMode pending-queue assumption, an assertion about an
+intentionally disabled unavailable cover, lazy-cover visibility during same-URL
+retry, an arbitrary distant-artwork threshold, and a cleanup race. The distant
+artwork case now uses measured separation **greater than 1800 px** and verifies zero
+requests. The short-landscape overflow above was a genuine runtime layout failure.
+Earlier failed attempts remain historical evidence, not successful acceptance runs.
+
+Successful popup isolation uses `Fetch.enable`, recursive pause-on-attach, then resume
+with a fulfilled synthetic-only CSP/sandbox document. First-navigation capture,
+script sentinel and both-panel behavior pass; independent review found that success
+path sound. Immediate closure when a setup command fails has been corrected and
+statically reviewed, but **failure-injection execution has not been performed**.
+
+### Requirements and inherited coverage reconciliation
+
+Independent review reconciled T034's existing assertions and approved inherited test
+reuse; that review is not a rerun. Existing `tests/integration/maintenance.test.tsx`
+coverage includes same-date deployment retry at lines 375–385 and changed-URL artwork
+at lines 323–415. The focused browser results add same-URL artwork retry after a new
+snapshot and distant permitted-artwork byte deferral at both sizes.
+
+The final independent reviewer explicitly accepts same-URL artwork recovery as
+writer-reported reused browser evidence: `verify-us3.mjs` lines 1455–1479 exercise
+initial failure, a new snapshot with the identical URL, an additional request,
+successful decode and continued reading. The retained JSON records the successful
+`type-art-failed` run; its **47-check** count is writer-reported and not individually
+reconstructable there. The reviewer's earlier characterization as wholly unverified
+is retracted; this clarification did not rerun the browser or change the T045 pass.
+
+Requirements review confirms that the accepted quiet/swipe design requires no new
+persistent panel cue, and numeric reading offsets need not survive warm
+edited-content remounts. Visit-local retention, actual clamp and fresh-open reset
+are verified above. Intended-phone verification is deferred to production/pre-release
+and is not a blocker for this US3 batch. Separate S02/release obligations remain;
+US1/US2 completion and feature 003 closure are preserved.
+
+### Final automated checks and disposition
+
+Coordinator-reported fresh checks under **Node 24.22.3**, after the short-landscape
+CSS correction:
+
+- `vp test run`: **700 tests / 25 files passed**, **20.43 s**, exit **0**.
+- `vp build`: **46 modules**, **381 ms**, exit **0**.
+- Independent final T045 review: **PASS**, no blocker within the owner's scope;
+  read-only inspection, not an additional browser run.
+- Final global `vp fmt --check`: **384 files**, exit **0**; `vp check`: **82 linted
+  files, 1 inherited warning / 0 errors**, exit **0**, under Node **24.22.3**. The
+  warning is `no-floating-promises` at `tools/record-pickup-study/marker-fonts.js:91:3`.
+  The initial static attempt failed solely on JSON formatting; the harness writer
+  repaired it with `vp fmt` and confirmed parsed-JSON semantic equality, without a
+  browser rerun. Earlier `node --check` for `verify-us3.mjs` and `git diff --check` pass.
+
+These suite/build results are fresh, distinct from the historical precommit runs.
+Only **T034–T045** are marked complete. No commit or push was performed by this
+documentation writer, and T046 onward remains outside the authorized scope.
+
+The following interrupted and authorization sections are **historical checkpoints**;
+their precommit results and then-current limitations retain their original attribution.
+
 ## US3 delivery and verification checkpoint — 2026-11-29
 
 **Interrupted US3 checkpoint: T034–T045 remain unchecked.** The owner stops iteration

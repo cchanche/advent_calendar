@@ -1453,7 +1453,12 @@ html {
 }
 @media (max-height: 420px) and (min-width: 421px) {
   .record-scene {
-    --record-scene-size: min(270px, calc(100vw - 88px));
+    /* Reserve the 44px top return area, 8px gap, 44px Listen target and bottom inset. */
+    --record-scene-size: min(
+      270px,
+      calc(100vw - 88px),
+      calc(100dvh - 104px - env(safe-area-inset-bottom, 0px))
+    );
     --record-browse-top-inset: 44px;
     --record-scene-held-top: 44px;
   }

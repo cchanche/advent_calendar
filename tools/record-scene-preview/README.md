@@ -17,28 +17,49 @@ closure do not supply T021 approval.
 
 ## Verification · 2026-11-29
 
-**Current interrupted US3 checkpoint:** the owner stops iteration to commit current
-work and prepare a fresh-session handoff. Commit is authorized; push is not. **US2 is
-complete; T034–T045 remain unchecked.** Full tests pass **700 / 25**, build **46 modules**,
-and final defensive-motion tests **116 / 3**; post-cleanup maintenance passes **10 / 1**.
-The full suite/build precede test/harness-only cleanup. Final precommit checks pass under
-Node 24.22.3: formatting **384 files**, `vp check` **82 source files, 0 errors /
-1 inherited marker-font warning**.
-[Current US3 evidence and handoff limits](../../specs/002-physical-record-opening/implementation-evidence.md#us3-delivery-and-verification-checkpoint--2026-11-29).
+**T034–T045 are complete.** Independent final T045 review passes with no blocker
+within the owner's scope (read-only inspection, no additional browser run). Fresh
+post-CSS `vp test run` passes **700 tests / 25 files**, **20.43 s**, exit **0**;
+`vp build` passes **46 modules**, **381 ms**, exit **0**, under Node **24.22.3**.
+Final global checks pass under Node **24.22.3**: `vp fmt --check` **384 files**;
+`vp check` **82 linted files, 1 inherited warning / 0 errors**, both exit **0**.
+The warning is `no-floating-promises` at `tools/record-pickup-study/marker-fonts.js:91:3`.
+The coordinator confirmed clean `main` at `30e6e79` before resumed work, Node
+24.22.3, one worktree, feature 002 and both local routes returning HTTP 200.
+[Current US3 evidence, exact run counts and attribution](../../specs/002-physical-record-opening/implementation-evidence.md#resumed-us3-verification-and-evidence-reconciliation--2026-11-29).
 
-`verify-us3.mjs` and [us3-checks.json](evidence/us3-checks.json) are an **incomplete
-synthetic root-development campaign**, not passing browser acceptance. The initial
-19-scenario attempt and narrow reruns failed. Latest snapshot: **25 / 27 checks passed,
-2 failed**, with nine prior runs preserved; this is a failed record, not acceptance.
-Corrected CDP touch IDs reached Listen,
-but popup setup fails at `Emulation.setScriptExecutionDisabled` after safe pause /
-`Fetch.enable`; first-navigation capture is unproved. Earlier failures need reattribution
-after harness fixes, with no runtime defect established. The distant permitted-artwork
-byte-deferral verification case is unimplemented/unrun; runtime already uses lazy loading,
-with no application gap established. Short-viewport native reading-end/clamp is unverified.
-Browser work is quiescent. Remaining handoff scope is T034–T045, without future execution
-permission implied; T046+ and feature 003 reopening remain outside scope.
-Completed US2 evidence below retains its original attribution.
+`verify-us3.mjs` reports **674 passing checks / 21 scenario executions across focused
+runs**: **488 / 19 reused pre-CSS results** and **186 / 2 fresh affected long-reading
+results** after the short-landscape layout correction in `calendar.css`. This is not
+one combined campaign. The browser writer confirms the reused counts and zero external
+attempts from actual run outputs; older JSON summaries omit counts/network diagnostics,
+so those results are agent-reported rather than independently reconstructed from JSON.
+The [US3 record](evidence/us3-checks.json) preserves failed attempts; top-level `pass`
+applies only to the latest focused run: **2 scenarios / 186 passed / 0 failed**,
+**Chrome 159.0.8154.6**, with **43 prior summaries**. Future summaries retain counts/allowlisted
+diagnostics, leaving unknown historical values null.
+
+Fresh long-reading verification covers native-touch final-passage reachability,
+distinct retained offsets, actual native clamp after both maxima shrink, fresh-open
+reset, 667 × 300 containment and controls at least 44 × 44 CSS pixels. Both-panel
+Listen/failure recovery reports four interceptions/four sandbox documents, zero
+external attempts and zero diagnostic errors, unexpected blocks or console
+warnings/errors/exceptions. Reused focused runs cover same-URL artwork retry after a
+new snapshot and distant permitted-artwork byte deferral at both sizes. Popup setup
+failure now closes immediately; that failure path was statically reviewed, not
+failure-injection tested.
+
+Independent review accepts same-URL artwork recovery in the writer-reported reused
+`type-art-failed` run (**47 checks**): initial failure, identical-URL new snapshot,
+additional request, successful decode and continued reading. Its retained successful
+summary does not independently reconstruct all 47 checks; this is accepted attributed
+evidence, not an unverified gap.
+
+The earlier precommit tests/checks retain their historical `10f0283` plus then-uncommitted
+US2/US3 attribution; the later commit did not rerun them. Intended-phone verification
+is deferred to production/pre-release, not a US3 batch blocker. Completed US1/US2,
+feature 003 closure and separate S02/release obligations retain their scope. Stop at
+T045; T046 onward is not authorized.
 
 ### US2 inspection and date behavior
 

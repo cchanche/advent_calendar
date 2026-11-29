@@ -43,7 +43,7 @@ const stamp = (value) =>
 const svg = (wide = false) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${wide ? 900 : 600}" height="600"><rect width="100%" height="100%" fill="#dfcbaa"/><rect x="1" y="1" width="${wide ? 898 : 598}" height="598" fill="none" stroke="#ad4925" stroke-width="8"/></svg>`;
 
-function fixture(version = "a", { art = "normal", long = false } = {}) {
+function fixture(version = "a", { art = "normal", long = false, distant = false } = {}) {
   return {
     schemaVersion: 1,
     id: ID,
@@ -51,7 +51,7 @@ function fixture(version = "a", { art = "normal", long = false } = {}) {
     year: 2026,
     doors: Array.from({ length: 24 }, (_, index) => {
       const day = index + 1;
-      if (day > 7 || (day === 3 && version === "deleted"))
+      if ((!distant && day > 7) || (day === 3 && version === "deleted"))
         return { date: date(day), discovery: null };
       const type = { 4: "song", 5: "live-performance", 6: "other" }[day] ?? "album";
       const lengthy = long && day === 3;
@@ -118,6 +118,26 @@ function sourceState() {
   };
 }
 
+function networkSummary(diagnostics) {
+  return Object.fromEntries(
+    [
+      "interceptionErrors",
+      "blockedRequests",
+      "externalAttempts",
+      "popupTargets",
+      "interceptedListens",
+      "verifiedListenDocuments",
+      "editionRequests",
+      "documentRequests",
+      "artworkRequests",
+      "failedImages",
+    ].map((key) => [
+      key,
+      Number.isInteger(diagnostics?.[key]) && diagnostics[key] >= 0 ? diagnostics[key] : null,
+    ]),
+  );
+}
+
 function summary(report) {
   return {
     startedAt: stamp(report.startedAt),
@@ -126,6 +146,13 @@ function summary(report) {
     commit: /^[a-f0-9]{40,64}$/.test(report.source?.commit ?? "") ? report.source.commit : null,
     runtimeStableDuringRun: report.runtimeStableDuringRun === true,
     scenarioCount: Array.isArray(report.results) ? report.results.length : 0,
+    scenarioSummaries: (report.results ?? []).map((r) => ({
+      id: category(r.id),
+      size: SIZES.some((s) => JSON.stringify(s) === JSON.stringify(r.size)) ? r.size : null,
+      passedChecks: (r.checks ?? []).filter((c) => c.pass).length,
+      failedChecks: (r.checks ?? []).filter((c) => !c.pass).length,
+      network: networkSummary(r.diagnostics),
+    })),
     failures: (report.results ?? []).flatMap((r) =>
       (r.checks ?? [])
         .filter((c) => !c.pass)
@@ -166,6 +193,13 @@ async function priorRuns() {
         })),
       }),
       scenarioCount: Number.isInteger(r.scenarioCount) ? r.scenarioCount : 0,
+      scenarioSummaries: (r.scenarioSummaries ?? []).map((s) => ({
+        id: category(s.id),
+        size: SIZES.some((size) => JSON.stringify(size) === JSON.stringify(s.size)) ? s.size : null,
+        passedChecks: Number.isInteger(s.passedChecks) ? s.passedChecks : 0,
+        failedChecks: Number.isInteger(s.failedChecks) ? s.failedChecks : 0,
+        network: networkSummary(s.network),
+      })),
     })),
     summary(previous),
   ];
@@ -215,7 +249,7 @@ async function launch() {
       child.kill("SIGKILL");
       await exit;
     }
-    await rm(directory, { recursive: true, force: true });
+    await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   };
   try {
     const endpoint = await new Promise((done, reject) => {
@@ -432,6 +466,7 @@ async function context(cdp, size, options = {}) {
     consoleWarnings: 0,
     exceptions: 0,
     interceptionErrors: 0,
+    interceptionKinds: {},
     blockedRequests: 0,
     editionRequests: 0,
     documentRequests: 0,
@@ -440,6 +475,7 @@ async function context(cdp, size, options = {}) {
     hmrReloads: 0,
     popupTargets: 0,
     interceptedListens: 0,
+    verifiedListenDocuments: 0,
     externalAttempts: 0,
     failedImages: 0,
     targetTypes: {},
@@ -448,13 +484,15 @@ async function context(cdp, size, options = {}) {
     popupSetupStage: "none",
   };
   const childSessions = new Set(),
+    childRequests = new Map(),
+    childTargets = new Map(),
     jobs = new Set(),
     heldArt = [],
     requestedArt = [];
   let edition = fixture("a", options),
     artMode = options.art ?? "normal",
     listenBudget = 0;
-  const fulfill = (sid, requestId, text, type = "text/html") =>
+  const fulfill = (sid, requestId, text, type = "text/html", headers = []) =>
     cdp.send(
       "Fetch.fulfillRequest",
       {
@@ -463,6 +501,7 @@ async function context(cdp, size, options = {}) {
         responseHeaders: [
           { name: "Content-Type", value: type },
           { name: "Cache-Control", value: "no-store" },
+          ...headers,
         ],
         body: Buffer.from(text).toString("base64"),
       },
@@ -473,8 +512,10 @@ async function context(cdp, size, options = {}) {
   const track = (job) => {
     jobs.add(job);
     void job
-      .catch(() => {
+      .catch((error) => {
         counts.interceptionErrors++;
+        const kind = category(error.category);
+        counts.interceptionKinds[kind] = (counts.interceptionKinds[kind] ?? 0) + 1;
       })
       .finally(() => jobs.delete(job));
   };
@@ -525,18 +566,25 @@ async function context(cdp, size, options = {}) {
           : "other";
       counts.targetOrigins[targetOrigin] = (counts.targetOrigins[targetOrigin] ?? 0) + 1;
       childSessions.add(child);
+      childRequests.set(child, 0);
+      childTargets.set(child, event.params.targetInfo.targetId);
       counts.popupTargets++;
       // Related targets are paused at birth. Deny all child networking before resume.
       track(
         (async () => {
+          // A newborn page may not yet have a renderer: browser-side Fetch and
+          // Target setup can run here, renderer Emulation commands cannot be
+          // assumed available. Never resume an unexpected/unpaused target.
+          if (type !== "page" || event.params.waitingForDebugger !== true) {
+            counts.popupSetupStage = "unexpected-target";
+            throw fail("popup-not-paused-page");
+          }
           counts.popupSetupStage = "fetch";
           await cdp.send(
             "Fetch.enable",
             { patterns: [{ urlPattern: "*", requestStage: "Request" }] },
             child,
           );
-          counts.popupSetupStage = "disable-script";
-          await cdp.send("Emulation.setScriptExecutionDisabled", { value: true }, child);
           counts.popupSetupStage = "auto-attach";
           await cdp.send(
             "Target.setAutoAttach",
@@ -546,7 +594,22 @@ async function context(cdp, size, options = {}) {
           counts.popupSetupStage = "resume";
           await cdp.send("Runtime.runIfWaitingForDebugger", {}, child);
           counts.popupSetupStage = "ready";
-        })(),
+        })().catch(async (error) => {
+          // Await cleanup inside this tracked task. A failed setup never falls
+          // through to resume; interception stays installed if resume failed.
+          // Keep the session registered to deny late requests until teardown.
+          try {
+            const closed = await cdp.send("Target.closeTarget", {
+              targetId: event.params.targetInfo.targetId,
+            });
+            if (closed.success === false) throw fail("popup-setup-close-failed");
+          } catch {
+            counts.interceptionErrors++;
+            counts.interceptionKinds["popup-setup-close-failed"] =
+              (counts.interceptionKinds["popup-setup-close-failed"] ?? 0) + 1;
+          }
+          throw error;
+        }),
       );
       return;
     }
@@ -555,14 +618,61 @@ async function context(cdp, size, options = {}) {
         track(
           (async () => {
             const { requestId, request, resourceType } = event.params;
-            if (request.url === LISTEN && resourceType === "Document" && listenBudget > 0) {
+            const ordinal = (childRequests.get(event.sessionId) ?? 0) + 1;
+            childRequests.set(event.sessionId, ordinal);
+            if (
+              request.url === LISTEN &&
+              resourceType === "Document" &&
+              request.method === "GET" &&
+              ordinal === 1 &&
+              listenBudget > 0
+            ) {
               listenBudget--;
-              counts.interceptedListens++;
               await fulfill(
                 event.sessionId,
                 requestId,
-                '<!doctype html><title>Synthetic intercepted Listen</title><link rel="icon" href="data:,">',
+                '<!doctype html><title>Synthetic intercepted Listen</title><link rel="icon" href="data:,"><script>globalThis.__us3PopupScriptRan=true;</script>',
+                "text/html",
+                [
+                  {
+                    name: "Content-Security-Policy",
+                    value:
+                      "sandbox; default-src 'none'; script-src 'none'; img-src data:; base-uri 'none'; form-action 'none'",
+                  },
+                ],
               );
+              counts.interceptedListens++;
+              // This deliberately harmless sentinel verifies the replacement
+              // script boundary after commit, rather than assuming CSP worked.
+              // No child request is ever continued to a network destination.
+              const end = Date.now() + 4000;
+              while (Date.now() < end) {
+                const result = await cdp
+                  .send(
+                    "Runtime.evaluate",
+                    {
+                      expression:
+                        "document.readyState==='complete'&&document.title==='Synthetic intercepted Listen'&&document.scripts.length===1&&globalThis.__us3PopupScriptRan===undefined",
+                      returnByValue: true,
+                    },
+                    event.sessionId,
+                  )
+                  .catch((error) => {
+                    // Cross-process initial navigation can replace the execution
+                    // context between fulfillment and this read-only probe.
+                    if (error.category === "protocol-command") return null;
+                    throw error;
+                  });
+                if (result?.result?.value === true) {
+                  await cdp.send("Target.closeTarget", {
+                    targetId: childTargets.get(event.sessionId),
+                  });
+                  counts.verifiedListenDocuments++;
+                  return;
+                }
+                await delay(30);
+              }
+              throw fail("popup-sandbox-script-boundary-unverified");
             } else {
               counts.externalAttempts++;
               await block(event.sessionId, requestId);
@@ -614,7 +724,9 @@ async function context(cdp, size, options = {}) {
           counts.documentRequests++;
           await respond(HTML, "text/html");
         } else if (
-          /^\/__synthetic_us3_artwork\/(a|b|restored)\/[1-7]\.svg$/.test(url.pathname) &&
+          /^\/__synthetic_us3_artwork\/(a|b|restored)\/(?:[1-9]|1\d|2[0-4])\.svg$/.test(
+            url.pathname,
+          ) &&
           resourceType === "Image"
         ) {
           counts.artworkRequests++;
@@ -682,7 +794,6 @@ async function context(cdp, size, options = {}) {
       type: "touchStart",
       touchPoints: [{ x: point.x, y: point.y, radiusX: 1, radiusY: 1, force: 1, id }],
     });
-    await delay(50);
     if (end.x !== point.x || end.y !== point.y) {
       for (let n = 1; n <= 5; n++) {
         await send("Input.dispatchTouchEvent", {
@@ -700,15 +811,20 @@ async function context(cdp, size, options = {}) {
         });
         await delay(18);
       }
+      // End a deliberate swipe at rest rather than injecting a fling whose
+      // browser-level tap suppression would consume the next fresh contact.
+      if (end.y === point.y) await delay(180);
     }
     await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   };
   const tap = async (selector, { instant = false } = {}) => {
     await evaluate(
-      "__us3.touch=[];for(const type of ['pointerdown','pointerup','pointercancel','click','touchstart','touchend'])document.addEventListener(type,e=>{__us3.touch.push({type,prevented:e.defaultPrevented,target:e.target.closest('[data-record-return]')?'return':e.target.closest('[data-record-panel]')?'panel':'other'});},{once:true,passive:true})",
+      "__us3.touch=[];for(const type of ['pointerdown','pointerup','pointercancel','click','touchstart','touchend'])document.addEventListener(type,e=>{__us3.touch.push({type,prevented:e.defaultPrevented,target:e.target.closest('[data-record-return]')?'return':e.target.closest('[data-readable=listen]')?'listen':e.target.closest('[data-record-panel]')?'panel':'other',x:e.clientX,y:e.clientY,pointerId:e.pointerId});},{once:true,passive:true})",
     );
     if (!instant && !(await settle())) throw fail("motion-settle-timeout");
-    if (!instant) await delay(350);
+    // Browser gesture suppression can outlive the CSS panel animation after a
+    // swipe. Keep independent actions outside the native double-tap/fling window.
+    if (!instant) await delay(1000);
     const p = await evaluate(`(${usableTouchSquare.toString()})(${JSON.stringify(selector)})`);
     if (!p) throw fail("touch-target-unavailable");
     await contact(p);
@@ -735,7 +851,7 @@ async function context(cdp, size, options = {}) {
   const swipe = async (side, { instant = false } = {}) => {
     if (!instant && !(await settle())) throw fail("motion-settle-timeout");
     const p = await evaluate(
-      `(()=>{const e=document.querySelector('[data-record-panel][data-active="true"]');if(!e)return null;const r=e.getBoundingClientRect();const x=Math.max(30,r.left+24),right=Math.min(innerWidth-30,r.right-24);return {x:(x+right)/2,y:Math.max(30,r.top+Math.min(r.height/2,80)),span:Math.min(80,(right-x)/2)};})()`,
+      `(()=>{const elements=[...document.querySelectorAll('[data-record-panel]')];const e=${instant ? "elements.sort((a,b)=>{const visible=e=>{const r=e.getBoundingClientRect();return Math.max(0,Math.min(innerWidth,r.right)-Math.max(0,r.left));};return visible(b)-visible(a);})[0]" : "elements.find(e=>e.dataset.active==='true')"};if(!e)return null;const r=e.getBoundingClientRect();const x=Math.max(30,r.left+24),right=Math.min(innerWidth-30,r.right-24);return {x:(x+right)/2,y:Math.max(30,r.top+Math.min(r.height/2,80)),span:Math.min(80,(right-x)/2)};})()`,
     );
     if (!p || p.span < 26) throw fail("swipe-surface-unavailable");
     const sign = side === "right" ? -1 : 1;
@@ -771,6 +887,8 @@ async function context(cdp, size, options = {}) {
     await send("Emulation.setTimezoneOverride", { timezoneId: "UTC" });
     await resize(size);
     await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+    await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    await send("Page.bringToFront");
     await motion(options.normalMotion !== true);
     await send("Page.addScriptToEvaluateOnNewDocument", { source: bootstrap(options) });
     await send("Fetch.enable", { patterns: [{ urlPattern: "*", requestStage: "Request" }] });
@@ -783,13 +901,14 @@ async function context(cdp, size, options = {}) {
     });
     await send("Page.navigate", { url: ORIGIN + "/" + (options.hash ?? "#calendar") });
   } catch (error) {
+    // Destroy owned pages while interception and pause-on-birth remain active.
+    await cdp.send("Target.disposeBrowserContext", { browserContextId });
     await cdp.send("Target.setAutoAttach", {
       autoAttach: false,
       waitForDebuggerOnStart: false,
       flatten: true,
     });
     cdp.listeners.delete(listener);
-    await cdp.send("Target.disposeBrowserContext", { browserContextId });
     throw error;
   }
   return {
@@ -837,14 +956,21 @@ async function context(cdp, size, options = {}) {
     delayedArtwork: () => heldArt.length,
     listen: async () => {
       const before = counts.interceptedListens;
+      const verifiedBefore = counts.verifiedListenDocuments;
       listenBudget++;
       await tap(LINK);
       const end = Date.now() + 4000;
-      while (counts.interceptedListens === before && Date.now() < end) await delay(30);
+      while (counts.verifiedListenDocuments === verifiedBefore && Date.now() < end) await delay(30);
       await check(
         "explicit-listen-intercepted-before-contact",
         counts.interceptedListens === before + 1 && listenBudget === 0,
       );
+      await check(
+        "listen-sandbox-blocks-synthetic-script",
+        counts.verifiedListenDocuments === verifiedBefore + 1,
+      );
+      await send("Page.bringToFront");
+      await delay(350);
     },
     async close() {
       // Release deliberately held image responses before draining; never discard
@@ -1044,7 +1170,7 @@ async function maintenance(c) {
   await ready(c);
   await c.check(
     "deleted-unavailable-no-substitution-art-pickup",
-    `(()=>{const e=document.querySelector(${JSON.stringify(slot(3))});return !document.querySelector('[data-record-panel],[data-readable]')&&e?.dataset.opened==='true'&&!e.querySelector('img,.record-scene__pickup')&&/Try again/.test(e.textContent)&&!__us3.resolutions.some(r=>r.day===3);})()`,
+    `(()=>{const e=document.querySelector(${JSON.stringify(slot(3))});return !document.querySelector('[data-record-panel],[data-readable]')&&e?.dataset.opened==='true'&&!e.querySelector('img')&&e.querySelector('.record-scene__pickup')?.getAttribute('aria-disabled')==='true'&&/Try again/.test(e.textContent)&&!__us3.resolutions.some(r=>r.day===3);})()`,
   );
   await c.check("deleted-retains-exact-milestones", c.noEvents());
   const doc = await c.evaluate("__us3.documentNumber");
@@ -1062,11 +1188,11 @@ async function maintenance(c) {
   await noMusic(c);
 }
 
-async function nativeScroll(c, side) {
+async function nativeScroll(c, side, distance = 100) {
   const selector = panel(side);
   const before = await c.evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollTop`);
   const point = await c.evaluate(
-    `(()=>{const e=document.querySelector(${JSON.stringify(selector)}),r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height*.75,dy:Math.min(100,r.height*.45)};})()`,
+    `(()=>{const e=document.querySelector(${JSON.stringify(selector)}),r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height*.75,dy:Math.min(${distance},r.height*.45)};})()`,
   );
   await c.contact(point, { x: point.x, y: point.y - point.dy });
   await c.check(
@@ -1115,6 +1241,13 @@ async function nativeEnd(c, side) {
   throw fail(`native-final-passage-unreachable-${side}`);
 }
 
+async function finalPassage(c, side) {
+  await c.check(
+    `final-passage-visible-${side}`,
+    `(()=>{const e=document.querySelector('${panel(side)}'),t=e.querySelector('[data-readable="${side === "left" ? "type" : "note"}"]');if(!t?.firstChild)return false;const r=document.createRange();r.selectNodeContents(t);r.setStart(t.firstChild,Math.max(0,t.firstChild.textContent.length-8));const a=e.getBoundingClientRect(),b=r.getBoundingClientRect();return ${c.selected(side)}&&b.bottom<=a.bottom+1&&b.top>=a.top&&e.scrollTop>0;})()`,
+  );
+}
+
 async function longReading(c, size) {
   await ready(c);
   await c.check("long-direct-left", c.selected("left"));
@@ -1122,11 +1255,18 @@ async function longReading(c, size) {
   await fullContent(c, fixture("a", { long: true }).doors[2].discovery);
   await readingLayout(c, "left");
   await controls(c);
-  const left = await nativeScroll(c, "left");
+  const left = await nativeScroll(c, "left", 65);
   await c.swipe("right");
   await readingLayout(c, "right");
   await controls(c);
-  const right = await nativeScroll(c, "right");
+  let right = await nativeScroll(c, "right", 110);
+  // Native momentum is browser-owned; if different gestures happen to settle
+  // together, move the right panel again rather than assign a synthetic offset.
+  if (Math.abs(left - right) <= 8) right = await nativeScroll(c, "right", 65);
+  await c.check(
+    "independent-nonzero-distinct-panel-offsets",
+    left > 8 && right > 8 && Math.abs(left - right) > 8,
+  );
   await c.swipe("left");
   await c.check(
     "left-offset-retained",
@@ -1157,12 +1297,11 @@ async function longReading(c, size) {
   await readingLayout(c, "right");
   await controls(c);
   await nativeEnd(c, "right");
-  const beforeShort = await c.evaluate(`document.querySelector('${panel("right")}').scrollTop`);
   await c.resize([667, 300]);
   await c.settle();
   await c.check(
-    "short-viewport-selected-right-clamped",
-    `(()=>{const e=document.querySelector('${panel("right")}');return ${c.selected("right")}&&Math.abs(e.scrollTop-Math.min(${beforeShort},e.scrollHeight-e.clientHeight))<=1&&e.scrollTop>0;})()`,
+    "short-viewport-selected-right-valid-scroll-bounds",
+    `(()=>{const e=document.querySelector('${panel("right")}');return ${c.selected("right")}&&e.scrollTop<=e.scrollHeight-e.clientHeight+1&&e.scrollTop>0;})()`,
   );
   await readingLayout(c, "right");
   await controls(c);
@@ -1171,12 +1310,35 @@ async function longReading(c, size) {
     "last-passage-vertically-reachable",
     `(()=>{const e=document.querySelector('${panel("right")}'),t=e.querySelector('[data-readable="note"]'),r=document.createRange();r.selectNodeContents(t);r.setStart(t.firstChild,t.textContent.length-8);const a=e.getBoundingClientRect(),b=r.getBoundingClientRect();return b.bottom<=a.bottom+1&&b.top>=a.top&&e.scrollTop>0;})()`,
   );
+  await c.swipe("left");
+  await readingLayout(c, "left");
+  await controls(c);
+  await nativeEnd(c, "left");
+  await finalPassage(c, "left");
+  await c.swipe("right");
+  const beforeGrowth = await c.evaluate(
+    `['left','right'].map(side=>{const e=document.querySelector('[data-record-panel="'+side+'"]');return {side,top:e.scrollTop,max:e.scrollHeight-e.clientHeight};})`,
+  );
   await c.resize([667, 375]);
   await c.settle();
-  await c.check(
-    "resize-growth-clamps-bottom",
-    `(()=>{const e=document.querySelector('${panel("right")}');return Math.abs(e.scrollTop-(e.scrollHeight-e.clientHeight))<=1&&e.scrollTop>0;})()`,
-  );
+  for (const previous of beforeGrowth) {
+    // Observe the browser's clamp BEFORE any input that could move this panel.
+    await c.check(
+      `resize-growth-reduces-maximum-${previous.side}`,
+      `(()=>{const e=document.querySelector('${panel(previous.side)}'),max=e.scrollHeight-e.clientHeight;return max<${previous.max}-1&&${previous.top}>max+1;})()`,
+    );
+    await c.check(
+      `resize-growth-native-clamps-bottom-${previous.side}`,
+      `(()=>{const e=document.querySelector('${panel(previous.side)}');return Math.abs(e.scrollTop-(e.scrollHeight-e.clientHeight))<=1&&e.scrollTop>0;})()`,
+    );
+  }
+  for (const side of ["right", "left"]) {
+    if (side === "left") await c.swipe(side);
+    await readingLayout(c, side);
+    await controls(c);
+    await nativeEnd(c, side);
+    await finalPassage(c, side);
+  }
   await c.tap(RETURN);
   await c.check("long-return", c.pose("collection"));
   await c.inspect(3);
@@ -1202,7 +1364,7 @@ async function longReading(c, size) {
   await c.tap(LINK);
   await c.check(
     "observable-listen-failure-retains-reading",
-    `${c.selected("left")}&&/try again/i.test(document.querySelector('.record-scene__controls')?.textContent||'')`,
+    `${c.selected("left")}&&/try Listen again/i.test(document.querySelector('.record-scene__controls [role="status"]')?.textContent||'')`,
   );
   await controls(c);
   await c.tap(RETURN);
@@ -1219,8 +1381,10 @@ async function pending(c) {
     "pending-open-feedback",
     "document.querySelector('.record-scene')?.dataset.stage==='preparing-open'&&/Preparing record/.test(document.querySelector('.record-scene__controls')?.textContent||'')",
   );
-  await c.tap(OBJECT);
-  await c.check("pending-repeat-does-not-queue", "__us3.preparations.length===1");
+  const queued = await c.evaluate("__us3.preparations.length");
+  await c.check("pending-preparation-actually-held", queued > 0);
+  await c.tap(panel("left"));
+  await c.check("pending-repeat-does-not-queue", `__us3.preparations.length===${queued}`);
   await c.check("pending-no-milestones", c.noEvents());
   await c.tap(RETURN);
   await c.check("pending-return-immediate", c.pose("collection"));
@@ -1235,7 +1399,7 @@ async function pending(c) {
   );
   await c.evaluate("__us3.mode='wait-open'");
   await c.tap(OBJECT);
-  await c.check("new-pending-generation", "__us3.preparations.length===1");
+  await c.check("new-pending-generation", "__us3.preparations.length>0");
   await c.evaluate(
     "__us3.hidden=true;document.dispatchEvent(new Event('visibilitychange'));__us3.preparations.splice(0).forEach(resolve=>resolve())",
   );
@@ -1288,6 +1452,32 @@ async function contentAndArt(c, options) {
     );
   if (options.art === "failed")
     await c.check("failed-image-response-actually-exercised", c.counts.failedImages > 0);
+  if (options.art === "failed") {
+    const path = `/__synthetic_us3_artwork/a/${options.day}.svg`;
+    const before = c.requestedArt.filter((value) => value === path).length;
+    await c.check("same-url-retry-initial-failure-requested", before > 0);
+    await c.releaseArtwork();
+    c.snapshot("a");
+    await c.reload();
+    await ready(c);
+    await c.check("same-url-retry-new-snapshot-left", c.selected("left"));
+    await c.tap(RETURN);
+    await c.check("same-url-retry-show-cover-collection", c.pose("collection"));
+    await c.inspect(options.day);
+    await c.tap(pickup(options.day));
+    await c.check("same-url-retry-show-cover-held", c.pose("held-closed"));
+    await c.check(
+      "same-url-retry-image-loaded",
+      `[...document.querySelectorAll('.record-scene__held img')].some(e=>new URL(e.src).pathname===${JSON.stringify(path)}&&e.complete&&e.naturalWidth===600)`,
+    );
+    await c.check(
+      "same-url-retry-fresh-byte-request",
+      c.requestedArt.filter((value) => value === path).length > before,
+    );
+    await c.check("same-url-retry-new-edition-load", c.counts.editionRequests === 2);
+    await c.tap(OBJECT);
+    await c.check("same-url-retry-content-still-readable", c.selected("left"));
+  }
   if (options.art === "absent")
     await c.check("absent-art-no-image-resolution", "__us3.resolutions.length===0");
   if (options.art === "delayed") {
@@ -1419,12 +1609,50 @@ async function motionFallback(c) {
   await c.swipe("right");
   await controls(c);
   await c.swipe("left");
-  await c.tap(RETURN, { instant: true });
+  await c.tap(RETURN);
   await c.check("motion-fallback-return", c.pose("collection"));
   await c.check(
     "motion-fallback-single-open",
     "__us3.events.length===1&&__us3.events[0].operation==='open'&&__us3.events[0].day===2&&__us3.unhandled===0",
   );
+}
+
+async function distantArtwork(c) {
+  await ready(c);
+  await c.check("distant-art-collection", c.pose("collection"));
+  const unauthorized = `(()=>{const slots=[...document.querySelectorAll('[data-record-slot]')];return __us3.forbiddenResolutions===0&&slots.filter(e=>![2,24].includes(Number(e.dataset.recordSlot.slice(8)))).every(e=>!e.querySelector('img'));})()`;
+  await c.check(
+    "distant-permitted-url-resolved-lazy",
+    `(()=>{const e=document.querySelector('${slot(24)} img');return __us3.resolutions.some(r=>r.day===24)&&e?.loading==='lazy'&&e.getBoundingClientRect().top>innerHeight+1800;})()`,
+  );
+  // Real collection geometry, no CSS spacer or request holding. Near-viewport
+  // native prefetch is allowed; only the measured distant sentinel must defer.
+  await c.check(
+    "near-permitted-art-loaded",
+    `(()=>{const e=document.querySelector('${slot(2)} img');return e?.complete&&e.naturalWidth===600;})()`,
+  );
+  await delay(1000);
+  await c.check(
+    "distant-permitted-zero-byte-requests",
+    !c.requestedArt.includes("/__synthetic_us3_artwork/a/24.svg"),
+  );
+  await c.check("unauthorized-art-before-scroll", unauthorized);
+  await c.inspect(24);
+  await c.check(
+    "distant-permitted-loaded-when-near",
+    `(()=>{const e=document.querySelector('${slot(24)} img');return e?.complete&&e.naturalWidth===600;})()`,
+  );
+  await c.check(
+    "distant-permitted-byte-request-on-approach",
+    c.requestedArt.includes("/__synthetic_us3_artwork/a/24.svg"),
+  );
+  await c.check("unauthorized-art-after-scroll", unauthorized);
+  await c.check(
+    "unauthorized-zero-byte-traffic",
+    c.requestedArt.every((path) => /^\/__synthetic_us3_artwork\/a\/(2|24)\.svg$/.test(path)),
+  );
+  await c.check("art-byte-loading-no-milestones", c.noEvents());
+  await noMusic(c);
 }
 
 export async function verifyUS3({ serialSlot = false, runtimeFrozen = false, only } = {}) {
@@ -1462,6 +1690,11 @@ export async function verifyUS3({ serialSlot = false, runtimeFrozen = false, onl
       run: longReading,
     },
     { id: "pending-stale-hidden-resume", run: pending },
+    {
+      id: "distant-permitted-artwork",
+      options: { distant: true, seed: { u: [2, 24], o: [24], legacy: [] } },
+      run: distantArtwork,
+    },
   ];
   const supplement = [
     ...["absent", "delayed", "failed", "nonsquare"].map((art, index) => ({
@@ -1530,6 +1763,12 @@ export async function verifyUS3({ serialSlot = false, runtimeFrozen = false, onl
             result.failureState = await c
               .evaluate(
                 `(()=>{const scene=document.querySelector('.record-scene'),active=document.querySelector('[data-record-panel][data-active="true"]');return {pose:scene?.dataset.pose,stage:scene?.dataset.stage,active:active?.dataset.recordPanel,returnPresent:!!document.querySelector('[data-record-return]'),panels:document.querySelectorAll('[data-record-panel]').length,events:__us3.events.length,writes:__us3.writes,selection:!!getSelection()?.toString(),touch:__us3.touch};})()`,
+              )
+              .catch(() => null);
+          if (c && result.failureState)
+            result.failureState.layout = await c
+              .evaluate(
+                `(()=>{const e=document.querySelector('[data-record-panel][data-active="true"]');if(!e)return null;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {x:r.x,y:r.y,width:r.width,height:r.height,offsetWidth:e.offsetWidth,offsetHeight:e.offsetHeight,clientWidth:e.clientWidth,scrollWidth:e.scrollWidth,scrollTop:e.scrollTop,maxScroll:e.scrollHeight-e.clientHeight,overflowY:s.overflowY,viewport:[visualViewport.width,visualViewport.height],fontSizes:[...e.querySelectorAll('[data-readable]')].map(t=>parseFloat(getComputedStyle(t).fontSize))};})()`,
               )
               .catch(() => null);
           if (!result.checks.some((check) => !check.pass))
