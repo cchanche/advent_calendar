@@ -1,5 +1,102 @@
 # Physical Record Opening — Implementation Evidence
 
+## T049 production-artifact verification — 2026-11-29
+
+### Synthetic artifacts: runtime `0ea53d7` plus uncommitted harness/docs
+
+**T049 is complete; final independent claims review passes with no blockers, and
+final global static checks pass.** The owner authorized the T046–T048 commit,
+bounded T049 and a separate agent-managed temporary loopback test server. The
+existing development server was preserved. Tested source is
+`0ea53d7590ae369c73c31f6318d813f46754eeb4` plus uncommitted T049 tooling/documents;
+runtime stayed unchanged throughout all eight command attempts. Earlier T048
+**700 tests / 25 files** and other precommit results are reused, not rerun by this
+campaign or by committing the preceding batch.
+
+Executor-observed **Node 24.22.3 / Chrome 159.0.8154.6**; project-command shells
+selected `.nvmrc` through nvm. Configured Chromium viewport was **375 × 667, DPR 2**,
+not a measured phone viewport. The [fixture builder](../../tools/record-scene-preview/artifact-fixtures.mjs)
+builds three isolated complete application variants per run: baseline, changed and
+restored synthetic edition/artwork. **41 runtime/config/plugin inputs are copied
+byte-identically**; each artifact contains 15 files including seven synthetic SVGs.
+Changed JSON/entry bytes differ; restored matches baseline. Production runtime
+composition is retained without development source-module interception. Private
+authored content was not retrieved, and no release was published.
+
+### Actual browser outcomes
+
+The [artifact harness](../../tools/record-scene-preview/verify-artifact.mjs) and
+[durable JSON](../../tools/record-scene-preview/evidence/artifact-checks.json) record
+**558 passing checks / eight case entries across five successful focused commands**.
+Three failed commands remain in history: the file has seven prior summaries plus
+the latest replacement run. Its top-level pass describes only that latest run,
+not one combined campaign. This writer confirmed per-case counts from allowlisted
+JSON fields; independent JSON review also confirms counts, cleanup and provenance.
+Execution outcomes below are executor-reported, not writer-run.
+
+| Scenario and requirement                                     | Root       | Trailing-slash subdirectory | Observed coverage                                                                                                                                                                                                                            |
+| ------------------------------------------------------------ | ---------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Journey, navigation and restoration (FR-004–012/014; SC-002) | 132 passed | 132 passed                  | Separate pickup/unwrap/open, ≥10-second wrapped/closed holds without advancement, both panels/return, fragment reload/Back/Forward, distinct unwrapped/opened restoration after actual tab closure and browser process termination/relaunch. |
+| Unavailable, invalid and future states (FR-013–014)          | 28 passed  | 28 passed                   | Applicable retry/return, invalid return-only, disabled future pickup verified by actual touch, no held object/artwork or future-progress change.                                                                                             |
+| Initial-load retry (navigation contract §Retry)              | 12 passed  | 12 passed                   | Deliberately blocked JSON request recovers through the same build-pinned asset without changing the document marker.                                                                                                                         |
+| Whole-artifact replacement (FR-010–014)                      | 107 passed | 107 passed                  | Base-aware complete artifact/JSON/artwork resolution; changed/restored deployment and same-date retry; retained unavailable milestones and current content remain correct.                                                                   |
+
+Across successful entries: **zero unexpected network requests, interception errors,
+console errors/warnings/exceptions, external attempts or wrapped-artwork attempts**.
+There were **two intentional failed JSON requests and two expected load errors**.
+The executor confirms CDP blocking, with no browser-campaign HTTP 503 injection;
+aggregate JSON counters alone do not establish that mechanism. **Two explicit Listen
+actions were intercepted and their destination documents verified** without contacting
+a music service. Retained unavailable-progress comparison belongs to replacement
+coverage, not the fresh unavailable-state case. Hold durations establish intent
+stability, not a performance budget.
+
+### Retained failures, supporting checks and disposition
+
+Three failed probe categories remain recorded: `actual-background-image-response`
+assumed a separate request for Vite-inlined art; `built-inline-background-decodes`
+rejected apostrophes inside the SVG data URL; `future-no-pickup-or-content` assumed
+control absence instead of disabled state. Harness-only corrections preserve actual
+image decoding and actual touch/no-disclosure assertions. Focused reruns passed;
+earlier successful unaffected entries were retained. No runtime defect or source
+correction was identified. Independent fixture, assertion, execution-delta and
+evidence-structure reviews report no blockers; final five-document completion-claims
+review also passes with no blockers.
+
+Separate fixture HTTP smoke checks passed **23 requests** (19 × 200, one 308, two
+404, one 503), then **16 assertions / 14 requests** for mount isolation, retained
+assets, faults and shutdown. These are fixture checks, not browser acceptance.
+All eight browser command attempts report successful browser/server/profile/fixture
+cleanup. The fixture owner also removed one ownership-validated artifact root and
+one dedicated smoke folder. Timeout/failure cleanup paths were not fault-injected.
+
+Initial global formatting failed on the new harness; `vp check` stopped at that
+same formatting gate. Subsequent formatting and lint corrections were reviewed;
+scoped script/JSON formatting, syntax and JSON semantic-equality checks pass as
+reported by the executor. Final global checks under **Node 24.22.3** pass:
+`vp fmt --check` **385 files**; `vp check` **82 files / 0 errors / 1 inherited
+`no-floating-promises` warning at `tools/record-pickup-study/marker-fonts.js:91`**,
+with no new harness diagnostics. Both harness `node --check` commands and
+`git diff --check` pass. Repository-local validation of these five documents passes
+**189 link occurrences / 84 heading fragments / zero broken targets**; five external
+or absolute targets were skipped without retrieval. The coordinator confirms eight
+uncommitted paths on the base above, unchanged runtime inputs, preserved historical
+evidence and T049 as the sole changed task checkbox.
+
+These global/link checks and the passing independent claims review precede this
+final results-only update. Post-update scoped five-document formatting and
+`git diff --check` pass under Node **24.22.3**. No application test, build or browser
+rerun follows the results-only update.
+
+T049 covers complete **synthetic** production artifacts, not curated release-content
+approval, production visual/touch acceptance or physical Safari. Stop after T049;
+T050 is the next bounded proposal only. T050 onward, S02 and publication obligations
+remain pending, feature 003's waiver stays closed, and no further commit, push or
+deployment is authorized.
+
+The following T046–T048 and earlier records are **historical checkpoints**, preserving
+their original authorization boundaries and precommit verification attribution.
+
 ## T046–T048 cleanup, documentation and verification — 2026-11-29
 
 **T046–T048 are complete; final independent read-only completion-claims review passes

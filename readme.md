@@ -2,7 +2,7 @@
 
 A frontend-only music advent calendar for the intended visitor's iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. One edition has 24 December doors, intentional musical discoveries, device-local date unlocking, unrestricted catch-up, and silent best-effort saved progress. Listening uses an explicit external link; there is no autoplay.
 
-**Status: calendar foundation and physical-record US1–US3 implemented; release acceptance pending.** Feature 002 is active in `.specify/feature.json`; US1/US2 and T034–T045 have completed independent review at the current `main` checkpoint `5d7bd129e9c109c1f2f1bc9f1fbe1226f62389c8`. The authorized continuation is T046–T048 only; this documentation update does not claim fresh T048 results. See [physical-record implementation evidence](specs/002-physical-record-opening/implementation-evidence.md) and the [validation guide](specs/002-physical-record-opening/quickstart.md).
+**Status: calendar foundation and physical-record US1–US3 implemented; release acceptance pending.** Feature 002 is active in `.specify/feature.json`. T046–T048 are complete and committed at `0ea53d7590ae369c73c31f6318d813f46754eeb4`; T049's synthetic production-artifact campaign passes **558 checks / eight case entries** with unchanged runtime and uncommitted harness/docs. T049 is complete: final static/link checks pass and independent claims review has no blockers. Scope stops after T049; T050 is the next proposal only. See [T049 outcomes and provenance](specs/002-physical-record-opening/implementation-evidence.md#t049-production-artifact-verification--2026-11-29) and the [validation guide](specs/002-physical-record-opening/quickstart.md).
 
 The owner has selected the edition identity in `src/content/edition.json` and accepted the existing edition data model on 2026-11-23. Its door data still contains development examples. Feature 001 T039 awaits curated production content, intentional empty-date approval, and owner confirmation of new or changed listening destinations. Its inherited results and remaining gates remain in [calendar implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md).
 
@@ -93,6 +93,7 @@ long text, artwork and readiness failures. It requires Vite (not direct file ope
 and is development-only, outside the production build. Open `/` for the integrated
 app. Standalone material/pickup studies below remain design references.
 
+**Historical US3 checkpoint:** current synthetic artifact results are linked above.
 The completed US3 checkpoint reports **700 tests / 25 files**, build **46 modules**,
 formatting **384 files** and static checking **82 files / 0 errors / 1 inherited
 marker warning**, under Node **24.22.3**. These are coordinator-reported prior

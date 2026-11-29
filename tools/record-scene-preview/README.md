@@ -15,7 +15,28 @@ accepted [pickup journey](../record-pickup-study/README.md). The authoritative
 governs the real-component review. The accepted standalone study and feature 003
 closure do not supply T021 approval.
 
-## Verification · 2026-11-29
+## Current T049 synthetic artifact verification · 2026-11-29
+
+Runtime remains at `0ea53d7590ae369c73c31f6318d813f46754eeb4`, tested with uncommitted
+T049 harness/docs. [verify-artifact.mjs](verify-artifact.mjs) and
+[artifact-fixtures.mjs](artifact-fixtures.mjs) verify complete synthetic production
+builds at root and trailing-slash subdirectory URLs, without development source-module
+interception. The owner-authorized separate temporary loopback server preserved the
+development server. **558 checks / eight case entries pass across five successful
+focused commands**; three failed probe attempts are retained in
+[artifact-checks.json](evidence/artifact-checks.json). Its top-level pass covers the
+latest replacement run only. Node **24.22.3**, Chrome **159.0.8154.6**; configured
+**375 × 667 / DPR 2** is supplementary Chromium coverage.
+
+[T049 outcomes and provenance](../../specs/002-physical-record-opening/implementation-evidence.md#t049-production-artifact-verification--2026-11-29)
+record journey, fragments, assets, retry, actual tab/process closure, states and
+network/console checks. **T049 is complete; global static/link checks pass and final
+independent completion-claims review has no blockers.** Synthetic verification does not approve
+release content or establish phone/visual-touch acceptance. Stop after T049; T050 is
+the next proposal only. S02 and publication gates remain separate. Earlier results
+below retain their historical attribution; committing did not rerun them.
+
+## Historical US3 verification · 2026-11-29
 
 **T034–T045 are complete.** Independent final T045 review passes with no blocker
 within the owner's scope (read-only inspection, no additional browser run). Fresh

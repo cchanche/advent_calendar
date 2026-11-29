@@ -2,16 +2,18 @@
 
 ## Status and prerequisites
 
-**Current implementation checkpoint — 2026-11-29:** US1, US2 and US3 (through
-T034–T045) are complete and independently reviewed at `main`
-`5d7bd129e9c109c1f2f1bc9f1fbe1226f62389c8`. The active selector is
-`specs/002-physical-record-opening`. **T046–T048 only** are authorized for the
-current cleanup/documentation/automated-check batch; no fresh T048 result is claimed
-here. T049–T051 production/browser/phone acceptance and T054–T055 publication/final
-reconciliation remain pending and outside this batch. Implementation completion is
-not release acceptance. See the [task list](tasks.md) and
-[resumed US3 evidence](implementation-evidence.md#resumed-us3-verification-and-evidence-reconciliation--2026-11-29).
+**Current checkpoint — 2026-11-29:** US1–US3 and T046–T048 are complete; the latter
+batch is committed at `0ea53d7590ae369c73c31f6318d813f46754eeb4`. The active selector
+is `specs/002-physical-record-opening`. T049's complete synthetic production-artifact
+campaign passes **558 checks / eight case entries** with unchanged runtime plus
+uncommitted harness/docs. T049 is complete: final global static/link checks pass and
+independent claims review has no blockers. Scope stops after T049; T050 is the next proposal only.
+T050–T051 visual/touch/phone acceptance and T054–T055 publication/final reconciliation
+remain pending. See the [task list](tasks.md) and
+[T049 outcomes and provenance](implementation-evidence.md#t049-production-artifact-verification--2026-11-29).
+Synthetic artifact verification is not release acceptance.
 
+**Historical US3 documentation checkpoint:** the following attribution is preserved.
 The completed US3 checkpoint reports Node **24.22.3**, **700 tests / 25 files**,
 build **46 modules**, formatting **384 files**, and static checks **82 files /
 0 errors / 1 inherited marker warning**. These are coordinator-reported prior
@@ -193,8 +195,9 @@ skipped failures, edition/artwork validation succeeds, and the complete static a
 is generated in `dist/`. The `npm run check`, `npm run test`, and `npm run build`
 aliases invoke the same project tools. The scenarios below have implementation coverage
 recorded in the US1–US3 evidence; passing automated gates alone does not establish
-production or phone acceptance. Run T048 serially after the authorized writers finish
-and record its actual revision/toolchain/results separately from the prior checkpoint.
+production or phone acceptance. T048's completed serial verification retains its
+[precommit revision/toolchain/results](implementation-evidence.md#t046t048-cleanup-documentation-and-verification--2026-11-29);
+committing that batch did not rerun its checks.
 
 The owner can start development with `vp dev`. For local production rehearsal after a
 successful build, the owner runs:
@@ -209,9 +212,10 @@ and a subdirectory ending in `/`; verify fragment
 reloads, JSON/artwork URLs, retries and whole-artifact replacement. Follow the existing
 deployment procedure rather than introducing hosting changes.
 
-For T047's documentation-only edits, scoped formatting/link validation and specification/
-constitution review are sufficient. The batch's runtime checks belong to T048; this
-guide does not authorize T049+ execution or a new browser campaign.
+For the historical T047 documentation-only batch, scoped formatting/link validation
+and specification/constitution review accompanied T048's runtime checks. The current
+bounded T049 authorization and actual results are linked above; later tasks require
+separate continuation.
 
 ## 2. Deterministic behavior scenarios
 

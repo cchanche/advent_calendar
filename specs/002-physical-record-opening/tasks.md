@@ -4,7 +4,21 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 # Tasks: Physical Record Opening
 
-**Current T046–T048 checkpoint — 2026-11-29:** the owner authorizes only superseded
+**Current T049 checkpoint — 2026-11-29:** the authorized synthetic production-artifact
+campaign passes **558 checks / eight case entries across five successful focused
+commands**, at root and trailing-slash subdirectory URLs. Three failed probe attempts
+remain recorded. Runtime is unchanged at
+`0ea53d7590ae369c73c31f6318d813f46754eeb4` plus uncommitted T049 harness/documents;
+T048 precommit results retain their attribution. **T049 is complete; final independent
+claims review has no blockers, and global static/link checks pass.**
+The owner-authorized temporary loopback server preserved the development server;
+cleanup passed. This is synthetic full-application verification, not phone or release
+acceptance. Stop after T049; T050 is the next proposal only. No further commit, push
+or deployment is authorized. Separate S02/release obligations remain; feature 003
+stays closed.
+[Actual outcomes, provenance and final review](implementation-evidence.md#t049-production-artifact-verification--2026-11-29).
+
+**Historical T046–T048 checkpoint — 2026-11-29:** the owner authorizes only superseded
 presentation cleanup, implemented-behavior documentation and final automated gates.
 The coordinator verified initially clean `main` at
 `5d7bd129e9c109c1f2f1bc9f1fbe1226f62389c8`; this batch is uncommitted work on that base.
@@ -388,7 +402,7 @@ or broader integration/device gate is completed by this clarification.
 - [x] T046 Remove superseded discovery-presentation branches from `src/app/CalendarApp.tsx`, `src/components/DiscoveryPreview.tsx`, `src/components/DiscoveryView.tsx` and `src/styles/calendar.css` after checking remaining references and existing local edits; preserve shared Help/control behavior, keep the preview outside production, and update `tests/integration/record-box.test.tsx` and `tests/integration/reveal.test.tsx` assertions only where 002 explicitly supersedes iteration one.
 - [x] T047 [P] Update `readme.md` and `specs/002-physical-record-opening/quickstart.md` with implemented module/preview usage, two-milestone migration, action/navigation behavior, verification commands and current evidence links; distinguish implemented behavior from pending review/release results and retain existing authoring/deployment responsibilities.
 - [x] T048 Run `vp fmt --check`, `vp check`, `vp test run` and `vp build` after selecting `.nvmrc` in that shell; retain inherited edition-validation/publication, loading, schedule, storage, retry and maintenance coverage, resolve failures without skipping required checks, and record exact revision/toolchain/results in `specs/002-physical-record-opening/implementation-evidence.md`.
-- [ ] T049 Verify the complete production artifact at root and trailing-slash subdirectory URLs using `specs/002-physical-record-opening/quickstart.md`: critical journey, fragment reload/Back/Forward, build-pinned JSON/artwork resolution, changed-deployment retry, tab/full-browser closure restoration, unavailable/invalid states and network absence of wrapped artwork/music-service requests; record scenario outcomes and console warnings in `specs/002-physical-record-opening/implementation-evidence.md` using owner-run preview or existing static hosting.
+- [x] T049 Verify the complete production artifact at root and trailing-slash subdirectory URLs using `specs/002-physical-record-opening/quickstart.md`: critical journey, fragment reload/Back/Forward, build-pinned JSON/artwork resolution, changed-deployment retry, tab/full-browser closure restoration, unavailable/invalid states and network absence of wrapped artwork/music-service requests; record scenario outcomes and console warnings in `specs/002-physical-record-opening/implementation-evidence.md` using owner-run preview or existing static hosting.
 - [ ] T050 Record production touch/readability and normal-speed continuity at 375 × 667 and 667 × 375 CSS layouts at 2× and actual visible-controls viewports in `specs/002-physical-record-opening/implementation-evidence.md`; execute `quickstart.md` sections 3–4 with long text, every type, ≥44 × 44 remaining targets, rotation, selected-panel preservation, swipe-only travel/gesture arbitration, all motion/return paths and reduced motion.
 - [ ] T051 Verify the production critical journey on confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with bundled Safari. Record installed OS/build and identifiable Safari/WebKit version, actual layout/visual viewports, density/zoom, visible controls, real background/resume, console warnings and outcomes. Emulation is supplementary; there is no oldest-Safari gate.
 - **T052 — Retired 2026-11-27:** formal production size/Lighthouse/trace budgets removed by owner decision; historical evidence remains, no pass claimed.
