@@ -2,10 +2,22 @@ import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
 import type { InsidePanel } from "../app/record-handling";
 import { dateLabel } from "../domain/calendar";
 import type { MusicalDiscovery } from "../domain/edition";
-import { selectionLabel } from "./DiscoveryView";
 import { TouchAction } from "./TouchAction";
 
 export type { InsidePanel } from "../app/record-handling";
+
+export function selectionLabel(discovery: MusicalDiscovery): string {
+  switch (discovery.type) {
+    case "song":
+      return "Song";
+    case "album":
+      return "Album";
+    case "live-performance":
+      return "Live performance";
+    case "other":
+      return discovery.typeLabel;
+  }
+}
 
 export interface RecordInsidePanelProps extends Omit<
   ComponentPropsWithoutRef<"section">,

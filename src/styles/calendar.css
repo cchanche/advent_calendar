@@ -466,49 +466,6 @@ html {
 .calendar-overlay--help .calendar-text + .calendar-text {
   margin-top: 16px;
 }
-.record-modal-top {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 12px;
-}
-.record-modal-top .calendar-action {
-  font-size: 0.8125rem;
-}
-.record-preview > .record-cover {
-  max-width: 320px;
-  margin: 0 auto 24px;
-}
-.record-gatefold {
-  perspective: 1000px;
-}
-.record-gatefold__cover {
-  max-width: 320px;
-  margin: 0 auto;
-  transform-origin: left center;
-  animation: record-unfold 650ms var(--record-ease) both;
-}
-.record-gatefold__notes {
-  position: relative;
-  min-width: 0;
-  padding: 24px 12px 12px;
-  background: var(--calendar-surface);
-  border-left: 1px solid #c5beaa;
-  box-shadow: inset 5px 0 8px #51472b0b;
-}
-.record-gatefold__notes .calendar-title {
-  font-size: 1.625rem;
-}
-.discovery-section {
-  margin-top: 24px;
-}
-.discovery-section h2 {
-  margin: 0 0 8px;
-  font-size: 1.0625rem;
-  font-weight: 700;
-}
-.discovery-section p + p {
-  margin-top: 16px;
-}
 @keyframes record-pickup {
   from {
     transform: translateY(32px);
@@ -517,37 +474,12 @@ html {
     transform: none;
   }
 }
-@keyframes record-unfold {
-  0% {
-    transform: rotateY(-28deg);
-  }
-  65% {
-    transform: rotateY(5deg);
-  }
-  100% {
-    transform: rotateY(0);
-  }
-}
 @supports (min-height: 100dvh) {
   .calendar-page {
     min-height: 100dvh;
   }
 }
 @media (min-width: 568px) {
-  .record-gatefold {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: start;
-  }
-  .record-gatefold__cover {
-    width: 100%;
-  }
-  .record-gatefold__notes {
-    padding-top: 16px;
-  }
-  .record-gatefold__cover .record-cover__number {
-    font-size: 7rem;
-  }
   .calendar-overlay {
     padding-top: 16px;
   }
@@ -576,8 +508,7 @@ html {
   .record-sleeve {
     transform: none !important;
   }
-  .calendar-modal,
-  .record-gatefold__cover {
+  .calendar-modal {
     animation: none;
   }
 }

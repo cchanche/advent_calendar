@@ -2,7 +2,27 @@
 
 ## Status and prerequisites
 
-**Current T021 amendment — 2026-11-29:** the [scoped owner decision](implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29)
+**Current implementation checkpoint — 2026-11-29:** US1, US2 and US3 (through
+T034–T045) are complete and independently reviewed at `main`
+`5d7bd129e9c109c1f2f1bc9f1fbe1226f62389c8`. The active selector is
+`specs/002-physical-record-opening`. **T046–T048 only** are authorized for the
+current cleanup/documentation/automated-check batch; no fresh T048 result is claimed
+here. T049–T051 production/browser/phone acceptance and T054–T055 publication/final
+reconciliation remain pending and outside this batch. Implementation completion is
+not release acceptance. See the [task list](tasks.md) and
+[resumed US3 evidence](implementation-evidence.md#resumed-us3-verification-and-evidence-reconciliation--2026-11-29).
+
+The completed US3 checkpoint reports Node **24.22.3**, **700 tests / 25 files**,
+build **46 modules**, formatting **384 files**, and static checks **82 files /
+0 errors / 1 inherited marker warning**. These are coordinator-reported prior
+results. Its **674 browser checks / 21 scenario executions** combine **488 / 19
+reused pre-CSS** with **186 / 2 fresh affected long-reading** results, not one
+campaign or a full post-CSS rerun. Older summaries lack counts/network diagnostics;
+those reused outcomes retain browser-writer attribution. The linked record preserves
+failures, limitations and historical precommit/then-uncommitted attribution; committing
+work did not rerun checks. This guide adds no browser/device result.
+
+**Historical T021 amendment — 2026-11-29:** the [scoped owner decision](implementation-evidence.md#t021-scoped-owner-review-and-deferred-revisions--2026-11-29)
 completes the limited review using owner-reported VS Code integrated-browser emulation
 at both target sizes at 2×, accepting the simpler unwrap and deferring T021-F1–F4.
 The explicit owner override supersedes the earlier full pre-integration evidence
@@ -10,7 +30,7 @@ package and pending T021 wording below. Phone verification moves to production/
 pre-release; unrecorded measurements/recordings are not claimed as passes.
 The owner's subsequent “proceed” authorizes T022–T027 including T021-F1–F4,
 stopping at the US1 MVP checkpoint without a new commit or push. Task completion
-awaits actual verification. Separate S02, production/
+then awaited actual verification; completed delivery is linked below. Separate S02, production/
 release obligations and feature 003's closure retain their scope.
 
 **Subsequent bounded correction approval:** the owner says yes to content moving
@@ -20,15 +40,15 @@ normal speed in both target orientations, including return before actual usable
 presentation and failed/incomplete right content. Check that progress follows actual
 committed usable presentation, never an animation timer. [Decision](spec.md#session-2026-11-29--approved-content-bearing-fold-correction).
 T022–T027/F1–F4 are now complete by [implementation verification](implementation-evidence.md#content-bearing-correction-automated-verification--2026-11-29),
-with the authorized stop at US1. The prior 574-test,
+with the then-authorized stop at US1, superseded by the later US2/US3 completion above. The prior 574-test,
 212-production-check and 100-preview-check results are not a rerun of this correction.
 
-This is the validation procedure for the planned redesign, not evidence that the feature
-is implemented or accepted. Use [plan.md](plan.md), the [data model](data-model.md),
+This guide documents implemented behavior and the remaining validation procedures;
+the linked evidence, not a procedure alone, establishes outcomes. Use [plan.md](plan.md), the [data model](data-model.md),
 [interaction contract](contracts/record-interaction.md), [navigation contract](contracts/navigation.md),
 and [progress contract](contracts/record-progress.md) for expected behavior.
 
-**Current input direction, 2026-11-29:** the owner removes pickup's left/right/overview
+**Input direction and historical study acceptance, 2026-11-29:** the owner removes pickup's left/right/overview
 buttons and selects swipes alone for panel switching, superseding labelled alternatives.
 The independent material lab retains its historical buttons/optional swipe. Standalone
 `swipe-r1` has passing affected/inherited/material browser, repository and document
@@ -36,10 +56,11 @@ checks. [Delivery and scope](../../tools/record-pickup-study/evidence/s03-macro-
 The owner subsequently clarified **“Accept all three designs”**, accepting the current
 quiet/swipe UI, collection presentation and full standalone inherited journey, with
 no adjustment requested. [Three-area acceptance](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#three-area-owner-design-acceptance--2026-11-29).
-No new environment/device/check outcome or execution authorization is supplied.
-Real-scene T020/T021, S02 physical Safari, feature 003 T035–T040 and production/release
-gates remain pending; this standalone design acceptance does not establish their verification.
-This guide states current procedures, not production implementation or phone acceptance.
+That decision supplied no new environment/device/check outcome or execution authorization.
+At that checkpoint, real-scene T020/T021, S02 physical Safari, feature 003 T035–T040
+and production/release gates were pending; standalone design acceptance did not
+establish their verification. Later T020/T021 completion and US1–US3 delivery are
+recorded above; production/phone acceptance remains pending.
 The owner's later task-by-task instruction authorizes feature 003 T035 and its
 narrow pickup scroll-ownership repair. [Current integrated verification](../../tools/record-pickup-study/evidence/s03-macro-vinyl/r2/README.md#t035-task-by-task-execution--2026-11-29)
 supersedes the earlier execution stop for that task only; this feature's real-scene
@@ -51,8 +72,8 @@ are complete. T036 preserves the actual [owner-reported full V7 pass](../../tool
 evidence is durably waived; its acceptance is COMPLETE and phases 4/5 are closed.
 Unknown facts remain unrecorded, with no further feature 003 phone follow-up.
 [Current closure](../003-macro-vinyl-background/tasks.md#owner-waiver-and-current-continuation--2026-11-29)
-retains no tuning/evidence reuse; feature 002 real-scene T020/T021, separate S02
-Safari and production/release acceptance remain separate, with no checkbox changes.
+retains no tuning/evidence reuse. That waiver changed no feature 002 checkbox;
+separate S02 Safari and production/release acceptance remain required.
 
 - Work on `main`. Select the exact Node version from `.nvmrc` in every new shell.
 - Use the existing npm lockfile, nvm, standalone `vp`, and installed project toolchain.
@@ -68,9 +89,77 @@ Safari and production/release acceptance remain separate, with no checkbox chang
 - Visual exploration uses the [live-study handoff](../../tools/record-material-study/README.md#current-handoff)
   and concise repository decisions/evidence. Routine Penpot connection, uploads,
   boards, audits and exports are retired; the [archive](../../design/archive/README.md)
-  is optional historical reference. Physical feel still requires the live limited
-  demonstration below; R3.C6's existing result is owner-accepted, while the complete
-  integrated journey remains pending. Later study work is scoped in [S01–S03](design/study-follow-ups.md).
+  is optional historical reference. R3.C6's existing result and the scoped T021 review
+  are owner-accepted; the integrated stories are complete as recorded above. Section 3
+  retains the journey reference for remaining production acceptance. Later study work
+  is scoped in [S01–S03](design/study-follow-ups.md).
+
+### Implemented modules and development preview
+
+- `src/app/CalendarApp.tsx` integrates the collection and shared `RecordScene`.
+  `useCalendarSession.ts` owns current permission, operation generations, navigation
+  and presentation acknowledgements; `record-handling.ts` holds semantic transitions.
+- `src/domain/calendar.ts` derives capabilities; `src/domain/progress.ts` and
+  `src/browser/progress-store.ts` validate, restore and save the two milestones.
+  Browser clock, navigation and edition-loader adapters preserve inherited boundaries.
+- `RecordScene`, `RecordJacket`, `RecordCover` and `RecordInside` in `src/components/`
+  provide shared handling, covers and two-panel reading. `src/browser/useRecordSceneMotion.ts`
+  owns decorative geometry/recovery; `src/styles/calendar.css` supplies presentation.
+- On the owner's existing `vp dev` server, `/` runs the integrated app and
+  `/tools/record-scene-preview/` runs the [synthetic real-component preview](../../tools/record-scene-preview/README.md).
+  The preview requires Vite (direct HTML opening cannot compile its TSX) and is outside
+  the production build. Its README maps scenarios for seeded milestones, long text,
+  artwork and readiness failures. It is distinct from the standalone material/pickup
+  studies and does not itself establish production acceptance.
+
+### Actions, navigation and reading
+
+Browse with native page scrolling; one eligible sleeve tap picks up without revealing
+or saving anything new. A fresh wrapped-record tap unwraps to a stable closed cover;
+a separate fresh cover tap opens left. One contact cannot carry through into another
+command. Swipe left for the right inside and right to return left; vertical scrolling
+reads complete content. Left contains title/creator/type, right all trivia/notes.
+Both panels offer explicit Listen; handling never contacts a music service.
+
+Tap outside to gather and return at the current selected holder. Fresh reading input
+settles opening/panel travel immediately; outside return supersedes pending work.
+There are no panel/overview, close-and-hold or animation-skip buttons. Panel offsets
+are visit-local, retained on switching, clamped after resize and reset on fresh open.
+Rotation/resume preserves the selected readable panel when still authorized.
+
+`#calendar` (or an empty fragment) selects the collection. `#day/YYYY-MM-DD` addresses
+a known date but supplies no reveal intent. Cold/reloaded/history opened dates restore
+direct left reading without a new milestone; wrapped or unwrapped-only dates restore
+safe inspection with explicit pickup. Live pickup, including opened records, ends
+wrapped or closed and needs fresh opening. Pickup/return change the route; unwrap,
+opening and panel changes do not add history. Back/Forward cancels stale work and
+resolves the destination afresh. Unknown dates offer return only; eligible unavailable
+dates offer same-date reload/retry for the current deployment. Initial calendar-load
+retry uses the current build-pinned asset. See the [navigation contract](contracts/navigation.md).
+
+### Two-milestone storage and migration
+
+The authored edition schema remains version 1. Progress writes use
+`music-advent:progress:v2:<editionId>` with `schemaVersion: 2`, matching `editionId`,
+`unwrappedDates` and `openedDates`. Usable closed-cover presentation earns unwrapped;
+readable left plus complete reachable right earns opened. Artwork loading, a right-panel
+visit and animation completion are not prerequisites or substitutes for those boundaries.
+Opened implies unwrapped; unwrapped alone never marks a record opened.
+
+Restore independently reads v2 and `music-advent:progress:v1:<editionId>`, salvages valid
+known dates, and merges with visit memory. Valid legacy opened dates grant both milestones.
+Restore is read-only: no eager migration/repair write and no visitor-action event.
+The next new successful milestone updates memory, merges recoverable storage and writes
+the normalized union to v2. Keep v1 intact; older builds see only v1 and cannot read new
+v2-only progress. No dual-write or simultaneous-tab/downgrade synchronization is promised.
+
+Both milestones survive same-edition/date content edits, deletion/restoration and clock
+rollback. Supplied unwrapped-only records retain cover/pickup after rollback, with first
+opening locked until release; opened records retain reading. Unavailable content retains
+history but permits neither artwork nor pickup. Storage getter/read/parse/write failures
+remain silent, with successful visit-local progress usable; reload may lose memory-only
+history. See the [progress contract](contracts/record-progress.md). No new authoring fields,
+curated-content approval or listening-destination decision follows from this migration.
 
 ## 1. Setup and automated commands
 
@@ -84,7 +173,7 @@ node --version
 test "$(node --version)" = "v$(cat .nvmrc)" || exit 1
 ```
 
-For a clean dependency installation:
+The pinned toolchain is Node **24.22.3** and Vite+ **1.6.0**. For a clean dependency installation:
 
 ```bash
 vp pm ci
@@ -102,9 +191,10 @@ vp build
 Expected: formatting/type-aware lint/strict types pass, deterministic tests pass without
 skipped failures, edition/artwork validation succeeds, and the complete static artifact
 is generated in `dist/`. The `npm run check`, `npm run test`, and `npm run build`
-aliases invoke the same project tools. New redesign scenarios below must be implemented
-before these commands constitute coverage of feature 002; baseline passing tests alone
-do not prove its acceptance.
+aliases invoke the same project tools. The scenarios below have implementation coverage
+recorded in the US1–US3 evidence; passing automated gates alone does not establish
+production or phone acceptance. Run T048 serially after the authorized writers finish
+and record its actual revision/toolchain/results separately from the prior checkpoint.
 
 The owner can start development with `vp dev`. For local production rehearsal after a
 successful build, the owner runs:
@@ -114,18 +204,19 @@ vp preview --host 127.0.0.1 --port 4173 --strictPort
 ```
 
 Open `http://127.0.0.1:4173/`. Use an existing reachable static test deployment for the
-physical phone. Rehearse at a root URL and a subdirectory ending in `/`; verify fragment
+physical phone when its gate is authorized. T049's production rehearsal covers a root URL
+and a subdirectory ending in `/`; verify fragment
 reloads, JSON/artwork URLs, retries and whole-artifact replacement. Follow the existing
 deployment procedure rather than introducing hosting changes.
 
-For this documentation-only planning checkpoint, scoped non-mutating formatting, local
-link validation and specification/constitution review are sufficient: no runtime behavior
-is changed. Record those results separately from future runtime checks.
+For T047's documentation-only edits, scoped formatting/link validation and specification/
+constitution review are sufficient. The batch's runtime checks belong to T048; this
+guide does not authorize T049+ execution or a new browser campaign.
 
 ## 2. Deterministic behavior scenarios
 
-Implement these in the existing `tests/unit/` and `tests/integration/` suites and run
-them with `vp test run`. Assertions concern visible content/actions, image request
+Maintain these scenarios in the existing `tests/unit/` and `tests/integration/` suites
+and run them with `vp test run`. Assertions concern visible content/actions, image request
 permission, navigation, retained milestones and callback counts. Animation-end events,
 CSS classes and arbitrary sleeps cannot establish success. The controlled renderer seam
 must support missing/incomplete/throwing right-panel content, not only a fetch failure.
@@ -154,15 +245,17 @@ and opened-only-artwork assertions to the explicitly superseding 002 contract.
 
 **T021 disposition:** the scoped decision above completes this pre-integration gate.
 The route below remains the desired choreography and later verification reference;
-T021-F1–F4 track the owner's deferred corrections. Its previously mandatory complete
+T021-F1–F4's deferred corrections are complete in the linked US1 verification. Its previously mandatory complete
 pre-integration recording/measurement package is superseded for T021 only. Physical
 phone review belongs to production/pre-release, not another blocking T021 review.
 
-Before broad integration, provide a limited scene using synthetic records and the planned
-real controls/state transitions. Use the existing toolchain and owner-run server. Record
+The completed T020 demonstration used synthetic records and real controls/state
+transitions before broad integration. For later authorized review, use the shared
+preview, existing toolchain and owner-run server. Record
 the reviewed revision, actual viewport, normal-speed recording, owner decision and any
 requested revision. This is the QR-005/SC-006 gate; static images and passing tests alone
-cannot satisfy it.
+cannot satisfy physical-feel review on their own. T021's scoped evidence override
+above remains effective; this procedure does not reopen it.
 
 At each target size, start with a scrolled collection and demonstrate:
 
@@ -257,12 +350,14 @@ fixtures and evidence remain historical; do not rerun them as release obligation
 
 ## 6. Evidence record
 
-During implementation create `implementation-evidence.md` in this feature directory with
+Update the existing [implementation evidence](implementation-evidence.md) with
 scenario/requirement IDs, build/fixture revision, command outcomes,
 safe environment metadata, relevant recordings, owner review decision, real-device
 results and remaining blockers. Preserve inherited publication approvals and outstanding
 release gates from feature 001; this plan supplies no production-content approval.
 
-Acceptance needs applicable deterministic, visual, full owner-review and device gates.
-Report planning validation separately; never present this guide or inherited iteration-one
-results as proof that the physical-record redesign passes.
+Release acceptance needs applicable deterministic, production visual/touch and device
+gates plus inherited publication approvals. Preserve T021's scoped owner-review completion
+and feature 003's permanent waiver. Report each new result against its actual tested
+revision and scope; do not relabel prior checkpoint, development-browser or historical
+iteration-one evidence as a fresh production/phone pass.

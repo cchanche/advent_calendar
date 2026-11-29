@@ -2,7 +2,9 @@
 
 A frontend-only music advent calendar for the intended visitor's iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. One edition has 24 December doors, intentional musical discoveries, device-local date unlocking, unrestricted catch-up, and silent best-effort saved progress. Listening uses an explicit external link; there is no autoplay.
 
-**Status: calendar behavior implemented; release acceptance pending.** The owner has selected the edition identity in `src/content/edition.json` and accepted the existing edition data model on 2026-11-23. Its door data still contains development examples. T039 awaits curated production content, intentional empty-date approval, and owner confirmation of new or changed listening destinations. Automated results and remaining gates are recorded in [implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md).
+**Status: calendar foundation and physical-record US1–US3 implemented; release acceptance pending.** Feature 002 is active in `.specify/feature.json`; US1/US2 and T034–T045 have completed independent review at the current `main` checkpoint `5d7bd129e9c109c1f2f1bc9f1fbe1226f62389c8`. The authorized continuation is T046–T048 only; this documentation update does not claim fresh T048 results. See [physical-record implementation evidence](specs/002-physical-record-opening/implementation-evidence.md) and the [validation guide](specs/002-physical-record-opening/quickstart.md).
+
+The owner has selected the edition identity in `src/content/edition.json` and accepted the existing edition data model on 2026-11-23. Its door data still contains development examples. Feature 001 T039 awaits curated production content, intentional empty-date approval, and owner confirmation of new or changed listening destinations. Its inherited results and remaining gates remain in [calendar implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md).
 
 ## Development
 
@@ -54,22 +56,61 @@ After installation, open a JSON file and use **Format Document With… → Oxc**
 
 ## Implemented paths
 
-The first UI iteration presents a scrolling record box: tap a dated sleeve to inspect it, then
-**Pick up record** to reveal it in an animated modal. Opened artwork can appear in the
-collection; unopened records use themed abstract covers. **Help** contains the longer
-calendar explanation. See the [record-box refinement and verification](specs/001-music-advent-calendar/record-box-ui.md).
+The integrated [Physical Record Opening feature](specs/002-physical-record-opening/spec.md)
+uses native page scrolling to browse dated sleeves and automatically lift a nearby
+record. One eligible sleeve tap picks it up; a fresh held-record tap unwraps it,
+and a separate fresh cover tap opens it. Pickup alone reveals no new artwork or
+details and earns no progress. Wrapped and closed holds last until further input.
+Previously unwrapped records show their current supplied cover or fallback.
 
-The next opening-experience redesign is the
-[Physical Record Opening feature](specs/002-physical-record-opening/spec.md).
-`specs/001-music-advent-calendar/` owns the calendar foundation and implemented
-first iteration; `specs/002-physical-record-opening/` owns the canonical redesign
-specification, implementation plan, and task breakdown. The two `record-object-*`
-drafts under `001` are historical inputs, not parallel specifications.
-Owner decisions D1–D3 are resolved. Implementation requires explicit authorization;
-live owner design approval is required before broad integration, and verification
-and release gates remain pending.
+Opening presents the left inside (title, creator and type); swipe left to the right
+inside (all trivia/notes), and right to return left. Both panels support vertical
+reading and explicit **Listen**, without autoplay. Tap outside to gather and return
+to the selected dated holder. Fresh reading input settles decorative opening or
+panel travel immediately; return remains usable during motion. A new pickup starts
+wrapped or closed and a fresh opening starts left. **Help** retains the calendar explanation.
+
+`#calendar` returns to the collection; `#day/YYYY-MM-DD` identifies a date without
+granting reveal permission. Cold links/reload/Back/Forward restore retained opened
+content directly to left reading. Wrapped or unwrapped-only dates restore safe
+inspection with explicit pickup; unwrapped-only history after clock rollback permits
+cover/pickup but not first opening before release. Invalid/unknown dates offer return
+only; eligible unavailable dates offer same-date deployment retry and return.
+
+`specs/001-music-advent-calendar/` owns the inherited foundation; its
+[first record-box iteration](specs/001-music-advent-calendar/record-box-ui.md) and two
+`record-object-*` drafts are historical. Feature 002 owns the current specification,
+contracts and implementation tasks. T021's scoped owner review and T022–T027/F1–F4
+integration are complete; the [US3 checkpoint](specs/002-physical-record-opening/implementation-evidence.md#resumed-us3-verification-and-evidence-reconciliation--2026-11-29)
+records all three completed stories. Production/browser/phone release gates remain.
+
+### Real-component preview and implementation evidence
+
+On the owner's existing `vp dev` server, open `/tools/record-scene-preview/` for the
+[synthetic real-component preview](tools/record-scene-preview/README.md). It uses the
+shared `RecordScene` and synthetic scenarios for wrapped/unwrapped/opened history,
+long text, artwork and readiness failures. It requires Vite (not direct file opening)
+and is development-only, outside the production build. Open `/` for the integrated
+app. Standalone material/pickup studies below remain design references.
+
+The completed US3 checkpoint reports **700 tests / 25 files**, build **46 modules**,
+formatting **384 files** and static checking **82 files / 0 errors / 1 inherited
+marker warning**, under Node **24.22.3**. These are coordinator-reported prior
+checkpoint results, not new T048 runs. Browser evidence reports **674 passing checks /
+21 scenario executions across focused runs**: **488 / 19 reused pre-CSS** and
+**186 / 2 fresh affected long-reading** checks after the short-landscape correction.
+They are not a combined campaign or production/physical-phone acceptance. Reused
+counts and network outcomes retain browser-writer attribution where older summaries
+omit them. Historical precommit/then-uncommitted results retain their tested-tree
+attribution; committing work did not rerun checks. See the linked evidence for exact
+results, retained failures and limitations.
 
 ### Current design review and handoff
+
+The following dated study decisions retain their historical scope. Current integrated
+US1–US3 completion is recorded above; earlier mentions of pending T020/T021 do not
+reopen those completed gates. Feature 003's waiver remains permanent, while S02 and
+production/release requirements remain separate.
 
 The owner reviews the [live record-material study](tools/record-material-study/README.md#current-handoff)
 directly. Open `tools/record-material-study/index.html` in a browser, or use
@@ -187,15 +228,16 @@ distinguishes owner confirmation from agent-run checks and unsupplied device mea
 Formal performance acceptance is retired; [current acceptance scope](specs/acceptance-scope.md)
 defines the confirmed phone/browser and remaining functional/device requirements.
 
-| Path                                                   | Responsibility                                                                                   |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `src/content/edition.json`, `src/content/artwork/`     | Single active owner-maintained edition and optional local images                                 |
-| `src/domain/`                                          | Pure edition validation, local-date/calendar rules, and progress validation                      |
-| `src/browser/`                                         | Build-pinned edition loading, clock/lifecycle refresh, fragment navigation, and progress storage |
-| `src/app/`                                             | Calendar orchestration and successful readable-view acknowledgement                              |
-| `src/components/`, `src/styles/calendar.css`           | Source-owned touch controls, views, and shared styles                                            |
-| `tooling/validate-edition-plugin.ts`                   | Publication validation through the normal Vite build                                             |
-| `tests/unit/`, `tests/integration/`, `tests/fixtures/` | Deterministic behavior, publication checks, and synthetic fixtures                               |
+| Path                                                   | Responsibility                                                                                 |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `src/content/edition.json`, `src/content/artwork/`     | Single active owner-maintained edition and optional local images                               |
+| `src/domain/`                                          | Edition/date capabilities and validated two-milestone progress                                 |
+| `src/browser/`                                         | Build-pinned loading, clock/navigation/storage and `useRecordSceneMotion.ts` geometry/recovery |
+| `src/app/`                                             | `useCalendarSession.ts` authorization/readiness and `record-handling.ts` semantic state        |
+| `src/components/`, `src/styles/calendar.css`           | Shared `RecordScene`, `RecordJacket`, `RecordCover`, `RecordInside`, touch controls and styles |
+| `tools/record-scene-preview/`                          | Development-only synthetic real-component demonstration and attributed browser evidence        |
+| `tooling/validate-edition-plugin.ts`                   | Publication validation through the normal Vite build                                           |
+| `tests/unit/`, `tests/integration/`, `tests/fixtures/` | Deterministic behavior, publication checks, and synthetic fixtures                             |
 
 ## Content authoring and continuity
 
@@ -206,9 +248,19 @@ The current [data model](specs/001-music-advent-calendar/data-model.md) and [edi
 - Optional artwork lives under `src/content/artwork/`, with a relative `file` and positive intrinsic `width`/`height`. Use an image format supported by the selected phone's Safari; the build checks containment, existence, and file signatures, not actual device rendering.
 - `vp build` rejects malformed JSON, invalid schedules/discoveries, unknown fields, and invalid artwork. Diagnostics identify safe date/field/error categories without echoing personal prose or destination URLs. Fix all issues and rebuild; never deploy an earlier `dist/` after a failed build.
 - Follow every new or changed listening destination yourself and confirm the intended selection before publication. Record confirmation by date/status in implementation evidence, keeping personal prose and full URLs in the content source.
-- Adding, editing, deleting (`discovery: null`), or restoring content preserves edition/date identity and retained opened progress. Progress contains no content snapshots or build identifiers. Storage failure is silent and keeps current-visit openings usable; reload can lose memory-only progress.
+- Adding, editing, deleting (`discovery: null`), or restoring content preserves edition/date identity and both retained unwrapped/opened milestones. Progress contains no content snapshots or build identifiers. Storage failure is silent and keeps current-visit successes usable; reload can lose memory-only progress.
 
-Each document loads a validated, separate hashed JSON asset and retains that snapshot. Initial load retry can request the same build asset. Retry for a known unavailable discovery reloads the document at its date fragment to pick up the current deployment. Retained opened content is directly readable; an eligible unopened discovery still requires intentional reveal. An invalid/unknown date link offers only return to the calendar. Optional image bytes are deferred until a readable discovery and image failure preserves text and actions.
+Each document loads a validated, separate hashed JSON asset and retains that snapshot. Initial load retry can request the same build asset. Retry for a known unavailable discovery reloads the document at its date fragment to pick up the current deployment. Retained opened content is directly readable; a first opening still requires intentional actions. An invalid/unknown date link offers only return to the calendar. Artwork is permitted after explicit eligible unwrap intent or retained unwrapped/opened permission, with offscreen collection bytes deferred; image failure preserves text and actions.
+
+Progress now uses `music-advent:progress:v2:<editionId>` with `unwrappedDates` and
+`openedDates`; the authored edition schema stays version 1. Successful usable closed
+presentation earns unwrapped; readable left plus complete reachable right earns opened,
+without requiring a right-panel visit, artwork load or animation timer. Opened implies
+unwrapped, never the reverse. Restore independently imports valid v1 opened history into
+both milestones and merges v2 plus visit memory without writing. The next new milestone
+writes the normalized union to v2, leaving v1 intact. Older builds cannot read v2-only
+progress; there is no dual-write/downgrade synchronization. See the
+[migration and failure rules](specs/002-physical-record-opening/quickstart.md#two-milestone-storage-and-migration).
 
 ## Release drafts
 
@@ -313,7 +365,15 @@ matrix are retired. Existing conservative `safari15.6`/`ios15.6` build targets r
 implementation settings, not an acceptance obligation. See [acceptance scope](specs/acceptance-scope.md)
 for public device references and exact-version recording.
 
-Remaining work is tracked in [Phase 6 tasks](specs/001-music-advent-calendar/tasks.md#phase-6-polish--cross-cutting-concerns):
+Feature 002's [Phase 6 tasks](specs/002-physical-record-opening/tasks.md#phase-6-polish--cross-cutting-concerns)
+separate implementation from release: T046–T048 are the authorized cleanup/documentation/
+automated-check batch. **T049–T051 remain pending and are not authorized in this batch**:
+production-artifact root/subdirectory verification, touch/continuity evidence and the
+intended physical phone respectively. T054–T055 retain publication reconciliation and
+the final acceptance matrix; T052–T053 performance gates are retired, not passed.
+
+Inherited work remains tracked in [feature 001 Phase 6](specs/001-music-advent-calendar/tasks.md#phase-6-polish--cross-cutting-concerns)
+(IDs below belong to feature 001):
 
 - **T039:** curated content, intentional empty-date approval, and listening-destination confirmation before publication; the model-refinement dependency is resolved.
 - **T042:** partial owner-operated Chrome evidence at root/subdirectory covers reveal/catch-up, reload/tab closure and visible schedule copy. Full browser closure, boundary/lifecycle, maintenance/retry/failure, and network/deployment checks remain.
@@ -323,4 +383,4 @@ Remaining work is tracked in [Phase 6 tasks](specs/001-music-advent-calendar/tas
 
 See [release verification evidence](specs/001-music-advent-calendar/implementation-evidence.md#phase-6--release-verification-t042t045) and the [remaining check run sheet](specs/001-music-advent-calendar/release-checks.md), applying their current-scope notices to historical procedures/results. T039 and T042–T043 remain incomplete. The available iPhone 13, Chromium emulation and jsdom are supplementary to the confirmed phone's acceptance. The app is frontend-only, with no service worker, offline caching, or backend; existing Home Screen metadata does not add installation acceptance to this feature. Future bundled content remains inspectable, and device-clock/progress rules are experience behavior rather than access control.
 
-The approved [specification](specs/001-music-advent-calendar/spec.md) and constitution govern the feature. Handoffs in `docs/` preserve historical context; their starter/deployment status is outdated.
+The approved [calendar specification](specs/001-music-advent-calendar/spec.md), active [physical-record specification](specs/002-physical-record-opening/spec.md), [current acceptance scope](specs/acceptance-scope.md) and constitution govern the feature. Handoffs in `docs/` preserve historical context; their starter/deployment status is outdated.

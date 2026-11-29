@@ -1,5 +1,115 @@
 # Physical Record Opening — Implementation Evidence
 
+## T046–T048 cleanup, documentation and verification — 2026-11-29
+
+**T046–T048 are complete; final independent read-only completion-claims review passes
+with no blockers.**
+The owner authorizes only T046 cleanup,
+T047 implemented-behavior documentation and T048 automated verification. US1–US3
+remain complete. No commit, push, branch or deployment is authorized; stop after
+T048. This checkpoint supersedes the earlier T045 execution stop for this batch only.
+Separate S02 and production/release obligations retain their scope; feature 003 stays
+closed under its permanent owner waiver.
+
+### Starting revision and observed toolchain
+
+The coordinator reports verified initially clean `main` at
+`5d7bd129e9c109c1f2f1bc9f1fbe1226f62389c8`. The current batch consists of uncommitted
+changes on that base, not a new committed or deployed artifact. The documentation
+writer records supplied metadata and has not independently run application tests or
+browser checks.
+
+Coordinator-observed toolchain: **Node 24.22.3**, **global/local Vite+ 1.6.0**,
+Vite **8.3.7**, Rolldown **1.2.18**, Vitest **5.1.0**, Oxfmt **0.78.0**,
+Oxlint **1.93.0**, oxlint-tsgolint **7.0.2006** and tsdown **0.23.4**. Select and
+verify `.nvmrc` through nvm in every project-command shell.
+
+### Bounded delivery and actual verification
+
+T046 cleanup and T047 documentation are delivered; T048's four required gates pass.
+Inherited edition-validation/publication, loading, schedule, storage, retry and
+maintenance coverage remains intact. Findings and results below are supplied by the
+coordinator and independent reviewers/verifier, except explicitly identified document
+checks by this writer.
+
+### T046 delivered cleanup
+
+The coordinator reports the cleanup delivered and frozen: deleted unreferenced
+`DiscoveryPreview` and obsolete `DiscoveryView`; removed CalendarApp's unused
+Discovery injection, `prepareReveal` and `prepareLegacy`; deleted exclusive
+`record-modal-top`, `record-preview`, `record-gatefold*`, `discovery-section*` and
+`record-unfold` CSS, including their responsive/reduced-motion branches. Shared
+modal Help and `record-pickup` controls remain.
+
+Necessary adjacent dependency cleanup removes ReadableDiscovery's legacy export,
+`complete` and `readableElement` while retaining physical readiness and its boundary;
+removes the unused `prepareReveal` declaration in `useCalendarSession`; and relocates
+the unchanged `selectionLabel` helper to `RecordInside`. Static review reports zero
+remaining removed-symbol/style references and no production-source references to the
+preview. Existing record-box/reveal tests already follow feature 002; no tests changed.
+No behavioral change is intended and no affected browser coverage was identified.
+Independent frozen-runtime review reports **no blockers** across seven paths including
+two deletions: retained presentation unchanged, identical relocated helper, shared
+Help/controls preserved, no deleted references or preview imports, and unchanged
+integration assertions justified. This was read-only review, not tests or browser work.
+
+### T047 documentation and independent review
+
+README and quickstart now describe implemented modules/preview usage, actions and
+navigation, v1/v2 two-milestone migration, required commands and current evidence,
+distinguishing implementation from pending release acceptance. Existing authoring and
+deployment responsibilities remain. Independent semantic review found only README's
+pickup wording: corrected from “starts closed” to **“starts wrapped or closed”**.
+The corrected README passed scoped `vp fmt --check readme.md` under Node 24.22.3.
+
+Independent repository-local link validation passes: README **46 local links /
+22 fragments**, quickstart **25 local links / 11 fragments**, **zero broken targets**.
+No external URLs were retrieved; the inherited sibling-repository deployment target
+is outside the repository-local check. The documentation writer's earlier scoped
+formatting and whitespace checks also passed.
+
+### T048 final serial gates and artifact exclusion
+
+The verifier reports final serial checks on `main` at the base above plus **11
+uncommitted paths**, with runtime frozen throughout. Each final project-command shell
+sourced nvm and selected `.nvmrc`: **Node 24.22.3 / Vite+ 1.6.0**. An earlier serial
+pass also succeeded using the same literal Node version; the verifier then repeated
+the gates with `.nvmrc` selection. The final outcomes below are authoritative; no
+failures or repairs occurred.
+
+| Command            | Actual final result                                  |
+| ------------------ | ---------------------------------------------------- |
+| `vp fmt --check`   | Exit 0; **382 files**.                               |
+| `vp check`         | Exit 0; **80 files, 0 errors, 1 inherited warning**. |
+| `vp test run`      | Exit 0; **700 tests / 25 files passed**.             |
+| `vp build`         | Exit 0; **45 modules**, no warning markers.          |
+| `git diff --check` | Exit 0.                                              |
+
+The inherited warning is `no-floating-promises` at
+`tools/record-pickup-study/marker-fonts.js:91:3`. Artifact exclusion scan covers **8
+generated file paths and 2 built HTML/JS files**: **zero preview path/name references
+and zero scan errors**. This static artifact scan is not a production-browser journey.
+
+Global formatting/whitespace results precede the final README prose correction and
+these result-record edits. README's post-correction scoped formatting pass is recorded
+above; final results-only document validation is recorded separately below. Runtime
+did not change during verification, and no application/browser rerun follows these
+prose edits.
+
+**Final results-record validation:** this writer selected `.nvmrc` through nvm and
+verified Node **24.22.3**, then ran scoped `vp fmt` and `vp fmt --check` on these
+two records plus `git diff --check`: all passed (**2 formatted/checked files**, no
+whitespace findings). These are document checks, not application or browser reruns.
+
+No new browser campaign was warranted by the reviewed dead-code cleanup. The prior
+US3 **674-check** aggregate retains its original **488 pre-CSS / 186 fresh post-CSS**
+attribution in the historical section below; it is reused evidence, not one campaign
+or a T048 browser rerun. Intended-phone acceptance remains pending for production/
+pre-release. T049 onward is unchanged; completion of this batch is not release approval.
+
+The following US3 and earlier sections retain their **historical checkpoint** scope,
+tested revisions, outcomes, reuse and attribution.
+
 ## Resumed US3 verification and evidence reconciliation — 2026-11-29
 
 **T034–T045 are complete. Independent final T045 review passes with no blocker

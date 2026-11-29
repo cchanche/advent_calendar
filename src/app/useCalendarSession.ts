@@ -49,8 +49,6 @@ interface SessionOptions {
   loader: EditionLoader;
   now: () => Date;
   navigation: CalendarNavigation;
-  /** Retained caller compatibility; presentation preparation belongs to the scene. */
-  prepareReveal?: () => Promise<void>;
   onOpened?: (editionId: string, date: string) => void;
   onUnwrapped?: (editionId: string, date: string) => void;
   getProgressStorage?: GetProgressStorage;

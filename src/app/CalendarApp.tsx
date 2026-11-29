@@ -1,29 +1,25 @@
-import { useCallback, useState, type ComponentType, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { createEditionLoader, type EditionLoader } from "../browser/edition-loader";
 import { createNavigation, type CalendarNavigation } from "../browser/navigation";
 import type { GetProgressStorage } from "../browser/progress-store";
 import { getArtworkUrl } from "../content/artwork";
 import { deriveRecordDoor } from "../domain/calendar";
 import { Calendar } from "../components/Calendar";
-import type { DiscoveryViewProps } from "../components/DiscoveryView";
 import { RecordScene, type RecordSceneProps } from "../components/RecordScene";
 import { StatusMessage } from "../components/StatusMessage";
 import { ScheduleMessage } from "../components/ScheduleMessage";
 import { TouchAction } from "../components/TouchAction";
 import { ReadableRecordPresentation, type PrepareRecordPresentation } from "./ReadableDiscovery";
 import { useCalendarSession } from "./useCalendarSession";
-import type { PresentationCandidate } from "./record-handling";
 
 export interface CalendarAppProps {
   loader?: EditionLoader;
   now?: () => Date;
   navigation?: CalendarNavigation;
-  prepareReveal?: () => Promise<void>;
   preparePresentation?: PrepareRecordPresentation;
   onOpened?: (editionId: string, date: string) => void;
   onUnwrapped?: (editionId: string, date: string) => void;
   getProgressStorage?: GetProgressStorage;
-  Discovery?: ComponentType<DiscoveryViewProps>;
   renderPanel?: RecordSceneProps["renderPanel"];
   renderJacket?: RecordSceneProps["renderJacket"];
   reducedMotion?: boolean;
@@ -42,13 +38,6 @@ export function CalendarApp(props: CalendarAppProps) {
     navigation: createNavigation(),
   }));
   const navigation = props.navigation ?? defaults.navigation;
-  const { prepareReveal } = props;
-  const prepareLegacy = useCallback(
-    (candidate: PresentationCandidate) => {
-      if (candidate.operation === "open") return prepareReveal?.();
-    },
-    [prepareReveal],
-  );
   const { view, session, schedule, year } = useCalendarSession({
     loader: props.loader ?? defaults.loader,
     navigation,
@@ -115,7 +104,6 @@ export function CalendarApp(props: CalendarAppProps) {
     // The inspected holder owns date feedback and same-date retry, including cold routes.
     content = back;
   }
-  const Discovery = props.Discovery;
   const sceneVisible =
     view.kind !== "loading" && view.kind !== "load-unavailable" && view.kind !== "invalid";
   return (
@@ -139,22 +127,7 @@ export function CalendarApp(props: CalendarAppProps) {
                 if (date) navigation.retryDay(date);
               }}
               renderJacket={props.renderJacket}
-              renderPanel={
-                props.renderPanel ??
-                (Discovery
-                  ? (panelProps) => (
-                      <Discovery
-                        date={panelProps.date}
-                        discovery={panelProps.discovery}
-                        panel={panelProps.panel}
-                        activePanel={panelProps.activePanel}
-                        back={null}
-                        artworkUrl={artworkUrl}
-                        onListen={props.onListen}
-                      />
-                    )
-                  : undefined)
-              }
+              renderPanel={props.renderPanel}
               renderCollection={(collection) => (
                 <Calendar
                   editionId={record.edition.id}
@@ -181,7 +154,7 @@ export function CalendarApp(props: CalendarAppProps) {
                   readableCandidate={view.kind === "readable" ? view.candidate : null}
                   root={root}
                   session={session}
-                  preparePresentation={props.preparePresentation ?? prepareLegacy}
+                  preparePresentation={props.preparePresentation}
                   settleReading={settleReading}
                 >
                   {children}
