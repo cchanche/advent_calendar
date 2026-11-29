@@ -49,6 +49,11 @@ locally, including when opening `index.html` directly. No third-party runtime re
 
 ## Photographic sleeve templates
 
+For day-only December lettering, [compare six marker fonts](../marker-fonts.html).
+Local numeral-only WOFF2s, provenance and licences live in
+[`marker-fonts/`](marker-fonts/README.md). **Permanent Marker selected 2026-11-29;
+integration awaits the owner's later signal.**
+
 The owner's repository-root `separator.png` is prepared into five transparent,
 small-radius **left / center-left / center / center-right / right** tab variants in
 [`separators/`](separators/README.md).

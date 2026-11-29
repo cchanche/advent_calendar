@@ -1,0 +1,68 @@
+[
+  {
+    "family": "Permanent Marker",
+    "weight": 400,
+    "file": "permanent-marker-400-digits.woff2",
+    "bytes": 5332,
+    "characters": "0123456789",
+    "request": "https://fonts.googleapis.com/css2?family=Permanent+Marker%3Awght%40400&text=0123456789&display=swap",
+    "upstream": "https://github.com/google/fonts/tree/main/apache/permanentmarker",
+    "license": "Apache-2.0",
+    "licenseFile": "permanent-marker-LICENSE.txt"
+  },
+  {
+    "family": "Rock Salt",
+    "weight": 400,
+    "file": "rock-salt-400-digits.woff2",
+    "bytes": 7076,
+    "characters": "0123456789",
+    "request": "https://fonts.googleapis.com/css2?family=Rock+Salt%3Awght%40400&text=0123456789&display=swap",
+    "upstream": "https://github.com/google/fonts/tree/main/apache/rocksalt",
+    "license": "Apache-2.0",
+    "licenseFile": "rock-salt-LICENSE.txt"
+  },
+  {
+    "family": "Kalam",
+    "weight": 700,
+    "file": "kalam-700-digits.woff2",
+    "bytes": 3516,
+    "characters": "0123456789",
+    "request": "https://fonts.googleapis.com/css2?family=Kalam%3Awght%40700&text=0123456789&display=swap",
+    "upstream": "https://github.com/google/fonts/tree/main/ofl/kalam",
+    "license": "OFL-1.1",
+    "licenseFile": "kalam-LICENSE.txt"
+  },
+  {
+    "family": "Caveat Brush",
+    "weight": 400,
+    "file": "caveat-brush-400-digits.woff2",
+    "bytes": 7896,
+    "characters": "0123456789",
+    "request": "https://fonts.googleapis.com/css2?family=Caveat+Brush%3Awght%40400&text=0123456789&display=swap",
+    "upstream": "https://github.com/google/fonts/tree/main/ofl/caveatbrush",
+    "license": "OFL-1.1",
+    "licenseFile": "caveat-brush-LICENSE.txt"
+  },
+  {
+    "family": "Knewave",
+    "weight": 400,
+    "file": "knewave-400-digits.woff2",
+    "bytes": 2096,
+    "characters": "0123456789",
+    "request": "https://fonts.googleapis.com/css2?family=Knewave%3Awght%40400&text=0123456789&display=swap",
+    "upstream": "https://github.com/google/fonts/tree/main/ofl/knewave",
+    "license": "OFL-1.1",
+    "licenseFile": "knewave-LICENSE.txt"
+  },
+  {
+    "family": "Covered By Your Grace",
+    "weight": 400,
+    "file": "covered-by-your-grace-400-digits.woff2",
+    "bytes": 2744,
+    "characters": "0123456789",
+    "request": "https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace%3Awght%40400&text=0123456789&display=swap",
+    "upstream": "https://github.com/google/fonts/tree/main/ofl/coveredbyyourgrace",
+    "license": "OFL-1.1",
+    "licenseFile": "covered-by-your-grace-LICENSE.txt"
+  }
+]

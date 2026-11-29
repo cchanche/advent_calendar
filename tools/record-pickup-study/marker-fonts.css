@@ -1,0 +1,184 @@
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("./assets/marker-fonts/permanent-marker-400-digits.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rock Salt";
+  src: url("./assets/marker-fonts/rock-salt-400-digits.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("./assets/marker-fonts/kalam-700-digits.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat Brush";
+  src: url("./assets/marker-fonts/caveat-brush-400-digits.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Knewave";
+  src: url("./assets/marker-fonts/knewave-400-digits.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Covered By Your Grace";
+  src: url("./assets/marker-fonts/covered-by-your-grace-400-digits.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.font-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px;
+  background: #20211e;
+  border: 1px solid #faf6e940;
+  border-radius: 4px;
+}
+.font-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.font-controls select {
+  min-width: 76px;
+  min-height: 44px;
+  padding: 8px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #faf6e940;
+  border-radius: 3px;
+  background: #171717;
+  color: #faf6e9;
+}
+.font-controls p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+}
+.loading-status {
+  min-height: 24px;
+  font-size: 13px;
+  color: #c8c9ba;
+}
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+.font-card {
+  min-width: 0;
+  --ink-weight: 400;
+  --ink-size: 11cqw;
+  --ink-shift: 0px;
+}
+.font-info {
+  min-height: 170px;
+}
+.font-info .eyebrow {
+  margin: 8px 0;
+}
+.font-info h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+.font-info > p:last-child {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.ink-preview {
+  height: auto;
+  aspect-ratio: 339 / 154;
+  overflow: hidden;
+  isolation: isolate;
+}
+.font-card .ink {
+  font-family: var(--ink-font), cursive;
+  font-weight: var(--ink-weight);
+  font-size: var(--ink-size);
+  font-style: normal;
+  font-synthesis: none;
+  font-variant-numeric: normal;
+  line-height: 1;
+  color: #24251f;
+  transform: translateY(var(--ink-shift));
+}
+.sample-line {
+  position: absolute;
+  inset: 20% 0 auto;
+  text-align: center;
+  white-space: pre;
+  word-spacing: 1.5cqw;
+}
+[data-finish] .ink {
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  transform: translateY(var(--ink-shift)) rotate(-2deg);
+}
+[data-finish] .sample-line {
+  transform: rotate(0.6deg);
+}
+.all-days {
+  border-bottom: 1px solid #faf6e940;
+}
+.all-days summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+.day-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 12px;
+  background: #e5e4db;
+  border-radius: 3px;
+  isolation: isolate;
+}
+.day-grid .ink {
+  display: grid;
+  place-items: center;
+  min-height: 58px;
+  font-size: 34px;
+}
+.font-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  font-size: 12px;
+  color: #c8c9ba;
+}
+.font-notes {
+  max-width: 680px;
+  margin-top: 48px;
+}
+@media (max-width: 1000px) {
+  .font-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .font-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: auto;
+  }
+  .font-info {
+    min-height: 0;
+  }
+}

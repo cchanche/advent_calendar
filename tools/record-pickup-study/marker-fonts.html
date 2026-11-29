@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handwritten day numbers — marker font comparison</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
+    <link rel="stylesheet" href="./separators.css" />
+    <link rel="stylesheet" href="./marker-fonts.css" />
+    <script src="./marker-fonts.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="back" href="./separators.html">← Sleeve templates</a>
+      <p class="eyebrow">S03 / MARKER LETTERING / SIX CANDIDATES</p>
+      <h1>Written by hand.</h1>
+      <p>
+        December day numbers, just the number. Six different hands on the same photographic stock.
+        Try a single digit, then 12, 18 and 24. Open each full set to inspect every day.
+      </p>
+      <p class="recommendation">
+        Start with <strong>Permanent Marker</strong> for a broad felt tip,
+        <strong>Rock Salt</strong> for rough hand-labelling, or <strong>Kalam Bold</strong>
+        for a calmer everyday hand.
+      </p>
+    </header>
+    <main>
+      <form class="font-controls" aria-label="Lettering comparison controls">
+        <label class="day-choice" for="sample-day"
+          >Sample day
+          <select id="sample-day" name="day">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+            <option>10</option>
+            <option>11</option>
+            <option selected>12</option>
+            <option>13</option>
+            <option>14</option>
+            <option>15</option>
+            <option>16</option>
+            <option>17</option>
+            <option>18</option>
+            <option>19</option>
+            <option>20</option>
+            <option>21</option>
+            <option>22</option>
+            <option>23</option>
+            <option>24</option>
+          </select>
+        </label>
+        <label class="finish-choice"
+          ><input type="checkbox" name="finish" checked /> Hand-labelled finish</label
+        >
+        <p>
+          Soft charcoal ink, a slight fixed slant, and the paper showing through. Untick to compare
+          clean letterforms.
+        </p>
+      </form>
+      <p class="loading-status" role="status" data-font-status>
+        Loading the local font comparison…
+      </p>
+      <noscript><p>This comparison needs JavaScript to lay out the six candidates.</p></noscript>
+      <section class="font-grid" aria-label="Six marker font candidates" data-finish></section>
+      <section class="font-notes">
+        <h2>Small files. Real text.</h2>
+        <p>
+          Each candidate is a local WOFF2 containing only 0–9. The sleeve images are shared; the
+          numbers stay selectable text. The finish uses simple CSS ink blending and a fixed
+          rotation. After choosing, a sleeve needs only the selected font.
+        </p>
+        <p>
+          This is a lettering comparison. Each candidate has an optical size adjustment to sit
+          comfortably inside the same tab. The full set includes all 24 December days, without a
+          month or leading zero.
+        </p>
+        <a href="./assets/marker-fonts/README.md">Sources, licences and preparation notes ↗</a>
+      </section>
+    </main>
+    <template id="font-card">
+      <article class="font-card">
+        <div class="font-info">
+          <p class="eyebrow" data-font-index></p>
+          <h2 data-font-name></h2>
+          <p data-font-description></p>
+        </div>
+        <div class="ink-preview">
+          <div class="separator" data-tab="center">
+            <img
+              src="./assets/separators/separator-center.png"
+              width="600"
+              height="722"
+              alt="Photographic divider with a centered date tab"
+            />
+            <span class="separator-date"><strong class="ink" data-day>12</strong></span>
+            <span class="ink sample-line" aria-label="Sample day numbers">1 7 12 18 24</span>
+          </div>
+        </div>
+        <details class="all-days">
+          <summary>See all 24 days</summary>
+          <div class="day-grid" aria-label="December days 1 to 24"></div>
+        </details>
+        <div class="font-meta">
+          <span data-font-size></span><a data-font-source>Font &amp; designer ↗</a>
+        </div>
+      </article>
+    </template>
+    <footer><p>Lettering proposal · choose a candidate by name · 2026-11-29</p></footer>
+  </body>
+</html>

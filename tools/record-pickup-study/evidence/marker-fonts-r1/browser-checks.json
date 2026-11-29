@@ -1,0 +1,87 @@
+{
+  "browser": "Chrome/159.0.8154.6",
+  "checks": [
+    { "name": "All six fonts and shared photographs loaded", "passed": true },
+    { "name": "All full date sets contain 1–24 with no month or leading zero", "passed": true },
+    { "name": "All runtime resources stay local", "passed": true },
+    { "name": "No horizontal overflow 375x667", "passed": true },
+    { "name": "Controls and links meet 44px targets 375x667", "passed": true },
+    { "name": "Day choice updates all six tabs 375x667", "passed": true },
+    { "name": "Every day fits each tab 375x667", "passed": true },
+    { "name": "Clean finish works by touch 375x667", "passed": true },
+    { "name": "Ink finish returns by touch 375x667", "passed": true },
+    { "name": "Full dates expand by touch 375x667", "passed": true },
+    { "name": "No horizontal overflow 667x375", "passed": true },
+    { "name": "Controls and links meet 44px targets 667x375", "passed": true },
+    { "name": "Day choice updates all six tabs 667x375", "passed": true },
+    { "name": "Every day fits each tab 667x375", "passed": true },
+    { "name": "Clean finish works by touch 667x375", "passed": true },
+    { "name": "Ink finish returns by touch 667x375", "passed": true },
+    { "name": "Full dates expand by touch 667x375", "passed": true },
+    { "name": "No horizontal overflow 375x667", "passed": true },
+    { "name": "Controls and links meet 44px targets 375x667", "passed": true },
+    { "name": "Day choice updates all six tabs 375x667", "passed": true },
+    { "name": "Every day fits each tab 375x667", "passed": true },
+    { "name": "Clean finish works by touch 375x667", "passed": true },
+    { "name": "Ink finish returns by touch 375x667", "passed": true },
+    { "name": "Full dates expand by touch 375x667", "passed": true },
+    { "name": "Native zoom remains available", "passed": true },
+    { "name": "Console stays clear", "passed": true }
+  ],
+  "findings": { "warnings": 0, "errors": 0, "exceptions": 0 },
+  "viewports": [
+    { "layout": [375, 667], "visual": [375, 667], "zoom": 1, "density": 2 },
+    { "layout": [667, 375], "visual": [667, 375], "zoom": 1, "density": 2 },
+    { "layout": [375, 667], "visual": [375, 667], "zoom": 1, "density": 2 }
+  ],
+  "tabGeometry": [
+    {
+      "font": "\"Permanent Marker\", cursive",
+      "width": 47.226776123046875,
+      "height": 38.877899169921875,
+      "tabWidth": 90.390625,
+      "tabHeight": 48.578125,
+      "overflow": 0
+    },
+    {
+      "font": "\"Rock Salt\", cursive",
+      "width": 43.82017517089844,
+      "height": 31.9901123046875,
+      "tabWidth": 90.390625,
+      "tabHeight": 48.578125,
+      "overflow": 0
+    },
+    {
+      "font": "Kalam, cursive",
+      "width": 51.210601806640625,
+      "height": 45.770263671875,
+      "tabWidth": 90.390625,
+      "tabHeight": 48.578125,
+      "overflow": 0
+    },
+    {
+      "font": "\"Caveat Brush\", cursive",
+      "width": 41.650909423828125,
+      "height": 47.136474609375,
+      "tabWidth": 90.390625,
+      "tabHeight": 48.578125,
+      "overflow": 0
+    },
+    {
+      "font": "Knewave, cursive",
+      "width": 41.5301513671875,
+      "height": 36.97900390625,
+      "tabWidth": 90.390625,
+      "tabHeight": 48.578125,
+      "overflow": 0
+    },
+    {
+      "font": "\"Covered By Your Grace\", cursive",
+      "width": 41.21368408203125,
+      "height": 47.12109375,
+      "tabWidth": 90.390625,
+      "tabHeight": 48.578125,
+      "overflow": 0
+    }
+  ]
+}

@@ -23,6 +23,12 @@ review before later pickup-scene integration.
 
 ## Open and review
 
+**Day-number lettering:** the owner requested December numbers without a month
+label. [Compare six local marker-style fonts](marker-fonts.html) on the photographic
+tabs, select any day 1–24, and toggle the ink finish. Source/licence and download-size
+details are in the [font handoff](assets/marker-fonts/README.md). **Permanent Marker
+selected by the owner on 2026-11-29; hold integration until their later signal.**
+
 Open `index.html` directly, keeping this directory beside `record-material-study/`.
 On the owner's existing visible `vp dev` server, open **`/tools/record-pickup-study/`**.
 No server or dependency installation is needed for direct local HTML.
