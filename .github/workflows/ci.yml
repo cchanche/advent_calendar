@@ -8,7 +8,30 @@ on:
 permissions:
   contents: read
 
+# Protect the shared draft until this run either publishes it or finishes.
+concurrency:
+  group: ${{ github.event_name == 'push' && 'production-deploy' || format('ci-{0}', github.ref) }}
+  cancel-in-progress: false
+
 jobs:
+  draft:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      release-id: ${{ steps.release.outputs.id }}
+    steps:
+      # Pinned upstream main commit (unreleased v8 template syntax).
+      - name: Draft release
+        id: release
+        uses: release-drafter/release-drafter@18706c7461eca02b589258398f335d281e164c44
+        with:
+          config-name: release-drafter.yml
+          commitish: ${{ github.sha }}
+          publish: false
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -47,14 +70,10 @@ jobs:
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, draft]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: read
-    concurrency:
-      group: production-deploy
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,15 +86,6 @@ jobs:
         with:
           terraform_version: 1.10.5
           terraform_wrapper: false
-      # Keep the draft, deployment and publication under the same concurrency lock.
-      # Pinned upstream main commit (unreleased v8 template syntax).
-      - name: Draft release
-        id: release
-        uses: release-drafter/release-drafter@18706c7461eca02b589258398f335d281e164c44
-        with:
-          config-name: release-drafter.yml
-          commitish: ${{ github.sha }}
-          publish: false
       - name: Deploy
         id: deploy
         run: bash tooling/deploy.sh
@@ -99,4 +109,4 @@ jobs:
             --field draft=false --field target_commitish="$GITHUB_SHA" --silent
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_ID: ${{ steps.release.outputs.id }}
+          RELEASE_ID: ${{ needs.draft.outputs.release-id }}
