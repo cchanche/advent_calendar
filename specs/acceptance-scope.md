@@ -60,9 +60,26 @@ by the owner's no-recording correction.
 
 This dated exception changes no earlier gate, T051 requirement, intended-phone
 visible-controls/viewport requirement, separate S02 obligation, global constitution
-or production/release requirement. T050 remains incomplete while required phone-
-dependent evidence is unavailable. See the
+or production/release requirement. At that checkpoint T050 remained incomplete while
+phone-dependent evidence was unavailable; the later scoped closure follows. See the
 [attributed continuation evidence](002-physical-record-opening/implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30).
+
+### Feature 002 T050 phone review and measurement waiver — 2026-11-30
+
+The owner explicitly confirms production `?mode=test` on the intended **iPhone SE
+(2nd generation, A2275), iOS 27.2.1 and bundled Safari**, both orientations with visible Safari controls, and all
+remaining T050 touch/reading/return/motion checks reviewed successfully. The owner
+then explicitly selects **“Waive T050 measurement records”**, accepting that successful
+phone review without numeric layout/visual viewport, density and zoom records for
+**T050 only**. Those numbers remain unrecorded, not verified values. Together with
+the earlier T050-only recording exception, this completes T050 by owner-reported
+execution and scoped evidence waivers.
+
+This exception does not waive physical-phone execution or change earlier gates,
+T051's installed OS/build, Safari/WebKit identification, actual viewports/density/
+zoom, background/resume and other required records. T051 stays unopened. Separate
+S02, the global constitution and remaining production/release gates retain their
+scope. See [T050 completion attribution](002-physical-record-opening/implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30).
 
 ### Feature 003 standalone-study acceptance waiver — 2026-11-29
 

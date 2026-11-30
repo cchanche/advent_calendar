@@ -2,7 +2,18 @@
 
 ## Status and prerequisites
 
-**Current continuation — 2026-11-30:** T050 remains incomplete; T051 is unopened.
+**Current closure — 2026-11-30:** **T050 is complete; T051 is unopened.** The owner
+confirms production `?mode=test` on deployed `8f01a1c`, intended A2275 phone with
+iOS 27.2.1 and bundled Safari, both
+orientations with visible Safari controls, and all remaining T050 touch/reading/
+return/motion checks. The owner explicitly waives only T050's numeric layout/visual-
+viewport, density and zoom records; the prior recording waiver remains. These are
+owner-reported outcomes and scoped exceptions, not agent-observed or measured passes.
+[Completion evidence](implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30)
+preserves T051 and other release requirements. No new commit, push, deployment or
+later task is authorized.
+
+**Historical continuation — 2026-11-30:** T050 remains incomplete; T051 is unopened.
 The second bounded artifact batch adds **380 checks / five cases / five successful
 commands**, all root/portrait/reduced motion, with independent review passing and one
 failed artwork probe retained. Earlier **1808 / 18 / eight** results remain separate.
@@ -340,6 +351,12 @@ and coherent return. Confirm that text/actions never wait for decoration. A tech
 that only passes with hidden text, shrunken controls or duplicate jackets must be revised.
 
 ## 4. Production touch, continuity and failure checks
+
+**T050 closure amendment, 2026-11-30:** intended-phone execution is owner-confirmed;
+only T050's numeric viewport/density/zoom record is explicitly waived under the
+[dated exception](../acceptance-scope.md#feature-002-t050-phone-review-and-measurement-waiver--2026-11-30).
+The procedures below retain their full T051/pre-release scope, including numeric
+records, installed versions and actual background/resume. No values are inferred.
 
 Run on standard **375 × 667 and 667 × 375 CSS layouts at 2×**, with Safari controls
 visible and during orientation changes. Before release verify the physical **A2275 /

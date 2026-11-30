@@ -1,6 +1,53 @@
 # Physical Record Opening — Implementation Evidence
 
+## T050 completion — owner phone review and measurement waiver, 2026-11-30
+
+**T050 is complete by owner-reported target-phone review and scoped evidence
+exceptions. T051 remains unopened.** The coordinator reports clean `main` at deployed
+**`8f01a1c`**, with its production build/deployment successful before this documentation
+closure. Those prior results are not new checks by this writer.
+
+The owner first reported “all good for T050 on target phone”, then explicitly
+confirmed **“Confirmed, all reviewed”** when asked whether this used production
+**`?mode=test`** on the intended **iPhone SE (2nd generation, A2275)**, in **both
+orientations with visible Safari controls**, including remaining T050 touch,
+reading, return and motion checks. This is owner-reported phone execution, not
+agent-observed browser proof or invented itemized measurements. In a separate narrow
+confirmation, the owner answered **“Yes, iOS 27.2.1”** for the reviewed phone using
+the selected OS and bundled Safari. The reviewed environment is therefore owner-
+confirmed **A2275 / iOS 27.2.1 / bundled Safari**. Exact installed OS build and
+identifiable Safari/WebKit version remain unrecorded; T051 retains those obligations.
+
+The production test query uses the real loaded edition, fixes its eligible date
+to local noon on that edition's latest date, and resets in-memory progress on each
+document load. It does not verify normal-mode persistent restoration or real-date
+unlocking by itself; those keep their separately attributed evidence.
+
+When explicitly offered numeric layout/visual-viewport, density and zoom collection
+or a scoped waiver, the owner selected **“Waive T050 measurement records”**: accepting
+the successful phone review without those numeric records **for T050 only**. Values
+remain unrecorded, not measured passes. The existing T050 recording waiver remains
+effective. The [dated measurement exception](../acceptance-scope.md#feature-002-t050-phone-review-and-measurement-waiver--2026-11-30)
+does not waive phone execution, any T051 record, detailed installed-version records,
+background/resume, S02 or other release requirements.
+
+Earlier desktop/artifact campaigns, failed attempts, initial rejected review and
+precommit attributions remain historical below. No new application/browser/build
+checks ran for this closure. No new commit, push, deployment or later task is
+authorized; release eligibility is not established by the T050 checkbox.
+
+Independent eight-document closure review passes with **no blockers**, confirming
+owner attribution, narrow waivers, T050 completion and unopened T051. Local-link
+validation passes **262 targets / 126 fragments / zero broken targets**, skipping
+nine external/absolute and one outside-repository target. Scoped eight-document
+formatting and `git diff --check` pass under **Node 24.22.3**. These results precede
+this small results-only addition; only this file's formatting and `git diff --check`
+follow, with no application/global checks, commit or push.
+
 ## T050 production touch/readability — in progress, 2026-11-30
+
+**Historical pre-phone continuation:** its then-incomplete status and unavailable
+phone facts are superseded by the scoped closure above; original results remain.
 
 ### Second bounded batch — current disposition
 

@@ -42,6 +42,17 @@ with no infrastructure change, backend, service worker or offline caching.
 
 ## Verification and acceptance
 
+### T050 owner phone acceptance — 2026-11-30
+
+The owner confirms deployed **`8f01a1c` production `?mode=test`** on the intended
+iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari, both orientations with visible Safari controls,
+and all remaining T050 touch/reading/return/motion checks successfully reviewed.
+**T050 is complete by this owner-reported pass and scoped recording/measurement
+waivers; T051 is unopened.** Numeric viewport/density/zoom records are explicitly
+waived only for T050, not fabricated; T051 retains all its separate requirements.
+[Completion evidence](../specs/002-physical-record-opening/implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30).
+The precommit verification and then-pending acceptance statements below are historical.
+
 ### Precommit checkpoint — 2026-11-30
 
 The coordinator reports the following results on `5eb0f79` plus the uncommitted
@@ -92,8 +103,9 @@ Deployment is verified separately from these local results. After the authorized
 push, use the existing CD workflow result for the pushed commit as the deployment
 status source; local build/browser passes do not establish deployment success.
 
-The mode makes the production journey available for phone testing after deployment;
-it is not a phone acceptance pass. **Feature 002 T050 remains incomplete.** Its
+At the historical precommit checkpoint, the mode made the production journey available
+for phone testing after deployment; implementation alone was not a phone acceptance
+pass. **T050 was then incomplete**, superseded by the owner review above. Its
 recording-only waiver and remaining physical-phone requirements retain their scope:
 see [current acceptance scope](../specs/acceptance-scope.md) and
 [T050 outcomes and blockers](../specs/002-physical-record-opening/implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30).

@@ -17,6 +17,16 @@ closure do not supply T021 approval.
 
 ## Current T050 production review · 2026-11-30
 
+**T050 is complete; T051 is unopened.** The owner confirms production `?mode=test`
+on deployed `8f01a1c`, intended A2275 phone with iOS 27.2.1 and bundled Safari, both orientations with visible Safari
+controls, and all remaining T050 touch/reading/return/motion checks. The owner accepts
+this review with explicit T050-only recording and numeric viewport/density/zoom
+evidence waivers. Measurements are unrecorded, not passes; T051 records remain required.
+[Completion attribution](../../specs/002-physical-record-opening/implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30).
+No new commit, push, deployment or later task is authorized.
+
+The following continuation and first-batch statuses are historical pre-phone records.
+
 **Current continuation:** another **380 checks / five cases / five successful
 commands** pass on unchanged runtime, all root/portrait/reduced motion. One artwork
 probe failure is retained; independent fixture/code and evidence reviews pass. JSON

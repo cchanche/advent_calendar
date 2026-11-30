@@ -87,6 +87,19 @@ Scope is collection → inspection → held wrapped (if not yet unwrapped) → d
 
 ## Clarifications
 
+### Session 2026-11-30 — T050 phone measurement exception and completion
+
+After confirming successful production `?mode=test` review on the intended A2275
+phone with iOS 27.2.1 and bundled Safari, in both orientations with visible controls
+and all remaining T050
+touch/reading/return/motion checks, the owner explicitly waives **only T050's numeric
+layout/visual-viewport, density and zoom records**. The existing T050 recording
+exception also remains effective. T050 is complete by owner-reported phone review
+and these scoped evidence exceptions; no numeric measurements are claimed.
+The [dated scope amendment](../acceptance-scope.md#feature-002-t050-phone-review-and-measurement-waiver--2026-11-30)
+preserves QR-002's separate release requirements and every T051 installed-version,
+viewport/density/zoom and background/resume obligation. T051 remains unopened.
+
 ### Session 2026-11-30 — T050 production recording exception
 
 The owner explicitly waives **T050's normal-speed production recording requirement**
