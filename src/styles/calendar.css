@@ -919,6 +919,8 @@ html {
 }
 .turntable-background__moving {
   transform-origin: 650px 650px;
+  /* Keep the photographic record/rim together on a reusable composited layer. */
+  will-change: transform;
 }
 .record-jacket {
   --record-paper-pattern-x: 24px;

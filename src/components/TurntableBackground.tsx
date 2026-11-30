@@ -54,19 +54,30 @@ export function TurntableBackground({
     const background = assembly.current?.parentElement;
     let angle = 0;
     let lastY = 0;
-    let lastMax = 0;
+    let lastExtent = 0;
+    let fittedWidth = 0;
+    let fittedHeight = 0;
+    let fittedScale = 1;
     let pageHidden = false;
     let focused = document.hasFocus();
     const reset = () => {
-      const { max, y } = readPagePosition();
+      const { max, y, height } = readPagePosition();
       lastY = y;
-      lastMax = max;
+      lastExtent = max + height;
     };
     rebase.current = reset;
     const fit = () => {
-      if (viewport && Math.abs(viewport.scale - 1) > 0.01) return;
+      const scaleChanged = fittedScale !== (viewport?.scale ?? 1);
+      fittedScale = viewport?.scale ?? 1;
+      if (scaleChanged) reset();
+      if (Math.abs(fittedScale - 1) > 0.01) return;
       const width = document.documentElement.clientWidth;
       const height = background?.getBoundingClientRect().height ?? window.innerHeight;
+      // Toolbar-only resize events must not discard the current scroll delta or
+      // rewrite the entire photographic assembly's transform.
+      if (width === fittedWidth && height === fittedHeight) return;
+      fittedWidth = width;
+      fittedHeight = height;
       const landscape = width > height;
       const scale = (width * (landscape ? 0.625 : 0.9875)) / 644;
       const x = width * (landscape ? 0.79 : 0.8) - 818 * scale;
@@ -75,7 +86,7 @@ export function TurntableBackground({
         assembly.current.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
       reset();
     };
-    const unsubscribe = subscribePageMotion(({ max, y }, layoutChanged) => {
+    const unsubscribe = subscribePageMotion(({ max, y, height }, layoutChanged) => {
       if (
         ready &&
         !layoutChanged &&
@@ -86,13 +97,13 @@ export function TurntableBackground({
         focused &&
         viewport &&
         Math.abs(viewport.scale - 1) < 0.01 &&
-        max === lastMax
+        max + height === lastExtent
       ) {
         angle = (angle + (y - lastY) * 0.18) % 360;
         if (moving.current) moving.current.style.transform = `rotate(${angle}deg)`;
       }
       lastY = y;
-      lastMax = max;
+      lastExtent = max + height;
     });
     const hide = () => {
       pageHidden = true;
@@ -100,6 +111,7 @@ export function TurntableBackground({
     };
     const restore = () => {
       pageHidden = false;
+      reset();
       fit();
     };
     const focus = () => {

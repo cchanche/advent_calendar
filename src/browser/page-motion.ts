@@ -17,12 +17,14 @@ let frame = 0;
 let dirty = true;
 let previous: PagePosition | undefined;
 let observer: ResizeObserver | undefined;
+let viewportWidth = 0;
+let viewportScale = 1;
 
 function update() {
   frame = 0;
   const position = readPagePosition();
   const layoutChanged =
-    dirty || previous?.max !== position.max || previous.height !== position.height;
+    dirty || !previous || previous.max + previous.height !== position.max + position.height;
   dirty = false;
   previous = position;
   for (const subscriber of subscribers.keys()) subscriber(position, layoutChanged);
@@ -34,6 +36,18 @@ function schedule() {
 
 function invalidate() {
   dirty = true;
+  schedule();
+}
+
+function resizeViewport() {
+  const width = document.documentElement.clientWidth;
+  const scale = window.visualViewport?.scale ?? 1;
+  // Safari's toolbar changes viewport height during native scrolling. That does
+  // not move document-space slots or resize the svh background. Real layout
+  // changes are still caught by ResizeObserver and the document extent above.
+  if (width !== viewportWidth || scale !== viewportScale) dirty = true;
+  viewportWidth = width;
+  viewportScale = scale;
   schedule();
 }
 
@@ -52,11 +66,13 @@ export function subscribePageMotion(subscriber: Subscriber, elements: readonly E
   if (subscribers.size === 1) {
     previous = readPagePosition();
     dirty = false;
+    viewportWidth = document.documentElement.clientWidth;
+    viewportScale = window.visualViewport?.scale ?? 1;
     observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(invalidate);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", invalidate);
+    window.addEventListener("resize", resizeViewport);
     window.addEventListener("pageshow", invalidate);
-    window.visualViewport?.addEventListener("resize", invalidate);
+    window.visualViewport?.addEventListener("resize", resizeViewport);
   }
   observeLayout();
   subscriber(readPagePosition(), true);
@@ -71,9 +87,9 @@ export function subscribePageMotion(subscriber: Subscriber, elements: readonly E
     observer?.disconnect();
     observer = undefined;
     window.removeEventListener("scroll", schedule);
-    window.removeEventListener("resize", invalidate);
+    window.removeEventListener("resize", resizeViewport);
     window.removeEventListener("pageshow", invalidate);
-    window.visualViewport?.removeEventListener("resize", invalidate);
+    window.visualViewport?.removeEventListener("resize", resizeViewport);
   };
 }
 

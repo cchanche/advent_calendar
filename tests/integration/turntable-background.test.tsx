@@ -73,3 +73,38 @@ test("a missing photographic layer keeps the entire decoration hidden", async ()
     true,
   );
 });
+
+test("scroll keeps turning through Safari toolbar resizes but rebases on orientation changes", async () => {
+  const { viewport } = environment();
+  vi.stubGlobal("innerHeight", 600);
+  const width = vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(375);
+  const view = render(<TurntableBackground paused={false} />);
+  await act(async () => {});
+  const moving = view.container.querySelector<HTMLElement>(".turntable-background__moving")!;
+  const assembly = view.container.querySelector<HTMLElement>(".turntable-background__assembly")!;
+  const fitted = assembly.style.transform;
+  const frame = () =>
+    act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+
+  for (let step = 1; step <= 4; step++) {
+    vi.stubGlobal("scrollY", step * 100);
+    vi.stubGlobal("innerHeight", 600 + step * 10);
+    fireEvent.scroll(window);
+    fireEvent.resize(window);
+    viewport.dispatchEvent(new Event("resize"));
+    await frame();
+    expect(moving.style.transform).toBe(`rotate(${step * 18}deg)`);
+    expect(assembly.style.transform).toBe(fitted);
+  }
+
+  width.mockReturnValue(667);
+  vi.stubGlobal("scrollY", 600);
+  fireEvent.resize(window);
+  await frame();
+  expect(moving.style.transform).toBe("rotate(72deg)");
+  expect(assembly.style.transform).not.toBe(fitted);
+  vi.stubGlobal("scrollY", 700);
+  fireEvent.scroll(window);
+  await frame();
+  expect(moving.style.transform).toBe("rotate(90deg)");
+});

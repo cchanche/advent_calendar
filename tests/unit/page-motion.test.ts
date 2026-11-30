@@ -97,3 +97,35 @@ test("the last unsubscribe cancels pending decoration and a new visit starts at 
   cleanups.push(subscribePageMotion(decoration));
   expect(decoration).toHaveBeenCalledExactlyOnceWith({ y: 100, max: 2400, height: 600 }, true);
 });
+
+test("toolbar height changes keep scrolling continuous; width, zoom and document changes rebase", () => {
+  const browser = environment();
+  const viewport = Object.assign(new EventTarget(), { scale: 1 });
+  vi.stubGlobal("visualViewport", viewport);
+  const width = vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(375);
+  const decoration = vi.fn();
+  cleanups.push(subscribePageMotion(decoration));
+  decoration.mockClear();
+
+  vi.stubGlobal("innerHeight", 650);
+  browser.scroll(100);
+  window.dispatchEvent(new Event("resize"));
+  viewport.dispatchEvent(new Event("resize"));
+  browser.frame();
+  expect(decoration).toHaveBeenCalledExactlyOnceWith({ y: 100, max: 2350, height: 650 }, false);
+
+  width.mockReturnValue(667);
+  window.dispatchEvent(new Event("resize"));
+  browser.frame();
+  expect(decoration).toHaveBeenLastCalledWith({ y: 100, max: 2350, height: 650 }, true);
+
+  viewport.scale = 2;
+  viewport.dispatchEvent(new Event("resize"));
+  browser.frame();
+  expect(decoration).toHaveBeenLastCalledWith({ y: 100, max: 2350, height: 650 }, true);
+
+  vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(3200);
+  browser.scroll(200);
+  browser.frame();
+  expect(decoration).toHaveBeenLastCalledWith({ y: 200, max: 2550, height: 650 }, true);
+});
