@@ -98,7 +98,10 @@ exception also remains effective. T050 is complete by owner-reported phone revie
 and these scoped evidence exceptions; no numeric measurements are claimed.
 The [dated scope amendment](../acceptance-scope.md#feature-002-t050-phone-review-and-measurement-waiver--2026-11-30)
 preserves QR-002's separate release requirements and every T051 installed-version,
-viewport/density/zoom and background/resume obligation. T051 remains unopened.
+viewport/density/zoom and background/resume obligation. T051 was unopened at this
+closure; its [subsequent administrative closure](implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30)
+checks the task by explicit owner direction while retaining incomplete technical
+verification and release-blocking evidence gaps, with no new requirement waiver.
 
 ### Session 2026-11-30 — T050 production recording exception
 

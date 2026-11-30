@@ -77,7 +77,10 @@ execution and scoped evidence waivers.
 
 This exception does not waive physical-phone execution or change earlier gates,
 T051's installed OS/build, Safari/WebKit identification, actual viewports/density/
-zoom, background/resume and other required records. T051 stays unopened. Separate
+zoom, background/resume and other required records. T051 was unopened at that closure;
+it is now [administratively closed by owner direction](002-physical-record-opening/implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30),
+with technical verification incomplete and unwaived evidence gaps still blocking
+release. Administrative closure changes no acceptance requirement. Separate
 S02, the global constitution and remaining production/release gates retain their
 scope. See [T050 completion attribution](002-physical-record-opening/implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30).
 

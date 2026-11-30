@@ -4,7 +4,21 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 # Tasks: Physical Record Opening
 
-**Current T050 closure — 2026-11-30:** **T050 is complete; T051 is unopened.** The
+**Current T051 administrative closure — 2026-11-30:** **T051 is checked by explicit
+owner direction, not technical verification.** All missing phone records remain
+release blockers; no constitution waiver or missing-check pass is claimed. The owner
+authorizes committing the eight documentation files, without push/deployment or
+T054/T055 execution. [Decision and retained blockers](implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30).
+
+**Historical T051 checkpoint — 2026-11-30:** T051 alone is authorized, opened and
+**incomplete**. Fresh owner-reported production test-mode background/resume and
+separate reload-reset steps pass within their stated scope. Exact build/browser
+identification, numeric phone measurements, inspected console and normal-mode
+date/restoration evidence remain incomplete; the owner leaves measurement collection
+blocked and skips independent review for now. Stop here; no commit/push or T054/T055
+execution. [Evidence, gaps and attribution](implementation-evidence.md#t051-bounded-phone-checkpoint--incomplete-2026-11-30).
+
+**Historical T050 closure — 2026-11-30:** **T050 is complete; T051 is unopened.** The
 owner confirms deployed `8f01a1c` production `?mode=test` on the intended A2275 phone
 with iOS 27.2.1 and bundled Safari,
 both orientations with visible Safari controls and all remaining T050 touch/reading/
@@ -457,7 +471,7 @@ or broader integration/device gate is completed by this clarification.
 - [x] T048 Run `vp fmt --check`, `vp check`, `vp test run` and `vp build` after selecting `.nvmrc` in that shell; retain inherited edition-validation/publication, loading, schedule, storage, retry and maintenance coverage, resolve failures without skipping required checks, and record exact revision/toolchain/results in `specs/002-physical-record-opening/implementation-evidence.md`.
 - [x] T049 Verify the complete production artifact at root and trailing-slash subdirectory URLs using `specs/002-physical-record-opening/quickstart.md`: critical journey, fragment reload/Back/Forward, build-pinned JSON/artwork resolution, changed-deployment retry, tab/full-browser closure restoration, unavailable/invalid states and network absence of wrapped artwork/music-service requests; record scenario outcomes and console warnings in `specs/002-physical-record-opening/implementation-evidence.md` using owner-run preview or existing static hosting.
 - [x] T050 Record production touch/readability and normal-speed continuity at 375 × 667 and 667 × 375 CSS layouts at 2× and actual visible-controls viewports in `specs/002-physical-record-opening/implementation-evidence.md`; execute `quickstart.md` sections 3–4 with long text, every type, ≥44 × 44 remaining targets, rotation, selected-panel preservation, swipe-only travel/gesture arbitration, all motion/return paths and reduced motion. Complete 2026-11-30 by owner-reported intended-phone production review plus explicit T050-only recording and numeric viewport/density/zoom evidence waivers; unrecorded values are not measured passes. [Closure](implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30).
-- [ ] T051 Verify the production critical journey on confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with bundled Safari. Record installed OS/build and identifiable Safari/WebKit version, actual layout/visual viewports, density/zoom, visible controls, real background/resume, console warnings and outcomes. Emulation is supplementary; there is no oldest-Safari gate.
+- [x] T051 Verify the production critical journey on confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 with bundled Safari. Record installed OS/build and identifiable Safari/WebKit version, actual layout/visual viewports, density/zoom, visible controls, real background/resume, console warnings and outcomes. Emulation is supplementary; there is no oldest-Safari gate. **Administratively closed by explicit owner direction, 2026-11-30; technical verification remains incomplete and missing evidence remains release-blocking.** This checkbox is not a verified pass or constitution waiver. [Closure and blockers](implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30).
 - **T052 — Retired 2026-11-27:** formal production size/Lighthouse/trace budgets removed by owner decision; historical evidence remains, no pass claimed.
 - **T053 — Retired 2026-11-27:** calibrated action and first-use timing batches removed by owner decision. SC-004 now checks motion-independent usability in the ordinary interaction journeys.
 - [ ] T054 Reconcile inherited publication and remaining release gates from `specs/001-music-advent-calendar/tasks.md`, `specs/001-music-advent-calendar/implementation-evidence.md` and `readme.md` in `specs/002-physical-record-opening/implementation-evidence.md`; obtain or reference owner confirmation of curated content, intentional empty dates and new/changed listening destinations before publication, recording only safe date/status evidence and leaving unconfirmed approvals explicitly blocked.

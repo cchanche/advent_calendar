@@ -42,13 +42,31 @@ with no infrastructure change, backend, service worker or offline caching.
 
 ## Verification and acceptance
 
+### T051 administrative closure — 2026-11-30
+
+**T051 is administratively closed by explicit owner direction, not technically
+verified.** Missing phone evidence remains release-blocking. The owner authorizes
+the documentation commit only; no push/deployment or constitution waiver follows.
+[Decision and retained blockers](../specs/002-physical-record-opening/implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30).
+
+### Historical T051 bounded continuation — 2026-11-30
+
+**T051 is opened and incomplete.** The owner reports the requested real phone
+background/resume, landscape repeat, opening-or-return interruption and separate
+deliberate reload-reset steps passing on existing production `?mode=test`. Exact
+installed identification, actual viewport/density/zoom and inspected phone-console
+facts remain incomplete. Normal production is reported all locked, so eligible
+normal-mode persistence/date checks remain unavailable. The owner leaves measurement
+collection blocked and skips independent review for now. [Canonical observations,
+limits and next bounded checks](../specs/002-physical-record-opening/implementation-evidence.md#t051-bounded-phone-checkpoint--incomplete-2026-11-30).
+
 ### T050 owner phone acceptance — 2026-11-30
 
 The owner confirms deployed **`8f01a1c` production `?mode=test`** on the intended
 iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari, both orientations with visible Safari controls,
 and all remaining T050 touch/reading/return/motion checks successfully reviewed.
 **T050 is complete by this owner-reported pass and scoped recording/measurement
-waivers; T051 is unopened.** Numeric viewport/density/zoom records are explicitly
+waivers; T051 was then unopened.** Numeric viewport/density/zoom records are explicitly
 waived only for T050, not fabricated; T051 retains all its separate requirements.
 [Completion evidence](../specs/002-physical-record-opening/implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30).
 The precommit verification and then-pending acceptance statements below are historical.

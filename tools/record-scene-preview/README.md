@@ -15,7 +15,24 @@ accepted [pickup journey](../record-pickup-study/README.md). The authoritative
 governs the real-component review. The accepted standalone study and feature 003
 closure do not supply T021 approval.
 
-## Current T050 production review · 2026-11-30
+## Current T051 administrative closure · 2026-11-30
+
+**T051 is administratively closed by explicit owner direction; technical verification
+remains incomplete and missing phone evidence remains release-blocking.** The owner
+authorizes the documentation commit, not push/deployment or a constitution waiver.
+[Decision and retained blockers](../../specs/002-physical-record-opening/implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30).
+
+## Historical T051 checkpoint · 2026-11-30
+
+T051 is **opened and incomplete**. Existing preview/artifact passes retain their
+original scope; fresh phone evidence is owner-reported production test-mode lifecycle
+and reload-reset observations. Missing exact versions, numeric measurements, console
+inspection and normal-mode date/restoration facts remain explicit. The owner leaves
+measurements blocked and skips independent review for now. [Canonical evidence and
+bounded continuation](../../specs/002-physical-record-opening/implementation-evidence.md#t051-bounded-phone-checkpoint--incomplete-2026-11-30).
+No new preview server or browser campaign ran; T050 remains complete.
+
+## Historical T050 production review · 2026-11-30
 
 **T050 is complete; T051 is unopened.** The owner confirms production `?mode=test`
 on deployed `8f01a1c`, intended A2275 phone with iOS 27.2.1 and bundled Safari, both orientations with visible Safari

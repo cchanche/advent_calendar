@@ -2,7 +2,20 @@
 
 ## Status and prerequisites
 
-**Current closure — 2026-11-30:** **T050 is complete; T051 is unopened.** The owner
+**Current T051 disposition — 2026-11-30:** **administratively closed by explicit
+owner direction; technical verification remains incomplete**. Missing phone records
+remain release blockers, with no constitution waiver or missing-check pass. Commit
+of the eight documentation files is authorized; push/deployment and T054/T055 are
+not. [Closure decision](implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30).
+
+**Historical T051 checkpoint — 2026-11-30:** **T051 is opened and incomplete**.
+Owner-reported production test-mode lifecycle steps and separate reload reset pass;
+numeric measurements, exact installed identification, phone console and normal-mode
+date/restoration gaps remain. Owner leaves measurements blocked and skips independent
+review for now. Use the [bounded run sheet and actual evidence](implementation-evidence.md#t051-bounded-phone-checkpoint--incomplete-2026-11-30).
+Stop after this checkpoint; T054/T055 and commit/push remain unauthorized.
+
+**Historical closure — 2026-11-30:** **T050 is complete; T051 is unopened.** The owner
 confirms production `?mode=test` on deployed `8f01a1c`, intended A2275 phone with
 iOS 27.2.1 and bundled Safari, both
 orientations with visible Safari controls, and all remaining T050 touch/reading/

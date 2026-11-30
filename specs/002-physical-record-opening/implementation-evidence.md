@@ -1,6 +1,165 @@
 # Physical Record Opening — Implementation Evidence
 
+## T051 administrative closure — owner direction, 2026-11-30
+
+**T051 is administratively closed by explicit owner instruction, not technically
+verified.** After requesting “mark 51 as done, and commit”, the owner explicitly
+selected **“Close administratively and commit”** when asked to confirm a checked
+task with all unverified requirements retained as release blockers. This authorizes
+committing the eight pending documentation files on `main`; it does not authorize
+a push or deployment, T054/T055 execution, or a constitution waiver.
+
+The bounded phone observations and original evidence attribution below stand.
+**Release acceptance remains blocked** by missing installed OS build and identifiable
+Safari/WebKit version, actual layout/visual viewports and density/identified zoom,
+inspected phone console, eligible normal-mode restoration/date-resume evidence, and
+the specifically unrecorded external Listen return/lifecycle coverage. No missing
+measurement, check or independent review is marked passed. Constitution III,
+Project Constraints and Workflow release requirements remain in force. T050-only
+waivers, feature 003 closure and separate S02 scope remain unchanged.
+
+The unchecked/incomplete statements in the earlier checkpoint below describe its
+then-current task status. This administrative decision supersedes that checkbox
+status only; its evidence gaps remain the bounded follow-up list for release.
+
+Closure validation under Node **24.22.3** passes: scoped formatting of eight
+documents, `git diff --check`, **18 added-line local targets / 15 fragments / zero
+failures**, and administrative task-state/documentation-only assertions. Same-agent
+review confirms the checked T051 is qualified everywhere current status is stated;
+independent review remains skipped at owner request. No application/browser/build
+checks were rerun. These results precede this results-only paragraph; final scoped
+formatting and diff validation follow before the authorized commit.
+
+## T051 bounded phone checkpoint — incomplete, 2026-11-30
+
+**Historical technical checkpoint:** followed by the administrative closure above;
+technical verification remains incomplete.
+
+**T051 is opened and incomplete.** Authorization covers only T051, stopping at this
+checkpoint. Initial local inspection found clean `main` at
+`559ecb9f666c2eb201c4d188d74bccc601b0307c`, one commit ahead of the local
+`origin/main` reference. The handoff reports production `8f01a1c`, successful build
+and deployment in CI run **46354212184**; this session did not independently query
+CD or identify the phone's loaded asset revision. Fresh phone observations below
+use that existing production baseline by context, not a new deployment attestation.
+
+### Requirements to existing evidence
+
+| Requirement                                                                              | Reuse, with original scope                                                                                                                      | T051 gap/disposition                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Production critical touch journey; QR-001–002, SC-003–004                                | T050 owner-reported `8f01a1c`, A2275 / iOS 27.2.1 / bundled Safari, both orientations with visible controls, touch/reading/return/motion checks | Reuse that observation unchanged; numeric facts remain missing. No new complete touch campaign or design gate.                                                       |
+| Installed OS/build and Safari/WebKit identification; QR-002                              | Device and OS release owner-confirmed in T050; OS release reconfirmed below                                                                     | Exact OS build and identifiable Safari/WebKit version unrecorded. Bundled Safari and its target release line do not establish an exact installed build.              |
+| Actual layout/visual viewports, density/zoom; QR-001–002                                 | Standard 375 × 667 / 667 × 375 at 2× are targets, not phone measurements                                                                        | Actual dimensions, DPR, visual scale and Display Zoom unrecorded; reported “100%” is not identified as a particular zoom setting. Owner leaves collection blocked.   |
+| Actual background/resume; US3.5, FR-014–015, navigation contract lifecycle               | Earlier controlled lifecycle/desktop checks remain supplementary                                                                                | Fresh owner-reported bounded phone pass below; no agent instrumentation or exhaustive every-motion-stage result.                                                     |
+| Console warnings; QR-002                                                                 | Desktop/synthetic clean-console observations on their original revisions                                                                        | Phone console not inspected: owner has phone only. No clean-phone-console claim.                                                                                     |
+| Normal date and persistent restoration; US2.5, FR-011–013, progress/navigation contracts | Historical automated date/storage results below and phone-test-mode verification retain original scope                                          | Normal production reported all locked. Fresh eligible normal-mode U/O restoration and real date-transition/resume checks unavailable; test mode cannot replace them. |
+
+Reuse also retains the T050 **2,188 / 23 / 13** passing-check/case/successful-command
+aggregate across two batches, **24 attempts (13 successful, 11 failed)**; latest
+top-level JSON pass is edition-only. Supplementary **380 / five / five** is
+root/portrait/reduced only, with controlled Date/focus for rollback/schedule and
+synthetic external-service documents. These remain historical on `973de182` plus
+the then-uncommitted study-aligned runtime, not fresh phone results.
+
+The [phone-test-mode record](../../docs/phone-test-mode.md#precommit-checkpoint--2026-11-30)
+retains precommit `5eb0f79` plus uncommitted mode changes: **16 targeted tests**,
+**720 tests / 26 files passing coverage across runs**, **47-module build**, and
+**96 root + 96 subdirectory browser checks across two commands**. The broad
+maintenance timeout and unexplained initial subdirectory failure stay retained;
+there was no single clean combined run. Node **24.22.3**, automated Chrome
+**159.0.8154.6**; owner desktop Chrome **158.0.8127.37** is separate. Final prior
+code checks were **394 formatting / 88 lint files, zero errors / one inherited
+marker-font warning**. T049's **558 / eight / five** synthetic artifact evidence
+remains on `0ea53d7590ae369c73c31f6318d813f46754eeb4` plus then-uncommitted harness/docs.
+No historical result is relabelled as verification of this documentation checkpoint.
+
+### Fresh owner chat observations
+
+The owner selected **“Phone only available”** (no inspector available), then answered
+**“27.2.1, 100%, all locked”** to the installed-version/zoom/normal-production query.
+This reconfirms the OS release and reports all dates locked at the normal URL.
+The build, Display Zoom and which zoom setting “100%” describes were not supplied.
+The instruction was to leave the phone clock unchanged; its actual date/time-zone
+settings were not recorded. Locked appearance alone is not full date-rule acceptance.
+
+On the existing production `?mode=test` page, the owner was asked to execute these
+four steps and replied **“all pass”**:
+
+| Step requested                                                                                                                                                                            | Owner-reported outcome and boundary                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Open a supplied record, swipe right; press Home, open Settings, return to Safari without reloading; check same right panel, both swipe directions and outside return to the selected date | Pass, attributed to this requested real background/resume path.                                                                        |
+| Repeat in landscape with Safari controls visible                                                                                                                                          | Pass. The first run was followed by the explicit landscape repeat; no numeric orientation/viewports were supplied.                     |
+| Start opening **or** return, background during motion, resume with one usable record/collection                                                                                           | Pass for the requested alternative; the owner did not identify which motion stage. Neither both stages nor every stage is established. |
+| Deliberately reload afterward and check fresh test-mode progress                                                                                                                          | Pass, separately attributed to full document reload/reset, not persistence or same-document resume.                                    |
+
+No skipped step or apparent automatic reload was reported. “All pass” supports the
+requested observable outcomes, not instrumented proof that no document reload
+occurred. It supplied no additional installed-version, zoom or console facts.
+No recording was requested or supplied. These observations do not reopen T050 or
+extend its recording/measurement waivers to T051. No actual external Listen departure/
+resume was specifically recorded in this batch; synthetic service evidence is not
+a live-service phone result or T054 destination approval.
+
+### Blockers and bounded continuation run sheet
+
+The owner chose **“Leave blocked for now”** when offered local read-only bookmarklet
+measurement collection. No bookmarklet was installed/run. T051 stays unchecked,
+without inferred measurements or a new waiver. Resume only these affected gaps:
+
+1. Record installed iOS **build**, identifiable Safari/WebKit version and its source.
+   Do not infer an engine build from iOS or frozen UA tokens; leave unavailable
+   identification explicit. Report only version facts, not a full About screen.
+2. On the production page in both orientations with controls visible, record
+   `document.documentElement.clientWidth/clientHeight`, `innerWidth/innerHeight`,
+   `visualViewport.width/height/scale/offsetLeft/offsetTop`, `devicePixelRatio`,
+   Display Zoom and site Page Zoom, plus the visible-control state. Identify each
+   measurement's mode/revision; standard screen dimensions are not substitutes.
+3. Inspect the actual phone console during the affected journey and real resume,
+   recording warnings/errors or explicitly inspected absence. Return sanitized
+   categories, not raw logs, content or destination URLs.
+4. With a naturally eligible supplied date on normal production, verify unwrapped-
+   only restoration after reload/tab/browser closure, then opened restoration
+   after opening left without visiting right. Preserve existing progress; no storage
+   seeding/deletion or clock change is authorized here. Record normal date/schedule
+   and actual resume outcomes separately; a real date transition was not observed.
+5. Record any still-needed external Listen departure/phone return and specifically
+   identified motion-stage lifecycle gaps. Keep target approval in T054, and avoid
+   repeating the completed visual-design/T050 campaign without a concrete reason.
+
+### Fresh local verification and review disposition
+
+Node **24.22.3** was selected through nvm. A fresh local comparison finds no changes
+from `8f01a1c` to `559ecb9` in `src/`, `public/`, the entry HTML, package/lockfile,
+Vite/TypeScript/Tailwind/PostCSS configuration paths or `.nvmrc`; the closure commit
+lists only eight Markdown files. This establishes local source continuity in that
+scope, not live deployed asset identity. Runtime remains frozen during owner checks.
+No application test, build or automated browser campaign was run; documentation-only
+validation is appropriate under constitution II and Workflow §4. Existing failed
+attempts and detailed JSON evidence remain untouched.
+
+The owner answered **“skip this for now”** to independent-review permission. The
+independent review is therefore **not performed**, not a pass. The bounded same-agent
+scope/attribution review found no documentation blocker: the task stays unchecked,
+the “100%” setting and interrupted motion stage remain unspecified, production
+revision is handoff-attributed, and test-mode reload is distinct from resume and
+normal persistence. This is not an independent review or T051 acceptance. T054/T055
+remain pending; T052/T053 remain retired, and feature 003/S02 keep their separate
+status. No server, commit, push or deployment was performed.
+
+Fresh document validation under Node **24.22.3**: the first scoped formatting check
+failed on this file's table formatting (one of eight files); `vp fmt` corrected this
+file, then the eight-document `vp fmt --check` passed. `git diff --check` passed.
+Added-line local-link validation passed **12 targets / nine fragments / zero
+failures** across eight changed documents; this is changed-link coverage, not the
+prior closure's full-document 262/126 scan. Local assertions passed for Markdown-only
+changes, unchanged `main`/HEAD, completed T050, unchecked T051/T054/T055 and retired
+T052/T053. These results precede this results-only addition; a final scoped formatting
+and diff check follows. No application/browser rerun is warranted by these edits.
+
 ## T050 completion — owner phone review and measurement waiver, 2026-11-30
+
+**Historical closure checkpoint:** its unopened T051 status is superseded by the
+bounded T051 checkpoint above; the T050 acceptance and exceptions stand unchanged.
 
 **T050 is complete by owner-reported target-phone review and scoped evidence
 exceptions. T051 remains unopened.** The coordinator reports clean `main` at deployed

@@ -2,7 +2,7 @@
 
 A frontend-only music advent calendar for the intended visitor's iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari. One edition has 24 December doors, intentional musical discoveries, device-local date unlocking, unrestricted catch-up, and silent best-effort saved progress. Listening uses an explicit external link; there is no autoplay.
 
-**Status: calendar foundation and physical-record US1–US3 implemented; release acceptance pending.** Feature 002 is active in `.specify/feature.json`; **T046–T050 are complete and T051 is unopened**. The owner confirms deployed `8f01a1c` production `?mode=test` on the intended A2275 phone with iOS 27.2.1 and bundled Safari, both orientations with visible controls and all remaining T050 touch/reading/return/motion checks. T050 closes by owner-reported phone execution plus explicit recording and numeric viewport/density/zoom evidence waivers scoped only to T050. Unknown measurements, exact OS build and identifiable Safari/WebKit version are not inferred; T051 and other release requirements remain. See [T050 completion](specs/002-physical-record-opening/implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30), [current acceptance scope](specs/acceptance-scope.md) and the [validation guide](specs/002-physical-record-opening/quickstart.md). The [production phone-test mode](docs/phone-test-mode.md) retains its separate precommit verification: **720-test / 26-file passing coverage across runs**, **47-module build**, and **192 browser checks / two case results across two commands**, with failed attempts preserved. Production deployment success is separately coordinator-confirmed; this documentation closure ran no new application/browser/build checks. No new commit, push, deployment or later task is authorized; [earlier evidence](specs/002-physical-record-opening/implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30) retains its original provenance.
+**Status: calendar foundation and physical-record US1–US3 implemented; release acceptance pending.** Feature 002 is active in `.specify/feature.json`; **T046–T050 are complete; T051 is administratively closed by explicit owner direction, with technical verification incomplete**. The [closure decision](specs/002-physical-record-opening/implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30) retains missing phone evidence as release blockers, without a constitution waiver or missing-check pass. The [bounded T051 checkpoint](specs/002-physical-record-opening/implementation-evidence.md#t051-bounded-phone-checkpoint--incomplete-2026-11-30) records owner-reported production test-mode background/resume and separate reload-reset results; exact installed identification, numeric measurements, console and normal-mode date/restoration gaps remain. Independent review was skipped at owner request. T050's owner-reported `8f01a1c` acceptance and T050-only waivers stand unchanged; see [T050 completion](specs/002-physical-record-opening/implementation-evidence.md#t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30), [acceptance scope](specs/acceptance-scope.md) and [validation guide](specs/002-physical-record-opening/quickstart.md). The [phone-test mode](docs/phone-test-mode.md) retains precommit **720-test / 26-file passing coverage across runs**, **47-module build** and **192 browser checks across two commands**, with failures preserved. Production deployment success is handoff-reported; this documentation checkpoint ran no new application/browser/build campaign. The owner authorizes committing the eight documentation files; no push, deployment or T054/T055 execution is authorized.
 
 The owner has selected the edition identity in `src/content/edition.json` and accepted the existing edition data model on 2026-11-23. Its door data still contains development examples. Feature 001 T039 awaits curated production content, intentional empty-date approval, and owner confirmation of new or changed listening destinations. Its inherited results and remaining gates remain in [calendar implementation evidence](specs/001-music-advent-calendar/implementation-evidence.md).
 
@@ -92,7 +92,7 @@ fresh in-memory progress on each document load, and the usual pickup, unwrap and
 opening stages. Same-visit progress is retained; normal saved progress is untouched.
 The owner explicitly approved exposing supplied future content through this public
 query mode. See [phone-test instructions and verification status](docs/phone-test-mode.md).
-Phone testing availability does not complete T050.
+Phone-test mode alone does not complete T051's remaining evidence.
 
 ### Real-component preview and implementation evidence
 
@@ -377,10 +377,10 @@ implementation settings, not an acceptance obligation. See [acceptance scope](sp
 for public device references and exact-version recording.
 
 Feature 002's [Phase 6 tasks](specs/002-physical-record-opening/tasks.md#phase-6-polish--cross-cutting-concerns)
-separate implementation from release: T046–T048 are the authorized cleanup/documentation/
-automated-check batch. **T049–T051 remain pending and are not authorized in this batch**:
-production-artifact root/subdirectory verification, touch/continuity evidence and the
-intended physical phone respectively. T054–T055 retain publication reconciliation and
+separate implementation from release: **T046–T050 are complete; T051 is administratively
+closed by owner direction, with technical verification incomplete**. Remaining installed-version,
+measurement, console and normal-mode phone gaps remain release blockers in the linked evidence.
+T054–T055 retain publication reconciliation and
 the final acceptance matrix; T052–T053 performance gates are retired, not passed.
 
 Inherited work remains tracked in [feature 001 Phase 6](specs/001-music-advent-calendar/tasks.md#phase-6-polish--cross-cutting-concerns)
