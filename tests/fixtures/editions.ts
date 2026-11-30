@@ -76,7 +76,7 @@ export function createEdition({
     id,
     name: "Synthetic Music Calendar",
     year,
-    doors: Array.from({ length: 24 }, (_, index) => {
+    doors: Array.from({ length: 25 }, (_, index) => {
       const day = index + 1;
       const discovery = longDays.includes(day)
         ? createLongDiscovery(day)
@@ -97,13 +97,13 @@ export function createPartlyEmptyEdition(): FixtureEdition {
 }
 
 export function createEmptyEdition(): FixtureEdition {
-  return createEdition({ emptyDays: Array.from({ length: 24 }, (_, index) => index + 1) });
+  return createEdition({ emptyDays: Array.from({ length: 25 }, (_, index) => index + 1) });
 }
 
 // Separate objects let maintenance tests replace a snapshot without mutating old visits.
 export function createMaintenanceSnapshots(day = 7) {
-  if (!Number.isInteger(day) || day < 1 || day > 24) {
-    throw new RangeError("Synthetic maintenance day must be between 1 and 24.");
+  if (!Number.isInteger(day) || day < 1 || day > 25) {
+    throw new RangeError("Synthetic maintenance day must be between 1 and 25.");
   }
   const beforeAdd = createEdition({ emptyDays: [day] });
   const added = createEdition();
@@ -142,9 +142,9 @@ export function createMalformedEditions(): { name: string; value: unknown }[] {
     { name: "missing-date", value: { ...createEdition(), doors: edition.doors.slice(1) } },
     {
       name: "duplicate-date",
-      value: { ...createEdition(), doors: [edition.doors[0], ...edition.doors.slice(0, 23)] },
+      value: { ...createEdition(), doors: [edition.doors[0], ...edition.doors.slice(0, 24)] },
     },
-    ...["2026-12-25", "2027-12-01", "2026-12-1"].map((date) => ({
+    ...["2026-12-26", "2027-12-01", "2026-12-1"].map((date) => ({
       name: `invalid-date-${date}`,
       value: {
         ...createEdition(),

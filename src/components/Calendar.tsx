@@ -108,7 +108,7 @@ export function Calendar({
             with no daily limit.
           </p>
           <p className="calendar-text">
-            Supplied discoveries stay available for catch-up and revisiting after December 24.
+            Supplied discoveries stay available for catch-up and revisiting after December 25.
           </p>
           <div className="calendar-actions">
             <TouchAction label="Back to the box" onClick={() => setHelpOpen(false)} />

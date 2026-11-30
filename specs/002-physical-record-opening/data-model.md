@@ -16,7 +16,7 @@ Authority: [specification](spec.md), [research](research.md), and unchanged
 | `id`            | Stable validated edition slug; different edition/year uses a new ID |
 | `name`          | Nonblank plain text                                                 |
 | `year`          | Valid four-digit edition year                                       |
-| `doors`         | Exactly 24 `DailyEntry` objects, one each for December 1–24         |
+| `doors`         | Exactly 25 `DailyEntry` objects, one each for December 1–25         |
 
 ### DailyEntry / DatedSlot
 

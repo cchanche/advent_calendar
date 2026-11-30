@@ -8,7 +8,7 @@ distinguishing deliberate pickup from restored navigation.
 | Address                                   | Meaning                                                       |
 | ----------------------------------------- | ------------------------------------------------------------- |
 | Empty fragment or `#calendar`             | Calendar collection                                           |
-| `#day/YYYY-MM-DD`                         | Date address, validated against the loaded edition's 24 doors |
+| `#day/YYYY-MM-DD`                         | Date address, validated against the loaded edition's 25 doors |
 | Malformed / unknown / out-of-edition date | Brief unavailable feedback and Back to calendar only          |
 
 No pose, panel, wrapping flag or reveal intent is encoded in a URL. A syntactically valid

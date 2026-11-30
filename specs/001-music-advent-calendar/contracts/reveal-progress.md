@@ -22,7 +22,7 @@ The date identifies a scheduled door, not a content revision. JSON content, time
 
 1. Obtain the storage object and read only the active edition's key inside a failure boundary; even obtaining `localStorage` may throw.
 2. Missing, inaccessible, unreadable JSON, unsupported version, wrong edition, wrong envelope type, or a non-array `openedDates` value yields an empty set silently.
-3. For a compatible envelope, filter individual entries by type and membership in the active edition's 24 dates; deduplicate and retain every valid applicable date. Ignore extra envelope fields for forward tolerance.
+3. For a compatible envelope, filter individual entries by type and membership in the active edition's 25 dates; deduplicate and retain every valid applicable date. Ignore extra envelope fields for forward tolerance.
 4. Do not filter by today's date or discovery presence. A known future/empty door can legitimately have retained opened progress.
 5. Do not erase current-visit successes on a later failed read. Reconcile a successful read by union with valid in-memory progress.
 

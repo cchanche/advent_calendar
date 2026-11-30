@@ -14,7 +14,7 @@ One JSON file, `src/content/edition.json`, describes the single active edition. 
 | `id`            | string              | Stable lowercase ASCII slug, matching `^[a-z0-9]+(?:-[a-z0-9]+)*$`; unique to this edition |
 | `name`          | string              | Nonblank display name                                                                      |
 | `year`          | integer             | 1000–9999, permitting canonical four-digit dates                                           |
-| `doors`         | array of DailyEntry | Exactly 24 entries, covering December 1–24 of `year` exactly once                          |
+| `doors`         | array of DailyEntry | Exactly 25 entries, covering December 1–25 of `year` exactly once                          |
 
 **Identity**: `id` and `year` are fixed for the life of an edition. Editing the name, notes, artwork, or listening destination does not change identity. A different year/edition uses a new ID and separate progress; there is no edition catalog UI.
 
@@ -24,7 +24,7 @@ One JSON file, `src/content/edition.json`, describes the single active edition. 
 
 | Field       | Type                       | Rules                                                                                   |
 | ----------- | -------------------------- | --------------------------------------------------------------------------------------- |
-| `date`      | string                     | Exact `YYYY-12-DD`, with `DD` from `01` through `24` and year equal to the edition year |
+| `date`      | string                     | Exact `YYYY-12-DD`, with `DD` from `01` through `25` and year equal to the edition year |
 | `discovery` | MusicalDiscovery or `null` | Explicit null is a valid empty day; omission is an authoring error                      |
 
 **Identity and relationships**: `(edition.id, date)` identifies the door. Every entry belongs to exactly one edition and contains zero or one discovery. The displayed day number comes from the validated date. Render in ascending date order regardless of array order. Do not create a separate content ID, unlock timestamp, or per-user schedule.
@@ -94,12 +94,12 @@ A canonical `YYYY-MM-DD` key built from device-local year/month/day components. 
 
 | Field             | Values / derivation                                                                                     |
 | ----------------- | ------------------------------------------------------------------------------------------------------- |
-| `phase`           | `not-started` before December 1; `active` on December 1–24; `ended` afterward, including later years    |
-| `nextOpeningDate` | December 1 before season; following scheduled date during December 1–23; absent from December 24 onward |
+| `phase`           | `not-started` before December 1; `active` on December 1–25; `ended` afterward, including later years    |
+| `nextOpeningDate` | December 1 before season; following scheduled date during December 1–24; absent from December 25 onward |
 | `openedCount`     | Size of valid opened date set, independent of content presence                                          |
-| `allDoorsOpened`  | True only when all 24 known doors have opened progress                                                  |
+| `allDoorsOpened`  | True only when all 25 known doors have opened progress                                                  |
 
-December 24 remains the final active day with no further scheduled opening. December 25 and later display an ended schedule while preserving all populated discoveries. The next date is a schedule fact, not a promise that content exists or an instruction to postpone catch-up.
+December 25 is the final active day with no further scheduled opening. December 26 and later display an ended schedule while preserving all populated discoveries. The next date is a schedule fact, not a promise that content exists or an instruction to postpone catch-up.
 
 ### DoorPresentation
 

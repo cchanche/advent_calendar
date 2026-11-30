@@ -293,7 +293,7 @@ test("future supplied and empty versions of the same date have identical inspect
   expect(presentations[0]).toBe(presentations[1]);
 });
 
-test.each([0, 2, 24])(
+test.each([0, 2, 24, 25])(
   "all-unwrapped collection marks and passes only its %s opened dates to the summary",
   async (count) => {
     const source = createEdition({ emptyDays: [1] });
@@ -316,7 +316,7 @@ test.each([0, 2, 24])(
     );
     expect(summary).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        schedule: expect.objectContaining({ openedCount: count, allDoorsOpened: count === 24 }),
+        schedule: expect.objectContaining({ openedCount: count, allDoorsOpened: count === 25 }),
       }),
       undefined,
     );
@@ -331,7 +331,7 @@ test.each([0, 2, 24])(
 test("independent reveal/listen/return journey and repeated any-order catch-up", async () => {
   const { clock } = start();
   await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
-  expect(screen.getAllByRole("button", { name: /December \d+, 2026/ })).toHaveLength(24);
+  expect(screen.getAllByRole("button", { name: /December \d+, 2026/ })).toHaveLength(25);
   expect(
     screen
       .getByRole("button", { name: /Pick up record.*December 10, 2026/ })
@@ -408,7 +408,7 @@ test.each([1, 10, 23])(
     fireEvent.click(screen.getByRole("button", { name: "Help" }));
     expect(screen.getByText(/earlier.*any order.*no daily limit/i)).toBeTruthy();
     expect(
-      screen.getByText(/supplied discoveries.*catch-up and revisiting after December 24/i),
+      screen.getByText(/supplied discoveries.*catch-up and revisiting after December 25/i),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Back to the box" }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -426,8 +426,8 @@ test("empty today's content still explains the next scheduled opening", async ()
 
 test.each([
   [2026, 11, 30, /First opening: 1 Dec · midnight/],
-  [2026, 12, 24, /24 Dec 2026 · Last opening/],
-  [2026, 12, 25, /All opening dates have passed/],
+  [2026, 12, 25, /25 Dec 2026 · Last opening/],
+  [2026, 12, 26, /All opening dates have passed/],
   [2027, 1, 1, /All opening dates have passed/],
   [2027, 12, 10, /All opening dates have passed/],
 ])("schedule wording at %s-%s-%s", async (year, month, day, message) => {
@@ -437,24 +437,24 @@ test.each([
   expect(screen.queryByText(/Next opening/)).toBeNull();
   expect(screen.queryByText(/all.*doors.*opened/i)).toBeNull();
   if (month === 11) {
-    expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(24);
+    expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(25);
     return;
   }
   expect(screen.getByRole("button", { name: "Pick up record — December 2, 2026" })).toBeTruthy();
-  for (const date of ["24", "03", "01"]) {
+  for (const date of ["25", "03", "01"]) {
     await select(date);
     await openHeld();
     await screen.findByRole("heading", { name: `Synthetic Selection ${date}` });
     expect(screen.getByText(message)).toBeTruthy();
     putBack();
   }
-  await select("24");
+  await select("25");
   await openHeld();
   expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
 });
 
-test.each(["#day/2026-12-11", "#day/2026-12-12"])(
+test.each(["#day/2026-12-11", "#day/2026-12-12", "#day/2026-12-25"])(
   "guards future direct route %s without disclosing content presence",
   async (fragment) => {
     start(createEdition({ emptyDays: [12] }), fragment);
@@ -472,7 +472,7 @@ test.each(["#day/2026-12-11", "#day/2026-12-12"])(
 
 test.each([
   "#wrong",
-  "#day/2026-12-25",
+  "#day/2026-12-26",
   "#day/2027-12-01",
   "#day/2026-12-1",
   "#day/2026-12-01/extra",

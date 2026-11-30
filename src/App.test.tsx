@@ -43,8 +43,8 @@ test.each(["", "?mode=normal", "?mode=TEST", "?mode=", "?test", "?other=test"])(
     await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
     const collection = screen.getByRole("list", { name: "December doors" });
     const slots = within(collection).getAllByRole("listitem");
-    expect(slots).toHaveLength(24);
-    expect(within(collection).getAllByRole("button")).toHaveLength(24);
+    expect(slots).toHaveLength(25);
+    expect(within(collection).getAllByRole("button")).toHaveLength(25);
     for (const [index, slot] of slots.entries()) {
       const day = index + 1;
       const available = day <= 10;
@@ -69,7 +69,7 @@ test.each(["", "?mode=normal", "?mode=TEST", "?mode=", "?test", "?other=test"])(
 );
 
 test("the exact test query uses the production loader with all future supplied dates eligible", async () => {
-  window.history.replaceState(null, "", "/?mode=test#day/2042-12-24");
+  window.history.replaceState(null, "", "/?mode=test#day/2042-12-25");
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(2026, 10, 30, 12));
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -85,7 +85,7 @@ test("the exact test query uses the production loader with all future supplied d
   const slots = within(screen.getByRole("list", { name: "December doors" })).getAllByRole(
     "listitem",
   );
-  expect(slots).toHaveLength(24);
+  expect(slots).toHaveLength(25);
   for (const slot of slots) {
     expect(slot.getAttribute("data-available")).toBe("true");
     expect(slot.getAttribute("data-opened")).toBe("false");
@@ -157,21 +157,21 @@ test("a fresh production App mount clears test progress and reading despite a se
   const remove = vi.spyOn(Storage.prototype, "removeItem");
   const first = render(<App />);
   await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
-  for (const name of ["Pick up record — December 24, 2026", "Unwrap gift", "Open sleeve"]) {
+  for (const name of ["Pick up record — December 25, 2026", "Unwrap gift", "Open sleeve"]) {
     await act(async () => fireEvent.click(screen.getByRole("button", { name })));
   }
-  expect(screen.getByRole("heading", { name: "Synthetic Selection 24" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Synthetic Selection 25" })).toBeTruthy();
   expect(document.querySelectorAll('[data-record-slot][data-opened="true"]')).toHaveLength(1);
   expect(
-    document.querySelector('[data-record-slot="2026-12-24"]')?.getAttribute("data-opened"),
+    document.querySelector('[data-record-slot="2026-12-25"]')?.getAttribute("data-opened"),
   ).toBe("true");
   first.unmount();
-  window.history.replaceState(null, "", "/?mode=test#day/2026-12-24");
+  window.history.replaceState(null, "", "/?mode=test#day/2026-12-25");
   const second = render(<App />);
   await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
   expect(document.querySelectorAll('[data-record-slot][data-opened="true"]')).toHaveLength(0);
   expect(document.querySelector("[data-readable], .record-scene__held")).toBeNull();
-  const slot = document.querySelector('[data-record-slot="2026-12-24"]');
+  const slot = document.querySelector('[data-record-slot="2026-12-25"]');
   expect(slot?.getAttribute("data-opened")).toBe("false");
   expect(slot?.querySelector('.record-jacket[data-wrapped="true"]')).toBeTruthy();
   expect(fetch).toHaveBeenCalledTimes(2);

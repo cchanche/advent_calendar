@@ -283,7 +283,7 @@ test.each(["cleared", "invalid", "unavailable", "wrong-edition"])(
       );
     start({}, createLocalClock({ year: 2027, month: 1, day: 1 }));
     await screen.findByRole("button", { name: /Pick up record.*December 10, 2026/ });
-    expect(screen.getAllByRole("button", { name: /Pick up record/ })).toHaveLength(24);
+    expect(screen.getAllByRole("button", { name: /Pick up record/ })).toHaveLength(25);
     expect(
       document
         .querySelector('[data-record-slot="2026-12-10"] .record-jacket')
@@ -317,7 +317,7 @@ test("partial salvage restores future and empty opened dates before the first ca
   expect(
     screen.getByRole("button", { name: /Opened · unavailable.*December 24, 2026/ }),
   ).toBeTruthy();
-  expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(22);
+  expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(23);
   expect(browser.calls.writes).toEqual([]);
   expect(restored.onUnwrapped).not.toHaveBeenCalled();
   expect(restored.onOpened).not.toHaveBeenCalled();

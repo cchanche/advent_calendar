@@ -149,7 +149,11 @@ describe("date-only navigation", () => {
     expect(listener).not.toHaveBeenCalled();
   });
 
-  test.each(["#day/2026-12-25", "#day/2026-11-10", `#day/${date}/open`, "#held"])(
+  test("accepts the final day", () => {
+    expect(parseRoute("#day/2026-12-25")).toEqual({ kind: "day", date: "2026-12-25" });
+  });
+
+  test.each(["#day/2026-12-26", "#day/2026-11-10", `#day/${date}/open`, "#held"])(
     "rejects non-date route %s",
     (hash) => {
       expect(parseRoute(hash)).toEqual({ kind: "invalid" });

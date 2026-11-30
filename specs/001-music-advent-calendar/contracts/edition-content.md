@@ -6,7 +6,7 @@
 
 `src/content/edition.json` is the only active edition document. Its normative fields, relationships, normalization, and state-independent validation rules are in [data-model.md](../data-model.md). Every date has an explicit door and `discovery` value. Content deletion means changing the value to `null`, not deleting its door or changing its identity.
 
-Synthetic shape example below is valid JSON but intentionally only contains two doors; it is not publication-ready until all December 1–24 doors are present:
+Synthetic shape example below is valid JSON but intentionally only contains two doors; it is not publication-ready until all December 1–25 doors are present:
 
 ```json
 {
@@ -61,7 +61,7 @@ The browser obtains a build-generated URL for the active JSON using Vite's expli
 
 | Outcome                                                               | Application behavior                                          |
 | --------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Valid edition, including null days                                    | Show 24 doors using the current clock and valid progress      |
+| Valid edition, including null days                                    | Show 25 doors using the current clock and valid progress      |
 | Missing asset, unsuccessful response, decode failure, invalid edition | Calendar unavailable, brief experience-focused message, retry |
 | Valid edition with requested date absent/invalid in navigation        | Unavailable; Back to calendar only; no retry or substitution  |
 | Optional image fails after reveal                                     | Keep complete discovery text and listening action readable    |

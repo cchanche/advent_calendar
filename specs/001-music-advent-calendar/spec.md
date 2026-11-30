@@ -1,5 +1,10 @@
 # Feature Specification: Daily Music Advent Calendar
 
+**Edition-length amendment — 2026-11-30:** The owner extends the edition to 25 dated
+doors, December 1–25. December 25 is the final opening; the schedule ends December 26.
+Catch-up and saved progress remain unchanged. This supersedes 24-day schedule and
+completion references below without changing historical acceptance evidence.
+
 **Final acceptance amendment — 2026-11-30:** remaining physical-phone evidence is
 permanently waived under constitution 4.0.0. Functional requirements remain; missing
 observations are not passes. [Final closure](../acceptance-closure.md) supersedes earlier

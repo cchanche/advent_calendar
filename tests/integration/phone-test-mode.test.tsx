@@ -13,7 +13,7 @@ import {
 import { createEdition } from "../fixtures/editions";
 
 const edition = createEdition({ year: 2042, id: "synthetic-phone-test-2042" });
-const selectedDate = "2042-12-24";
+const selectedDate = "2042-12-25";
 let visibility: ReturnType<typeof installVisibility>;
 let scrollIntoViewDescriptor: PropertyDescriptor | undefined;
 
@@ -130,7 +130,7 @@ test.each(["America/Los_Angeles", "Pacific/Kiritimati"])(
       mode.now().getMonth(),
       mode.now().getDate(),
       mode.now().getHours(),
-    ]).toEqual([2042, 11, 24, 12]);
+    ]).toEqual([2042, 11, 25, 12]);
     for (const date of edition.doors.map((door) => door.date)) {
       expect(slot(date).dataset.available).toBe("true");
       expectWrapped(date);
@@ -150,7 +150,7 @@ test.each(["America/Los_Angeles", "Pacific/Kiritimati"])(
       mode.now().getMonth(),
       mode.now().getDate(),
       mode.now().getHours(),
-    ]).toEqual([2042, 11, 24, 12]);
+    ]).toEqual([2042, 11, 25, 12]);
     expect(onUnwrapped).not.toHaveBeenCalled();
     expect(onOpened).not.toHaveBeenCalled();
     await mode.loader.load();
@@ -175,7 +175,7 @@ test("the test loader preserves unavailable/retry handling and pins the validate
   expect(await mode.loader.load()).toBe(ready);
   expect(fetch).toHaveBeenCalledTimes(2);
   expect([mode.now().getFullYear(), mode.now().getMonth(), mode.now().getDate()]).toEqual([
-    2042, 11, 24,
+    2042, 11, 25,
   ]);
 });
 
@@ -211,9 +211,9 @@ test("test mode keeps pickup, unwrap and acknowledged opening separate and retai
   expect(slot().dataset.opened).toBe("false");
   await act(async () => ready.resolve());
   expect(onOpened).toHaveBeenCalledExactlyOnceWith(edition.id, selectedDate);
-  expect(screen.getByRole("heading", { name: "Synthetic Selection 24" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Synthetic Selection 25" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
-    "https://www.youtube.com/watch?v=synthetic24",
+    "https://www.youtube.com/watch?v=synthetic25",
   );
   expect(document.querySelectorAll('[data-record-slot][data-opened="true"]')).toHaveLength(1);
   expect(slot().dataset.opened).toBe("true");
@@ -232,7 +232,7 @@ test("test mode keeps pickup, unwrap and acknowledged opening separate and retai
   await pick();
   expect(document.querySelector('[data-pose="held-closed"]')).toBeTruthy();
   await click("Open sleeve");
-  expect(screen.getByRole("heading", { name: "Synthetic Selection 24" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Synthetic Selection 25" })).toBeTruthy();
   expect(onUnwrapped).toHaveBeenCalledOnce();
   expect(onOpened).toHaveBeenCalledOnce();
   unmount();

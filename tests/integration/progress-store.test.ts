@@ -308,7 +308,7 @@ test.each(["unwrap", "open"] as const)(
     const accesses = browser.calls.getter;
     expect(store[operation]("2026-12-10")).toBe(false);
     expect(store.unwrap("2026-12-10")).toBe(false);
-    for (const date of ["2026-12-25", "2027-12-01", " 2026-12-01", "unknown"]) {
+    for (const date of ["2026-12-26", "2027-12-01", " 2026-12-01", "unknown"]) {
       expect(store.unwrap(date)).toBe(false);
       expect(store.open(date)).toBe(false);
     }

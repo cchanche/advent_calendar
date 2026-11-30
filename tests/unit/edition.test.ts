@@ -184,6 +184,14 @@ describe("edition authoring boundary", () => {
     );
   });
 
+  test("requires December 25", () => {
+    const input = createEdition();
+    input.doors.pop();
+    expect(issuesFor(input)).toContainEqual(
+      expect.objectContaining({ code: "missing-door", date: "2026-12-25" }),
+    );
+  });
+
   test.each([undefined, 1, "2026-12-1", " 2026-12-01 ", "2026-02-30", "synthetic-private-date"])(
     "rejects malformed dates using their index (%j)",
     (date) => {
@@ -198,7 +206,7 @@ describe("edition authoring boundary", () => {
     },
   );
 
-  test.each(["2026-11-30", "2026-12-25", "2028-02-29"])(
+  test.each(["2026-11-30", "2026-12-26", "2028-02-29"])(
     "rejects canonical out-of-schedule %s",
     (date) => {
       const input = createEdition();

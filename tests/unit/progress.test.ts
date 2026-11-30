@@ -125,7 +125,7 @@ describe("edition-scoped progress envelopes", () => {
       7,
       {},
       ["2026-12-03"],
-      "2026-12-25",
+      "2026-12-26",
       "2027-12-07",
       "2026-12-7",
       " 2026-12-03 ",
@@ -139,6 +139,12 @@ describe("edition-scoped progress envelopes", () => {
       );
       expect(restoreProgress(envelope(version, [], []), edition, version)).toEqual(progress());
     }
+  });
+
+  test("retains December 25 progress", () => {
+    expect(restoreProgress(envelope(2, [], ["2026-12-25"]), edition, 2)).toEqual(
+      progress(["2026-12-25"], ["2026-12-25"]),
+    );
   });
 
   test("unions both milestones, normalizes opened inclusion and leaves sources unchanged", () => {

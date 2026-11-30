@@ -1,5 +1,9 @@
 # Quickstart and Validation Guide
 
+**Edition-length amendment — 2026-11-30:** The current schedule runs December 1–25,
+with 25 doors; earlier 24-day procedure examples are historical. The frozen performance
+fixture remains unchanged and is not a valid current edition.
+
 **Final closure — 2026-11-30:** existing Spec Kit acceptance is closed by evidence
 and owner waivers. Remaining phone evidence is permanently waived; do not request it.
 [Closure](../acceptance-closure.md) supersedes the earlier blockers/procedures below.

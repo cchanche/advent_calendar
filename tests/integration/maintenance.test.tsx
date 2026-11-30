@@ -170,7 +170,7 @@ test.each([
         expect(window.location.hash).toBe("#day/2026-12-07");
         fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
       }
-      expect(document.querySelectorAll(".record-scene [data-record-slot]")).toHaveLength(24);
+      expect(document.querySelectorAll(".record-scene [data-record-slot]")).toHaveLength(25);
       expect(within(holder(3)).getByRole("img", { name: "Opened" })).toBeTruthy();
       expect(within(holder(7)).getByRole("img", { name: "Opened" })).toBeTruthy();
       expect(holder(7).getAttribute("data-availability")).toBe(
@@ -192,8 +192,8 @@ test.each([
 test.each([false, true])(
   "unopened future empty/populated snapshots stay locked; a later visit still requires intention (post-season=%s)",
   async (postSeason) => {
-    const snapshots = createMaintenanceSnapshots(24);
-    window.history.replaceState(null, "", "/#day/2026-12-24");
+    const snapshots = createMaintenanceSnapshots(25);
+    window.history.replaceState(null, "", "/#day/2026-12-25");
     for (const source of [
       snapshots.beforeAdd,
       snapshots.added,
@@ -202,9 +202,9 @@ test.each([false, true])(
       snapshots.restored,
     ]) {
       const mounted = start(source);
-      await screen.findByText("Opens December 24, 2026 at midnight.");
-      expect(holder(24).getAttribute("data-availability")).toBe("locked");
-      expect(within(holder(24)).getByRole("button").getAttribute("aria-disabled")).toBe("true");
+      await screen.findByText("Opens December 25, 2026 at midnight.");
+      expect(holder(25).getAttribute("data-availability")).toBe("locked");
+      expect(within(holder(25)).getByRole("button").getAttribute("aria-disabled")).toBe("true");
       expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
       expectNoReading();
       expect(browser.calls.writes).toEqual([]);
@@ -213,24 +213,24 @@ test.each([false, true])(
     const clock = createLocalClock({
       year: postSeason ? 2027 : 2026,
       month: postSeason ? 1 : 12,
-      day: postSeason ? 1 : 24,
+      day: postSeason ? 1 : 25,
     });
     const empty = start(snapshots.deleted, clock);
     fireEvent.click(
-      await screen.findByRole("button", { name: "Pick up record — December 24, 2026" }),
+      await screen.findByRole("button", { name: "Pick up record — December 25, 2026" }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
     expect(screen.getByText(/Come back later/)).toBeTruthy();
     expectNoReading();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
     expect(empty.reload).not.toHaveBeenCalled();
-    expect(window.location.hash).toBe("#day/2026-12-24");
+    expect(window.location.hash).toBe("#day/2026-12-25");
     empty.unmount();
     start(snapshots.restored, clock);
-    await screen.findByRole("button", { name: "Pick up record — December 24, 2026" });
+    await screen.findByRole("button", { name: "Pick up record — December 25, 2026" });
     expect(screen.queryByRole("heading", { name: "Synthetic restored selection" })).toBeNull();
     expect(browser.calls.writes).toEqual([]);
-    await openRecord(24);
+    await openRecord(25);
     await screen.findByRole("heading", { name: "Synthetic restored selection" });
     expect(browser.calls.writes).toHaveLength(2);
   },

@@ -1,5 +1,9 @@
 # Feature Specification: Physical Record Opening
 
+**Edition-length amendment — 2026-11-30:** The inherited calendar now has 25 dated
+doors through December 25; see the [calendar specification](../001-music-advent-calendar/spec.md).
+This supersedes earlier 24-door references without changing historical acceptance evidence.
+
 **Final acceptance amendment — 2026-11-30:** existing acceptance is closed by recorded
 evidence and owner waivers. Constitution 4.0.0 permanently waives remaining phone evidence
 for US/FR/QR/SC, contracts, S02/S03 and release acceptance. Functional behavior remains

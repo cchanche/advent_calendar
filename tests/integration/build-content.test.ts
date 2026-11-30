@@ -210,8 +210,8 @@ describe("publication through the registered Vite build gate", () => {
     input.doors[1].discovery!.artwork!.file = "missing-two.png";
     input.doors.reverse();
     const message = await failureMessage(await fixture(input));
-    expect(message).toContain("2026-12-01 doors[23].discovery.artwork.file");
-    expect(message).toContain("2026-12-02 doors[22].discovery.artwork.file");
+    expect(message).toContain("2026-12-01 doors[24].discovery.artwork.file");
+    expect(message).toContain("2026-12-02 doors[23].discovery.artwork.file");
     expect(message).not.toContain("missing-one");
     expect(message).not.toContain("missing-two");
   });

@@ -40,7 +40,7 @@ describe("local dates and spoiler-free doors", () => {
     expect(localDate(new Date(2027, 0, 2))).toBe("2027-01-02");
   });
 
-  test("sorts all 24 dates and distinguishes today from unlimited earlier releases", () => {
+  test("sorts all 25 dates and distinguishes today from unlimited earlier releases", () => {
     const source = edition();
     const doors = deriveDoors(
       { ...source, doors: [...source.doors].reverse() },
@@ -61,7 +61,7 @@ describe("local dates and spoiler-free doors", () => {
   test("future populated and empty doors have identical safe presentations", () => {
     const populated = deriveDoors(edition(), "2026-11-30", new Set());
     const empty = deriveDoors(
-      edition(Array.from({ length: 24 }, (_, i) => i + 1)),
+      edition(Array.from({ length: 25 }, (_, i) => i + 1)),
       "2026-11-30",
       new Set(),
     );
@@ -94,8 +94,9 @@ describe("fixed-edition schedule and progress counts", () => {
     ["2026-12-01", "active", "2026-12-02"],
     ["2026-12-10", "active", "2026-12-11"],
     ["2026-12-23", "active", "2026-12-24"],
-    ["2026-12-24", "active", undefined],
-    ["2026-12-25", "ended", undefined],
+    ["2026-12-24", "active", "2026-12-25"],
+    ["2026-12-25", "active", undefined],
+    ["2026-12-26", "ended", undefined],
     ["2027-01-01", "ended", undefined],
     ["2027-12-01", "ended", undefined],
     ["2028-12-24", "ended", undefined],
@@ -116,8 +117,21 @@ describe("fixed-edition schedule and progress counts", () => {
     }
   });
 
+  test("the final door unlocks on December 25 and remains available afterward", () => {
+    const source = edition();
+    expect(deriveDoors(source, "2026-12-24", new Set())[24].state).toBe("locked");
+    expect(deriveDoors(source, "2026-12-25", new Set())[24]).toMatchObject({
+      state: "available",
+      availability: "today",
+    });
+    expect(deriveDoors(source, "2026-12-26", new Set())[24]).toMatchObject({
+      state: "available",
+      availability: "catch-up",
+    });
+  });
+
   test("empty content and array order never change scheduled openings", () => {
-    const source = edition(Array.from({ length: 24 }, (_, index) => index + 1));
+    const source = edition(Array.from({ length: 25 }, (_, index) => index + 1));
     expect(
       deriveSchedule({ ...source, doors: [...source.doors].reverse() }, "2026-12-10", new Set()),
     ).toEqual(deriveSchedule(edition(), "2026-12-10", new Set()));
@@ -125,7 +139,7 @@ describe("fixed-edition schedule and progress counts", () => {
 
   test("counts only known opened dates, including empty and future doors after rollback", () => {
     const source = edition([24]);
-    const opened = new Set(["2026-12-01", "2026-12-24", "2026-12-25", "2027-12-01"]);
+    const opened = new Set(["2026-12-01", "2026-12-24", "2026-12-26", "2027-12-01"]);
     for (const today of ["2026-11-30", "2026-12-25", "2027-12-10"]) {
       expect(deriveSchedule(source, today, opened)).toMatchObject({
         openedCount: 2,
@@ -135,14 +149,14 @@ describe("fixed-edition schedule and progress counts", () => {
     const all = new Set(source.doors.map((door) => door.date));
     expect(deriveSchedule(source, "2026-11-30", all)).toMatchObject({
       phase: "not-started",
-      openedCount: 24,
+      openedCount: 25,
       allDoorsOpened: true,
     });
     all.delete("2026-12-24");
-    all.add("2026-12-25");
+    all.add("2026-12-26");
     expect(deriveSchedule(source, "2027-12-24", all)).toMatchObject({
       phase: "ended",
-      openedCount: 23,
+      openedCount: 24,
       allDoorsOpened: false,
     });
   });
@@ -205,7 +219,7 @@ describe("record capabilities and safe presentation", () => {
   );
 
   test("future wrapped supplied and empty entries serialize identically, including capabilities", () => {
-    const days = Array.from({ length: 24 }, (_, index) => index + 1);
+    const days = Array.from({ length: 25 }, (_, index) => index + 1);
     const supplied = edition([], days);
     const empty = edition(days);
     const progress = recordProgress(supplied);
@@ -363,7 +377,7 @@ describe("record capabilities and safe presentation", () => {
       });
       const fullyOpened = recordProgress(source, dates, dates);
       expect(deriveSchedule(source, today, fullyOpened.opened)).toMatchObject({
-        openedCount: 24,
+        openedCount: 25,
         allDoorsOpened: true,
       });
       expect(deriveSchedule(source, today, fullyOpened.opened).nextOpeningDate).toBe(

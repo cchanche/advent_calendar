@@ -279,7 +279,7 @@ test.each([
   expectNoMilestone(setup);
 });
 
-test.each(["#wrong", "#day/2026-12-25", "#day/2027-12-10"])(
+test.each(["#wrong", "#day/2026-12-26", "#day/2027-12-10"])(
   "invalid or unknown cold date %s returns by pushing calendar without replaying history",
   async (hash) => {
     const setup = fixture({ saved: "opened" });

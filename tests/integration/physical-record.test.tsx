@@ -290,7 +290,7 @@ test("§§1, 4–5: separate contacts and indefinite held pauses earn exactly U 
     date,
     operation: "unwrap",
   });
-  expect(screen.getByText("0 of 24 opened")).toBeTruthy();
+  expect(screen.getByText("0 of 25 opened")).toBeTruthy();
   expect(document.querySelector("[data-readable]")).toBeNull();
   expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   await act(async () => {
@@ -305,7 +305,7 @@ test("§§1, 4–5: separate contacts and indefinite held pauses earn exactly U 
   expect(panel("right").dataset.active).toBe("false");
   assertCompletePanels(discovery);
   expect(onMilestone.mock.calls.map(([event]) => event.operation)).toEqual(["unwrap", "open"]);
-  expect(screen.getByText("1 of 24 opened")).toBeTruthy();
+  expect(screen.getByText("1 of 25 opened")).toBeTruthy();
   expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
     discovery.sources.youtube,
   );
@@ -352,7 +352,7 @@ test("§§3, 7: return uses the current same-date holder after layout and scroll
   await returnRecord();
   expect(pose()).toBe("collection");
   expect(slot(date).querySelector('.record-jacket[data-wrapped="true"]')).toBeTruthy();
-  expect(document.querySelectorAll(".record-jacket")).toHaveLength(24);
+  expect(document.querySelectorAll(".record-jacket")).toHaveLength(25);
   expect(neighbor.getBoundingClientRect().top - slot(date).getBoundingClientRect().top).toBe(
     spacing,
   );
@@ -575,7 +575,7 @@ test("production: departed preparation stays stale after same-date reentry and h
   expect(app.onOpened).not.toHaveBeenCalled();
   expect(app.storage.calls.writes).toHaveLength(1);
   expect(document.querySelectorAll(".record-scene")).toHaveLength(1);
-  expect(document.querySelectorAll(".record-jacket")).toHaveLength(24);
+  expect(document.querySelectorAll(".record-jacket")).toHaveLength(25);
 });
 
 test("production: a later renderer failure preserves earned O and retains retry and return", async () => {

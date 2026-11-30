@@ -164,8 +164,9 @@ test("hidden pages suspend reads and resume immediately with the current date", 
 
 test.each([
   [11, 30, 12, 1, /Next opening: 2 Dec · midnight/],
-  [12, 23, 12, 24, /24 Dec 2026 · Last opening/],
-  [12, 24, 12, 25, /All opening dates have passed/],
+  [12, 23, 12, 24, /Next opening: 25 Dec · midnight/],
+  [12, 24, 12, 25, /25 Dec 2026 · Last opening/],
+  [12, 25, 12, 26, /All opening dates have passed/],
 ])(
   "visible schedule crosses %s/%s into %s/%s without reload",
   async (month, day, nextMonth, nextDay, message) => {
@@ -177,7 +178,7 @@ test.each([
     });
     expect(screen.getByText(message)).toBeTruthy();
     expect(
-      door(Math.min(nextDay, 24), nextDay <= 24 ? "Available today" : "Available · catch up"),
+      door(Math.min(nextDay, 25), nextDay <= 25 ? "Available today" : "Available · catch up"),
     ).toBeTruthy();
     expect(onOpened).not.toHaveBeenCalled();
   },
@@ -193,7 +194,7 @@ test.each(["focus", "visibility", "pageshow"] as const)(
     expect(screen.getByText(/All opening dates have passed/)).toBeTruthy();
     local.setLocal({ year: 2026, month: 11, day: 30 });
     act(() => resume(event));
-    expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(24);
+    expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(25);
     expect(onOpened).not.toHaveBeenCalled();
   },
 );
@@ -268,7 +269,7 @@ test("resume refreshes an already visible locked detail and navigation guards be
   const holder = document.querySelector('[data-record-slot="2026-12-11"]');
   if (!holder) throw new Error("Missing synthetic December 11 holder");
   // jsdom has no layout: keep the selected holder nearest the inspection line
-  // when revoked pickup returns to collection, rather than tying all 24 at zero.
+  // when revoked pickup returns to collection, rather than tying all 25 at zero.
   vi.spyOn(holder, "getBoundingClientRect").mockReturnValue(
     new DOMRect(0, window.innerHeight * 0.45 - 100, 300, 200),
   );

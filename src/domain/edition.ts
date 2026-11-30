@@ -297,17 +297,17 @@ class EditionParser {
       year === undefined
         ? []
         : Array.from(
-            { length: 24 },
+            { length: 25 },
             (_, index) => `${year}-12-${String(index + 1).padStart(2, "0")}`,
           ),
     );
     const seen = new Set<string>();
     const doors: DailyEntry[] = [];
     if (!Array.isArray(item.doors))
-      this.issue("invalid-field", "doors", "Supply an array of 24 dated doors.");
+      this.issue("invalid-field", "doors", "Supply an array of 25 dated doors.");
     else {
-      if (item.doors.length !== 24)
-        this.issue("invalid-field", "doors", "Supply exactly 24 dated doors.");
+      if (item.doors.length !== 25)
+        this.issue("invalid-field", "doors", "Supply exactly 25 dated doors.");
       for (const [index, value] of item.doors.entries()) {
         const path = `doors[${index}]`;
         const date = isRecord(value) ? canonicalDate(value.date) : undefined;
@@ -320,7 +320,7 @@ class EditionParser {
             this.issue(
               "out-of-schedule",
               `${path}.date`,
-              "Use December 1–24 in the edition year.",
+              "Use December 1–25 in the edition year.",
               date,
             );
           if (seen.has(date))

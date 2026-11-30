@@ -78,7 +78,7 @@ test("native browsing changes inspection with stable DOM slots/order and no navi
   const slots = [...document.querySelectorAll("[data-record-slot]")];
   const anchors = slots.map((slot) => slot.querySelector("[data-record-anchor]"));
   const dividers = slots.map((slot) => slot.querySelector("[data-record-divider]"));
-  expect(slots).toHaveLength(24);
+  expect(slots).toHaveLength(25);
   for (const element of [...anchors, ...dividers]) expect(element).not.toBeNull();
   const historyLength = window.history.length;
   const push = vi.spyOn(window.history, "pushState");
@@ -95,7 +95,7 @@ test("native browsing changes inspection with stable DOM slots/order and no navi
     expect([...document.querySelectorAll("[data-record-slot]")]).toEqual(slots);
     expect(slots.map((slot) => slot.querySelector("[data-record-anchor]"))).toEqual(anchors);
     expect(slots.map((slot) => slot.querySelector("[data-record-divider]"))).toEqual(dividers);
-    expect(document.querySelectorAll('.record-jacket[data-wrapped="true"]')).toHaveLength(24);
+    expect(document.querySelectorAll('.record-jacket[data-wrapped="true"]')).toHaveLength(25);
     expect(
       document.querySelector('.record-scene__held, [data-gap="true"], img, [data-readable]'),
     ).toBeNull();
@@ -160,7 +160,7 @@ test("one persistent collection transfers one jacket and earns unwrap separately
   const collection = screen.getByRole("list", { name: "December doors" });
   const slot = holder();
   const anchor = slot.querySelector("[data-record-anchor]");
-  expect(document.querySelectorAll(".record-jacket")).toHaveLength(24);
+  expect(document.querySelectorAll(".record-jacket")).toHaveLength(25);
   expect(document.querySelector("img, [data-readable]")).toBeNull();
   expect(artworkUrl).not.toHaveBeenCalled();
   await tap("Pick up record — December 10, 2026");
@@ -169,7 +169,7 @@ test("one persistent collection transfers one jacket and earns unwrap separately
   expect(slot.querySelector("[data-record-anchor]")).toBe(anchor);
   expect(slot.dataset.gap).toBe("true");
   expect(slot.querySelector(".record-jacket")).toBeNull();
-  expect(document.querySelectorAll(".record-jacket")).toHaveLength(24);
+  expect(document.querySelectorAll(".record-jacket")).toHaveLength(25);
   expect(document.querySelectorAll(".record-scene")).toHaveLength(1);
   expect(document.querySelectorAll("ol")).toHaveLength(1);
   expect(storage.calls.writes).toHaveLength(0);

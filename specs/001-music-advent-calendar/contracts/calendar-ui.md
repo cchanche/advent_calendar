@@ -1,5 +1,9 @@
 # Contract: Calendar Navigation and Visitor Experience
 
+**Edition-length amendment — 2026-11-30:** The inherited calendar has 25 doors through
+December 25; see the [calendar specification](../spec.md) for the updated schedule.
+Earlier 24-day references below are superseded.
+
 **Acceptance amendment — 2026-11-27:** Device/performance references in this original
 contract are superseded by the amended [specification](../spec.md) and
 [current acceptance scope](../../acceptance-scope.md): A2275/iOS 27.2.1 bundled Safari;

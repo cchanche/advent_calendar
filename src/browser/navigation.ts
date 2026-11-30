@@ -5,7 +5,7 @@ export type CalendarRoute =
 
 export function parseRoute(hash: string): CalendarRoute {
   if (hash === "" || hash === "#calendar") return { kind: "calendar" };
-  const match = /^#day\/([1-9]\d{3}-12-(?:0[1-9]|1\d|2[0-4]))$/.exec(hash);
+  const match = /^#day\/([1-9]\d{3}-12-(?:0[1-9]|1\d|2[0-5]))$/.exec(hash);
   return match ? { kind: "day", date: match[1] } : { kind: "invalid" };
 }
 

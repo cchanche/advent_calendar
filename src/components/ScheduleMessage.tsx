@@ -7,7 +7,7 @@ export function ScheduleMessage({ schedule, year }: { schedule: CalendarSchedule
     const opening = phase === "not-started" ? "First" : "Next";
     message = `${opening} opening: ${Number(nextOpeningDate.slice(8))} Dec · midnight`;
   } else if (phase === "active") {
-    message = `24 Dec ${year} · Last opening. Catch up or revisit.`;
+    message = `25 Dec ${year} · Last opening. Catch up or revisit.`;
   } else {
     message = "All opening dates have passed. Catch up or revisit.";
   }

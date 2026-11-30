@@ -289,7 +289,7 @@ test("§§4–6: usable fallback earns only U; complete unvisited right earns O 
   expect(scene.controller.requests).toHaveLength(preparations);
   expect(scene.onMilestone).toHaveBeenCalledTimes(2);
   await putBack();
-  expect(screen.getByText("1 of 24 opened")).toBeTruthy();
+  expect(screen.getByText("1 of 25 opened")).toBeTruthy();
 });
 
 test("§5: returning after complete presentation retains O without ever visiting right", async () => {
@@ -299,7 +299,7 @@ test("§5: returning after complete presentation retains O without ever visiting
   await completeInside(scene.open());
   expect(activePanel().dataset.recordPanel).toBe("left");
   await putBack();
-  expect(screen.getByText("1 of 24 opened")).toBeTruthy();
+  expect(screen.getByText("1 of 25 opened")).toBeTruthy();
   await scene.pickup();
   expect(requiredElement("[data-pose]").dataset.pose).toBe("held-closed");
   fireEvent.click(requiredElement("[data-record-object]"));
@@ -317,7 +317,7 @@ test("§6: an unusable closed rendering cannot earn U even when preparation reso
   expect(requiredElement(`[data-record-slot="${scene.date}"] .record-jacket`).dataset.wrapped).toBe(
     "true",
   );
-  expect(screen.getByText("0 of 24 opened")).toBeTruthy();
+  expect(screen.getByText("0 of 25 opened")).toBeTruthy();
 });
 
 const requiredFields = [
@@ -346,7 +346,7 @@ test.each(
     await scene.unwrap();
     await completeInside(scene.open());
     expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
-    expect(screen.getByText("0 of 24 opened")).toBeTruthy();
+    expect(screen.getByText("0 of 25 opened")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     await putBack();
     expect(
@@ -415,7 +415,7 @@ test.each(["left", "right"] as const)(
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
     await putBack();
-    expect(screen.getByText("0 of 24 opened")).toBeTruthy();
+    expect(screen.getByText("0 of 25 opened")).toBeTruthy();
   },
 );
 
@@ -464,7 +464,7 @@ test.each(["unwrap", "open"] as const)(
     expect(milestones(scene.onMilestone)).toEqual(
       operation === "unwrap" ? ["unwrap"] : ["unwrap", "open"],
     );
-    expect(screen.getByText(`${operation === "unwrap" ? 0 : 1} of 24 opened`)).toBeTruthy();
+    expect(screen.getByText(`${operation === "unwrap" ? 0 : 1} of 25 opened`)).toBeTruthy();
     await scene.pickup();
     expect(requiredElement("[data-pose]").dataset.pose).toBe("held-closed");
   },
@@ -706,7 +706,7 @@ test.each(["left", "right"] as const)(
     await scene.unwrap();
     await completeInside(scene.open());
     expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
-    expect(screen.getByText("0 of 24 opened")).toBeTruthy();
+    expect(screen.getByText("0 of 25 opened")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     await putBack();
     expect(

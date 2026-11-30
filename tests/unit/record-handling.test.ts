@@ -562,7 +562,7 @@ describe("current content, rollback and retained reading", () => {
       expect(visitor.state.pose.kind).toBe("date-preview");
       expect(visitor.state.candidate).toBeNull();
     }
-    visitor.send({ type: "navigate", date: "2026-12-25" });
+    visitor.send({ type: "navigate", date: "2026-12-26" });
     expect(visitor.state).toMatchObject({
       pose: { kind: "collection" },
       stage: "unavailable",
