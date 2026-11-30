@@ -1686,6 +1686,13 @@ async function runScene(plan, status) {
                   };
                   requestAnimationFrame(sample);
                 })()`);
+                // Holder positioning now uses the study's rAF scroll before
+                // extraction. Sample the interruption target after that scroll,
+                // while the travel animation this scenario exercises is active.
+                if (step.requireMotionActive)
+                  await waitFor(
+                    `document.getAnimations().some(animation => animation.playState === 'running' && animation.effect?.target?.classList.contains('record-scene__travel'))`,
+                  );
                 const box = await evaluate(`(() => {
                   const element = document.querySelector(${selector});
                   const r = element.getBoundingClientRect();

@@ -313,17 +313,65 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     };
   }
 
-  function position(): Path | null {
-    // At most one corrective positioning pass; always remeasure actual placement.
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      const measured = path();
-      if (!measured?.fits) return null;
-      readOptions().collection.scrollTo(measured.target);
+  function position(own: number, correction = 0): Path | null | Promise<Path | null> {
+    const measured = path();
+    if (!measured?.fits) return null;
+    const { collection, travel } = readOptions();
+    const start = collection.getScrollTop();
+    const target = measured.target;
+    const alignSource = () => {
+      if (returning) return true;
+      const current = path();
+      const source = current?.fits ? transform(current.pose) : null;
+      if (!current || !source) return false;
+      orient(current.pose);
+      write(travel.current, "transform", source);
+      occlude(true);
+      return true;
+    };
+    const verify = (): Path | null | Promise<Path | null> => {
       const updated = path();
       if (!updated?.fits) return null;
-      if (Math.abs(updated.target - readOptions().collection.getScrollTop()) <= 1) return updated;
+      if (Math.abs(updated.target - collection.getScrollTop()) <= 1) return updated;
+      // At most one corrective pass; always remeasure actual placement.
+      return correction < 1 ? position(own, correction + 1) : null;
+    };
+    if (Math.abs(target - start) <= 1 || reduced()) {
+      collection.scrollTo(target);
+      return verify();
     }
-    return null;
+    if (!alignSource()) return null;
+    // Match record-pickup-study's cancellable 360ms cubic ease-out, rather
+    // than jumping or delegating pacing/cancellation to native smooth scroll.
+    return new Promise((resolve) => {
+      let began: number | undefined;
+      let frameId: number;
+      let complete = false;
+      const completePosition = (cancelled: boolean) => {
+        if (complete) return;
+        complete = true;
+        cancelAnimationFrame(frameId);
+        clearTimeout(timer);
+        pending.delete(cancel);
+        resolve(cancelled || own !== revision ? null : verify());
+      };
+      const cancel = () => completePosition(true);
+      pending.add(cancel);
+      const timer = setTimeout(() => {
+        // A throttled frame loop must not leave handling waiting indefinitely.
+        if (own === revision) finish(returning ? "collection" : "held");
+      }, 900);
+      const frame = (now: number) => {
+        if (complete || own !== revision) return;
+        began ??= now;
+        const progress = Math.min(1, (now - began) / 360);
+        collection.scrollTo(start + (target - start) * (1 - (1 - progress) ** 3));
+        if (!alignSource()) return completePosition(true);
+        if (progress < 1) frameId = requestAnimationFrame(frame);
+        else completePosition(false);
+      };
+      frameId = requestAnimationFrame(frame);
+    });
   }
 
   function locate() {
@@ -478,7 +526,9 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     phase = "positioning-pickup";
     const options = readOptions();
     write(options.veil.current, "opacity", "0");
-    const measured = position();
+    const positioning = position(own);
+    const measured = positioning instanceof Promise ? await positioning : positioning;
+    if (own !== revision) return;
     if (!measured || !options.tilt.current) return recover(own);
     const source = transform(measured.pose);
     const release = transform(measured.pose, measured.releaseDistance);
@@ -533,7 +583,9 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
       if (own !== revision || !gathered.every(Boolean)) return;
     }
     phase = "positioning-return";
-    const measured = position();
+    const positioning = position(own);
+    const measured = positioning instanceof Promise ? await positioning : positioning;
+    if (own !== revision) return;
     if (!measured || !options.tilt.current) return recover(own);
     geometry.returnTarget = measured.pose;
     const release = transform(measured.pose, measured.releaseDistance);

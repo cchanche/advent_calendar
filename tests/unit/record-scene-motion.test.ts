@@ -95,6 +95,195 @@ function element(rect: () => DOMRect): HTMLDivElement {
   return node;
 }
 
+describe("study-paced holder positioning", () => {
+  function positioningScene(reducedMotion = false) {
+    let scrollTop = 0;
+    const frames = new Map<number, FrameRequestCallback>();
+    let nextFrame = 0;
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+      frames.set(++nextFrame, callback);
+      return nextFrame;
+    });
+    vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
+    const source = {
+      id: "synthetic-date",
+      anchor: element(() => new DOMRect(100, 700 - scrollTop, 100, 100)),
+      divider: element(() => new DOMRect(90, 750 - scrollTop, 120, 80)),
+    };
+    const travel = element(() => new DOMRect(50, 200, 200, 200));
+    const tilt = element(() => new DOMRect(50, 200, 200, 200));
+    const veil = element(() => new DOMRect(0, 0, 375, 667));
+    const onSettled = vi.fn();
+    const { result, unmount } = renderHook(() =>
+      useRecordSceneMotion({
+        travel: { current: travel },
+        tilt: { current: tilt },
+        hinge: { current: null },
+        veil: { current: veil },
+        getHolder: () => source,
+        collection: {
+          getScrollTop: () => scrollTop,
+          getMaxScrollTop: () => 1000,
+          scrollTo: (top) => {
+            scrollTop = top;
+          },
+        },
+        reducedMotion,
+        onSettled,
+      }),
+    );
+    act(() => {
+      result.current.captureSource(source);
+    });
+    return {
+      motion: result.current,
+      travel,
+      veil,
+      onSettled,
+      unmount,
+      frames,
+      getScroll: () => scrollTop,
+      displace: () => {
+        scrollTop = 0;
+      },
+      async frame(now: number) {
+        await act(async () => {
+          const callbacks = [...frames.values()];
+          frames.clear();
+          callbacks.forEach((callback) => callback(now));
+        });
+      },
+    };
+  }
+
+  test.each(["pickup", "return"])(
+    "%s scrolls with the study pacing before record travel",
+    async (direction) => {
+      const scene = positioningScene();
+      if (direction === "return") {
+        act(() => {
+          void scene.motion.pickUp();
+          scene.motion.settle();
+        });
+        scene.displace();
+      }
+      act(() => {
+        void (direction === "pickup" ? scene.motion.pickUp() : scene.motion.putBack());
+      });
+      const phase = direction === "pickup" ? "positioning-pickup" : "positioning-return";
+      expect(scene.motion.getPhase()).toBe(phase);
+      expect(scene.getScroll()).toBe(0);
+      const initialPose = scene.travel.style.transform;
+      await scene.frame(0);
+      await scene.frame(180);
+      expect(scene.motion.getPhase()).toBe(phase);
+      expect(scene.getScroll()).toBeCloseTo(195.125);
+      if (direction === "pickup") {
+        expect(scene.travel.style.transform).not.toBe(initialPose);
+        expect(scene.veil.style.opacity).toBe("0");
+      } else expect(scene.travel.style.transform).toBe(initialPose);
+      await scene.frame(360);
+      expect(scene.getScroll()).toBe(223);
+      expect(scene.motion.getPhase()).toBe(direction === "pickup" ? "extracting" : "approaching");
+      expect(scene.frames.size).toBe(0);
+    },
+  );
+
+  test.each(["settle", "rebase", "dispose"] as const)(
+    "%s cancels pending scroll frames",
+    async (action) => {
+      const scene = positioningScene();
+      let pickup: Promise<void> | undefined;
+      act(() => {
+        pickup = scene.motion.pickUp();
+      });
+      await scene.frame(0);
+      await scene.frame(90);
+      const position = scene.getScroll();
+      await act(async () => {
+        scene.motion[action]();
+        await pickup;
+      });
+      expect(scene.frames.size).toBe(0);
+      await scene.frame(360);
+      expect(scene.getScroll()).toBe(position);
+      expect(scene.motion.getPhase()).toBe(action === "dispose" ? "idle" : "held");
+    },
+  );
+
+  test("reduced motion positions immediately without scheduling scroll frames", async () => {
+    const scene = positioningScene(true);
+    await act(async () => {
+      await scene.motion.pickUp();
+    });
+    expect(scene.getScroll()).toBe(223);
+    expect(scene.motion.getPhase()).toBe("held");
+    scene.displace();
+    await act(async () => {
+      await scene.motion.putBack();
+    });
+    expect(scene.getScroll()).toBe(223);
+    expect(scene.motion.getPhase()).toBe("idle");
+    expect(scene.frames.size).toBe(0);
+  });
+
+  test("return supersedes pickup while its holder is still scrolling into view", async () => {
+    const scene = positioningScene();
+    let pickup: Promise<void> | undefined;
+    act(() => {
+      pickup = scene.motion.pickUp();
+    });
+    await scene.frame(0);
+    await scene.frame(90);
+    await act(async () => {
+      void scene.motion.putBack();
+      await pickup;
+    });
+    expect(scene.motion.getPhase()).toBe("positioning-return");
+    expect(scene.frames.size).toBe(1);
+    await scene.frame(100);
+    await scene.frame(460);
+    expect(scene.motion.getPhase()).toBe("approaching");
+    await finishAnimations();
+    await finishAnimations();
+    expect(scene.onSettled.mock.calls).toEqual([["collection"]]);
+    expect(scene.frames.size).toBe(0);
+  });
+
+  test.each(["pickup", "return"])(
+    "stalled %s frames settle by the study deadline",
+    async (direction) => {
+      vi.useFakeTimers();
+      try {
+        const scene = positioningScene();
+        if (direction === "return") {
+          act(() => {
+            void scene.motion.pickUp();
+            scene.motion.settle();
+          });
+          scene.onSettled.mockClear();
+        }
+        let handling: Promise<void> | undefined;
+        act(() => {
+          handling = direction === "pickup" ? scene.motion.pickUp() : scene.motion.putBack();
+        });
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(900);
+          await handling;
+        });
+        expect(scene.motion.getPhase()).toBe(direction === "pickup" ? "held" : "idle");
+        expect(scene.onSettled.mock.calls).toEqual([
+          [direction === "pickup" ? "held" : "collection"],
+        ]);
+        expect(scene.frames.size).toBe(0);
+        scene.unmount();
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
+});
+
 async function finishAnimations() {
   const running = animations.splice(0);
   await act(async () => {
