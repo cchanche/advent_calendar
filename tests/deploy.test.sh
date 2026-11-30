@@ -9,6 +9,7 @@ cp tooling/deploy.sh "$tmp/work/tooling/deploy.sh"
 touch "$tmp/work/dist/index.html" "$tmp/work/dist/manifest.webmanifest"
 cd "$tmp/work"
 export PATH="$tmp/bin:$PATH" LOG="$tmp/log" COUNT="$tmp/count"
+export GITHUB_OUTPUT="$tmp/output"
 export GITHUB_REPOSITORY=owner/repo GITHUB_SHA=expected AWS_REGION=region
 export TF_STATE_BUCKET=state TF_STATE_KEY=$'advent-calendar/"terraform".tfstate'
 export AWS_ACCESS_KEY_ID=key AWS_SECRET_ACCESS_KEY=secret TF_VAR_aws_region=region
@@ -41,37 +42,52 @@ cat >"$tmp/bin/aws" <<'EOF'
 set -eu
 echo "aws $*" >>"$LOG"
 if [[ "${FAIL_AWS:-0}" == 1 ]]; then exit 1; fi
+if [[ "${FAIL_INDEX:-0}" == 1 && "$3" == dist/index.html ]]; then exit 1; fi
 EOF
 chmod +x "$tmp/bin/gh" "$tmp/bin/terraform" "$tmp/bin/aws"
 
 run_deploy() {
   : >"$LOG"
+  : >"$GITHUB_OUTPUT"
   echo 0 >"$COUNT"
   STALE_AT="$1" bash tooling/deploy.sh
 }
 
 run_deploy 1
 test ! -s "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 if TF_STATE_BUCKET= run_deploy 0; then exit 1; fi
 test ! -s "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 if TF_STATE_KEY= run_deploy 0; then exit 1; fi
 test ! -s "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 if FAIL_GH=1 run_deploy 0; then exit 1; fi
 test ! -s "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 mv dist/index.html dist/missing-index
 if run_deploy 0; then exit 1; fi
 test ! -s "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 mv dist/missing-index dist/index.html
 run_deploy 2
 ! grep -q 'apply' "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 run_deploy 3
 ! grep -q '^aws ' "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 run_deploy 4
 grep -q '^aws s3 cp dist/ ' "$LOG"
 ! grep -q '^aws s3 cp dist/index.html ' "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 if FAIL_AWS=1 run_deploy 0; then exit 1; fi
 ! grep -q '^aws s3 cp dist/index.html ' "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
+if FAIL_INDEX=1 run_deploy 0; then exit 1; fi
+grep -q '^aws s3 cp dist/index.html ' "$LOG"
+! grep -q 'deployed=true' "$GITHUB_OUTPUT"
 run_deploy 0
+test "$(tail -n 1 "$GITHUB_OUTPUT")" = 'deployed=true'
 backend_config=$(sed -n 's/^terraform -chdir=infra init -lockfile=readonly -backend-config=//p' "$LOG")
 test -n "$backend_config"
 test ! -e "$backend_config"

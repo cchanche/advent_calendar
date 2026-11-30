@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  echo 'deployed=false' >>"$GITHUB_OUTPUT"
+fi
+
 : "${AWS_ACCESS_KEY_ID:?AWS_ACCESS_KEY_ID is required}"
 : "${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY is required}"
 : "${AWS_REGION:?AWS_REGION is required}"
@@ -42,3 +46,6 @@ aws s3 cp dist/ "s3://${bucket}/" --recursive --exclude '*' --include '*.js' --c
 aws s3 cp dist/manifest.webmanifest "s3://${bucket}/manifest.webmanifest" --content-type 'application/manifest+json' --cache-control 'no-cache'
 current_main || exit 0
 aws s3 cp dist/index.html "s3://${bucket}/index.html" --content-type 'text/html; charset=utf-8' --cache-control 'no-cache'
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  echo 'deployed=true' >>"$GITHUB_OUTPUT"
+fi

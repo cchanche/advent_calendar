@@ -276,13 +276,13 @@ writes the normalized union to v2, leaving v1 intact. Older builds cannot read v
 progress; there is no dual-write/downgrade synchronization. See the
 [migration and failure rules](specs/002-physical-record-opening/quickstart.md#two-milestone-storage-and-migration).
 
-## Release drafts
+## Automated releases
 
-The **Release Drafter** workflow creates or updates the next draft release on every push to `main`. It can also be run manually from the Actions tab on `main`. The draft collects merged pull requests and individual commits since the previous published release; commits associated with a pull request are omitted to avoid duplicate entries. Before the first release, it includes the available branch history.
+After checks and the build pass on a push to `main`, the **CI** workflow uses Release Drafter to create or update the next draft before deployment. The draft collects merged pull requests and individual commits since the previous published release; commits associated with a pull request are omitted to avoid duplicate entries. The first release establishes the baseline for subsequent changelogs.
 
-`.github/release-drafter.yml` enables `include-commits` and formats both kinds of change with a title, linked PR number or short commit SHA, and authors, newest first. The proposed release name and tag use the next patch version (`vX.Y.Z`). Review the draft and adjust its version if needed before publishing it in GitHub Releases. Subsequent pushes update the same draft until it is published, then start the next one.
+`.github/release-drafter.yml` enables `include-commits` and formats both kinds of change with a title, linked PR number or short commit SHA, and authors, newest first. The release name and tag use the next patch version (`vX.Y.Z`). After the deployment script confirms it uploaded `index.html`, CI publishes that exact draft by its release ID. Both drafting and publication target the run's commit SHA. Failed deployments and outdated runs that skip publication leave the release in draft; the next successful deployment updates and publishes it.
 
-The action is pinned to commit `18706c7461eca02b589258398f335d281e164c44` from upstream [`main`](https://github.com/release-drafter/release-drafter/tree/main). This is unreleased v8 code with individual-commit support and the `$CHANGE_*` template variables; the latest published release, v7.11.0, does not support this configuration. When updating the pin, retain that support. The workflow uses the built-in GitHub token with `contents: write` and `pull-requests: read` permissions; publication remains manual.
+The action is pinned to commit `18706c7461eca02b589258398f335d281e164c44` from upstream [`main`](https://github.com/release-drafter/release-drafter/tree/main). This is unreleased v8 code with individual-commit support and the `$CHANGE_*` template variables; the latest published release, v7.11.0, does not support this configuration. When updating the pin, retain that support. The deployment job uses the built-in GitHub token with `contents: write` and `pull-requests: read` permissions. Drafting, deployment, and publication share the `production-deploy` concurrency lock so concurrent pushes cannot overwrite a draft during deployment. Pull request builds do not draft or publish releases.
 
 ## CI and deployment
 
