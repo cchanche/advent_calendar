@@ -1,0 +1,282 @@
+{
+  "kind": "synthetic-built-phone-test-mode-chromium-smoke",
+  "startedAt": "2026-11-30T04:32:38.979Z",
+  "node": "v24.22.3",
+  "pass": true,
+  "runtimeStable": true,
+  "clockOverride": false,
+  "applicationHooks": false,
+  "physicalPhone": "not-run",
+  "cases": [
+    {
+      "mount": "subdirectory",
+      "pass": true,
+      "checks": [
+        { "category": "new-document-committed", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "built-json-document-script-style-loaded", "pass": true },
+        { "category": "query-hash-and-mount-preserved", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "real-browser-date-precedes-edition", "pass": true },
+        { "category": "ordinary-url-date-locked", "pass": true },
+        { "category": "new-document-committed", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "built-json-document-script-style-loaded", "pass": true },
+        { "category": "query-hash-and-mount-preserved", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "nonexact-mode-remains-locked", "pass": true },
+        { "category": "ordinary-retained-history-readable", "pass": true },
+        { "category": "new-document-committed", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "built-json-document-script-style-loaded", "pass": true },
+        { "category": "query-hash-and-mount-preserved", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "test-mode-ignores-saved-history-and-starts-wrapped", "pass": true },
+        { "category": "all-supplied-dates-eligible-including-last", "pass": true },
+        { "category": "initial-test-mode-storage-unchanged", "pass": true },
+        { "category": "holder-inspected", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "pickup-only-held-wrapped", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "unwrap-only-held-closed", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "return-collection", "pass": true },
+        { "category": "visit-local-u-retained-without-o", "pass": true },
+        { "category": "holder-inspected", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "repickup-stays-closed", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "fresh-open-left", "pass": true },
+        { "category": "usable-listen-and-return", "pass": true },
+        { "category": "handling-preserves-mode-and-day-fragment", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "opened-marking-retained-this-document", "pass": true },
+        { "category": "earned-uo-never-touches-persistent-storage", "pass": true },
+        { "category": "holder-inspected", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "last-supplied-record-picks-up-wrapped", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "last-supplied-record-unwraps", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "last-supplied-record-opens-left", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "last-supplied-record-returned", "pass": true },
+        { "category": "last-record-milestones-do-not-touch-storage", "pass": true },
+        { "category": "new-document-committed", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "built-json-document-script-style-loaded", "pass": true },
+        { "category": "query-hash-and-mount-preserved", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "new-document-resets-uo-with-day-fragment", "pass": true },
+        { "category": "holder-inspected", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "touch-target-clear-forty-four-square", "pass": true },
+        { "category": "second-document-earns-only-u", "pass": true },
+        { "category": "reload-new-document-committed", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "built-json-document-script-style-loaded", "pass": true },
+        { "category": "query-hash-and-mount-preserved", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "reload-resets-uo", "pass": true },
+        { "category": "reload-keeps-query-and-fragment", "pass": true },
+        { "category": "reload-storage-canaries-unchanged", "pass": true },
+        { "category": "new-document-committed", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "built-json-document-script-style-loaded", "pass": true },
+        { "category": "query-hash-and-mount-preserved", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "ordinary-mode-original-history-restores-left", "pass": true },
+        { "category": "ordinary-mode-original-storage-preserved", "pass": true },
+        { "category": "network-and-console-clean", "pass": true },
+        { "category": "new-document-committed", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "built-json-document-script-style-loaded", "pass": true },
+        { "category": "query-hash-and-mount-preserved", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "new-tab-does-not-inherit-ordinary-or-test-progress", "pass": true },
+        { "category": "new-tab-persistent-canary-present", "pass": true },
+        { "category": "network-and-console-clean", "pass": true }
+      ],
+      "network": {
+        "externalAttempts": 0,
+        "unexpectedRequests": 0,
+        "interceptionErrors": 0,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "exceptions": 0,
+        "documents": 1,
+        "scripts": 1,
+        "stylesheets": 1,
+        "editions": 1,
+        "artwork": 0
+      },
+      "locationProbes": [
+        {
+          "pathMatches": true,
+          "queryMatches": true,
+          "hashMatches": true,
+          "actualHashKind": "calendar",
+          "expectedHashKind": "calendar"
+        },
+        {
+          "pathMatches": true,
+          "queryMatches": true,
+          "hashMatches": true,
+          "actualHashKind": "calendar",
+          "expectedHashKind": "calendar"
+        },
+        {
+          "pathMatches": true,
+          "queryMatches": true,
+          "hashMatches": true,
+          "actualHashKind": "calendar",
+          "expectedHashKind": "calendar"
+        },
+        {
+          "pathMatches": true,
+          "queryMatches": true,
+          "hashMatches": true,
+          "actualHashKind": "day",
+          "expectedHashKind": "day"
+        },
+        {
+          "pathMatches": true,
+          "queryMatches": true,
+          "hashMatches": true,
+          "actualHashKind": "day",
+          "expectedHashKind": "day"
+        },
+        {
+          "pathMatches": true,
+          "queryMatches": true,
+          "hashMatches": true,
+          "actualHashKind": "day",
+          "expectedHashKind": "day"
+        },
+        {
+          "pathMatches": true,
+          "queryMatches": true,
+          "hashMatches": true,
+          "actualHashKind": "day",
+          "expectedHashKind": "day"
+        }
+      ],
+      "firstTabNetwork": {
+        "externalAttempts": 0,
+        "unexpectedRequests": 0,
+        "interceptionErrors": 0,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "exceptions": 0,
+        "documents": 6,
+        "scripts": 6,
+        "stylesheets": 6,
+        "editions": 6,
+        "artwork": 4
+      }
+    }
+  ],
+  "cleanup": [
+    { "category": "browser-cleaned", "pass": true },
+    { "category": "server-cleaned", "pass": true },
+    { "category": "fixtures-cleaned", "pass": true },
+    { "category": "temporary-cleaned", "pass": true }
+  ],
+  "source": {
+    "commit": "5eb0f792f3a115a99a55197672a9a2a48695bc04",
+    "dirty": true,
+    "runtimeInputCount": 40
+  },
+  "fixtureProvenance": {
+    "synthetic": true,
+    "copiedInputCount": 43,
+    "runtimeInputsUnchanged": true
+  },
+  "browser": "Chrome/159.0.8154.6",
+  "completedAt": "2026-11-30T04:32:52.284Z",
+  "priorAttempts": [
+    {
+      "startedAt": "2026-11-30T04:31:31.184Z",
+      "completedAt": "2026-11-30T04:32:08.046Z",
+      "pass": false,
+      "source": {
+        "commit": "5eb0f792f3a115a99a55197672a9a2a48695bc04",
+        "dirty": true,
+        "runtimeInputCount": 40
+      },
+      "runtimeStable": true,
+      "failure": null,
+      "cleanup": [
+        { "category": "browser-cleaned", "pass": true },
+        { "category": "server-cleaned", "pass": true },
+        { "category": "fixtures-cleaned", "pass": true },
+        { "category": "temporary-cleaned", "pass": true }
+      ],
+      "cases": [
+        {
+          "mount": "root",
+          "pass": true,
+          "passedChecks": 96,
+          "failures": [],
+          "network": {
+            "externalAttempts": 0,
+            "unexpectedRequests": 0,
+            "interceptionErrors": 0,
+            "consoleErrors": 0,
+            "consoleWarnings": 0,
+            "exceptions": 0,
+            "documents": 1,
+            "scripts": 1,
+            "stylesheets": 1,
+            "editions": 1,
+            "artwork": 0
+          },
+          "firstTabNetwork": {
+            "externalAttempts": 0,
+            "unexpectedRequests": 0,
+            "interceptionErrors": 0,
+            "consoleErrors": 0,
+            "consoleWarnings": 0,
+            "exceptions": 0,
+            "documents": 6,
+            "scripts": 6,
+            "stylesheets": 6,
+            "editions": 6,
+            "artwork": 4
+          }
+        },
+        {
+          "mount": "subdirectory",
+          "pass": false,
+          "passedChecks": 64,
+          "failures": ["query-hash-and-mount-preserved", "query-hash-and-mount-preserved"],
+          "network": {
+            "externalAttempts": 0,
+            "unexpectedRequests": 0,
+            "interceptionErrors": 0,
+            "consoleErrors": 0,
+            "consoleWarnings": 0,
+            "exceptions": 0,
+            "documents": 4,
+            "scripts": 4,
+            "stylesheets": 4,
+            "editions": 4,
+            "artwork": 3
+          }
+        }
+      ]
+    }
+  ]
+}
