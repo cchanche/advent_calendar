@@ -47,6 +47,7 @@ import {
   type RecordInsidePanelProps,
 } from "./RecordInside";
 import { RecordJacket, type RecordJacketProps } from "./RecordJacket";
+import { TurntableBackground } from "./TurntableBackground";
 
 /** Controlled, synthetic composition seam. The application session owns storage and routing. */
 export interface RecordSceneProps {
@@ -891,6 +892,10 @@ export function RecordScene(props: RecordSceneProps) {
         rejectClick.current = true;
       }}
     >
+      <TurntableBackground
+        paused={!!activeDate || help || props.visible === false}
+        reducedMotion={props.reducedMotion}
+      />
       {props.renderCollection ? (
         <SceneCollection
           render={props.renderCollection}

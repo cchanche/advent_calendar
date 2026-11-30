@@ -1443,6 +1443,13 @@ async function runScene(plan, status) {
                 ) {
                   counts.syntheticEditions++;
                   await fulfill(JSON.stringify(production.edition), "application/json");
+                } else if (
+                  plan.turntableAssets &&
+                  /^\/tools\/record-pickup-study\/assets\/turntable\/(player-source\.webp|hardware-r2\.png|platter-neutral-r2\.png|photo-1-r1\.png)$/.test(
+                    url.pathname,
+                  )
+                ) {
+                  await send("Fetch.continueRequest", { requestId });
                 } else if (event.params.resourceType === "Image") {
                   await send("Fetch.fulfillRequest", {
                     requestId,

@@ -1,4 +1,13 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../../tools/record-pickup-study/assets/barlow-condensed-700.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --calendar-room: #171717;
   --calendar-font: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
   --calendar-text: #292a23;
   --calendar-muted: #5d5d4e;
@@ -18,14 +27,15 @@
 }
 
 html {
-  background: var(--calendar-paper);
+  background: var(--calendar-room);
 }
 .calendar-page {
+  isolation: isolate;
   box-sizing: border-box;
   min-height: 100vh;
   padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px));
   color: var(--calendar-text);
-  background: var(--calendar-paper);
+  background: var(--calendar-room);
   font-family: var(--calendar-font);
   font-size: 1rem;
   line-height: 1.6;
@@ -562,11 +572,24 @@ html {
   max-width: 512px;
   margin: 0 auto;
   padding: 24px 20px 52px;
+  color: var(--calendar-surface);
+  background: linear-gradient(90deg, #171717eb, #171717a8 80%, #17171766);
 }
 .record-scene__header h1 {
   margin: 8px 0 16px;
-  font-size: 36px;
-  line-height: 1.1;
+  font:
+    700 46px/0.98 "Barlow Condensed",
+    var(--calendar-font);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.record-scene__header .record-masthead {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #faf6e940;
+}
+.record-scene__header .calendar-eyebrow,
+.record-scene__header .calendar-schedule {
+  color: #e3e1d7;
 }
 .record-scene__header p {
   margin: 0 0 12px;
@@ -584,6 +607,14 @@ html {
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
+}
+.record-scene__header .record-help {
+  color: var(--calendar-surface);
+  background: #171717cc;
+  border-color: #faf6e966;
+}
+.record-scene__header .record-help:active {
+  background: var(--calendar-accent-pressed);
 }
 .record-scene__collection {
   box-sizing: border-box;
@@ -609,7 +640,7 @@ html {
   height: calc(var(--record-scene-size) + 48px * var(--record-browse-factor, 1));
   border: 1px solid #d5d5cc;
   border-radius: 2px;
-  background: #e7e8e1;
+  background: var(--calendar-paper);
   box-shadow: 0 -6px 20px #10171636;
 }
 .record-scene__divider time {
@@ -627,8 +658,9 @@ html {
   border: 1px solid #d5d5cc;
   border-bottom: 0;
   border-radius: 3px 3px 0 0;
-  background: #e7e8e1;
-  font-size: 18px;
+  background: var(--calendar-paper);
+  font-family: "Barlow Condensed", var(--calendar-font);
+  font-size: 30px;
   font-weight: 700;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -727,7 +759,7 @@ html {
   height: 100%;
 }
 .record-scene__veil {
-  background: #f4f3edef;
+  background: #171717e6;
   pointer-events: none;
 }
 .record-scene__outside {
@@ -799,6 +831,7 @@ html {
   transform-origin: center;
 }
 .record-scene__controls {
+  color: var(--calendar-surface);
   position: absolute;
   top: calc(var(--record-scene-held-top) + var(--record-scene-size) + 8px);
   left: 44px;
@@ -821,6 +854,64 @@ html {
 }
 .record-scene__controls .record-inside__actions {
   margin-top: 0;
+}
+.record-scene__controls .calendar-action,
+.record-scene__controls button {
+  color: var(--calendar-text);
+  background: var(--calendar-surface);
+  border-color: var(--calendar-border);
+}
+.record-scene__controls .calendar-action:active,
+.record-scene__controls button:active {
+  color: var(--calendar-surface);
+  background: var(--calendar-accent-pressed);
+}
+.calendar-surface > .calendar-action {
+  color: var(--calendar-surface);
+  background: var(--calendar-room);
+}
+
+.turntable-background {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--calendar-room);
+  pointer-events: none;
+}
+.turntable-background__assembly {
+  position: absolute;
+  width: 2000px;
+  height: 2000px;
+  transform-origin: 0 0;
+}
+.turntable-background__fixed,
+.turntable-background__rim,
+.turntable-background__record,
+.turntable-background__projection,
+.turntable-background__moving {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  background-size: 100% 100%;
+}
+.turntable-background__fixed {
+  width: 2000px;
+  height: 2000px;
+}
+.turntable-background__projection,
+.turntable-background__moving,
+.turntable-background__rim {
+  width: 1300px;
+  height: 1300px;
+}
+.turntable-background__projection {
+  transform-origin: 0 0;
+}
+.turntable-background__moving {
+  transform-origin: 650px 650px;
 }
 .record-jacket {
   --record-paper-pattern-x: 24px;
