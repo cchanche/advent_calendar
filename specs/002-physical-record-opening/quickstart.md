@@ -2,7 +2,23 @@
 
 ## Status and prerequisites
 
-**Current T051 disposition — 2026-11-30:** **administratively closed by explicit
+**Final closure — 2026-11-30:** existing Spec Kit acceptance is closed; remaining
+phone evidence is permanently waived, not passed. Do not request or execute a new
+owner phone-evidence campaign. [Closure](../acceptance-closure.md) and constitution
+4.0.0 supersede the earlier blockers/procedures below. Use ordinary code checks and
+proportionate available-browser verification for subsequent code iterations.
+
+**Current T054–T055 checkpoint — 2026-11-30:** publication reconciliation and the
+acceptance matrix are complete; **release remains blocked**. Current authored content,
+intentional empty dates and changed/new destinations are owner-approved. The inherited
+normal-mode in-season first-use observation is waived without an observation/pass.
+Installed build/browser identification, actual phone measurements/zoom, inspected console,
+normal-mode date/restoration and external Listen return remain required. T050 stays complete;
+T051 stays administratively closed and technically incomplete. [Canonical matrix and
+bounded follow-up](implementation-evidence.md#t054t055-reconciliation-checkpoint--2026-11-30).
+This batch ends with documentation checks and same-agent review; no commit/push is authorized.
+
+**Historical T051 disposition — 2026-11-30:** **administratively closed by explicit
 owner direction; technical verification remains incomplete**. Missing phone records
 remain release blockers, with no constitution waiver or missing-check pass. Commit
 of the eight documentation files is authorized; push/deployment and T054/T055 are

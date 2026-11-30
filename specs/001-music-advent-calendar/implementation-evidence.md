@@ -1,5 +1,34 @@
 # Implementation Evidence: Daily Music Advent Calendar
 
+**Final closure — 2026-11-30:** T039 is complete by owner approval/adoption of current
+content. T042/T043 close with reused evidence plus permanent waiver of remaining
+phone/first-use observations, not technical passes of missing checks. Existing Spec Kit
+acceptance is closed; [final disposition](../acceptance-closure.md) supersedes the earlier
+blockers below. Do not request phone evidence. Historical results stay unchanged.
+
+## Current inherited-gate reconciliation — 2026-11-30
+
+Feature 002 T054/T055 now provide the [current publication decision and release matrix](../002-physical-record-opening/implementation-evidence.md#t054t055-reconciliation-checkpoint--2026-11-30).
+The owner explicitly answers **“All approved”** for current curated content, every
+intentional empty date and every new/changed listening destination followed and confirmed.
+Approval applies to unchanged content at `3db81fb`: supplied 2026-12-01 and 2026-12-03–05;
+empty 2026-12-02 and 2026-12-06–24. Current content is adopted without a content edit;
+the earlier unapproved-example/content-not-ready status below is historical. Identity
+and data-model acceptance remain. New content/destination changes need applicable approval.
+
+T039's historical unchecked checkbox is retained: its sample-replacement prescription
+is reconciled by owner adoption, not an invented replacement. Its approval dependency
+is resolved; release evidence is not. T042/T043 remain incomplete for the current phone
+release requirements. Newer synthetic root/subdirectory/maintenance/closure and T050
+owner-phone evidence are attributed in the linked matrix, not rerun here. The owner
+separately directed **“unblock this without observation, and just continue”** for the
+specific SC-001 normal-mode in-season unassisted first-use observation: that evidence
+gate is waived, not passed. Missing phone identification, measurements/zoom, console,
+normal-mode date/restoration and external Listen return remain release blockers.
+T044 is retired, T045 remains completed historical matrix work; no release eligibility
+or deployment authority follows. Earlier results/failures and task states below retain
+their checkpoint attribution.
+
 **Scope amendment — 2026-11-27:** The results below are preserved historical evidence,
 not rerun or reclassified as passing. [Current acceptance scope](../acceptance-scope.md)
 retires formal performance/timed first-use gates (T044) and replaces old-device checks
@@ -7,7 +36,7 @@ with confirmed A2275/iOS 27.2.1 bundled Safari, both orientations at 2× and act
 visible-controls viewports. Old benchmark/oldest-Safari blockers below no longer govern;
 remaining functional/device/publication outcomes are still required under the amended spec.
 
-**Current owner decision — 2026-11-23**: After the checkpoints below, the owner accepted the existing edition data model and withdrew the discovery-type/content refinement request; see [the clarification](spec.md#session-2026-11-23). Earlier model-refinement blockers in this historical evidence are resolved. The owner subsequently reconfirmed that curated production content is not ready, so T039 remains deferred and incomplete pending that content, intentional empty-date approval, listening-destination confirmation, and publication-readiness evidence. This requirements decision supplies no new release-verification evidence.
+**Historical owner decision — 2026-11-23**: After the checkpoints below, the owner accepted the existing edition data model and withdrew the discovery-type/content refinement request; see [the clarification](spec.md#session-2026-11-23). Earlier model-refinement blockers in this historical evidence are resolved. The owner subsequently reconfirmed that curated production content is not ready, so T039 remained deferred and incomplete pending that content, intentional empty-date approval, listening-destination confirmation, and publication-readiness evidence. The 2026-11-30 approval above supersedes those content-approval blockers only.
 
 ## Phase 1 — Setup (T001–T004)
 

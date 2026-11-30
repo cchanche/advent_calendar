@@ -4,9 +4,25 @@ description: "Executable implementation tasks for the Daily Music Advent Calenda
 
 # Tasks: Daily Music Advent Calendar
 
+**Final closure — 2026-11-30:** T039 completes through owner adoption/approval of
+current content; T042/T043 close with reused evidence and permanent waiver of remaining
+phone observations, not missing-check passes. All existing tasks are complete or retired.
+[Final closure](../acceptance-closure.md) and constitution 4.0.0 supersede earlier
+unchecked/blocker statements below. Do not request phone evidence.
+
 **Input**: Design documents in `specs/001-music-advent-calendar/`: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/](contracts/).
 
-**Governance**: [Constitution 3.0.0](../../.specify/memory/constitution.md), repository `AGENTS.md`, and the current pinned toolchain.
+**Governance**: [Constitution 4.0.0](../../.specify/memory/constitution.md), repository `AGENTS.md`, and the current pinned toolchain.
+
+**Current reconciliation — 2026-11-30:** feature 002 T054/T055 are complete as
+publication reconciliation and matrix work. The owner approves the current content,
+intentional empty dates and new/changed destinations, adopting the current edition
+without replacement. T039's historical checkbox is retained; its approval dependency
+is resolved, with its sample-replacement wording reconciled by that owner adoption.
+The specific SC-001 in-season normal-mode first-use observation is explicitly waived,
+not passed. Remaining T042/T043 phone evidence still blocks release; T044 is retired
+and T045 is historical completed matrix work. [Current disposition and evidence](../002-physical-record-opening/implementation-evidence.md#t054-publication-decision-and-inherited-gates).
+Historical pending-content statements below retain their original dates.
 
 **Current-scope amendment — 2026-11-27:** Apply [acceptance scope](../acceptance-scope.md)
 and the amended spec to this historical task ledger. T044's formal performance work is
@@ -158,11 +174,11 @@ Preserve earlier task outcomes/evidence; T039 and remaining T042/T043 still appl
 
 **2026-11-23 subsequent model decision**: The owner accepted the existing edition data model and withdrew the refinement request; see [the clarification](spec.md#session-2026-11-23). This supersedes the model-refinement blocker recorded above. The owner subsequently reconfirmed that curated production content is not ready, so T039 remains deferred and unchecked. Resume when owner-supplied production content is available; intentional empty-date approval, listening-destination confirmation, and publication-readiness evidence are also required for completion.
 
-- [ ] T039 Obtain the owner's production edition ID/year/display name and locally supplied curated content, replace the labelled development sample in `src/content/edition.json` and any referenced `src/content/artwork/` assets, and record publication-readiness and owner confirmation of each new/changed listening destination in `specs/001-music-advent-calendar/implementation-evidence.md`; validate complete or intentionally empty schedules and keep identity stable through later edits, without copying personal prose or destination URLs into evidence.
+- [x] T039 Obtain the owner's production edition ID/year/display name and curated content, record publication readiness and confirmation of each new/changed listening destination; validate complete or intentionally empty schedules and preserve identity. **Complete 2026-11-30 by explicit approval/adoption of the current content**, superseding sample replacement without a content edit. Safe date/status approval and validation reuse: [closure](../acceptance-closure.md).
 - [x] T040 Update `readme.md` and `specs/001-music-advent-calendar/quickstart.md` for the implemented paths, exact Node selection/verification in every shell, `vp pm ci` and Vite+ checks, existing CI/manual deployment workflow, content authoring/build diagnostics, edition/date continuity, build-pinned reload/retry behavior, whole-artifact/subdirectory verification, Safari support, and actual remaining release gates; preserve hosting decisions and reference the existing deployment procedure.
 - [x] T041 Run `vp fmt --check`, `vp check`, `vp test run`, and `vp build` after selecting and verifying the exact `.nvmrc` version in that shell, resolve applicable failures, and record actual outcomes in `specs/001-music-advent-calendar/implementation-evidence.md`; confirm malformed synthetic content rejects publication, the JSON emits as a separate hashed asset, generated CSS contains the required utilities/prefixes, and strict checks cover app/tests/config/tooling.
-- [ ] T042 Execute `specs/001-music-advent-calendar/quickstart.md` sections 3–4 against production artifacts at root and subdirectory URLs, using isolated synthetic deployment variants for destructive cases; record first use, any-order catch-up, midnight/resume, reload/tab/browser closure, rollback, add/edit/delete/restore, retry, failed imagery, post-season/new-year access with and without progress, and explicit listening in `specs/001-music-advent-calendar/implementation-evidence.md`, including browser console-warning review and observed base-aware JSON/artwork/navigation behavior.
-- [ ] T043 Perform touch/readability verification on confirmed iPhone SE (2nd generation, A2275), iOS 27.2.1 and bundled Safari at standard 375 × 667 / 667 × 375 CSS layouts at 2× and actual visible-controls viewports. Verify long text, ≥44 × 44 labelled targets, scroll return, rotation, real background/resume and reachable actions; record installed versions, actual layout/visual viewports, density/zoom, console warnings and outcomes in `specs/001-music-advent-calendar/implementation-evidence.md`. Verify unassisted discovery without a timed gate and SC-007 wording through developer inspection/UI assertions.
+- [x] T042 Verify root/subdirectory production journeys, catch-up, dates/resume, restoration, rollback, maintenance, retry, artwork, seasons, listening and console/assets/navigation. **Closed 2026-11-30 with reused feature-002 automated/browser evidence and explicit waiver of remaining phone/first-use observations**, not unobserved technical passes. [Matrix and attribution](../002-physical-record-opening/implementation-evidence.md#t054t055-reconciliation-checkpoint--2026-11-30), [final closure](../acceptance-closure.md).
+- [x] T043 Verify target-phone touch/readability, long text, targets, return/rotation/resume, versions/viewports/zoom/console, untimed discovery and SC-007. **Closed 2026-11-30 by existing owner-reported T050 review and explicit permanent waiver of remaining phone evidence**, not a measured pass. SC-007 retains developer/browser evidence. [Final closure](../acceptance-closure.md).
 - **T044 — Retired 2026-11-27:** formal size/Lighthouse/trace, calibrated SC-005 and timed first-use measurements removed by owner decision under constitution 3.0.0. Historical evidence and frozen fixtures remain preserved; no passing measurement is claimed.
 - [x] T045 Complete the acceptance-to-evidence matrix in `specs/001-music-advent-calendar/implementation-evidence.md` for US1–US3, maintenance scenarios, FR-001–015, QR-001–005, and SC-001–007; link actual command/browser/device/performance results, distinguish deterministic simulation from real Safari/closure evidence, and identify any unavailable or failing release gate explicitly before declaring the feature release-ready.
 

@@ -54,14 +54,14 @@ implementation details or low-value coverage targets into maintenance obligation
 - Layouts MUST keep ordinary content and controls within the iPhone SE viewport without
   horizontal scrolling, clipped controls, or hidden text. Vertical scrolling is permitted.
   The standard target layouts are 375 × 667 portrait and 667 × 375 landscape CSS pixels
-  at 2× density; verification MUST record the actual layout/visual viewport. Safari browser controls
+  at 2× density; browser verification MUST identify its actual test environment. Safari browser controls
   and orientation changes MUST NOT prevent reading content or reaching essential actions.
 - Each asynchronous or fallible interaction MUST define its applicable loading, empty,
   success, disabled, and error states. Feedback MUST explain what happened and provide an
   actionable recovery path when recovery is possible.
 - UI changes MUST be checked for touch operation and responsive readability at the specified
-  iPhone SE dimensions, including long content and orientation changes. Release evidence
-  MUST include the critical journey on the intended user's iPhone SE in Safari.
+  iPhone SE dimensions, including long content and orientation changes. Physical-phone
+  evidence is optional under the owner-approved retirement below; do not request it.
 
 Rationale: the single intended visitor needs a predictable, readable, touch-first calendar
 on a small iPhone SE screen. Keyboard, assistive-technology, formal WCAG conformance, and
@@ -91,8 +91,8 @@ remain mandatory. See [current acceptance scope](../../specs/acceptance-scope.md
 - Home Screen installation and offline availability MUST be specified and verified separately.
   Offline caching MUST NOT become an implicit requirement or an unsupported product claim.
 - The supported browser is the Safari bundled with iOS 27.2.1 on the intended user's
-  iPhone SE (2nd generation, A2275). Release evidence MUST identify actual CSS layout/visual
-  viewports, density/zoom, installed iOS/Safari-WebKit versions, and outcomes. The former
+  iPhone SE (2nd generation, A2275). Browser evidence MUST identify the environment actually
+  tested; missing physical-phone measurements/versions remain unknown, not blockers. The former
   Safari 15.8+ floor and first-generation-SE layout checks are no longer required.
   Other devices and browsers are outside required acceptance coverage. Installation-specific
   checks apply only when that capability is explicitly included in the feature scope.
@@ -112,7 +112,8 @@ remain mandatory. See [current acceptance scope](../../specs/acceptance-scope.md
    successful execution of a formatter alone is not a passing formatting check.
 3. UI changes MUST include the evidence required by Principle III.
    A release MUST also include production-browser critical-journey results and the
-   supported-browser checks. Manual results MUST name the scenario, environment, and outcome.
+   available browser checks. Physical-phone/Safari evidence is optional under the retirement
+   below. Manual results MUST name the scenario, environment, and outcome.
 4. Missing tooling, an incomplete scaffold, or an unavailable check MUST be recorded as a
    blocker for the applicable gate, never reported as a pass. Documentation-only changes MUST
    validate content, links where changed, and constitution consistency without requiring an
@@ -150,6 +151,32 @@ references; distinguish accepted study closure from technical verification.
 
 ## Governance
 
+### Owner-approved phone-evidence retirement — 2026-11-30
+
+The maintainer explicitly requests: **“Make sure i won't be asked for any phone evidence
+and mark those as waived. I just want to conclude all the speckit stuff and go on with
+actual code iterations”**. This permanently retires mandatory physical-phone execution
+and record collection for the existing foundation, physical-record feature, S02/S03,
+production/release acceptance and subsequent code iterations. It supersedes Principle III,
+Project Constraints and Workflow requirements for such evidence. **Do not ask the owner
+for phone evidence or reopen these gates**, unless the owner explicitly restores that scope.
+
+Rationale: conclude acceptance administration and prioritize code iteration. Impact:
+the owner accepts residual uncertainty about actual Safari behavior, exact installed
+versions, measured viewports/density/zoom, console findings, normal-mode restoration/date
+behavior, external Listen return and interrupted-stage lifecycle. These are waived
+obligations, not verified outcomes. Existing observations, failed attempts and unknown facts
+remain intact. T051's original administrative closure remains historical and technically
+incomplete; this later amendment removes its remaining release blockers. Feature 003's
+permanent closure and T050's earlier exceptions remain valid.
+
+Functional touch/readability, date/storage correctness, explicit listening, recoverable
+failures and motion-independent usability remain requirements. Automated code/test/build
+gates and proportionate available-browser checks remain. This is permanent governance,
+not an expiring exception; no phone remediation task is required. Migration updates the
+current acceptance scope, task dispositions, project instructions and release summaries;
+historical records are not rewritten as passes. No deployment is authorized by acceptance.
+
 This constitution is the authoritative project governance document. Specifications, plans,
 reviews, and development practices MUST comply with it. Conflicting project guidance MUST be
 reconciled explicitly; historical session notes have no governing authority. MUST and MUST NOT
@@ -174,4 +201,4 @@ maintainer approval, expiry date, and remediation task. An expired exception MUS
 affected gate. Permanent departures require a constitution amendment rather than repeated
 exceptions.
 
-**Version**: 3.1.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-29
+**Version**: 4.0.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-30

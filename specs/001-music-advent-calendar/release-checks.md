@@ -1,5 +1,21 @@
 # Phase 6 release check run sheet
 
+**Final closure — 2026-11-30:** this run sheet is historical. Existing acceptance
+is closed; all remaining phone evidence is permanently waived, not passed.
+Do not request further phone records. [Final disposition](../acceptance-closure.md)
+supersedes earlier release blockers and mandatory phone procedures below.
+
+**Current reconciliation — 2026-11-30:** use feature 002's [acceptance matrix and
+R1–R5 release blockers](../002-physical-record-opening/implementation-evidence.md#t054t055-reconciliation-checkpoint--2026-11-30).
+Current content, intentional empty dates and changed/new Listen destinations are
+owner-approved. Newer T049/T050 evidence supersedes earlier NOT RUN/BLOCKED entries
+only within its recorded revision and scope; the historical ledger below is preserved.
+The owner explicitly waives the specific foundation SC-001 in-season normal-mode
+unassisted first-use observation, including D03 and its duplicate T042/T043 requirements,
+without a passing observation. The constitution's phone critical journey and remaining
+version/build, viewport/zoom, console, normal-mode date/restoration and external Listen
+return requirements remain blocked. [Waiver scope](../acceptance-scope.md#foundation-first-use-observation-waiver--2026-11-30).
+
 **Current-scope amendment — 2026-11-27:** [Acceptance scope](../acceptance-scope.md)
 supersedes this original run sheet's performance and old-device obligations. T044 and
 all formal timing/Lighthouse/trace campaigns are retired, not passed. T043 now uses
@@ -10,8 +26,9 @@ functional/device/publication outcomes under the amended spec.
 
 This is a collection procedure, **not passing evidence**. Actual outcomes belong in
 [implementation evidence](implementation-evidence.md#phase-6--release-verification-t042t045).
-The [quickstart](quickstart.md#4-production-browser-critical-journey) remains the
-canonical acceptance procedure, including the complete SC-005 protocol.
+The [quickstart](quickstart.md#4-production-browser-critical-journey) retains the
+historical procedure; apply the amendments above. The old SC-005 performance protocol
+below is retired and is not a current acceptance procedure.
 
 ## Artifact and environment record
 

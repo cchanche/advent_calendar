@@ -1,5 +1,9 @@
 # Quickstart and Validation Guide
 
+**Final closure — 2026-11-30:** existing Spec Kit acceptance is closed by evidence
+and owner waivers. Remaining phone evidence is permanently waived; do not request it.
+[Closure](../acceptance-closure.md) supersedes the earlier blockers/procedures below.
+
 **Current-scope amendment — 2026-11-27:** Apply [acceptance scope](../acceptance-scope.md)
 and the amended spec before using this historical procedure. Formal performance budgets,
 Lighthouse/traces, SC-005 calibrated batches and timed first-use checks below are retired,
@@ -12,7 +16,7 @@ results and frozen fixtures are preserved; do not rerun retired protocols as obl
 
 This guide covers the implemented calendar and its remaining release verification. Phases 1–5 provide edition validation/loading, intentional reveal, local-date/lifecycle rules, navigation, and silent saved progress. The source boundaries are `src/domain/`, `src/browser/`, `src/app/`, `src/components/`, `src/content/`, shared styles, and `tooling/validate-edition-plugin.ts`; deterministic coverage is in `tests/unit/`, `tests/integration/`, and `src/App.test.tsx`. See [implementation evidence](implementation-evidence.md#phase-6--owner-decisions-documentation-and-automated-gates-t039t041) for actual command outcomes, rather than treating this procedure as a passing result.
 
-**Current checkpoint: partial T042–T044 evidence; T045 matrix complete; release blocked.** The owner authorized independent release checks after T039–T041. Fresh automated gates and JavaScript size pass; owner-operated Chrome journeys at root/subdirectory and one Lighthouse report are recorded in [release verification evidence](implementation-evidence.md#phase-6--release-verification-t042t045). Browser, device and timing gaps remain explicit in the [run sheet](release-checks.md). The owner selected identity fields locally in `src/content/edition.json`, but its door data remains synthetic. On 2026-11-23 the owner accepted the existing edition data model and withdrew the proposed refinement; see [the clarification](spec.md#session-2026-11-23). T039 can resume using the existing model, with curated production content, listening-destination confirmation, and intentional empty-date approval still pending.
+**Current checkpoint — 2026-11-30: release blocked; feature 002 T054/T055 reconciliation complete.** Current content, intentional empty dates and new/changed listening destinations are now owner-approved. The specific foundation SC-001 in-season normal-mode unassisted first-use observation is waived, not passed. Remaining phone records, normal-mode date/restoration and external Listen return still block release. Use the [current matrix and revision-attributed evidence](../002-physical-record-opening/implementation-evidence.md#t054t055-reconciliation-checkpoint--2026-11-30) and [amended run sheet](release-checks.md). T044 and former timing/oldest-Safari protocols remain retired. Earlier foundation checks and procedures below are historical, not new verification.
 
 - Use the repository root as the working directory and work directly on `main`; do not create a feature branch.
 - In **every shell**, load nvm and select the **exact** `.nvmrc` version, currently **24.22.3**, before running any project command. Verify it, rather than relying on the parent shell or a compatible minimum. Retain nvm and standalone global `vp`; use `vp pm ci` with `package-lock.json`.

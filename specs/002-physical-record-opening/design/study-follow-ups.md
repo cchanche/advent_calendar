@@ -1,5 +1,9 @@
 # Accepted R3.C6–R3.C8 baseline and future studies
 
+**Final closure — 2026-11-30:** S01–S03 are closed; remaining S02/S03 phone evidence
+is permanently waived, not passed. Feature 003 stays closed. [Final disposition](../../acceptance-closure.md)
+supersedes the historical pending-phone wording below. Do not reopen evidence collection.
+
 **Owner decisions: 2026-11-27. Status: S01 implemented in study R3.C7; new motion and
 physical iPhone Safari verification owner-approved. S02 implemented in R3.C8 and design
 owner-approved 2026-11-28; physical Safari verification pending. Separate S03.4 staged

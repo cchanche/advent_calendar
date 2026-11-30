@@ -1,5 +1,12 @@
 # Feature Specification: Physical Record Opening
 
+**Final acceptance amendment — 2026-11-30:** existing acceptance is closed by recorded
+evidence and owner waivers. Constitution 4.0.0 permanently waives remaining phone evidence
+for US/FR/QR/SC, contracts, S02/S03 and release acceptance. Functional behavior remains
+required; missing measurements/outcomes remain unknown, not technical passes. T051's
+administrative closure remains technically incomplete. [Final closure](../acceptance-closure.md)
+supersedes earlier phone blockers; do not request phone evidence in future iterations.
+
 **Feature Branch**: `main` (existing trunk)
 
 **Feature Directory**: `specs/002-physical-record-opening`

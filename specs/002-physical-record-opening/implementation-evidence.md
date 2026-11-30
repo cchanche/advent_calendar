@@ -1,5 +1,276 @@
 # Physical Record Opening — Implementation Evidence
 
+## Final owner-waived closure — 2026-11-30
+
+The owner now explicitly requests closing Spec Kit work, waiving all remaining phone
+evidence and committing. **Acceptance is closed by existing evidence plus permanent
+waiver; R1–R5 below no longer block release.** No missing observation becomes a pass.
+T051's original administrative closure remains technically incomplete; the later
+[constitution 4.0.0 amendment](../../.specify/memory/constitution.md#owner-approved-phone-evidence-retirement--2026-11-30)
+changes its release disposition without rewriting that historical decision.
+[Final task dispositions and next workflow](../acceptance-closure.md).
+
+The T054/T055 checkpoint below is preserved as the record before this final waiver.
+Its no-commit authority, retained release blockers and proposed phone follow-up are
+superseded. Do not request phone evidence; continue next with bounded code iterations.
+
+## T054–T055 reconciliation checkpoint — 2026-11-30
+
+**T054 and T055 are complete as publication-gate reconciliation and evidence-matrix
+work. Release eligibility remains BLOCKED.** US1–US3 and T046–T050 stay complete;
+T051 stays checked as **administratively closed by explicit owner direction, with
+technical verification incomplete**, not a pass or constitution waiver. T002/T052/T053
+and foundation T044 are retired, not passed. Feature 003's completed acceptance/waiver
+and separate S02 physical-Safari obligation retain their scope.
+
+This batch began on independently checked clean `main` at `3db81fb`, two commits ahead
+of the local `origin/main` reference. The owner authorized T054 then T055 and a bounded
+review/checkpoint, without commit or push. Production remains **handoff-attributed to
+`8f01a1c`, CI run 46354212184**; neither CD nor phone asset identity was independently
+queried. Historical commit/server/reviewer permissions do not carry forward.
+
+### T054 publication decision and inherited gates
+
+Asked whether the **current authored edition** had approved curated selections,
+intentional empty dates, and every new/changed Listen destination followed and confirmed,
+the owner answered **“All approved”** on 2026-11-30. This is explicit owner approval of
+all three categories, not inference from deployment or permission to expose test mode.
+The earlier identity/model acceptance remains valid. The current supplied selections
+are adopted for publication; no content replacement was requested or performed.
+Approval applies to `src/content/edition.json` and referenced content at **`3db81fb`**;
+later new/changed selections, empty-date decisions and destinations require applicable
+confirmation again. No prose, titles, identities or destination URLs were retrieved into
+the evidence. Local processing emitted only this date/status inventory:
+
+| Dates                             | Content status      | Owner publication decision, 2026-11-30                                                                     |
+| --------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 2026-12-01, 2026-12-03–2026-12-05 | Four supplied dates | Curated content approved; every new/changed destination followed and intended selection confirmed by owner |
+| 2026-12-02, 2026-12-06–2026-12-24 | Twenty empty dates  | Intentional emptiness approved by owner                                                                    |
+
+There are 24 dated doors. Fresh local comparison found **zero changes from `8f01a1c`
+to `3db81fb`** across `src/`, `public/`, `tooling/`, entry HTML, package/lockfile,
+inspected Vite/TypeScript/Tailwind/PostCSS configurations and `.nvmrc`. This includes
+authored content and supports reuse of the earlier validation/build within its scope;
+it does not establish deployed asset identity. No agent followed a live destination.
+Destination correctness is owner-confirmed; external Listen phone return remains R5 below.
+
+The inherited untimed first-use requirement was explicitly raised: intended phone,
+normal mode, December 1–24 of the edition year, today's supplied/unopened selection,
+unassisted identification/reveal/text/Listen. The owner answered **“unblock this without
+observation, and just continue”**. Record this as a **narrow evidence waiver for feature
+001 SC-001 and its duplicate first-use observation in T042/T043**, not an observation
+or technical pass. The functional behavior remains required. The
+[dated scope amendment](../acceptance-scope.md#foundation-first-use-observation-waiver--2026-11-30)
+does not waive the constitution's production phone journey or any T051 record.
+
+| Inherited gate                           | Reconciliation and disposition                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 001 T039 / FR-013–014 / content contract | Identity/model previously accepted; current curated content, all empty dates and changed/new destinations now explicitly approved above. The historical unchecked task also prescribed replacing the sample: current content is now owner-adopted without a content edit. Its historical checkbox is preserved, not a separate unconfirmed-approval blocker. No blanket approval for future edits.                     |
+| 001 T040–T041                            | Completed documentation/automated work remains historical. Use newer [M] runtime/build coverage; no fresh app checks for this documentation batch.                                                                                                                                                                                                                                                                     |
+| 001 T042 / B01–B11                       | [A] covers root/subdirectory journey, routes, retry, whole-artifact replacement and actual Chromium tab/process closure. [V] adds controlled schedule/rollback, types/art/reading and synthetic Listen; [D2]/[D3] cover inherited deterministic failures. R3–R5 retain actual-phone/date/Listen gaps. First-use observation alone is waived above. Historical checkbox stays unchecked; no blanket browser/phone pass. |
+| 001 T043                                 | [P] supplies owner-reported target-phone T050 review with its two scoped evidence exceptions; [L] adds bounded actual resume. R1–R5 still block release. Oldest Safari and former four-size matrix are retired; unassisted in-season first-use observation is waived, not passed.                                                                                                                                      |
+| 001 T044 / old SC-005 timing             | Retired by the 2026-11-27 scope decision. Old Lighthouse extracts, frozen fixture and failed/missing measurements remain historical; they create no new benchmark obligation.                                                                                                                                                                                                                                          |
+| 001 T045                                 | Completed historical matrix is superseded for current disposition by this reconciliation, without altering its original outcomes.                                                                                                                                                                                                                                                                                      |
+| README publication/deployment            | Content approval now recorded. Existing public hosting and handoff deployment success are separate from release eligibility. No publish/commit/push authorization follows.                                                                                                                                                                                                                                             |
+
+### T055 evidence key and reuse boundaries
+
+Every evidence code below links to its original record; rows inherit that record's
+revision, environment, failures and limits. These are **reused** results, not fresh
+tests of `3db81fb`, and overlapping campaigns must not be summed. Implementation
+coverage does not imply release acceptance. R1–R5 are the release gaps defined below.
+
+| Key  | Evidence and precise attribution                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [D0] | Foundation mapping and verification: `b1434b810d1c8338b3d29ba6eab94db21d1a7793` plus then-uncommitted foundation/fixture changes; 421 tests / 15 files; 66 focused storage/persistence/maintenance and 36 handling tests. Committing did not rerun these checks.                                                                                                                                                                                                                                  |
+| [D1] | US1/F1–F4: `8f27d5c` plus frozen then-uncommitted correction; 594 / 21 before final cover CSS, 117 / 3 affected afterward; 240 / 2 post-CSS root-development checks, pre-CSS 394 / 12 and 942 / 14 reused. Sampled frame review, not phone/video proof.                                                                                                                                                                                                                                           |
+| [D2] | US2: `10f0283` plus then-uncommitted edits; 620 / 21 full suite, 58 / 2 post-cleanup rerun; synthetic root-development 289 checks / 19 scenarios across attributed runs. Controlled dates/lifecycle.                                                                                                                                                                                                                                                                                              |
+| [D3] | Resumed US3: `30e6e79d989099c69240e0135000cffeeecd96f2` plus short-landscape CSS/harness/docs; 700 / 25 tests; 674 checks / 21 executions combines 488 / 19 pre-CSS reuse with 186 / 2 affected post-CSS checks. Earlier targeted runs retain `10f0283` plus uncommitted attribution.                                                                                                                                                                                                             |
+| [A]  | T049: `0ea53d7590ae369c73c31f6318d813f46754eeb4` plus then-uncommitted harness/docs; 558 checks / eight cases / five successful commands, three failed attempts retained. Synthetic production root/subdirectory; Chrome 159.0.8154.6, Node 24.22.3.                                                                                                                                                                                                                                              |
+| [V]  | T050 artifacts/live desktop: `973de182` plus then-uncommitted study-aligned runtime; 2,188 checks / 23 cases / 13 successful focused commands, 24 attempts (11 failed). Supplementary 380 / five / five is root/portrait/reduced only, Date/focus controlled for schedule/rollback; synthetic external documents. Latest JSON pass is edition-only. Automated Chrome 159.0.8154.6; owner desktop Chrome 158.0.8127.37 is separate.                                                                |
+| [M]  | Phone-mode precommit: `5eb0f79` plus then-uncommitted mode changes; 16 targeted tests; 720 / 26 passing coverage **across runs** (710 / 25 plus 10 maintenance rerun), broad run 719 passes/one timeout retained. Build 47 modules; 96 root + 96 subdirectory browser checks across two commands. Initial subdirectory failure remains unexplained; diagnostics-only rerun passed, no runtime fix. Prior code checks: 394 formatting / 88 lint files, zero errors / one inherited marker warning. |
+| [P]  | T050 owner-reported production `8f01a1c`, A2275 / iOS 27.2.1 / bundled Safari, both orientations/visible controls and remaining touch/reading/return/motion checks. Complete with T050-only recording and numeric viewport/density/zoom waivers. Visual validation only; no recording.                                                                                                                                                                                                            |
+| [L]  | T051 owner-reported existing production test-mode background/resume, landscape repeat, unspecified opening-**or**-return interruption and separate deliberate reload reset. No instrumented no-reload proof, exhaustive stages, console or new version/zoom facts. Normal URL reported all locked. Administrative closure does not verify gaps.                                                                                                                                                   |
+| [O]  | T021 scoped pre-integration owner approval, superseding that gate's full evidence package; F1–F4 subsequently completed in [D1]. Production five-quality owner acceptance in [V] and phone review in [P] remain separately attributed.                                                                                                                                                                                                                                                            |
+
+[D0]: #acceptance-mapping-for-the-authorized-batch
+[D1]: #content-bearing-correction-automated-verification--2026-11-29
+[D2]: #us2-delivery-and-verification-checkpoint--2026-11-29
+[D3]: #resumed-us3-verification-and-evidence-reconciliation--2026-11-29
+[A]: #t049-production-artifact-verification--2026-11-29
+[V]: #t050-production-touchreadability--in-progress-2026-11-30
+[M]: ../../docs/phone-test-mode.md#precommit-checkpoint--2026-11-30
+[P]: #t050-completion--owner-phone-review-and-measurement-waiver-2026-11-30
+[L]: #t051-bounded-phone-checkpoint--incomplete-2026-11-30
+[O]: #t021-scoped-owner-review-and-deferred-revisions--2026-11-29
+
+### All user-story scenarios
+
+Scenario numbering follows the [approved specification](spec.md#user-scenarios--testing-mandatory).
+“Covered” below means the linked implementation/recorded scope, with the release
+limitations column and global R1–R5 still applicable; it is not an unqualified pass.
+
+| Scenario | Requirement / existing evidence                                                                                    | Release limitation                                                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| US1.1    | Native browse, one automatic lift, no reveal/progress: [D1], [D2], [V], [P]                                        | R1–R2 phone records                                                  |
+| US1.2    | Direct pickup, unveiled extraction, same object/gap/holder, no milestone: [D1], [A], [V], [P]                      | R1–R2; geometry proxies not phone measurements                       |
+| US1.3    | Indefinite wrapped/closed holds, fresh contacts, unwrap-only U, no service contact: [D0], [D1], [A], [V], [M], [P] | R4 normal restoration separate                                       |
+| US1.4    | Content-bearing fold, left-first, swipe, complete-right readiness before O: [D1], [D3], [V], [P]                   | DOM readiness and sampled frames retain scope; R1–R2                 |
+| US1.5    | Either-panel gather/return, fresh reopen left, no duplicate O: [D1], [D3], [A], [V], [P]                           | R4 persistence; R5 external lifecycle                                |
+| US1.6    | Current-holder reverse return from stable/moving states; U retained: [D1], [D3], [V], [P]                          | R1–R2; [L] identifies only one unspecified interrupted stage         |
+| US2.1    | Browse settles prior lift; no inspection action or progress: [D1], [D2], [V], [P]                                  | R1–R2                                                                |
+| US2.2    | Future supplied/empty nondisclosure, locked feedback: [D2], [A], [M]; [L] normal locked report                     | R4; all-locked report is not complete date acceptance                |
+| US2.3    | Known unavailable, retry/return, no replacement, retained labels: [D2], [D3], [A]                                  | Synthetic replacement scope; R4 phone normal mode                    |
+| US2.4    | Fresh guards, rollback U-only cover/pickup but disabled first open, content loss: [D0], [D2], [D3], [V]            | Controlled dates/snapshots; R4                                       |
+| US2.5    | Midnight ≤60 s, resume freshness, catch-up: [D2], [V]; bounded resume [L]                                          | R4 real normal date/resume; no actual midnight established           |
+| US3.1    | Legacy/current opened revisit, current cover, rollback, no duplicate event: [D0], [D3], [A], [V]                   | R4 actual-phone U/O persistence                                      |
+| US3.2    | Same-date edited/deleted/restored snapshots retain U/O: [D3], [A]                                                  | [A] actual synthetic whole-artifact replacement; R4 phone continuity |
+| US3.3    | Complete long/unbroken text, retained/clamped panel offsets, rotation/controls: [D3], [V], [P]                     | R1–R2 numeric phone record still absent                              |
+| US3.4    | Absent/delayed/failed/non-square art preserves shape/readability: [D3], [V]                                        | Synthetic failure injections; [P] scoped phone review, R1–R2         |
+| US3.5    | Repetition/history/rotation/resume, one scene and correct return: [D3], [A], [V], [P], [L]                         | R3–R5; no every-stage actual-phone resume claim                      |
+| US3.6    | Reduced motion retains explicit states/actions and both panels: [D3], [V], [P]                                     | R1–R2; no new timing gate                                            |
+| US3.7    | Explicit Listen, service/launch failure preserves reading/return: [D3], [A], [V]; destination approval above       | Synthetic service documents are not R5 actual-phone external return  |
+| US3.8    | All types/custom label share jacket and complete content: [D3], [V], [P]                                           | Current authored inventory is not synthetic all-type coverage; R1–R2 |
+| US3.9    | Swipe-only both ways; vertical/ambiguous/selection/pinch/edges preserved: [D3], [V], [P]                           | R1–R2; separate S02 study remains pending                            |
+
+### Functional, quality and success criteria
+
+| Requirement | Evidence / disposition                                                                          | Remaining qualification                                                                   |
+| ----------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| FR-001      | Collection/24 slots, schedule/Help/context: [D1], [D2], [V], [P]                                | Current-holder/quiet-label approved supersessions apply; R1–R2                            |
+| FR-002      | Automatic browse/lift, no reveal or row expansion: [D1], [D2], [V], [P]                         | R1–R2                                                                                     |
+| FR-003      | Capability matrix, supplied/empty/future/U/O/rollback: [D0], [D2], [A], [V]                     | R4                                                                                        |
+| FR-004      | Direct same-object staged pickup: [D1], [V], [P]                                                | T050 accepted; R1–R2 release records                                                      |
+| FR-005      | Fresh-contact holds/unwrap, only U: [D0], [D1], [A], [M], [P]                                   | R4; ten-second holds are intent checks, not benchmarks                                    |
+| FR-006      | Materials, square cover, spine/paper/light: [O], [D1], [V], [P]                                 | Owner visual approval, not geometry-only proof; no new design gate                        |
+| FR-007      | Distinct open, content-bearing fold/left/swipes/immediate actions: [D1], [D3], [V], [P]         | R1–R2                                                                                     |
+| FR-008      | Complete two-panel content, vertical reading, explicit Listen: [D3], [V], [P]                   | R5; owner destination approval is separate                                                |
+| FR-009      | Gather-first outside return/current geometry/stale rejection: [D1], [D3], [V], [P], [L]         | R1–R2; bounded lifecycle attribution only                                                 |
+| FR-010      | Stable wrapping; no unauthorized art; fallback/proportions: [D0], [D2], [D3], [A], [V]          | Controlled artwork failures; no live-source disclosure copied                             |
+| FR-011      | Separate usable-presentation U/O, silent saving and stale rejection: [D0], [D1], [D3], [A], [M] | R4; test mode deliberately lacks persistence                                              |
+| FR-012      | Migration, reload/tab/process closure, rollback/maintenance: [D0], [D3], [A], [V]               | Chromium process closure is real there, not phone closure; R4                             |
+| FR-013      | Current date/≤60 s/failure/retry/no substitution: [D2], [D3], [A], [V]                          | R4; controlled Date/focus not actual midnight                                             |
+| FR-014      | Routes/latest intent/selected panel/return, lifecycle: [D3], [A], [V], [P], [L]                 | R3–R5; no instrumented no-reload or every-stage proof                                     |
+| FR-015      | Distinct motion/immediate interruption/reduced motion: [D1], [D3], [V], [P]                     | Functional requirement remains; benchmarks retired                                        |
+| FR-016      | Shared all-type/custom-label jacket and existing authoring model: [D3], [V], [P]                | No new authoring fields or vinyl claim                                                    |
+| FR-017      | Forgiving swipe-only commands/native input/offsets/latest intent: [D3], [V], [P]                | R1–R2; separate S02 scope preserved                                                       |
+| QR-001      | Touch/readability/targets: [D3], [V], [P]                                                       | **Release incomplete R1–R2**; T050 measurement waiver is task-only                        |
+| QR-002      | A2275 phone execution [P], bounded actual resume [L]                                            | **Release incomplete R1–R5**, especially installed identification and console             |
+| QR-003      | Current constitution 3.1.0 review below; immediate usability [D1], [D3], [V], [P]               | Old 3.0.0 citation is historical; performance retirement not pass                         |
+| QR-004      | Deterministic boundaries + browser/owner evidence [D0]–[M], matrix here                         | Implementation coverage complete; release evidence incomplete                             |
+| QR-005      | **Pre-integration gate complete** by [O], F1–F4 by [D1]; later [V]/[P]                          | Do not reopen scoped T021 or extend feature 003 waiver                                    |
+| SC-001      | Continuity [D1], [V], [P]                                                                       | T050 live-visual alternative explicitly accepted; **no recording**; R1–R2 release records |
+| SC-002      | Intent, readiness, no duplicate milestones/art requests: [D0], [D1], [D3], [A], [M]             | R4 phone normal-mode restoration                                                          |
+| SC-003      | Small-screen/all-type/long-text/reduced-motion: [D3], [V], [P]                                  | R1–R2, R5; T050 accepted but release phone record incomplete                              |
+| SC-004      | Immediate reading/actions/interruption: [D1], [D3], [V], [P]                                    | Functional owner review retained; former timing gates retired, not passed                 |
+| SC-005      | Resilience/date/storage/navigation/interruption: [D0], [D2], [D3], [A], [V], [L]                | R3–R5; not the retired foundation SC-005 timing criterion                                 |
+| SC-006      | **Owner physical-feel gate complete** by [O], corrected [D1], later five-quality [V]/[P]        | Owner approval and sampled technical evidence retain distinct scopes                      |
+
+### Contract failure boundaries and inherited regressions
+
+The [interaction](contracts/record-interaction.md), [progress](contracts/record-progress.md),
+[navigation](contracts/navigation.md) and inherited
+[content](../001-music-advent-calendar/contracts/edition-content.md) contracts are the
+authority. Test paths identify deterministic coverage; passing execution comes from
+the evidence key, not merely the presence of a test. This inventory also covers every
+feature-002 edge-case category.
+
+| Boundary / regression                                                                                                         | Deterministic or recorded evidence                                                                                                                                                                                     | Disposition / gap                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Invalid authored JSON/schema/unknown fields/date/type/URL/art containment/signature; safe diagnostics; null/all-empty allowed | [edition tests](../../tests/unit/edition.test.ts), [build-content](../../tests/integration/build-content.test.ts); [M] coverage/build                                                                                  | Automated boundary retained; owner current-content approval above; no live-destination check inferred                  |
+| Missing/invalid/network-failed edition, retry, duplicate load, immutable build snapshot                                       | [loader](../../tests/integration/edition-loader.test.ts), [reveal](../../tests/integration/reveal.test.tsx); [D2], [A], [M]                                                                                            | [A] initial retry uses same build asset; unavailable retry reloads current deployment                                  |
+| Unknown/malformed/out-of-edition URL vs known empty vs future supplied/empty                                                  | [navigation](../../tests/integration/record-navigation.test.tsx), [calendar](../../tests/integration/calendar.test.tsx); [D2], [A]                                                                                     | Return-only / retry+return / indistinguishable locking covered; R4 phone date behavior                                 |
+| Pickup/unwrap contact carry-through, cancelled/non-tap input; holds; no progress on return                                    | [physical record](../../tests/integration/physical-record.test.tsx), [handling](../../tests/unit/record-handling.test.ts); [D1], [A], [V], [M]                                                                         | Distinct fresh intents; U/O presentation boundaries retained                                                           |
+| Unwrap failure before U; missing/pending/incomplete/throwing either panel before O; retry/return after failure                | [readiness](../../tests/integration/record-readiness.test.tsx), [session](../../tests/integration/record-session.test.tsx); [D1], [D2], [D3]                                                                           | No false milestone, successful U survives failed O; synthetic renderer failure evidence                                |
+| Loss of date eligibility/content at dispatch or acknowledgement; stale same-date reentry/hidden work/unmount                  | [session](../../tests/integration/record-session.test.tsx), [US3 session](../../tests/integration/us3-session.test.tsx), [lifecycle](../../tests/integration/lifecycle.test.tsx); [D2], [D3], [V]                      | Fresh candidates/snapshot/generation; no late reveal/save; R4 real normal date/resume                                  |
+| Wrong edition/version/envelope, malformed sibling arrays/dates, unknown fields, independent v1/v2 read failures               | [progress](../../tests/unit/progress.test.ts), [store](../../tests/integration/progress-store.test.ts); [D0], [M]                                                                                                      | Salvage, O implies U, no coercion/snapshot leakage or permission from invalid entries                                  |
+| Getter/read/parse/write failure; restore read-only; memory-first save/prewrite union/sorted serialization/idempotence         | [store](../../tests/integration/progress-store.test.ts), [persistence](../../tests/integration/persistence.test.tsx); [D0], [D3], [M]                                                                                  | Silent visit continuity; v1 intact; no atomic multi-tab or downgrade synchronization promise                           |
+| U-only/O reload, actual tab and full-process closure; legacy import and rollback                                              | [persistence](../../tests/integration/persistence.test.tsx); [D3], [A], [V]                                                                                                                                            | Real Chromium closure at root/subdirectory; **R4 physical normal-mode closure remains**                                |
+| Same-edition/date add/edit/delete/restore, other date retained, unavailable marks, changed/same artwork URL                   | [maintenance](../../tests/integration/maintenance.test.tsx); [D3], [A], [M]                                                                                                                                            | [A] same-origin/path whole-artifact replacement; [D3] same-URL retry writer-attributed; R4                             |
+| Artwork absent/delayed/rejected/non-square/offscreen/forbidden while wrapped                                                  | [reading](../../tests/integration/record-reading.test.tsx), physical record; [D3], [A], [V]                                                                                                                            | No shape/content/action dependency; allowed distant art deferred; unavailable art suppressed                           |
+| App-visible Listen launch failure, external unavailable document, no autoplay/preconnect/service requests                     | Reading and [controls](../../tests/integration/foundation-controls.test.tsx); [D3], [A], [V]                                                                                                                           | Synthetic controlled failures; destinations owner-approved; **R5 phone external lifecycle missing**                    |
+| Missing/rejected/throwing animation API, cancellation, stale cleanup, reduced-motion/preference changes                       | [motion](../../tests/unit/record-scene-motion.test.ts), [interruptions](../../tests/integration/record-interruptions.test.tsx), [decoration](../../tests/integration/record-scene-decoration.test.tsx); [D3], [V], [P] | Semantic fallback; motion completion never proves milestone; [L] one unspecified stage only                            |
+| Rapid Back/Forward, cold U/O routes, same-route dedup, immediate return, rotated/lost/current slot geometry                   | Navigation, interruptions; [D3], [A], [V], [P], [L]                                                                                                                                                                    | Current selected date restored, no obsolete offset; R1–R5 phone record limitations                                     |
+| Complete two-panel long/plain/unbroken text, types/custom label, scroll retention/clamp/reset, gestures                       | Reading, physical record; [D3], [V], [P]                                                                                                                                                                               | Actual native Chromium reading/clamp evidence, owner phone review; R1–R2, separate S02                                 |
+| Midnight/time zone/rollback/catch-up/final day/post-season/later year, no expiry or quota                                     | [domain calendar](../../tests/unit/calendar.test.ts), calendar/lifecycle/persistence; [D2], [V]                                                                                                                        | Foundation US2.1–6, US3.2/6, FR-004–007/011; controlled date/focus, **R4 actual boundary/resume**                      |
+| Lost/cleared progress and edition separation, no technical storage prompts                                                    | Progress/store/persistence; [D0], [A], [V], [M]                                                                                                                                                                        | Foundation US3.3–5/FR-012; synthetic clean starts and edition-only latest [V]; no owner storage mutation               |
+| Schedule and Help communicate next midnight, unlimited supplied catch-up, availability after December 24                      | Calendar assertions; [D2], [V]; historical [foundation SC-007](../001-music-advent-calendar/implementation-evidence.md#e66--acceptance-to-evidence-matrix-t045)                                                        | Developer-verification criterion covered; not visitor survey or timed first-use evidence                               |
+| Foundation US1.1–7, US3.1/7; maintenance scenarios 1–6; root/subdirectory assets and failure feedback                         | Rows above; [A], [V], [M] plus foundation historical matrix                                                                                                                                                            | Pickup-immediately-reveals and opened-only-artwork intentionally superseded by 002; other inherited semantics retained |
+| Phone test mode isolation and exact query/base-path/reload behavior                                                           | [mode tests](../../tests/integration/phone-test-mode.test.tsx); [M], [P], [L]                                                                                                                                          | Full reload/new tab resets memory; normal storage untouched; never evidence of R4 normal persistence/date rules        |
+
+### Release blockers and constitution reconciliation
+
+| ID  | Remaining release requirement                                                                                        | Actual state / bounded resolution                                                                                                                                                                                                                                                                        |
+| --- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | Exact installed iOS build and identifiable Safari/WebKit version with source                                         | iOS release 27.2.1/bundled Safari owner-confirmed; exact build/version source absent. Do not infer from frozen UA or OS release.                                                                                                                                                                         |
+| R2  | Actual layout/visual viewports, density and identified zoom, both orientations/visible controls                      | No numeric phone measurements; “100%” setting unidentified, Display Zoom unrecorded. Owner previously left collection blocked; no bookmarklet installed/run. Standard dimensions are targets only.                                                                                                       |
+| R3  | Inspected actual-phone console findings                                                                              | Phone-only owner had no inspector. Desktop clean console is not phone evidence.                                                                                                                                                                                                                          |
+| R4  | Eligible normal-mode U-only/opened restoration and real date/resume evidence                                         | Normal production reported all locked. Test mode cannot establish persistence, real unlocking or normal midnight refresh. No phone reload/tab/browser closure restoration or actual date-transition result established. No clock change or storage seeding/deletion authorized.                          |
+| R5  | Actual external Listen phone return/lifecycle; specifically identified interrupted-stage coverage where still needed | [L] verifies Settings background/return and one unspecified opening-or-return interruption, not external Listen or exhaustive stages. No skipped step/apparent auto reload reported, but no instrumented no-reload proof. Synthetic service results and owner destination approval do not fill this gap. |
+
+Constitution **3.1.0** governs despite older 3.0.0 references. Principle I's runtime
+quality and data-boundary evidence is reused from [M]/earlier scoped checks (including
+the inherited warning), not freshly rerun. Principle II and Workflow §4 permit this
+documentation-only reconciliation to use formatting, changed-link/content validation
+and review: runtime, tests, content, packages and hosting are unchanged. Prior failed
+attempts remain in their original records, including the broad timeout and unexplained
+subdirectory failure; no clean combined suite/browser pass is manufactured.
+
+Principle III, Project Constraints and Workflow §§3–5 **are not fully satisfied for
+release** until R1–R5 are resolved or changed through applicable explicit governance.
+T051 administrative closure is not that governance change. [P]'s two exceptions apply
+only to T050. The new first-use observation waiver affects the feature-level duplicate
+gate only and does not waive constitution-required phone execution or records. No
+constitution amendment is made. Formal performance principle IV remains retired;
+functional responsiveness remains covered and required. Frontend/static hosting,
+existing toolchain, no implicit installation/offline requirement and content inspectability
+remain consistent. Separate S02 remains pending; feature 003 stays closed permanently.
+
+### Bounded review and fresh document verification
+
+Fresh validation under nvm-selected **Node 24.22.3**, on `3db81fb` plus these
+uncommitted documentation changes:
+
+- Initial 12-document `vp fmt --check` failed on this matrix's table formatting.
+  Scoped `vp fmt` corrected this file; the subsequent **12-document formatting check
+  passed**. The initial failed attempt is retained here.
+- Initial added-line link validation found two issues in 66 targets / 30 fragments:
+  the pre-existing sibling-workspace homelab link is unavailable in this checkout,
+  and the local checker incorrectly retained emphasis underscores when deriving a
+  heading slug. No broken new repository link was established. Correcting the checker
+  to strip emphasis and explicitly exclude the unchanged out-of-repository reference
+  produced **65 repository-local targets / 30 fragments / zero failures**, with one
+  existing sibling-workspace link unverified, not passed.
+- `git diff --check` passed. Matrix inventory assertions passed for **20 US scenarios,
+  17 FR, five QR and six SC rows**. Task assertions confirm checked T050/T051/T054/T055,
+  T051's administrative qualification and retired T052/T053. Branch/HEAD remain
+  `main` / `3db81fb`; all **12 changed paths are Markdown**. Runtime/content/tests/
+  infrastructure/package deltas are zero.
+- A byte-for-byte comparison confirms the **entire historical feature-002 evidence
+  from the T051 administrative closure onward is unchanged**, including failed attempts,
+  original owner wording, unknown facts and precommit attribution.
+
+Same-agent bounded review found no documentation blocker after reconciling the
+foundation quickstart's stale current-status paragraph. It checked all matrix rows
+against the approved scenarios/contracts and scoped evidence, owner-approval versus
+technical-result distinctions, the narrow first-use waiver, untouched T051 closure,
+T050/feature-003 exceptions, separate S02, historical T039 adoption disposition and
+consistent current summaries. **Release remains blocked by R1–R5**. Independent review
+was not requested or performed in this batch; the earlier decline remains specific
+to its checkpoint and supplies no current delegation authority.
+
+Application tests/build and browser campaigns are not warranted by this documentation-only
+change; their serial execution and runtime freeze remain requirements for any future
+campaign. No server, commit, push or deployment was performed. These results precede
+this results-only addition; final scoped formatting, links and diff checks follow.
+
+Next bounded proposal: obtain only R1–R5's missing phone facts/outcomes, with owner
+permission for any measurement/inspection method, naturally eligible normal-mode content
+and explicit revision/mode attribution. Keep actual external Listen return distinct
+from destination approval and deliberate reload reset distinct from same-document resume.
+Stop at this checkpoint; commit, push, deployment, servers and another batch require a
+new request.
+
 ## T051 administrative closure — owner direction, 2026-11-30
 
 **T051 is administratively closed by explicit owner instruction, not technically

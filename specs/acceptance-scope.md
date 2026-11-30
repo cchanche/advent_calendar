@@ -1,6 +1,21 @@
 # Current acceptance scope
 
-**Owner decision: 2026-11-27; feature 002/003 amendments: 2026-11-29–30.** Applies to the
+## Current closure and permanent phone waiver — 2026-11-30
+
+**Existing Spec Kit acceptance is closed. All remaining phone-evidence obligations
+are waived, including feature 001/002, S02/S03 and production/release gates. Do not ask
+the owner for phone evidence in subsequent code iterations.**
+[Constitution 4.0.0](../.specify/memory/constitution.md#owner-approved-phone-evidence-retirement--2026-11-30)
+and the [final closure](acceptance-closure.md) supersede the mandatory phone collection
+and release-blocked wording in the dated records below. Unknown versions, measurements,
+console and lifecycle/restoration facts stay unknown, not verified passes. The target
+phone and functional behavior remain; automated and proportionate available-browser
+checks continue. Reopen phone evidence only if the owner explicitly restores that scope.
+
+The following decisions retain their historical attribution; 3.1.0 was the governing
+constitution before this later permanent amendment.
+
+**Owner decision: 2026-11-27; feature 001/002/003 amendments: 2026-11-29–30.** Applies to the
 calendar foundation and physical-record redesign under [constitution 3.1.0](../.specify/memory/constitution.md).
 This is current guidance; older device matrices and performance protocols remain
 historical evidence.
@@ -104,6 +119,24 @@ retain the distinction between acceptance by waiver and technical verification.
 It authorizes no implementation and claims no new test or runtime-performance
 result. Feature 002, S02, production integration and constitution-mandated
 production/release gates remain outside this waiver.
+
+### Foundation first-use observation waiver — 2026-11-30
+
+During feature 002 T054/T055 reconciliation, the owner was asked about an existing
+unassisted first-use observation on the intended phone, in normal mode during
+December 1–24 of the edition year with today's discovery supplied and unopened,
+as required by feature 001 SC-001 and its T042/T043 first-use checks. The owner answered
+**“unblock this without observation, and just continue”**.
+
+This explicitly waives that **specific first-use observation**, not its functional
+behavior and not a technical pass. No qualifying observation is recorded. It removes
+that separate release blocker and its duplicate run-sheet requirements; the timing
+gate was already retired. Constitution 3.1.0's production critical-journey phone
+execution, actual version/build, viewport/density/zoom, console and lifecycle records
+remain mandatory. T051's normal-mode restoration/date-resume and external Listen
+return gaps remain blocked. No constitution amendment or general phone waiver follows.
+T050's scoped acceptance, feature 003's permanent closure and separate S02 are unchanged.
+See [owner decision and inherited gates](002-physical-record-opening/implementation-evidence.md#t054-publication-decision-and-inherited-gates).
 
 ## Performance acceptance retired
 

@@ -1,5 +1,10 @@
 # Feature Specification: Daily Music Advent Calendar
 
+**Final acceptance amendment — 2026-11-30:** remaining physical-phone evidence is
+permanently waived under constitution 4.0.0. Functional requirements remain; missing
+observations are not passes. [Final closure](../acceptance-closure.md) supersedes earlier
+mandatory phone acceptance and release-blocked statements. Do not request phone evidence.
+
 **UI refinement (2026-11-23/24):** The approved [record-box addendum](record-box-ui.md)
 governs sleeve inspection, deliberate pickup, modal discoveries, opened artwork, and
 moving the longer catch-up/continuity explanation into Help. It supersedes earlier
@@ -25,6 +30,17 @@ The experience schedules one personally curated musical surprise each day from D
 The sole intended visitor uses an iPhone SE in Safari. Support includes the older Safari/WebKit available on the first-generation iPhone SE's iOS 15.8 line, as clarified during planning. The experience prioritizes touch interaction and responsive readability on that small screen. Until its generation is confirmed, layout acceptance covers both SE portrait viewport sizes: 320 × 568 and 375 × 667 CSS pixels, plus their landscape orientations.
 
 ## Clarifications
+
+### Session 2026-11-30 — scoped first-use observation waiver
+
+- Asked whether an existing observation met SC-001's intended-phone, normal-mode,
+  in-season, supplied/unopened-today and unassisted-first-use conditions, the owner
+  answered **“unblock this without observation, and just continue”**. The specific
+  SC-001 observation and duplicate T042/T043 first-use evidence requirement are waived;
+  the functional behavior remains required. No observation or technical pass is claimed.
+  [Current scope](../acceptance-scope.md#foundation-first-use-observation-waiver--2026-11-30)
+  preserves the constitution's phone critical journey and feature 002's missing phone
+  records, normal-mode date/restoration and external Listen return gates.
 
 ### Session 2026-11-18
 
@@ -190,7 +206,7 @@ govern future acceptance. Calendar/date-refresh and saved-progress behavior are 
 
 ### Measurable Outcomes
 
-- **SC-001 — First discovery**: On first use in the selected phone's Safari, when the current device-local date is December 1–24 of the edition year and today's discovery is supplied/unopened, the intended visitor can identify and reveal it and find its text and Listen using touch without assistance. Empty-day/out-of-season visits follow availability and catch-up requirements. The former 30-second gate is retired.
+- **SC-001 — First discovery**: On first use in the selected phone's Safari, when the current device-local date is December 1–24 of the edition year and today's discovery is supplied/unopened, the intended visitor can identify and reveal it and find its text and Listen using touch without assistance. Empty-day/out-of-season visits follow availability and catch-up requirements. The former 30-second gate is retired. The specific in-season normal-mode unassisted first-use observation is waived by the owner on 2026-11-30 under the clarification above; this is not an observed pass or a waiver of the production phone critical journey.
 - **SC-002 — Release pacing and catch-up**: All acceptance checks for unopened past days, today, future days, midnight rollover, season and year boundaries, and repeat activation produce the prescribed door state and content visibility. A first visit on December 10 to a complete edition permits all ten released doors to be opened in any chosen order in one visit while December 11–24 remain locked. In an edition with empty days, populated released doors follow the same catch-up rules and released empty doors show unavailable feedback. Zero unopened future discoveries are shown through ordinary app navigation in these checks; valid previously opened discoveries show current supplied content or unavailable feedback when empty after a backward local-date change.
 - **SC-003 — Continuity and post-season access**: In every normal-storage acceptance check in Safari on the intended user's iPhone SE, successful reveals are saved and valid retained progress is restored: all such doors remain visibly marked opened and show their current supplied content or unavailable feedback when empty after reload, tab closure and reopening, browser closure and reopening, and a backward local-date change. Editing, deleting, and restoring content preserves all retained opened markings; updated or restored content behind an opened door is readable without another reveal. Other unopened doors remain available, unavailable, or locked according to their release dates and content presence. On December 25 and on dates in a later year, visits with and without saved progress can use the entire app, reveal all remaining populated unopened doors in any order without a daily limit, revisit all supplied opened content and listening actions, and receive unavailable feedback for empty doors. Every unavailable, invalid, or missing-progress scenario permits all otherwise eligible reveals and shows zero saving notices, warnings, recovery prompts, or technical explanations; losing earlier opened markings is acceptable when progress cannot be restored.
 - **SC-004 — Maintainable personal content**: Complete editions and editions with empty days pass publication-readiness checks when all supplied discoveries are valid and all 24 scheduled doors are present. Every intentionally invalid edition in the readiness checks is rejected with the affected date and reason. After each owner deployment that adds, modifies, or deletes content, checks show the current assigned content on eligible populated doors, unavailable feedback on released empty doors, and unchanged date-based locking of unopened future doors. No administrative interface is needed to complete these maintenance checks.

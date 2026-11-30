@@ -1,5 +1,9 @@
 # T020 · real record-scene preview
 
+**Final acceptance closure — 2026-11-30:** existing Spec Kit gates are closed;
+remaining phone evidence is waived, not passed. [Closure](../../specs/acceptance-closure.md)
+supersedes earlier blockers below. Do not request phone evidence in future iterations.
+
 Development-only synthetic demonstration using the real `RecordScene` for feature 002.
 Open `http://localhost:5173/tools/record-scene-preview/` on the owner's existing
 visible Vite server. This entry needs Vite; opening its HTML as a local file
@@ -15,7 +19,16 @@ accepted [pickup journey](../record-pickup-study/README.md). The authoritative
 governs the real-component review. The accepted standalone study and feature 003
 closure do not supply T021 approval.
 
-## Current T051 administrative closure · 2026-11-30
+## Current T054–T055 reconciliation · 2026-11-30
+
+Publication reconciliation and the acceptance matrix are complete, with current content,
+intentional empty dates and destinations owner-approved. **Release remains blocked** on
+phone records, normal-mode date/restoration and external Listen return. T050 stays complete;
+T051 stays administratively closed with technical verification incomplete. The inherited
+first-use observation alone is waived, not passed. [Current matrix and evidence attribution](../../specs/002-physical-record-opening/implementation-evidence.md#t054t055-reconciliation-checkpoint--2026-11-30).
+No new preview/browser campaign; same-agent document review only. Stop without commit/push.
+
+## Historical T051 administrative closure · 2026-11-30
 
 **T051 is administratively closed by explicit owner direction; technical verification
 remains incomplete and missing phone evidence remains release-blocking.** The owner

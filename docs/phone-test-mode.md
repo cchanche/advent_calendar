@@ -42,11 +42,26 @@ with no infrastructure change, backend, service worker or offline caching.
 
 ## Verification and acceptance
 
+**Final closure — 2026-11-30:** all remaining phone evidence is permanently waived
+under constitution 4.0.0. Do not request further phone checks. [Final disposition](../specs/acceptance-closure.md)
+supersedes earlier blockers below; mode behavior and historical results remain unchanged.
+
+### Current T054–T055 reconciliation — 2026-11-30
+
+Publication reconciliation and the final evidence matrix are complete; current content,
+intentional empty dates and destinations are now separately owner-approved. This does
+not turn test mode into normal date/storage verification. T050 stays complete and T051
+stays administratively closed, technically incomplete. **Release remains blocked** by
+the [matrix's R1–R5 phone evidence gaps](../specs/002-physical-record-opening/implementation-evidence.md#release-blockers-and-constitution-reconciliation).
+The inherited first-use observation alone is newly waived, not passed. Same-agent
+documentation review only; no commit/push is authorized for this batch.
+
 ### T051 administrative closure — 2026-11-30
 
 **T051 is administratively closed by explicit owner direction, not technically
-verified.** Missing phone evidence remains release-blocking. The owner authorizes
-the documentation commit only; no push/deployment or constitution waiver follows.
+verified.** Missing phone evidence remains release-blocking. At that historical checkpoint
+the owner authorized the documentation commit only; that commit is complete and its
+authorization does not carry forward. No constitution waiver follows.
 [Decision and retained blockers](../specs/002-physical-record-opening/implementation-evidence.md#t051-administrative-closure--owner-direction-2026-11-30).
 
 ### Historical T051 bounded continuation — 2026-11-30
