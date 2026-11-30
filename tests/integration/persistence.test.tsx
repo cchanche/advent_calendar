@@ -75,7 +75,7 @@ async function unwrap() {
   await waitFor(() =>
     expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
   );
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 }
 
 function putBack() {
@@ -94,7 +94,7 @@ async function open(day: number) {
   await pickup(day);
   await unwrap();
   fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   await waitFor(() =>
     expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
   );
@@ -147,8 +147,8 @@ test.each([
           }),
         ).toBeTruthy();
         expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
-        const listen = screen.getByRole("link", { name: "Listen" });
-        expect(listen.getAttribute("target")).toBe("_blank");
+        const listen = screen.getByRole("link", { name: "Listen on YouTube" });
+        expect(listen.getAttribute("target")).toBeNull();
         fireEvent.click(listen);
         expectSilent();
         putBack();
@@ -185,7 +185,7 @@ test("writes unwrap and open separately, only after visible commitment, once thr
   await act(async () => pending.resolve());
   expect(browser.calls.writes).toHaveLength(1);
   act(() => visibility.set("visible"));
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   await waitFor(() => expect(browser.calls.writes).toHaveLength(2));
   expect(stored().openedDates).toEqual(["2026-12-10"]);
   expect(mounted.onUnwrapped).toHaveBeenCalledOnce();
@@ -193,7 +193,7 @@ test("writes unwrap and open separately, only after visible commitment, once thr
   putBack();
   await pickup(10);
   fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   expect(browser.calls.writes).toHaveLength(2);
 });
 
@@ -214,7 +214,7 @@ test.each(["getter", "read", "write"] as const)(
     await pickup(10);
     fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
     expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("link", { name: "Listen" }));
+    fireEvent.click(screen.getByRole("link", { name: "Listen on YouTube" }));
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     putBack();
     act(() => mounted.navigation.toDay("2026-12-08"));
@@ -240,7 +240,7 @@ test.each(["getter", "read", "write"] as const)(
         expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
         fireEvent.click(openSleeve);
       }
-      expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+      expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
       expect(
         document.querySelector('[data-record-slot="2026-12-08"]')?.getAttribute("data-opened"),
       ).toBe("false");
@@ -344,7 +344,7 @@ test("progress observed before a new save updates the calendar and remains usabl
     await pickup(day);
     expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
-    expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
     expectSilent();
     putBack();
   }
@@ -412,12 +412,12 @@ test("artwork failure preserves saved success independently of listening", async
   await pickup(10);
   await unwrap();
   fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   const image = document.querySelector(".record-scene__held img");
   if (!image) throw new Error("Missing synthetic image");
   fireEvent.error(image);
   expect(browser.calls.writes).toHaveLength(2);
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expectSilent();
 });
 
@@ -436,7 +436,7 @@ test("U-only remount restores the closed cover without O or restore events, incl
   const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
   expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
   fireEvent.click(openSleeve);
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   expect(document.querySelector(".record-scene__held [data-readable]")).toBeNull();
   expect(browser.calls.writes).toHaveLength(1);
   expect(second.onUnwrapped).not.toHaveBeenCalled();
@@ -456,7 +456,7 @@ test("cold O restore is readable immediately and emits neither milestone nor wri
   first.unmount();
   window.history.replaceState(null, "", "/#day/2026-12-10");
   const restored = start({}, createLocalClock({ year: 2026, month: 11, day: 30 }));
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
   expect(restored.onUnwrapped).not.toHaveBeenCalled();
   expect(restored.onOpened).not.toHaveBeenCalled();
@@ -476,7 +476,7 @@ test.each([1, 2] as const)(
     browser.calls.writes.length = 0;
     window.history.replaceState(null, "", "/#day/2026-12-10");
     const restored = start({}, createLocalClock({ year: 2026, month: 11, day: 30 }));
-    await screen.findByRole("link", { name: "Listen" });
+    await screen.findByRole("link", { name: "Listen on YouTube" });
     expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
     await waitFor(() =>
       expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
@@ -507,8 +507,8 @@ test.each([1, 2] as const)(
     expect(screen.getByText(/Synthetic note 10\./).textContent).toBe(
       "Synthetic note 10.\n\nAnother synthetic paragraph.",
     );
-    expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
-      "https://example.com/listen/10",
+    expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
+      "https://www.youtube.com/watch?v=synthetic10",
     );
     expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
     expect(

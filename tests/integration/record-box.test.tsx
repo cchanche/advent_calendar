@@ -93,7 +93,7 @@ test("native browsing changes inspection with stable DOM slots/order and no navi
     expect(
       document.querySelector('.record-scene__held, [data-gap="true"], img, [data-readable]'),
     ).toBeNull();
-    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
     expect(window.location.hash).toBe("#calendar");
   }
   expect(within(holder()).queryByRole("status")).toBeNull();
@@ -134,7 +134,7 @@ test("restored U-only rollback permits its cover and pickup but locks the first 
   expect(screen.getByRole("status").textContent).toBe("Opens December 10, 2026 at midnight.");
   await tap("Open sleeve");
   expect(document.querySelector("[data-readable]")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   expect(
     document.querySelector('.record-scene__held .record-jacket[data-wrapped="false"] img'),
   ).toBeTruthy();
@@ -189,7 +189,7 @@ test("one persistent collection transfers one jacket and earns unwrap separately
   await tap("Open sleeve");
   await waitFor(() => expect(onOpened).toHaveBeenCalledOnce());
   expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(storage.calls.writes).toHaveLength(2);
   expect(slot.querySelector('[aria-label="Opened"]')).toBeTruthy();
 });
@@ -307,7 +307,7 @@ test("Help and a restored opened route are mutually exclusive", async () => {
   await tap("Help");
   act(() => navigation.toDay("2026-12-10"));
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(await screen.findByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(await screen.findByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   await tap("Put back");
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(document.documentElement.style.overflow).toBe("");

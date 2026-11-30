@@ -12,10 +12,11 @@ import { RecordJacket } from "../../src/components/RecordJacket";
 import calendarStyles from "../../src/styles/calendar.css?raw";
 import {
   RecordInside,
+  RecordInsideActions,
   RecordInsidePanel,
   type RecordInsidePanelProps,
 } from "../../src/components/RecordInside";
-import { validateEdition } from "../../src/domain/edition";
+import { validateEdition, type ListeningSources } from "../../src/domain/edition";
 import { createRecordOpeningFixture, createRecordProgress } from "../fixtures/record-opening";
 import {
   createRecordOpeningBrowser,
@@ -261,9 +262,9 @@ test.each([
   expect(within(right).queryByRole("heading", { name: "A note for you" }) !== null).toBe(
     Boolean(entry.discovery.note),
   );
-  const listen = screen.getByRole("link", { name: "Listen" });
-  expect(listen.getAttribute("href")).toBe(entry.discovery.listeningUrl);
-  expect(listen.getAttribute("target")).toBe("_blank");
+  const listen = screen.getByRole("link", { name: "Listen on YouTube" });
+  expect(listen.getAttribute("href")).toBe(entry.discovery.sources.youtube);
+  expect(listen.getAttribute("target")).toBeNull();
   expect(right.querySelector("strong")).toBeNull();
 });
 
@@ -274,7 +275,7 @@ test("§§4–6: usable fallback earns only U; complete unvisited right earns O 
   expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
   expect(document.querySelector(".record-scene__held .record-cover")).toBeTruthy();
   expect(document.querySelector(".record-scene__held img")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   const opening = scene.open();
   expect(scene.onMilestone).toHaveBeenCalledOnce();
   await completeInside(opening);
@@ -284,7 +285,7 @@ test("§§4–6: usable fallback earns only U; complete unvisited right earns O 
   const preparations = scene.controller.requests.length;
   swipeLeft();
   expect(activePanel().dataset.recordPanel).toBe("right");
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(scene.controller.requests).toHaveLength(preparations);
   expect(scene.onMilestone).toHaveBeenCalledTimes(2);
   await putBack();
@@ -500,7 +501,7 @@ test.each(["pending", "failed"] as const)(
     expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
     await completeInside(scene.open());
     expect(milestones(scene.onMilestone)).toEqual(["unwrap", "open"]);
-    expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   },
 );
 
@@ -637,7 +638,7 @@ test.each(["left", "right"] as const)(
         (rotations.reduce((sum, rotation) => sum + rotation, 0) * Math.PI) / 180,
       );
       expect(facing).toBeGreaterThan(0);
-      expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+      expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
       const switching = [...motion.animations]
         .reverse()
         .find(({ element, cancelled }) => element === jacket && !cancelled);
@@ -732,7 +733,7 @@ test("§4: deliberate inactive right-root concealment is allowed and becomes rea
   swipeLeft();
   expect(requiredElement('[data-record-panel="right"]').hidden).toBe(false);
   expect(activePanel().dataset.recordPanel).toBe("right");
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
 });
 
 test.each(["unwrap", "open"] as const)(
@@ -796,12 +797,14 @@ function sharedPresentation({
   mutate,
   hidden = false,
   restored = false,
+  sources,
 }: {
   operation?: "unwrap" | "open";
   prepare?: PrepareRecordPresentation;
   mutate?: (element: HTMLDivElement) => void;
   hidden?: boolean;
   restored?: boolean;
+  sources?: ListeningSources;
 } = {}) {
   const fixture = createRecordOpeningFixture();
   const result = validateEdition(fixture.edition);
@@ -809,7 +812,7 @@ function sharedPresentation({
   const { edition } = result;
   const entry = edition.doors.find((door) => door.date === fixture.dates.artworkAbsent);
   if (!entry?.discovery) throw new Error("Missing synthetic discovery");
-  const discovery = entry.discovery;
+  const discovery = sources ? { ...entry.discovery, sources } : entry.discovery;
   const date = entry.date;
   const candidate: PresentationCandidate = {
     edition,
@@ -882,11 +885,7 @@ function sharedPresentation({
                 }
               />
               {operation === "unwrap" ? <button data-record-object>Open sleeve</button> : null}
-              {operation === "open" ? (
-                <a href={discovery.listeningUrl} data-readable="listen">
-                  Listen
-                </a>
-              ) : null}
+              {operation === "open" ? <RecordInsideActions discovery={discovery} /> : null}
               {children}
             </div>
           </ReadableRecordPresentation>
@@ -937,9 +936,29 @@ test.each(["unwrap", "open"] as const)(
   },
 );
 
+test.each(["complete", "missing-spotify", "wrong-spotify", "hidden-spotify"] as const)(
+  "opening requires every supplied platform source: %s",
+  (condition) => {
+    const scene = sharedPresentation({
+      sources: {
+        youtube: "https://www.youtube.com/watch?v=synthetic01",
+        spotify: "https://open.spotify.com/album/synthetic01",
+      },
+      mutate: (element) => {
+        const link = element.querySelector<HTMLAnchorElement>('[data-platform="spotify"]');
+        if (!link) throw new Error("Missing synthetic Spotify link");
+        if (condition === "missing-spotify") link.remove();
+        if (condition === "wrong-spotify") link.href = "https://open.spotify.com/album/wrong";
+        if (condition === "hidden-spotify") link.hidden = true;
+      },
+    });
+    expect(scene.session.acknowledge).toHaveBeenCalledTimes(condition === "complete" ? 1 : 0);
+  },
+);
+
 test.each([
   "wrong-link",
-  "hidden-listen-text",
+  "hidden-source-icon",
   "inactive-left",
   "hidden-right-child",
   "busy-right-child",
@@ -953,7 +972,7 @@ test.each([
         const note = element.querySelector<HTMLElement>('[data-readable="note"]');
         if (!link || !left || !note) throw new Error("Missing synthetic readiness field");
         if (condition === "wrong-link") link.href = "https://example.com/wrong";
-        if (condition === "hidden-listen-text") link.innerHTML = "<span hidden>Listen</span>";
+        if (condition === "hidden-source-icon") link.querySelector("svg")!.style.display = "none";
         if (condition === "inactive-left") left.dataset.active = "false";
         if (condition === "hidden-right-child") note.hidden = true;
         if (condition === "busy-right-child") note.setAttribute("aria-busy", "true");

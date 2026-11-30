@@ -6,7 +6,7 @@ export interface FixtureDiscovery {
   creator: string;
   type: FixtureDiscoveryType;
   typeLabel?: string;
-  listeningUrl: string;
+  sources: { youtube?: string; spotify?: string };
   trivia?: string[];
   note?: string;
   artwork?: { file: string; width: number; height: number };
@@ -34,7 +34,7 @@ export function createDiscovery(day = 1, type: FixtureDiscoveryType = "song"): F
     creator: `Synthetic Creator ${label}`,
     type,
     ...(type === "other" ? { typeLabel: "Synthetic session" } : {}),
-    listeningUrl: `https://example.com/listen/${label}`,
+    sources: { youtube: `https://www.youtube.com/watch?v=synthetic${label}` },
     trivia: [`Synthetic trivia ${label} A.`, `Synthetic trivia ${label} B.`],
     note: `Synthetic note ${label}.\n\nAnother synthetic paragraph.`,
   };
@@ -165,9 +165,9 @@ export function createMalformedEditions(): { name: string; value: unknown }[] {
     { name: "missing-other-label", value: withDiscovery({ ...discovery, type: "other" }) },
     { name: "unexpected-type-label", value: withDiscovery({ ...discovery, typeLabel: "Song" }) },
     ...["/listen/01", "ftp://example.com/01", "https://synthetic:synthetic@example.com/01"].map(
-      (listeningUrl, index) => ({
+      (youtube, index) => ({
         name: `invalid-listening-url-${index + 1}`,
-        value: withDiscovery({ ...discovery, listeningUrl }),
+        value: withDiscovery({ ...discovery, sources: { youtube } }),
       }),
     ),
     { name: "blank-note", value: withDiscovery({ ...discovery, note: "\n " }) },
@@ -179,7 +179,7 @@ export function createMalformedEditions(): { name: string; value: unknown }[] {
         title: discovery.title,
         creator: discovery.creator,
         type: discovery.type,
-        listeningUrl: discovery.listeningUrl,
+        sources: discovery.sources,
       }),
     },
     ...["../example.svg", "/example.svg"].map((file, index) => ({

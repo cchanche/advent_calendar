@@ -58,6 +58,19 @@ owner clarifications and does not grant permission to begin implementation.
 
 ### Confirmed choices
 
+- **2026-11-30 owner-requested source icons:** replace the generic Listen button with
+  icon-only YouTube / Spotify links. Each discovery may supply either platform or both
+  through `sources`; all supplied icons remain available from both reading panels.
+  This explicitly supersedes the generic visible-text Listen presentation with recognizable
+  platform symbols and accessible names, retaining ≥44 × 44 touch targets. Direct HTTPS
+  navigation in the same browsing context supports native-app handoff with web fallback;
+  native-app opening is device-controlled, not guaranteed. The owner's follow-up removes
+  legacy `listeningUrl` support and assigns a supplied two-platform placeholder pair to
+  all nonempty entries. [Authoring contract](../../docs/listening-sources.md).
+  Acceptance covers source validation, both/one-platform rendering, opening readiness,
+  explicit navigation, long-text/touch layout in both target orientations and normal
+  repository checks. Physical-phone evidence remains waived.
+
 - Browsing automatically lifts a nearby record modestly as the visitor scrolls, without a click-selected/focused sleeve state. One deliberate tap on an eligible sleeve picks it up directly; no dedicated pickup button or prerequisite inspection tap.
 - The dated record collection is the viewport-filling browsing experience, using page-level vertical scrolling rather than an embedded scrollable section. Jackets nearly fill their dated dividers; sizing must not depend on a particular cover's printed title. Date-only labels sit on deliberately designed divider tabs; required availability feedback remains distinct from the date label. The 2026-11-28 music-direction review retires literal drawn box floor/sides/lip: floating dated sleeves may establish the collection, with a softly blurred music-space photograph as a proposed backdrop.
 - Tapping the surrounding outside area invokes **Put back**, without a dedicated return button. Keep an ample reachable target throughout holding and motion, independently of veil opacity; the later quiet-UI direction removes the visible return hint. Jacket/control taps, scrolling, selection and gestures do not count as outside taps.

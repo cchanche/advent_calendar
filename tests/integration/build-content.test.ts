@@ -179,7 +179,7 @@ describe("publication through the registered Vite build gate", () => {
   test("direct builds cannot bypass the shared validator and report all affected dates", async () => {
     const input = createEdition();
     input.doors[0].date = "2026-12-02";
-    input.doors[2].discovery!.listeningUrl = "synthetic-private-marker";
+    input.doors[2].discovery!.sources.youtube = "synthetic-private-marker";
     const message = await failureMessage(await fixture(input));
     for (const expected of [
       "missing-door",
@@ -187,7 +187,7 @@ describe("publication through the registered Vite build gate", () => {
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "discovery.listeningUrl",
+      "discovery.sources.youtube",
     ])
       expect(message).toContain(expected);
     expect(message).not.toContain("synthetic-private-marker");

@@ -116,7 +116,7 @@ function Preview() {
               13 absent artwork; 14 local artwork; 15 failed image; 16 wide synthetic artwork.
             </li>
           </ul>
-          <p>Listen uses a synthetic example.com destination and requires an explicit tap.</p>
+          <p>The YouTube icon uses a synthetic destination and requires an explicit tap.</p>
         </details>
         <details>
           <summary>Review-only scenarios</summary>

@@ -192,7 +192,7 @@ test("§2: wrapping blocks the artwork resolver even when an artwork input is pr
   );
   expect(artworkUrl).not.toHaveBeenCalled();
   expect(document.querySelector("img, [data-readable], audio, video, iframe")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 });
 
 function setup() {
@@ -291,7 +291,7 @@ test("§§1, 4–5: separate contacts and indefinite held pauses earn exactly U 
   });
   expect(screen.getByText("0 of 24 opened")).toBeTruthy();
   expect(document.querySelector("[data-readable]")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   await act(async () => {
     vi.advanceTimersByTime(10_000);
   });
@@ -305,8 +305,8 @@ test("§§1, 4–5: separate contacts and indefinite held pauses earn exactly U 
   assertCompletePanels(discovery);
   expect(onMilestone.mock.calls.map(([event]) => event.operation)).toEqual(["unwrap", "open"]);
   expect(screen.getByText("1 of 24 opened")).toBeTruthy();
-  expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
-    discovery.listeningUrl,
+  expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
+    discovery.sources.youtube,
   );
   await act(async () => {
     vi.advanceTimersByTime(10_000);
@@ -314,7 +314,7 @@ test("§§1, 4–5: separate contacts and indefinite held pauses earn exactly U 
   expect(panel("left").dataset.active).toBe("true");
   swipe(panel("left"), "left");
   expect(panel("right").dataset.active).toBe("true");
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   swipe(panel("right"), "right");
   expect(panel("left").dataset.active).toBe("true");
   swipe(panel("left"), "left");
@@ -482,7 +482,7 @@ test("production: v2 unwrap survives reload without opening; opened route restor
   const restored = render(<CalendarApp {...app.props} />);
   await productionPickup();
   expect(pose()).toBe("held-closed");
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   await act(async () => contact(object(), 3));
   expect(app.onOpened).toHaveBeenCalledOnce();
   expect(app.storage.calls.writes).toHaveLength(2);
@@ -492,7 +492,7 @@ test("production: v2 unwrap survives reload without opening; opened route restor
   });
   restored.unmount();
   render(<CalendarApp {...app.props} />);
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   expect(pose()).toBe("inside");
   expect(panel("left").dataset.active).toBe("true");
   expect(app.onOpened).toHaveBeenCalledOnce();
@@ -537,7 +537,7 @@ test("production: incomplete hidden right prose cannot earn O despite readable l
   await act(async () => contact(object(), 2));
   await act(async () => contact(object(), 3));
   expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(app.onOpened).not.toHaveBeenCalled();
   expect(app.storage.calls.writes).toHaveLength(1);
   await returnRecord();

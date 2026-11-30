@@ -54,7 +54,7 @@ function holder(day: number) {
 
 function expectNoReading() {
   expect(document.querySelector(".record-scene [data-readable]")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 }
 
 async function waitForPose(pose: string) {
@@ -89,7 +89,7 @@ async function openRecord(day = 7, fresh = true) {
   }
   fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
   await waitForPose("inside");
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   expect(browser.calls.writes).toHaveLength(writes + (fresh ? 2 : 0));
   if (fresh) {
     const progress = JSON.parse(browser.calls.writes[writes + 1].value);
@@ -152,7 +152,7 @@ test.each([
         await waitForPose("inside");
         expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
         expect(screen.queryByRole("button", { name: "Open sleeve" })).toBeNull();
-        expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+        expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
         if (source === snapshots.edited)
           expect(screen.getByText("Synthetic replacement note.")).toBeTruthy();
         await putBack();
@@ -260,7 +260,7 @@ test("same-visit snapshot replacement preserves memory through failed storage an
     if (expected === "opened") {
       await screen.findByRole("heading", { name: "Synthetic restored selection" });
       await waitForPose("inside");
-      expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+      expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
       expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
       await putBack();
     } else {
@@ -315,7 +315,7 @@ test("the visit keeps its build-pinned content until a new document loads the ed
   start(published, clock);
   await screen.findByRole("heading", { name: "Synthetic edited selection" });
   await waitForPose("inside");
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
   expect(screen.queryByRole("button", { name: "Open sleeve" })).toBeNull();
   expect(screen.queryByRole("heading", { name: "Synthetic Selection 07" })).toBeNull();
@@ -333,8 +333,10 @@ test.each([false, true])(
     ] as const) {
       source.doors[6].discovery!.artwork = { file, width: 720, height: 480 };
     }
-    snapshots.edited.doors[6].discovery!.listeningUrl = "https://example.com/edited/07";
-    snapshots.restored.doors[6].discovery!.listeningUrl = "https://example.com/restored/07";
+    snapshots.edited.doors[6].discovery!.sources.youtube =
+      "https://www.youtube.com/watch?v=edited07";
+    snapshots.restored.doors[6].discovery!.sources.youtube =
+      "https://www.youtube.com/watch?v=restored07";
     const onUnwrapped = vi.fn();
     const onOpened = vi.fn();
     const artworkUrl = vi.fn((file: string) => `/synthetic-artwork/${file}`);
@@ -354,7 +356,7 @@ test.each([false, true])(
     if (opened) {
       fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
       await waitForPose("inside");
-      expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+      expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
     }
     const saved = browser.storage.getItem(key);
     expect(JSON.parse(saved!)).toEqual({
@@ -390,8 +392,8 @@ test.each([false, true])(
         if (opened) {
           await screen.findByRole("heading", { name: discovery.title });
           await waitForPose("inside");
-          expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
-            discovery.listeningUrl,
+          expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
+            discovery.sources.youtube,
           );
           expect(document.querySelector('[data-readable="note"]')?.textContent).toBe(
             discovery.note,
@@ -435,8 +437,8 @@ test.each([false, true])(
       fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
       await waitForPose("inside");
       expect(screen.getByRole("heading", { name: "Synthetic restored selection" })).toBeTruthy();
-      expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
-        "https://example.com/restored/07",
+      expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
+        "https://www.youtube.com/watch?v=restored07",
       );
       expect(onUnwrapped).toHaveBeenCalledOnce();
       expect(onOpened).toHaveBeenCalledExactlyOnceWith("synthetic-music-2026", "2026-12-07");

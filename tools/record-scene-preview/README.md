@@ -5,6 +5,11 @@ remaining phone evidence is waived, not passed. [Closure](../../specs/acceptance
 supersedes earlier blockers below. Do not request phone evidence in future iterations.
 
 Development-only synthetic demonstration using the real `RecordScene` for feature 002.
+The live preview now uses platform `sources`. Historical T027–T050 artifact scripts,
+saved editions and evidence predate the source-only schema and same-context icon links;
+their `listeningUrl` fixtures are not valid current authoring inputs. Current regression
+checks are the Vite+ test suite; source-icon browser verification is recorded in
+[listening sources](../../docs/listening-sources.md#implementation-verification--2026-11-30).
 Open `http://localhost:5173/tools/record-scene-preview/` on the owner's existing
 visible Vite server. This entry needs Vite; opening its HTML as a local file
 does not compile TSX.

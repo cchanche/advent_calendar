@@ -85,7 +85,7 @@ async function unwrap(day = 10) {
   );
   await act(async () => fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" })));
   expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle");
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 }
 
 async function open() {
@@ -107,7 +107,7 @@ function putBack() {
 
 function expectNoDiscovery() {
   expect(document.querySelector("[data-readable], img, audio, video, iframe")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 }
 
 function resume(event: "focus" | "pageshow" | "visibility") {
@@ -320,7 +320,7 @@ test("polling and focus preserve an eligible pending reveal rather than cancelli
     "preparing-open",
   );
   await act(async () => pending.resolve());
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(onOpened).toHaveBeenCalledOnce();
 });
 
@@ -419,7 +419,7 @@ test.each([false, true])(
       expectNoDiscovery();
       expect(onOpened).not.toHaveBeenCalled();
     } else {
-      expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+      expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
       expect(onOpened).toHaveBeenCalledOnce();
     }
   },
@@ -434,7 +434,7 @@ test("successful readable content and image failure survive refresh, resume, and
     "#day/2026-12-10",
   );
   await open();
-  const listen = screen.getByRole("link", { name: "Listen" });
+  const listen = screen.getByRole("link", { name: "Listen on YouTube" });
   const image = document.querySelector(".record-scene__held img");
   if (!image) throw new Error("Missing synthetic image");
   fireEvent.error(image);
@@ -444,7 +444,7 @@ test("successful readable content and image failure survive refresh, resume, and
     resume("visibility");
     resume("pageshow");
   });
-  expect(screen.getByRole("link", { name: "Listen" })).toBe(listen);
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBe(listen);
   expect(document.querySelector(".record-scene__held img")).toBeNull();
   expect(onOpened).toHaveBeenCalledOnce();
   putBack();

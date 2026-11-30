@@ -1465,6 +1465,29 @@ html {
   justify-content: center;
   margin: 4px 0 12px;
 }
+.record-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--calendar-surface);
+  border-radius: 50%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.record-source svg {
+  width: 32px;
+  height: 32px;
+}
+.record-source:active {
+  background: rgb(255 255 255 / 12%);
+}
+.record-source:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .record-inside__actions .calendar-action,
 .record-scene__utility .calendar-action {
   min-width: 44px;

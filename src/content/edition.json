@@ -10,7 +10,10 @@
         "title": "Example Song",
         "creator": "Example Artist",
         "type": "song",
-        "listeningUrl": "https://example.com/listen/selection",
+        "sources": {
+          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
+          "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
+        },
         "trivia": ["Synthetic musical trivia for development."],
         "note": "This is a synthetic development edition.\n\nProduction selections require owner confirmation."
       }
@@ -22,7 +25,10 @@
         "title": "Example Album",
         "creator": "Example Ensemble",
         "type": "album",
-        "listeningUrl": "https://example.com/listen/album",
+        "sources": {
+          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
+          "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
+        },
         "note": "A synthetic album note for development."
       }
     },
@@ -32,7 +38,10 @@
         "title": "Example Live Performance",
         "creator": "Example Performers",
         "type": "live-performance",
-        "listeningUrl": "https://example.com/listen/live",
+        "sources": {
+          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
+          "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
+        },
         "trivia": ["A synthetic performance fact for development."]
       }
     },
@@ -43,7 +52,10 @@
         "creator": "Example Curator",
         "type": "other",
         "typeLabel": "Listening session",
-        "listeningUrl": "https://example.com/listen/session",
+        "sources": {
+          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
+          "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
+        },
         "note": "A synthetic session note for development."
       }
     },

@@ -3,6 +3,7 @@ import { selectionLabel } from "../components/RecordInside";
 import type { ReadableCandidate } from "./useCalendarSession";
 import type { InsidePanel, PresentationCandidate, RecordPresentation } from "./record-handling";
 import type { MusicalDiscovery } from "../domain/edition";
+import { listeningLinks } from "../domain/listening";
 import { DiscoveryBoundary } from "./DiscoveryBoundary";
 
 /** Inspect committed descendants; only the intentionally inactive panel root may conceal content. */
@@ -329,18 +330,36 @@ export function PresentationCheck({
         // The approved opening may briefly move the actual reading content. Only
         // fresh scene input settles that decoration; this probe observes its DOM.
         const rightComplete = panelReady(node, "right", candidate.discovery);
-        const listen = node.querySelector<HTMLAnchorElement>('a[data-readable="listen"]');
+        const links = [...node.querySelectorAll<HTMLAnchorElement>('a[data-readable="listen"]')];
+        const expectedLinks = listeningLinks(candidate.discovery);
         presentation = {
           kind: "inside",
           leftReadable: panelReady(node, "left", candidate.discovery),
           rightComplete,
           rightReachable: rightComplete && usable(node.querySelector("[data-record-swipe]"), node),
           listenUsable:
-            usable(listen, node) &&
-            !!listen &&
-            descendantsExposed(listen, node) &&
-            listen.getAttribute("href") === candidate.discovery.listeningUrl &&
-            listen.textContent === "Listen",
+            expectedLinks.length > 0 &&
+            links.length === expectedLinks.length &&
+            expectedLinks.every(({ platform, href, label }, index) => {
+              const link = links[index];
+              const icon = link.querySelector<SVGElement>(`svg[data-platform-icon="${platform}"]`);
+              return (
+                usable(link, node) &&
+                link.getAttribute("href") === href &&
+                link.getAttribute("aria-label") === label &&
+                !!icon &&
+                // Decorative SVG is intentionally aria-hidden, but must still be painted.
+                [icon, ...icon.querySelectorAll<SVGElement>("*")].every((part) => {
+                  const style = getComputedStyle(part);
+                  return (
+                    style.display !== "none" &&
+                    style.visibility !== "hidden" &&
+                    style.visibility !== "collapse" &&
+                    style.opacity !== "0"
+                  );
+                })
+              );
+            }),
           returnUsable: usable(node.querySelector("[data-record-return]"), node),
         };
       } else {

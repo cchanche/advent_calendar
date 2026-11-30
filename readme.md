@@ -6,6 +6,8 @@ A frontend-only music advent calendar for the intended visitor's iPhone SE (2nd 
 
 The owner selected the edition identity in `src/content/edition.json` and accepted the existing data model on 2026-11-23. On 2026-11-30 the owner explicitly approved the current edition at `3db81fb`: its curated selections, every intentional empty date, and each new/changed listening destination after following it and confirming the intended selection. This adopts the current content without an authored-content edit; future changes need applicable confirmation. The [safe date/status approval and inherited-gate reconciliation](specs/002-physical-record-opening/implementation-evidence.md#t054-publication-decision-and-inherited-gates) supersede the earlier unapproved-example status. The owner separately waived the inherited in-season normal-mode first-use observation, not the constitution's phone release requirements.
 
+For edition link examples and native-app handoff behavior, see [YouTube and Spotify sources](docs/listening-sources.md).
+
 ## Development
 
 Work directly on `main`. Use nvm and the standalone global Vite+ CLI with the existing npm lockfile. In **every new shell**, select and verify the exact `.nvmrc` version before running project commands:
@@ -65,7 +67,7 @@ Previously unwrapped records show their current supplied cover or fallback.
 
 Opening presents the left inside (title, creator and type); swipe left to the right
 inside (all trivia/notes), and right to return left. Both panels support vertical
-reading and explicit **Listen**, without autoplay. Tap outside to gather and return
+reading and explicit **YouTube / Spotify source icons**, without autoplay. Tap outside to gather and return
 to the selected dated holder. Fresh reading input settles decorative opening or
 panel travel immediately; return remains usable during motion. A new pickup starts
 wrapped or closed and a fresh opening starts left. **Help** retains the calendar explanation.
@@ -256,7 +258,7 @@ defines the confirmed phone/browser and remaining functional/device requirements
 The current [data model](specs/001-music-advent-calendar/data-model.md) and [edition contract](specs/001-music-advent-calendar/contracts/edition-content.md) are accepted for content authoring. The owner withdrew the proposed refinement in [the specification clarification](specs/001-music-advent-calendar/spec.md#session-2026-11-23); production content can use the existing shape.
 
 - Keep the edition `id` and `year` stable for its lifetime. Keep every December 1–24 date present exactly once. A different edition/year uses a new ID and separate progress.
-- Each `discovery` is either explicitly `null` or complete: title, creator, supported type, full HTTP(S) listening URL without credentials, and nonblank trivia and/or note. `other` requires `typeLabel`. Text is plain text and displayed in full. Null dates are valid, including a deliberately all-empty edition; structural validity alone is not approval. Current empty dates have the dated owner approval above.
+- Each `discovery` is either explicitly `null` or complete: title, creator, supported type, `sources` containing YouTube, Spotify, or both, and nonblank trivia and/or note. `other` requires `typeLabel`. Text is plain text and displayed in full. Null dates are valid, including a deliberately all-empty edition; structural validity alone is not approval. Current empty dates have the dated owner approval above.
 - Optional artwork lives under `src/content/artwork/`, with a relative `file` and positive intrinsic `width`/`height`. Use an image format supported by the selected phone's Safari; the build checks containment, existence, and file signatures, not actual device rendering.
 - `vp build` rejects malformed JSON, invalid schedules/discoveries, unknown fields, and invalid artwork. Diagnostics identify safe date/field/error categories without echoing personal prose or destination URLs. Fix all issues and rebuild; never deploy an earlier `dist/` after a failed build.
 - Follow every new or changed listening destination yourself and confirm the intended selection before publication. Record confirmation by date/status in implementation evidence, keeping personal prose and full URLs in the content source.

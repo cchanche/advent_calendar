@@ -75,3 +75,13 @@ A known released or previously opened door with empty or undisplayable discovery
 Serve the complete `dist/` from any static host, including a subdirectory supported by the existing relative Vite base. Keep all application asset and image URLs base-aware. Use ordinary HTTP document revalidation plus hashed assets. Publish the build as a complete unit, or preserve the previous hashed assets while replacing it.
 
 Edition edits apply when the visitor loads that deployment. Retry after an empty discovery reloads the document at the same date fragment, allowing the new build to load; it never automatically reveals a previously unopened entry. A previously opened date remains directly readable when restored. Saved progress must not include a build hash or content version in its namespace. There is no service worker, offline promise, or installed-app contract in this feature.
+
+# Current source-link amendment — 2026-11-30
+
+The owner now authorizes `sources` with YouTube, Spotify, or both, replacing the
+single generic Listen action with platform icons. See the current
+[source authoring contract](../../../docs/listening-sources.md) and
+[feature 002 specification](../../002-physical-record-opening/spec.md#confirmed-choices).
+The owner's follow-up removes `listeningUrl` support entirely; `sources` is required
+on every nonempty discovery. This supersedes the single-URL field in the historical
+schema and example below. Other requirements below retain their scope.

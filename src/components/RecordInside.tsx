@@ -2,7 +2,8 @@ import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
 import type { InsidePanel } from "../app/record-handling";
 import { dateLabel } from "../domain/calendar";
 import type { MusicalDiscovery } from "../domain/edition";
-import { TouchAction } from "./TouchAction";
+import { listeningLinks } from "../domain/listening";
+import { PlatformIcon } from "./PlatformIcon";
 
 export type { InsidePanel } from "../app/record-handling";
 
@@ -97,13 +98,20 @@ export interface RecordInsideActionsProps {
 export function RecordInsideActions({ discovery, onListen }: RecordInsideActionsProps) {
   return (
     <div className="record-inside__actions calendar-actions">
-      <TouchAction
-        label="Listen"
-        href={discovery.listeningUrl}
-        target="_blank"
-        data-readable="listen"
-        onClick={onListen}
-      />
+      {listeningLinks(discovery).map(({ platform, label, href }) => (
+        <a
+          key={platform}
+          className="record-source"
+          href={href}
+          aria-label={label}
+          title={label}
+          data-readable="listen"
+          data-platform={platform}
+          onClick={onListen}
+        >
+          <PlatformIcon platform={platform} />
+        </a>
+      ))}
     </div>
   );
 }

@@ -69,7 +69,7 @@ async function open() {
   await waitFor(() =>
     expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
   );
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
 }
 
@@ -110,7 +110,7 @@ test("first-load pending, duplicate suppression, nontechnical failure and asset 
     network.requests[1].response.resolve(createJsonResponse(createEdition()));
   });
   expect(screen.getByRole("button", { name: /Pick up record.*December 10, 2026/ })).toBeTruthy();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 });
 
 test.each(["focus", "document-retry"])(
@@ -135,7 +135,7 @@ test.each(["focus", "document-retry"])(
     expect(screen.queryByText("Preparing record…")).toBeNull();
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     expect(document.querySelector("[data-record-panel], [data-readable]")).toBeNull();
-    expect(screen.queryByRole("link", { name: "Listen", hidden: true })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube", hidden: true })).toBeNull();
     expect(app.onUnwrapped).toHaveBeenCalledOnce();
     expect(app.onOpened).not.toHaveBeenCalled();
     expect(storage.calls.writes).toHaveLength(1);
@@ -162,7 +162,7 @@ test.each(["focus", "document-retry"])(
       expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
       fireEvent.click(openSleeve);
       expect(document.querySelector("[data-record-panel], [data-readable]")).toBeNull();
-      expect(screen.queryByRole("link", { name: "Listen", hidden: true })).toBeNull();
+      expect(screen.queryByRole("link", { name: "Listen on YouTube", hidden: true })).toBeNull();
       expect(screen.getByText("This record is unavailable. Please try again.")).toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Try again" }));
       expect(app.reload).toHaveBeenCalledOnce();
@@ -198,7 +198,7 @@ test.each(["focus", "document-retry"])(
     const openSleeve = screen.getByRole("button", { name: "Open sleeve" });
     expect(openSleeve.getAttribute("aria-disabled")).toBe("true");
     fireEvent.click(openSleeve);
-    expect(screen.queryByRole("link", { name: "Listen", hidden: true })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube", hidden: true })).toBeNull();
     expect(document.querySelector("[data-record-panel], [data-readable]")).toBeNull();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
     expect(restored.onUnwrapped).not.toHaveBeenCalled();
@@ -237,7 +237,7 @@ test("pending reveal disables repeats and only the complete committed view ackno
   await act(async () => {
     pending.resolve();
   });
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(onOpened).toHaveBeenCalledExactlyOnceWith("synthetic-music-2026", "2026-12-10");
   putBack();
   await pickup();
@@ -291,7 +291,7 @@ test("snapshot replacement cancels a pending reveal", async () => {
     pending.resolve();
   });
   expect(onOpened).not.toHaveBeenCalled();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 });
 
 test("obsolete initial load cannot replace the active edition", async () => {
@@ -310,7 +310,7 @@ test("obsolete initial load cannot replace the active edition", async () => {
     network.requests[0].response.resolve(createJsonResponse(createEdition()));
   });
   expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 });
 
 test("unmount cancels a pending reveal", async () => {
@@ -327,7 +327,7 @@ test("unmount cancels a pending reveal", async () => {
 test("retained visit openings stay marked unavailable after same-edition replacement", async () => {
   const { props, rerender, clock, onOpened } = setup();
   await open();
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   clock.setLocal({ year: 2026, month: 11, day: 30 });
   const loader = createEditionLoader({
     fetch: async () => createJsonResponse(createEdition({ emptyDays: [10] })),
@@ -392,9 +392,9 @@ test.each([false, true])(
       if (rollback) {
         expect(onOpened).not.toHaveBeenCalled();
         expect(screen.getByText(/Opens December 10/)).toBeTruthy();
-        expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+        expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
       } else {
-        await screen.findByRole("link", { name: "Listen" });
+        await screen.findByRole("link", { name: "Listen on YouTube" });
         expect(onOpened).toHaveBeenCalledOnce();
       }
     } finally {
@@ -419,7 +419,7 @@ test("render failure cannot acknowledge and document retry still needs intention
   setup();
   await pickup();
   expect(screen.getByRole("button", { name: "Unwrap gift" })).toBeTruthy();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 });
 
 test("fresh pre-paint guard rejects rollback even after candidate rendering", async () => {
@@ -434,7 +434,7 @@ test("fresh pre-paint guard rejects rollback even after candidate rendering", as
   await open();
   await screen.findByText(/Opens December 10/);
   expect(onOpened).not.toHaveBeenCalled();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 });
 
 test("incomplete committed right panel cannot acknowledge even with complete left content", async () => {
@@ -484,7 +484,7 @@ test("returning to a cancelled date requires another intentional reveal", async 
   expect(screen.getByRole("button", { name: "Open sleeve" })).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
   expect(onOpened).not.toHaveBeenCalled();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
 });
 
 test("artwork failure and observable listening failure preserve successful readable content", async () => {
@@ -495,7 +495,7 @@ test("artwork failure and observable listening failure preserve successful reada
     },
   });
   await open();
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
   const image = document.querySelector(".record-scene__held img");
   expect(image?.getAttribute("alt")).toBe("");
   expect(image?.getAttribute("width")).toBe("600");
@@ -503,9 +503,9 @@ test("artwork failure and observable listening failure preserve successful reada
   if (!image) throw new Error("Missing synthetic artwork");
   fireEvent.error(image);
   expect(document.querySelector(".record-scene__held img")).toBeNull();
-  fireEvent.click(screen.getByRole("link", { name: "Listen" }));
+  fireEvent.click(screen.getByRole("link", { name: "Listen on YouTube" }));
   expect(screen.getByRole("status").textContent).toBe(
-    "The listening link could not open. Please try Listen again.",
+    "The listening link could not open. Please tap the source icon again.",
   );
   expect(screen.getByRole("heading", { name: "Synthetic Selection 10" })).toBeTruthy();
   expect(onOpened).toHaveBeenCalledOnce();
@@ -575,7 +575,7 @@ test.each(["missing", "hidden"])(
     fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
     expect(mounted.onUnwrapped).not.toHaveBeenCalled();
     expect(mounted.onOpened).not.toHaveBeenCalled();
-    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   },
 );
 
@@ -619,7 +619,7 @@ test.each(["other-date", "rollback", "hidden"])(
       await act(async () => pending.resolve());
       expect(mounted.onUnwrapped).not.toHaveBeenCalled();
       expect(mounted.onOpened).not.toHaveBeenCalled();
-      expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+      expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
       if (scenario === "hidden") {
         mounted.clock.setLocal({ year: 2026, month: 11, day: 30 });
         act(() => visibility.set("visible"));

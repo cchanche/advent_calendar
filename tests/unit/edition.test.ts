@@ -24,6 +24,56 @@ function issuesFor(value: unknown) {
 }
 
 describe("edition authoring boundary", () => {
+  test.each([
+    { youtube: "https://www.youtube.com/watch?v=synthetic01" },
+    { youtube: "https://youtu.be/synthetic01?t=12" },
+    { spotify: "https://open.spotify.com/album/synthetic01" },
+    {
+      youtube: "https://www.youtube.com/playlist?list=synthetic01",
+      spotify: "https://open.spotify.com/track/synthetic01?si=synthetic",
+    },
+  ])("accepts platform sources without a legacy URL (%j)", (sources) => {
+    const discovery = createDiscovery();
+    const result = validateEdition(withDiscovery({ ...discovery, sources }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error("Expected valid sources");
+    expect(result.edition.doors[0].discovery).toEqual({ ...discovery, sources });
+  });
+
+  test.each([
+    undefined,
+    null,
+    [],
+    {},
+    { youtube: "" },
+    { spotify: null },
+    { youtube: "https://example.com/watch?v=synthetic" },
+    { spotify: "https://open.spotify.com.example.com/track/synthetic" },
+    { youtube: "http://youtube.com/watch?v=synthetic" },
+    { spotify: "spotify:track:synthetic" },
+    { spotify: "https://synthetic@open.spotify.com/track/synthetic" },
+    { youtube: "https://www.youtube.com:8443/watch?v=synthetic" },
+    { youtube: "https://www.youtube.com/watch?v=synthetic", other: "https://example.com" },
+    { youtube: "https://www.youtube.com/watch?v=synthetic", spotify: "invalid" },
+  ])("rejects missing, empty or invalid sources (%j)", (sources) => {
+    const discovery = createDiscovery();
+    issuesFor(withDiscovery({ ...discovery, sources }));
+  });
+
+  test("requires sources and rejects legacy URLs with or without platform links", () => {
+    const { sources, ...discovery } = createDiscovery();
+    issuesFor(withDiscovery(discovery));
+    for (const fields of [{}, { sources }]) {
+      expect(
+        issuesFor(
+          withDiscovery({ ...discovery, ...fields, listeningUrl: "https://youtu.be/synthetic01" }),
+        ),
+      ).toContainEqual(
+        expect.objectContaining({ code: "unknown-field", path: "doors[0].discovery" }),
+      );
+    }
+  });
+
   test.each([createEdition, createPartlyEmptyEdition, createEmptyEdition])(
     "accepts a complete schedule independently of content presence",
     (factory) => {
@@ -41,7 +91,7 @@ describe("edition authoring boundary", () => {
       creator: "  Synthetic creator  ",
       type: " other ",
       typeLabel: " Synthetic session ",
-      listeningUrl: " https://example.com/listen/01 ",
+      sources: { youtube: " https://www.youtube.com/watch?v=synthetic01 " },
       trivia: [" first ", " second\nline "],
       note: ` \n${discovery.note}\n `,
       artwork: { file: " nested/example.svg ", width: 600, height: 400 },
@@ -63,7 +113,7 @@ describe("edition authoring boundary", () => {
       creator: "Synthetic creator",
       type: "other",
       typeLabel: "Synthetic session",
-      listeningUrl: "https://example.com/listen/01",
+      sources: { youtube: "https://www.youtube.com/watch?v=synthetic01" },
       trivia: ["first", "second\nline"],
       artwork: { file: "nested/example.svg", width: 600, height: 400 },
     });
@@ -179,8 +229,8 @@ describe("edition authoring boundary", () => {
     ["creator", " "],
     ["type", undefined],
     ["type", 4],
-    ["listeningUrl", undefined],
-    ["listeningUrl", {}],
+    ["sources", undefined],
+    ["sources", {}],
     ["trivia", null],
     ["trivia", "text"],
     ["trivia", ["valid", 4]],
@@ -221,21 +271,23 @@ describe("edition authoring boundary", () => {
     "https://:synthetic@example.com/song",
     "https://example.com/\nselection",
     "https:\\example.com\\selection",
-  ])("rejects incomplete, non-web or credentialed URLs (%s)", (listeningUrl) => {
-    expect(issuesFor(withDiscovery({ ...createDiscovery(), listeningUrl }))).toContainEqual(
+  ])("rejects incomplete, non-web or credentialed URLs (%s)", (youtube) => {
+    expect(issuesFor(withDiscovery({ ...createDiscovery(), sources: { youtube } }))).toContainEqual(
       expect.objectContaining({
         code: "invalid-listening-url",
-        path: "doors[0].discovery.listeningUrl",
+        path: "doors[0].discovery.sources.youtube",
       }),
     );
   });
 
-  test.each(["http://example.com", "https://example.com:8443/selection?day=1#listen"])(
-    "accepts complete web URLs (%s)",
-    (listeningUrl) => {
-      expect(validateEdition(withDiscovery({ ...createDiscovery(), listeningUrl })).ok).toBe(true);
-    },
-  );
+  test.each([
+    "https://youtu.be/synthetic01",
+    "https://www.youtube.com/watch?v=synthetic01&t=90#listen",
+  ])("accepts complete platform URLs (%s)", (youtube) => {
+    expect(validateEdition(withDiscovery({ ...createDiscovery(), sources: { youtube } })).ok).toBe(
+      true,
+    );
+  });
 
   test("allows note, trivia, or both but rejects every present blank field", () => {
     const { trivia, note, ...base } = createDiscovery();
@@ -328,7 +380,7 @@ describe("edition authoring boundary", () => {
           discovery: {
             ...createDiscovery(),
             [marker]: marker,
-            listeningUrl: marker,
+            sources: { youtube: marker },
             artwork: { file: marker, width: 0, height: 0, [marker]: marker },
           },
         },

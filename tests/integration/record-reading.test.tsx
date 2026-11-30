@@ -113,7 +113,7 @@ async function start(day: number) {
     expect(open).not.toHaveBeenCalled();
     expect(play).not.toHaveBeenCalled();
     expect(document.querySelector("audio, video, iframe")).toBeNull();
-    const service = new URL(discovery.listeningUrl).origin;
+    const service = new URL(discovery.sources.youtube!).origin;
     for (const resource of document.querySelectorAll("[src], link[href]")) {
       const url = resource.getAttribute("src") ?? resource.getAttribute("href");
       expect(new URL(url ?? "", window.location.href).origin).not.toBe(service);
@@ -180,7 +180,7 @@ test.each([
   completeContent(scene.discovery, label);
   await swipeTo("right");
   completeContent(scene.discovery, label);
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   await swipeTo("left");
   await tap("Put back");
   expect(document.querySelector("[data-record-panel]")).toBeNull();
@@ -228,7 +228,7 @@ test.each([
   expect(panel("right")).toBe(right);
   expect(right.dataset.active).toBe("true");
   expect(cover.querySelector("img")).toBeNull();
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   await tap("Put back");
   if (image) {
     fireEvent.load(image);
@@ -255,12 +255,9 @@ test.each(["left", "right"] as const)(
     fireEvent.scroll(current);
     expect(scene.onListen).not.toHaveBeenCalled();
     scene.noServiceContact();
-    const link = screen.getByRole("link", { name: "Listen" });
-    expect(link.getAttribute("href")).toBe(scene.discovery.listeningUrl);
-    expect(link.getAttribute("target")).toBe("_blank");
-    expect(link.getAttribute("rel")?.split(" ")).toEqual(
-      expect.arrayContaining(["noopener", "noreferrer"]),
-    );
+    const link = screen.getByRole("link", { name: "Listen on YouTube" });
+    expect(link.getAttribute("href")).toBe(scene.discovery.sources.youtube);
+    expect(link.getAttribute("target")).toBeNull();
     scene.onListen.mockImplementationOnce(() => {
       throw new Error("Synthetic observable listening failure");
     });

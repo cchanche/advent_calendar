@@ -1086,7 +1086,9 @@ export function RecordScene(props: RecordSceneProps) {
               />
             ) : null}
             {listenFailureGeneration === handling.generation ? (
-              <p role="status">The listening link could not open. Please try Listen again.</p>
+              <p role="status">
+                The listening link could not open. Please tap the source icon again.
+              </p>
             ) : null}
             {current.feedback === "locked" ? (
               <p role="status">Opens {dateLabel(activeDate)} at midnight.</p>

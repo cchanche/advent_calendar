@@ -97,7 +97,7 @@ test.each(["reading contact", "outside return"])(
         expect(document.querySelector("[data-record-panel=left]")).toBe(left);
         expect(document.querySelector("[data-record-panel=right]")).toBe(right);
       }
-      expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+      expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
       const milestonesBeforeReturn = onMilestone.mock.calls.length;
       const outsideContact = () => {
         const outside = screen.getByRole("button", { name: "Put back" });

@@ -200,7 +200,7 @@ test("test mode keeps pickup, unwrap and acknowledged opening separate and retai
   expect(onUnwrapped).toHaveBeenCalledExactlyOnceWith(edition.id, selectedDate);
   expect(onOpened).not.toHaveBeenCalled();
   expect(document.querySelector("[data-readable]")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   await click("Put back");
   expect(slot().querySelector('.record-jacket[data-wrapped="false"]')).toBeTruthy();
   expect(slot().dataset.opened).toBe("false");
@@ -212,8 +212,8 @@ test("test mode keeps pickup, unwrap and acknowledged opening separate and retai
   await act(async () => ready.resolve());
   expect(onOpened).toHaveBeenCalledExactlyOnceWith(edition.id, selectedDate);
   expect(screen.getByRole("heading", { name: "Synthetic Selection 24" })).toBeTruthy();
-  expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
-    "https://example.com/listen/24",
+  expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
+    "https://www.youtube.com/watch?v=synthetic24",
   );
   expect(document.querySelectorAll('[data-record-slot][data-opened="true"]')).toHaveLength(1);
   expect(slot().dataset.opened).toBe("true");
@@ -260,7 +260,7 @@ test.each(["unwrapped", "opened"])(
     expectWrapped();
     expect(document.querySelectorAll('[data-record-slot][data-opened="true"]')).toHaveLength(0);
     expect(document.querySelector("[data-readable], .record-scene__held")).toBeNull();
-    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
     expect(second.onUnwrapped).not.toHaveBeenCalled();
     expect(second.onOpened).not.toHaveBeenCalled();
     await pick();

@@ -60,7 +60,7 @@ test.each(["", "?mode=normal", "?mode=TEST", "?mode=", "?test", "?other=test"])(
     expect(document.body.textContent).not.toMatch(
       /Synthetic Selection|Synthetic Creator|Synthetic trivia|Synthetic note/,
     );
-    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Open sleeve" })).toBeNull();
     expect(saveProgress).not.toHaveBeenCalled();
@@ -92,7 +92,7 @@ test("the exact test query uses the production loader with all future supplied d
     expect(slot.querySelector('.record-jacket[data-wrapped="true"]')).toBeTruthy();
   }
   expect(document.querySelector("[data-readable]")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   expect(fetch).toHaveBeenCalledOnce();
   expect(fetch).toHaveBeenCalledWith(expect.any(String), {
     method: "GET",

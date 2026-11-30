@@ -4,10 +4,15 @@ export interface Artwork {
   readonly height: number;
 }
 
+export interface ListeningSources {
+  readonly youtube?: string;
+  readonly spotify?: string;
+}
+
 interface DiscoveryContent {
   readonly title: string;
   readonly creator: string;
-  readonly listeningUrl: string;
+  readonly sources: ListeningSources;
   readonly trivia?: readonly string[];
   readonly note?: string;
   readonly artwork?: Artwork;
@@ -89,6 +94,17 @@ function isListeningUrl(value: string): boolean {
   }
 }
 
+function isPlatformUrl(value: string, platform: keyof ListeningSources): boolean {
+  if (!isListeningUrl(value)) return false;
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.port !== "") return false;
+  return platform === "spotify"
+    ? url.hostname === "open.spotify.com"
+    : ["www.youtube.com", "youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"].includes(
+        url.hostname,
+      );
+}
+
 function isArtworkPath(value: string): boolean {
   return (
     // eslint-disable-next-line no-control-regex -- Local paths must not contain NUL or other control characters.
@@ -158,7 +174,7 @@ class EditionParser {
     if (value === null) return null;
     const item = this.object(
       value,
-      ["title", "creator", "type", "typeLabel", "listeningUrl", "trivia", "note", "artwork"],
+      ["title", "creator", "type", "typeLabel", "sources", "trivia", "note", "artwork"],
       path,
       date,
     );
@@ -184,14 +200,31 @@ class EditionParser {
         date,
       );
     }
-    const listeningUrl = this.text(item.listeningUrl, `${path}.listeningUrl`, date);
-    if (listeningUrl && !isListeningUrl(listeningUrl)) {
-      this.issue(
-        "invalid-listening-url",
-        `${path}.listeningUrl`,
-        "Supply a complete HTTP(S) URL with a host and no credentials.",
-        date,
-      );
+    let sources: ListeningSources | undefined;
+    if (has(item, "sources")) {
+      const source = this.object(item.sources, ["youtube", "spotify"], `${path}.sources`, date);
+      if (source) {
+        const parsed: { youtube?: string; spotify?: string } = {};
+        for (const platform of ["youtube", "spotify"] as const) {
+          if (!has(source, platform)) continue;
+          const url = this.text(source[platform], `${path}.sources.${platform}`, date);
+          if (url && !isPlatformUrl(url, platform)) {
+            this.issue(
+              "invalid-listening-url",
+              `${path}.sources.${platform}`,
+              "Supply a direct HTTPS URL for this platform, without credentials or a custom port.",
+              date,
+            );
+          }
+          if (url) parsed[platform] = url;
+        }
+        if (!parsed.youtube && !parsed.spotify) {
+          this.issue("invalid-field", `${path}.sources`, "Supply YouTube, Spotify, or both.", date);
+        }
+        sources = parsed;
+      }
+    } else {
+      this.issue("invalid-field", `${path}.sources`, "Supply YouTube, Spotify, or both.", date);
     }
     let trivia: string[] | undefined;
     if (has(item, "trivia")) {
@@ -222,11 +255,11 @@ class EditionParser {
     const artwork = has(item, "artwork")
       ? this.artwork(item.artwork, `${path}.artwork`, date)
       : undefined;
-    if (!title || !creator || !listeningUrl) return;
+    if (!title || !creator || !sources) return;
     const content: DiscoveryContent = {
       title,
       creator,
-      listeningUrl,
+      sources,
       ...(trivia ? { trivia } : {}),
       ...(note ? { note } : {}),
       ...(artwork ? { artwork } : {}),

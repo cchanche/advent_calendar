@@ -58,10 +58,10 @@ async function openHeld() {
     await waitFor(() =>
       expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe("idle"),
     );
-    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   }
   fireEvent.click(screen.getByRole("button", { name: "Open sleeve" }));
-  await screen.findByRole("link", { name: "Listen" });
+  await screen.findByRole("link", { name: "Listen on YouTube" });
 }
 
 function putBack() {
@@ -356,10 +356,9 @@ test("independent reveal/listen/return journey and repeated any-order catch-up",
   expect(within(panel("right")).getByRole("heading", { name: "Trivia" })).toBeTruthy();
   expect(within(panel("right")).getByText("Synthetic trivia 10 B.")).toBeTruthy();
   expect(within(panel("right")).getByRole("heading", { name: "A note for you" })).toBeTruthy();
-  const listen = screen.getByRole("link", { name: "Listen" });
-  expect(listen.getAttribute("href")).toBe("https://example.com/listen/10");
-  expect(listen.getAttribute("target")).toBe("_blank");
-  expect(listen.getAttribute("rel")).toBe("noopener noreferrer");
+  const listen = screen.getByRole("link", { name: "Listen on YouTube" });
+  expect(listen.getAttribute("href")).toBe("https://www.youtube.com/watch?v=synthetic10");
+  expect(listen.getAttribute("target")).toBeNull();
   fireEvent.click(listen);
   expect(panel("left").querySelector('[data-readable="title"]')?.textContent).toBe(
     "Synthetic Selection 10",
@@ -400,7 +399,7 @@ test.each([1, 10, 23])(
     );
     await select(String(day));
     await openHeld();
-    await screen.findByRole("link", { name: "Listen" });
+    await screen.findByRole("link", { name: "Listen on YouTube" });
     const next = new RegExp(`Next opening: ${day + 1} Dec · midnight`);
     expect(screen.getByText(next)).toBeTruthy();
     expect(screen.queryByText(/earlier.*any order.*no daily limit/i)).toBeNull();
@@ -451,7 +450,7 @@ test.each([
   }
   await select("24");
   await openHeld();
-  expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Listen on YouTube" })).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
 });
 

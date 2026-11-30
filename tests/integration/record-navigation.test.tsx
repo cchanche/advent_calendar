@@ -155,8 +155,8 @@ function expectRestoredReading() {
     "Synthetic Creator 10",
   );
   expect(panel("left").querySelector('[data-readable="type"]')?.textContent).toBe("Album");
-  expect(screen.getByRole("link", { name: "Listen" }).getAttribute("href")).toBe(
-    "https://example.com/listen/10",
+  expect(screen.getByRole("link", { name: "Listen on YouTube" }).getAttribute("href")).toBe(
+    "https://www.youtube.com/watch?v=synthetic10",
   );
   swipeRight();
   expect(
@@ -200,7 +200,7 @@ test.each(["wrapped", "unwrapped", "opened"] as const)(
         expect(
           screen.getByRole("button", { name: saved === "wrapped" ? "Unwrap gift" : "Open sleeve" }),
         ).toBeTruthy();
-        expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+        expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
         expect(document.querySelector("[data-readable]")).toBeNull();
         // Only this date has fixture artwork, so a call would disclose its wrapped cover.
         if (saved === "wrapped") expect(setup.artworkUrl).not.toHaveBeenCalled();
@@ -274,7 +274,7 @@ test.each([
     expect(scenePose()).toBe(future ? "date-preview" : "held-wrapped");
     if (future) expect(document.querySelector(".record-scene__held")).toBeNull();
   }
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   expect(document.querySelector("[data-readable]")).toBeNull();
   expectNoMilestone(setup);
 });
@@ -288,7 +288,7 @@ test.each(["#wrong", "#day/2026-12-25", "#day/2027-12-10"])(
     expect(screen.getByText("This discovery isn't available right now.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
     expect(screen.queryByRole("button", { name: /Pick up record/ })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
     const push = vi.spyOn(window.history, "pushState");
     const back = vi.spyOn(window.history, "back");
     fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
@@ -307,7 +307,7 @@ test("live opened pickup is held closed; history restores readable left and dupl
   pickup();
   expect(scenePose()).toBe("held-closed");
   expect(screen.getByRole("button", { name: "Open sleeve" })).toBeTruthy();
-  expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
   expect(push).toHaveBeenCalledExactlyOnceWith(null, "", `#day/${date}`);
   act(() => traverse("#calendar"));
   act(() => traverse(`#day/${date}`));
