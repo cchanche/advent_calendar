@@ -7,15 +7,20 @@
     {
       "date": "2026-12-01",
       "discovery": {
-        "title": "Example Song",
-        "creator": "Example Artist",
-        "type": "song",
+        "title": "Twinkle (Skinty Fia Sessions)",
+        "creator": "Fondaines D.C.",
+        "type": "other",
+        "typeLabel": "Acoustic cover",
         "sources": {
-          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
-          "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
+          "youtube": "https://youtu.be/5qTJ8tm8tu8?si=mMOeT26Tnl0xnqIJ",
+          "spotify": "https://open.spotify.com/track/69zMr48WSsDbrhxcHafyTw?si=dc30bf30fed74891"
         },
-        "trivia": ["Synthetic musical trivia for development."],
-        "note": "This is a synthetic development edition.\n\nProduction selections require owner confirmation."
+        "trivia": [
+          "En septembre 2023, soit 1 an et 6 mois après leur 3 ième album \"Skinty Fia\", le groupe annonçeait une réedition avec la bio suivante : “We’ve got a new version of ‘Skinty Fia’ coming out called ‘Skinty Fia Go Deo’, which translates to ‘Skinty Fia Forever’. The name memorialises a moment in time for us and brings together live sessions, covers and reworks from the ‘Skinty Fia’ era.”",
+          "Twinkle est une cover acoustique de la chanson éponyme du groupe Whipping Boy (1995)."
+        ],
+        "note": "Quelle autre chanson choisir pour ouvrir le bal ? La douceur de Grian Chatten nous rends tous à la fois plus vulnérables, mais aussi plus proches les uns des autres. Une vraie chason de Noël !",
+        "artwork": { "file": "01_twinkle.jpg", "width": 689, "height": 689 }
       }
     },
     { "date": "2026-12-02", "discovery": null },
