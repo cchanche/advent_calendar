@@ -512,7 +512,7 @@ describe("current content, rollback and retained reading", () => {
         }).milestone,
       ).toBeUndefined();
       visitor.send({ type: "pickup", date: old.date });
-      expect(visitor.state.pose.kind).toBe("collection");
+      expect(visitor.state.pose.kind).toBe("held-wrapped");
       visitor.update({ edition: supplied });
       visitor.send({ type: "refresh" });
       visitor.send({ type: "pickup", date: old.date });

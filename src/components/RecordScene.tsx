@@ -959,7 +959,7 @@ export function RecordScene(props: RecordSceneProps) {
                           <RecordJacket
                             editionId={props.edition.id}
                             date={entry.date}
-                            wrapped={door.wrapping === "wrapped"}
+                            wrapped={!door.capabilities.coverAvailable}
                             artwork={door.capabilities.coverAvailable ? door.artwork : undefined}
                             artworkAuthorized={door.capabilities.coverAvailable}
                             artworkUrl={props.artworkUrl}
@@ -967,10 +967,7 @@ export function RecordScene(props: RecordSceneProps) {
                         </button>
                       ) : null}
                     </div>
-                    {inspected &&
-                    (door.state === "locked" ||
-                      door.state === "unavailable" ||
-                      door.state === "opened-unavailable") ? (
+                    {inspected && door.state === "locked" ? (
                       <p className="record-scene__availability">
                         {doorLabel(door)}
                         {door.wrapping === "unwrapped" && !door.opened ? " · Unwrapped" : ""}
@@ -978,12 +975,6 @@ export function RecordScene(props: RecordSceneProps) {
                     ) : null}
                     {inspected && door.state === "locked" ? (
                       <p>Opens {dateLabel(entry.date)} at midnight.</p>
-                    ) : null}
-                    {inspected &&
-                    (door.state === "unavailable" || door.state === "opened-unavailable") ? (
-                      <button type="button" style={targetStyle} onClick={props.onRetry}>
-                        Try again
-                      </button>
                     ) : null}
                   </li>
                 );
@@ -1101,7 +1092,12 @@ export function RecordScene(props: RecordSceneProps) {
             {current.feedback === "locked" ? (
               <p role="status">Opens {dateLabel(activeDate)} at midnight.</p>
             ) : null}
-            {current.stage === "failed" || current.feedback === "unavailable" ? (
+            {!returning && current.feedback === "unavailable" && !activeEntry?.discovery ? (
+              <p className="record-scene__come-back" role="status">
+                A little more time for this one. Come back later.
+              </p>
+            ) : null}
+            {current.stage === "failed" ? (
               <div role="status">
                 <p>This record is unavailable. Please try again.</p>
                 <button

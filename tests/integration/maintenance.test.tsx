@@ -110,14 +110,18 @@ test.each([
   { year: 2026, month: 11, day: 30 },
   { year: 2027, month: 1, day: 1 },
 ])(
-  "opened identity survives add/edit/delete/restore and same-date retry at $year-$month-$day",
+  "opened identity survives add/edit/delete/restore and later visits at $year-$month-$day",
   async (date) => {
     const snapshots = createMaintenanceSnapshots();
     let mounted = start(snapshots.beforeAdd);
-    await screen.findByText("This discovery isn't available right now.");
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Pick up record — December 7, 2026" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+    expect(screen.getByText(/Come back later/)).toBeTruthy();
     expectNoReading();
-    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-    expect(mounted.reload).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(mounted.reload).not.toHaveBeenCalled();
     expect(window.location.hash).toBe("#day/2026-12-07");
     expect(browser.calls.writes).toEqual([]);
     mounted.unmount();
@@ -153,16 +157,16 @@ test.each([
           expect(screen.getByText("Synthetic replacement note.")).toBeTruthy();
         await putBack();
       } else {
-        await screen.findByText("This discovery isn't available right now.");
+        await screen.findByRole("link", { name: "Back to calendar" });
         expectNoReading();
         expect(within(holder(7)).getByRole("img", { name: "Opened" })).toBeTruthy();
         expect(
           within(holder(7))
-            .getByRole("button", { name: "Opened · unavailable — December 7, 2026" })
+            .getByRole("button", { name: /— December 7, 2026$/ })
             .getAttribute("aria-disabled"),
-        ).toBe("true");
-        fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-        expect(mounted.reload).toHaveBeenCalledOnce();
+        ).toBe(String(date.month === 11));
+        expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+        expect(mounted.reload).not.toHaveBeenCalled();
         expect(window.location.hash).toBe("#day/2026-12-07");
         fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
       }
@@ -186,7 +190,7 @@ test.each([
 );
 
 test.each([false, true])(
-  "unopened future empty/populated snapshots stay locked; later retry still requires intention (post-season=%s)",
+  "unopened future empty/populated snapshots stay locked; a later visit still requires intention (post-season=%s)",
   async (postSeason) => {
     const snapshots = createMaintenanceSnapshots(24);
     window.history.replaceState(null, "", "/#day/2026-12-24");
@@ -212,10 +216,14 @@ test.each([false, true])(
       day: postSeason ? 1 : 24,
     });
     const empty = start(snapshots.deleted, clock);
-    await screen.findByText("This discovery isn't available right now.");
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Pick up record — December 24, 2026" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+    expect(screen.getByText(/Come back later/)).toBeTruthy();
     expectNoReading();
-    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-    expect(empty.reload).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(empty.reload).not.toHaveBeenCalled();
     expect(window.location.hash).toBe("#day/2026-12-24");
     empty.unmount();
     start(snapshots.restored, clock);
@@ -256,20 +264,14 @@ test("same-visit snapshot replacement preserves memory through failed storage an
       expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
       await putBack();
     } else {
-      await screen.findByText(
-        expected === "locked"
-          ? "Opens December 7, 2026 at midnight."
-          : "This discovery isn't available right now.",
-      );
+      await screen.findByText("Opens December 7, 2026 at midnight.");
       expectNoReading();
       expect(
         within(holder(7))
           .getByRole("button", { name: /— December 7, 2026$/ })
           .getAttribute("aria-disabled"),
       ).toBe("true");
-      expect(!!within(holder(7)).queryByRole("button", { name: "Try again" })).toBe(
-        expected !== "locked",
-      );
+      expect(within(holder(7)).queryByRole("button", { name: "Try again" })).toBeNull();
     }
     expect(holder(7).getAttribute("data-availability")).toBe(expected);
     expect(!!within(holder(7)).queryByRole("img", { name: "Opened" })).toBe(expected !== "locked");
@@ -374,14 +376,14 @@ test.each([false, true])(
       );
       const discovery = source.doors[6].discovery;
       if (!discovery) {
-        await screen.findByText("This discovery isn't available right now.");
+        await screen.findByText("Opens December 7, 2026 at midnight.");
         expectNoReading();
         expect(document.querySelector(".record-scene img")).toBeNull();
         expect(screen.queryByRole("button", { name: /Pick up record/ })).toBeNull();
         expect(document.querySelector(".record-scene__held")).toBeNull();
         expect(artworkUrl).not.toHaveBeenCalled();
-        fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-        expect(mounted.reload).toHaveBeenCalledExactlyOnceWith();
+        expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+        expect(mounted.reload).not.toHaveBeenCalled();
         expect(window.location.hash).toBe("#day/2026-12-07");
         expectNoReading();
       } else {

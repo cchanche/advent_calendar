@@ -280,7 +280,7 @@ test("first O rechecks rollback on action while retained U still permits pickup"
   expect(storage.calls.writes).toHaveLength(2);
 });
 
-test("content replacement revokes pending first O and pickup while retaining earned U", async () => {
+test("content replacement revokes pending first O but permits wrapped pickup while retaining earned U", async () => {
   const { session, result, rerender, onUnwrapped, onOpened, storage } = await start();
   unwrap(session);
   act(() => session.open());
@@ -301,7 +301,7 @@ test("content replacement revokes pending first O and pickup while retaining ear
     expect(replacement.acknowledge(pending, inside)).toBe(false);
     replacement.pickup(date);
   });
-  expect(replacement.record?.handling.pose.kind).toBe("date-preview");
+  expect(replacement.record?.handling.pose.kind).toBe("held-wrapped");
   expect(replacement.record?.handling.candidate).toBeNull();
   expect(onUnwrapped).toHaveBeenCalledOnce();
   expect(onOpened).not.toHaveBeenCalled();

@@ -1,7 +1,6 @@
 import type { MouseEvent } from "react";
 import { dateLabel, doorLabel, type RecordDoorPresentation } from "../domain/calendar";
 import { RecordJacket } from "./RecordJacket";
-import { TouchAction } from "./TouchAction";
 
 export function CalendarDoor({
   editionId,
@@ -10,7 +9,6 @@ export function CalendarDoor({
   gap,
   onSelect,
   onPickUp,
-  onRetry,
   artworkUrl,
 }: {
   editionId: string;
@@ -19,10 +17,8 @@ export function CalendarDoor({
   gap: boolean;
   onSelect: (date: string) => void;
   onPickUp: (date: string, event: MouseEvent<HTMLElement>) => void;
-  onRetry: (date: string) => void;
   artworkUrl: (file: string) => string | undefined;
 }) {
-  const unavailable = door.state === "unavailable" || door.state === "opened-unavailable";
   return (
     <li
       id={`door-${door.date}`}
@@ -65,7 +61,7 @@ export function CalendarDoor({
             <RecordJacket
               editionId={editionId}
               date={door.date}
-              wrapped={door.wrapping === "wrapped"}
+              wrapped={!door.capabilities.coverAvailable}
               artwork={door.capabilities.coverAvailable ? door.artwork : undefined}
               artworkAuthorized={door.capabilities.coverAvailable}
               artworkUrl={artworkUrl}
@@ -74,16 +70,7 @@ export function CalendarDoor({
         ) : null}
       </div>
       {selected && !door.capabilities.pickupAvailable ? (
-        <>
-          <p role="status">
-            {door.state === "locked"
-              ? `Opens ${dateLabel(door.date)} at midnight.`
-              : "This discovery isn't available right now."}
-          </p>
-          {unavailable ? (
-            <TouchAction label="Try again" variant="secondary" onClick={() => onRetry(door.date)} />
-          ) : null}
-        </>
+        <p role="status">Opens {dateLabel(door.date)} at midnight.</p>
       ) : null}
     </li>
   );

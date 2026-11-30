@@ -181,9 +181,10 @@ function recover(state: RecordHandling, snapshot: RecordSnapshot): RecordHandlin
   const entry = entryFor(snapshot, state.pose.date);
   if (!entry) return replacePose(state, { kind: "collection" }, "unavailable");
   const capabilities = deriveRecordCapabilities(entry, snapshot.today, snapshot.progress);
-  const pose: RecordPose = capabilities.pickupAvailable
-    ? { kind: capabilities.coverAvailable ? "held-closed" : "held-wrapped", date: entry.date }
-    : { kind: "collection", date: entry.date };
+  const pose: RecordPose =
+    entry.discovery && capabilities.pickupAvailable
+      ? { kind: capabilities.coverAvailable ? "held-closed" : "held-wrapped", date: entry.date }
+      : { kind: "collection", date: entry.date };
   return replacePose(state, pose, feedbackFor(entry, snapshot));
 }
 
@@ -216,7 +217,11 @@ function refreshContext(state: RecordHandling, snapshot: RecordSnapshot): Record
     return replacePose(current, { kind: "held-closed", date }, feedbackFor(entry, snapshot));
   }
   // Permission feedback can change without resolving a failed presentation.
-  const feedback = feedbackFor(entry, snapshot) ?? (current.stage === "failed" ? "failed" : null);
+  const waitingToUnwrap =
+    current.pose.kind === "held-wrapped" && !entry.discovery && current.feedback === null;
+  const feedback = waitingToUnwrap
+    ? null
+    : (feedbackFor(entry, snapshot) ?? (current.stage === "failed" ? "failed" : null));
   return {
     ...current,
     feedback,
@@ -329,7 +334,7 @@ export function reduceRecordHandling(
         replacePose(
           current,
           { kind: capabilities.coverAvailable ? "held-closed" : "held-wrapped", date: entry.date },
-          feedbackFor(entry, snapshot),
+          entry.discovery ? feedbackFor(entry, snapshot) : null,
         ),
       );
     }
@@ -337,7 +342,12 @@ export function reduceRecordHandling(
     case "open": {
       if (!snapshot.visible || current.needsVisibleRefresh || current.candidate) return result();
       const entry = entryFor(snapshot, current.pose.date);
-      if (!entry?.discovery) return result();
+      if (!entry) return result();
+      if (!entry.discovery) {
+        return event.type === "unwrap" && current.pose.kind === "held-wrapped"
+          ? result({ ...current, stage: "unavailable", feedback: "unavailable" })
+          : result();
+      }
       const capabilities = deriveRecordCapabilities(entry, snapshot.today, snapshot.progress);
       if (
         event.type === "unwrap"

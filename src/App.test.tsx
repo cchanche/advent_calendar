@@ -86,8 +86,8 @@ test("the exact test query uses the production loader with all future supplied d
     "listitem",
   );
   expect(slots).toHaveLength(24);
-  for (const [index, slot] of slots.entries()) {
-    expect(slot.getAttribute("data-available")).toBe(String(index !== 6));
+  for (const slot of slots) {
+    expect(slot.getAttribute("data-available")).toBe("true");
     expect(slot.getAttribute("data-opened")).toBe("false");
     expect(slot.querySelector('.record-jacket[data-wrapped="true"]')).toBeTruthy();
   }

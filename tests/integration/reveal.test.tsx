@@ -286,7 +286,7 @@ test("snapshot replacement cancels a pending reveal", async () => {
       <CalendarApp {...props} loader={loader} />
     </StrictMode>,
   );
-  await screen.findByText("This discovery isn't available right now.");
+  await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
   await act(async () => {
     pending.resolve();
   });
@@ -305,7 +305,7 @@ test("obsolete initial load cannot replace the active edition", async () => {
       <CalendarApp {...props} loader={loader} />
     </StrictMode>,
   );
-  await screen.findByText("This discovery isn't available right now.");
+  await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
   await act(async () => {
     network.requests[0].response.resolve(createJsonResponse(createEdition()));
   });
@@ -337,12 +337,12 @@ test("retained visit openings stay marked unavailable after same-edition replace
       <CalendarApp {...props} loader={loader} />
     </StrictMode>,
   );
-  await screen.findByText("This discovery isn't available right now.");
+  await screen.findByText("Opens December 10, 2026 at midnight.");
   const slot = document.querySelector('[data-record-slot="2026-12-10"]');
   expect(slot?.getAttribute("data-opened")).toBe("true");
   expect(slot?.getAttribute("data-availability")).toBe("opened-unavailable");
   expect(slot?.querySelector('[role="img"][aria-label="Opened"]')).not.toBeNull();
-  expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   fireEvent.click(screen.getByRole("link", { name: "Back to calendar" }));
   expect(
     screen.getByRole("button", { name: /Opened · unavailable.*December 10, 2026/ }),

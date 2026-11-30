@@ -85,7 +85,7 @@ export function deriveRecordCapabilities(
 
   return {
     coverAvailable: supplied && unwrapped,
-    pickupAvailable: supplied && (released || unwrapped),
+    pickupAvailable: released || (supplied && unwrapped),
     unwrapAvailable: supplied && released && !unwrapped,
     openAvailable: supplied && unwrapped && (released || opened),
     restoreReadable: supplied && opened,

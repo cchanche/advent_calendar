@@ -212,7 +212,7 @@ export function productionPlan() {
             action: "inspect",
             selector: '[data-record-slot="2026-12-04"]',
             expect: { stage: "unavailable", ...counts(1, 1, 0) },
-            unavailableState: '[data-record-slot="2026-12-04"]',
+            controls: ['[data-record-slot="2026-12-04"] .record-scene__pickup'],
             quietStates: true,
             screenshot: true,
           },

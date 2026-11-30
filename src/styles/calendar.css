@@ -852,6 +852,13 @@ html {
 .record-scene__controls p {
   margin: 0 0 8px;
 }
+.record-scene__controls .record-scene__come-back {
+  max-width: 20rem;
+  margin: 8px auto;
+  color: #e3e1d7;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
 .record-scene__controls .record-inside__actions {
   margin-top: 0;
 }

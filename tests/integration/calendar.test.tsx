@@ -157,7 +157,7 @@ test.each([
     empty: true,
     milestone: "neither",
     state: "unavailable",
-    pickup: false,
+    pickup: true,
   },
   {
     name: "unwrapped empty after rollback",
@@ -227,7 +227,7 @@ test.each([
   expect(slot.dataset.available).toBe(String(pickup));
   expect(slot.dataset.opened).toBe(String(opened));
   expect(slot.querySelector(".record-jacket")?.getAttribute("data-wrapped")).toBe(
-    String(!unwrapped),
+    String(!unwrapped || empty),
   );
   expect(slot.querySelector("time")?.textContent).toBe(`${day}${opened ? "✓" : ""}`);
   expect(within(slot).queryByRole("img", { name: "Opened" }) !== null).toBe(opened);
@@ -240,13 +240,9 @@ test.each([
   ).toBe(String(!pickup));
   if (!pickup) {
     expect(within(slot).getByRole("status").textContent).toBe(
-      state === "locked"
-        ? `Opens December ${day}, 2026 at midnight.`
-        : "This discovery isn't available right now.",
+      `Opens December ${day}, 2026 at midnight.`,
     );
-    expect(within(slot).queryByRole("button", { name: "Try again" }) !== null).toBe(
-      state !== "locked",
-    );
+    expect(within(slot).queryByRole("button", { name: "Try again" })).toBeNull();
   } else {
     expect(within(slot).queryByRole("status")).toBeNull();
     expect(slot.querySelector(".record-scene__availability")).toBeNull();
@@ -263,15 +259,6 @@ test.each([
   expect(storage.calls.writes).toHaveLength(0);
   expect(storage.storage.getItem(key)).toBe(saved);
   expect(reload).not.toHaveBeenCalled();
-
-  if (!pickup && state !== "locked") {
-    fireEvent.click(within(slot).getByRole("button", { name: "Try again" }));
-    expect(reload).toHaveBeenCalledOnce();
-    expect(window.location.hash).toBe(`#day/${date}`);
-    expect(storage.calls.writes).toHaveLength(0);
-    expect(slot.querySelector("img")).toBeNull();
-    expect(within(slot).queryByRole("img", { name: "Opened" }) !== null).toBe(opened);
-  }
 });
 
 test("future supplied and empty versions of the same date have identical inspected presentation", async () => {
@@ -434,7 +421,7 @@ test.each([1, 10, 23])(
 
 test("empty today's content still explains the next scheduled opening", async () => {
   start(createEdition({ emptyDays: [10, 11] }), "#day/2026-12-10");
-  await screen.findByText("This discovery isn't available right now.");
+  await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
   expect(screen.getByText(/Next opening: 11 Dec · midnight/)).toBeTruthy();
 });
 
@@ -454,7 +441,7 @@ test.each([
     expect(screen.getAllByRole("button", { name: /Locked/ })).toHaveLength(24);
     return;
   }
-  expect(screen.getByRole("button", { name: /Unavailable.*December 2, 2026/ })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Pick up record — December 2, 2026" })).toBeTruthy();
   for (const date of ["24", "03", "01"]) {
     await select(date);
     await openHeld();
@@ -499,13 +486,16 @@ test.each([
   expectNoSpoilers();
 });
 
-test("known empty door offers document retry at the same date", async () => {
+test("known empty door invites a later visit only after an unwrap attempt", async () => {
   const { reload } = start(createEdition({ emptyDays: [10] }), "#day/2026-12-10");
-  await screen.findByText("This discovery isn't available right now.");
-  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-  expect(reload).toHaveBeenCalledOnce();
+  await select("10");
+  expect(screen.queryByText(/Come back later/)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" }));
+  expect(screen.getByText(/Come back later/)).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  expect(reload).not.toHaveBeenCalled();
   expect(window.location.hash).toBe("#day/2026-12-10");
-  expect(screen.getByRole("link", { name: "Back to calendar" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
   expectNoSpoilers();
 });
 

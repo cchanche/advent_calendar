@@ -387,7 +387,7 @@ test.each(["rejected", "cancelled", "rollback", "render", "incomplete", "replace
           />
         </StrictMode>,
       );
-      await screen.findByText("This discovery isn't available right now.");
+      await screen.findByRole("button", { name: "Pick up record — December 10, 2026" });
     }
     await act(async () => {
       if (failure === "rejected") pending.reject(new Error("Synthetic reveal failure"));

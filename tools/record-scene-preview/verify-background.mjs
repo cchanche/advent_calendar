@@ -15,6 +15,8 @@ plan.probe = `(() => {
     backgroundReady: !!document.querySelector('.turntable-background__assembly:not([hidden])'),
     decorative: room?.getAttribute('aria-hidden') === 'true' && getComputedStyle(room).pointerEvents === 'none',
     turned: !!moving?.style.transform && moving.style.transform !== 'rotate(0deg)',
+    comeBack: !!document.querySelector('.record-scene__come-back'),
+    retry: [...document.querySelectorAll('button')].some(button => button.textContent.trim() === 'Try again'),
     darkVeil: !document.querySelector('.record-scene__veil') || getComputedStyle(document.querySelector('.record-scene__veil')).backgroundColor === 'rgba(23, 23, 23, 0.9)',
   };
 })()`;
@@ -27,6 +29,7 @@ for (const door of plan.syntheticProduction.edition.doors) {
 const slot = '[data-record-slot="2026-12-01"]';
 const left = '[data-record-panel="left"]';
 const right = '[data-record-panel="right"]';
+const emptySlot = '[data-record-slot="2026-12-04"]';
 const steps = [
   { action: "check", expect: { backgroundReady: true, decorative: true }, screenshot: true },
   {
@@ -79,16 +82,49 @@ const steps = [
     expect: { pose: "collection", backgroundReady: true },
     screenshot: true,
   },
+  { action: "inspect", selector: emptySlot, expect: { comeBack: false, retry: false } },
+  {
+    action: "click",
+    selector: `${emptySlot} .record-scene__pickup`,
+    expect: { pose: "held-wrapped", comeBack: false, unwrapped: 1, opened: 1 },
+  },
+  {
+    action: "click",
+    selector: "[data-record-object]",
+    expect: { pose: "held-wrapped", comeBack: true, retry: false, unwrapped: 1, opened: 1 },
+    visible: [".record-scene__come-back"],
+    controls: ["[data-record-return]"],
+    screenshot: true,
+  },
+  {
+    action: "rotate",
+    expect: { pose: "held-wrapped", comeBack: true },
+    visible: [".record-scene__come-back"],
+    controls: ["[data-record-return]"],
+    screenshot: true,
+  },
+  {
+    action: "click",
+    selector: "[data-record-return]",
+    skipSettleAfter: true,
+    expect: { comeBack: false, retry: false, unwrapped: 1, opened: 1 },
+    screenshot: true,
+  },
+  {
+    action: "check",
+    expect: { pose: "collection", comeBack: false, retry: false, unwrapped: 1, opened: 1 },
+  },
 ];
 plan.scenarios = [
   {
     id: "turntable-normal",
     motion: "normal",
-    steps: steps.map((step) =>
-      step.action === "inspect" && step.selector === slot
+    steps: steps.map((step) => {
+      if (step.skipSettleAfter) return { ...step, expect: { ...step.expect, pose: "returning" } };
+      return step.action === "inspect" && step.selector === slot
         ? { ...step, expect: { turned: true } }
-        : step,
-    ),
+        : step;
+    }),
   },
   {
     id: "turntable-reduced",

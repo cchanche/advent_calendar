@@ -84,7 +84,6 @@ export function Calendar({
               gap={activeDate === door.date}
               onSelect={onInspect}
               onPickUp={pickUp}
-              onRetry={(date) => navigation.retryDay(date)}
               artworkUrl={artworkUrl}
             />
           ))}

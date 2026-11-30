@@ -228,20 +228,33 @@ test("cold later-date inspection locates its current holder once without return-
   expect(scrollIntoView).toHaveBeenCalledOnce();
 });
 
-test("locked and unavailable inspections offer feedback without pickup or artwork", async () => {
-  const { artworkUrl, onOpened, storage } = start();
+test("empty records can be held and gently defer unwrapping, while future dates stay locked", async () => {
+  const { artworkUrl, onOpened, onUnwrapped, storage } = start();
   await screen.findByRole("button", { name: "Locked — December 11, 2026" });
   await tap("Locked — December 11, 2026");
   expect(within(holder("2026-12-11")).getByRole("status").textContent).toMatch(
     /December 11, 2026 at midnight/,
   );
   expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
-  await tap("Unavailable — December 9, 2026");
-  expect(within(holder("2026-12-09")).getByRole("button", { name: "Try again" })).toBeTruthy();
+  await tap("Pick up record — December 9, 2026");
+  expect(window.location.hash).toBe("#day/2026-12-09");
+  expect(document.querySelector(".record-scene")?.getAttribute("data-pose")).toBe("held-wrapped");
+  expect(screen.queryByText(/Come back later/)).toBeNull();
+  await tap("Unwrap gift");
+  expect(screen.getByRole("status").textContent).toBe(
+    "A little more time for this one. Come back later.",
+  );
+  expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  expect(document.querySelector(".record-scene")?.getAttribute("data-pose")).toBe("held-wrapped");
+  expect(document.querySelector("img, [data-readable]")).toBeNull();
+  await tap("Unwrap gift");
+  await tap("Put back");
   expect(window.location.hash).toBe("#calendar");
-  expect(document.querySelector(".record-scene__held, img, [data-readable]")).toBeNull();
+  await tap("Pick up record — December 9, 2026");
+  expect(screen.queryByText(/Come back later/)).toBeNull();
   expect(artworkUrl).not.toHaveBeenCalled();
   expect(onOpened).not.toHaveBeenCalled();
+  expect(onUnwrapped).not.toHaveBeenCalled();
   expect(storage.calls.writes).toHaveLength(0);
 });
 

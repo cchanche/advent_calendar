@@ -69,7 +69,7 @@ async function start(overrides: CalendarAppProps = {}, fragment = "#calendar") {
 
 function door(day: number, state: string) {
   const button = screen.getByRole("button", { name: new RegExp(`December ${day}, 2026`) });
-  const available = state.startsWith("Available") || state === "Opened";
+  const available = state.startsWith("Available") || state === "Opened" || state === "Unavailable";
   expect(button.getAttribute("aria-disabled")).toBe(String(!available));
   if (!available) expect(button.getAttribute("aria-label")).toContain(state);
   if (state === "Opened") {

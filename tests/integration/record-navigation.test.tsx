@@ -246,7 +246,7 @@ test.each([
   expect(screen.getByRole("link", { name: "Back to calendar" })).toBeTruthy();
   expect(slot().dataset.opened).toBe(String(saved === "opened"));
   expect(slot().querySelector(".record-jacket")?.getAttribute("data-wrapped")).toBe(
-    String(saved === "wrapped"),
+    String(saved === "wrapped" || empty),
   );
   const button = within(slot()).getByRole("button", { name: /December 10, 2026/ });
   if (!empty && saved === "unwrapped") {
@@ -261,17 +261,18 @@ test.each([
     expect(screen.queryByRole("button", { name: "Unwrap gift" })).toBeNull();
     expect(screen.getByText("Opens December 10, 2026 at midnight.")).toBeTruthy();
   } else {
-    const locked = future && saved === "wrapped";
-    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(button.getAttribute("aria-disabled")).toBe(String(future));
     expect(slot().querySelector("img")).toBeNull();
     expect(setup.artworkUrl).not.toHaveBeenCalled();
-    expect(within(slot()).getByRole("status").textContent).toBe(
-      locked ? "Opens December 10, 2026 at midnight." : "This discovery isn't available right now.",
-    );
-    expect(screen.queryByRole("button", { name: "Try again" }) !== null).toBe(!locked);
+    if (future)
+      expect(within(slot()).getByRole("status").textContent).toBe(
+        "Opens December 10, 2026 at midnight.",
+      );
+    else expect(within(slot()).queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
     fireEvent.click(button);
-    expect(scenePose()).toBe("date-preview");
-    expect(document.querySelector(".record-scene__held")).toBeNull();
+    expect(scenePose()).toBe(future ? "date-preview" : "held-wrapped");
+    if (future) expect(document.querySelector(".record-scene__held")).toBeNull();
   }
   expect(screen.queryByRole("link", { name: "Listen" })).toBeNull();
   expect(document.querySelector("[data-readable]")).toBeNull();

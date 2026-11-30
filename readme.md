@@ -75,7 +75,8 @@ granting reveal permission. Cold links/reload/Back/Forward restore retained open
 content directly to left reading. Wrapped or unwrapped-only dates restore safe
 inspection with explicit pickup; unwrapped-only history after clock rollback permits
 cover/pickup but not first opening before release. Invalid/unknown dates offer return
-only; eligible unavailable dates offer same-date deployment retry and return.
+only. Released empty dates can be picked up; trying to unwrap keeps the gift wrapped
+and gently invites a later visit, without a retry button or earned progress.
 
 `specs/001-music-advent-calendar/` owns the inherited foundation; its
 [first record-box iteration](specs/001-music-advent-calendar/record-box-ui.md) and two
@@ -261,7 +262,7 @@ The current [data model](specs/001-music-advent-calendar/data-model.md) and [edi
 - Follow every new or changed listening destination yourself and confirm the intended selection before publication. Record confirmation by date/status in implementation evidence, keeping personal prose and full URLs in the content source.
 - Adding, editing, deleting (`discovery: null`), or restoring content preserves edition/date identity and both retained unwrapped/opened milestones. Progress contains no content snapshots or build identifiers. Storage failure is silent and keeps current-visit successes usable; reload can lose memory-only progress.
 
-Each document loads a validated, separate hashed JSON asset and retains that snapshot. Initial load retry can request the same build asset. Retry for a known unavailable discovery reloads the document at its date fragment to pick up the current deployment. Retained opened content is directly readable; a first opening still requires intentional actions. An invalid/unknown date link offers only return to the calendar. Artwork is permitted after explicit eligible unwrap intent or retained unwrapped/opened permission, with offscreen collection bytes deferred; image failure preserves text and actions.
+Each document loads a validated, separate hashed JSON asset and retains that snapshot. Initial load retry can request the same build asset. Empty discoveries invite a later visit after an unwrap attempt; a new document loads the current deployment. Retained opened content is directly readable; a first opening still requires intentional actions. An invalid/unknown date link offers only return to the calendar. Artwork is permitted after explicit eligible unwrap intent or retained unwrapped/opened permission, with offscreen collection bytes deferred; image failure preserves text and actions.
 
 Progress now uses `music-advent:progress:v2:<editionId>` with `unwrappedDates` and
 `openedDates`; the authored edition schema stays version 1. Successful usable closed
