@@ -251,7 +251,7 @@ html {
   left: 9px;
   right: 9px;
   transform-origin: 50% 0;
-  transform: translateY(var(--record-drift, 0px)) rotateX(var(--record-tilt, -8deg));
+  transform: rotateX(-8deg);
   transition: transform 180ms ease-out;
   box-shadow: 0 -3px 5px #25251f26;
 }

@@ -237,7 +237,7 @@ async function returnRecord() {
   expect(pose()).toBe("collection");
 }
 
-test("§§1–3: native browsing lifts only one fixed slot without pickup, progress or history", () => {
+test("§§1–3: native browsing lifts only one fixed slot without pickup, progress or history", async () => {
   const { dates, onMilestone, artworkUrl, push, replace } = setup();
   const before = slot(dates.wrapped);
   const after = slot(dates.unwrapped);
@@ -248,6 +248,7 @@ test("§§1–3: native browsing lifts only one fixed slot without pickup, progr
     pageY = 600;
     fireEvent.scroll(window);
   });
+  await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   expect(document.querySelectorAll('[data-inspected="true"]')).toHaveLength(1);
   expect(document.querySelector('[data-inspected="true"]')).not.toBe(initial);
   expect(after.getBoundingClientRect().top - before.getBoundingClientRect().top).toBe(spacing);

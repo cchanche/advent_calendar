@@ -14,6 +14,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function start(overrides: CalendarAppProps = {}) {
@@ -54,8 +55,11 @@ async function tap(label: string) {
 
 test("native browsing changes inspection with stable DOM slots/order and no navigation or milestones", async () => {
   let nearest = "2026-12-10";
+  const position = (date: string) => Number(date.slice(8)) * 184;
+  vi.stubGlobal("scrollY", position(nearest));
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
-    const top = this.getAttribute("data-record-slot") === nearest ? 200 : 2000;
+    const date = this.getAttribute("data-record-slot");
+    const top = date ? position(date) - window.scrollY + window.innerHeight * 0.45 - 92 : 2000;
     return {
       x: 0,
       y: top,
@@ -82,7 +86,9 @@ test("native browsing changes inspection with stable DOM slots/order and no navi
   for (const date of ["2026-12-08", "2026-12-11", "2026-12-09", "2026-12-10"]) {
     const previous = holder(nearest);
     nearest = date;
+    vi.stubGlobal("scrollY", position(date));
     fireEvent.scroll(window);
+    await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
     expect(previous.dataset.inspected).toBe("false");
     expect(holder(date).dataset.inspected).toBe("true");
     expect(document.querySelectorAll('[data-record-slot][data-inspected="true"]')).toHaveLength(1);

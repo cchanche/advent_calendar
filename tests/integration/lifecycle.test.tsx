@@ -460,6 +460,9 @@ test("Strict Mode replay leaves one visible timer and unmount removes clock list
     resume("pageshow");
     resume("visibility");
   });
+  act(() => {
+    vi.advanceTimersToNextFrame();
+  });
   expect(vi.getTimerCount()).toBe(1);
   unmount();
   expect(vi.getTimerCount()).toBe(0);

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { readPagePosition, subscribePageMotion } from "../browser/page-motion";
 import player from "../../tools/record-pickup-study/assets/turntable/player-source.webp";
 import hardware from "../../tools/record-pickup-study/assets/turntable/hardware-r2.png";
 import rim from "../../tools/record-pickup-study/assets/turntable/platter-neutral-r2.png";
@@ -56,12 +57,8 @@ export function TurntableBackground({
     let lastMax = 0;
     let pageHidden = false;
     let focused = document.hasFocus();
-    const position = () => {
-      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      return { max, y: Math.max(0, Math.min(max, window.scrollY)) };
-    };
     const reset = () => {
-      const { max, y } = position();
+      const { max, y } = readPagePosition();
       lastY = y;
       lastMax = max;
     };
@@ -78,10 +75,10 @@ export function TurntableBackground({
         assembly.current.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
       reset();
     };
-    const scroll = () => {
-      const { max, y } = position();
+    const unsubscribe = subscribePageMotion(({ max, y }, layoutChanged) => {
       if (
         ready &&
+        !layoutChanged &&
         !suspended.current &&
         !preference?.matches &&
         !document.hidden &&
@@ -94,8 +91,9 @@ export function TurntableBackground({
         angle = (angle + (y - lastY) * 0.18) % 360;
         if (moving.current) moving.current.style.transform = `rotate(${angle}deg)`;
       }
-      reset();
-    };
+      lastY = y;
+      lastMax = max;
+    });
     const hide = () => {
       pageHidden = true;
       reset();
@@ -109,7 +107,6 @@ export function TurntableBackground({
       reset();
     };
     fit();
-    window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", fit);
     window.addEventListener("pagehide", hide);
     window.addEventListener("pageshow", restore);
@@ -120,7 +117,7 @@ export function TurntableBackground({
     preference?.addEventListener("change", reset);
     return () => {
       rebase.current = () => {};
-      window.removeEventListener("scroll", scroll);
+      unsubscribe();
       window.removeEventListener("resize", fit);
       window.removeEventListener("pagehide", hide);
       window.removeEventListener("pageshow", restore);

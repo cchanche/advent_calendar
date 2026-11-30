@@ -25,6 +25,7 @@ import {
   type RecordSnapshot,
 } from "../app/record-handling";
 import { useRecordSceneMotion } from "../browser/useRecordSceneMotion";
+import { subscribeBrowseInspection } from "../browser/page-motion";
 import {
   recordFoldParts,
   recordFoldTracks,
@@ -646,31 +647,11 @@ export function RecordScene(props: RecordSceneProps) {
 
   // Native page browsing owns inspection. No nested collection scroller and no pickup side effect.
   useEffect(() => {
-    if (activeDate || help) return;
-    const inspect = () => {
-      const slots = [...(list.current?.querySelectorAll<HTMLElement>("[data-record-slot]") ?? [])];
-      let nearest: HTMLElement | undefined;
-      let distance = Infinity;
-      for (const slot of slots) {
-        const bounds = slot.getBoundingClientRect();
-        if (bounds.bottom < 0 || bounds.top > window.innerHeight) continue;
-        const next = Math.abs(bounds.top + bounds.height / 2 - window.innerHeight * 0.45);
-        if (next < distance) {
-          nearest = slot;
-          distance = next;
-        }
-      }
-      const date = nearest?.dataset.recordSlot;
-      if (date && state.current.pose.date !== date) dispatch({ type: "inspect", date });
-    };
-    inspect();
-    window.addEventListener("scroll", inspect, { passive: true });
-    window.addEventListener("resize", inspect);
-    return () => {
-      window.removeEventListener("scroll", inspect);
-      window.removeEventListener("resize", inspect);
-    };
-  }, [activeDate, help, dispatch, props.edition]);
+    if (activeDate || help || props.visible === false || !list.current) return;
+    return subscribeBrowseInspection(list.current, (date) => {
+      if (state.current.pose.date !== date) dispatch({ type: "inspect", date });
+    });
+  }, [activeDate, help, dispatch, props.edition, props.visible]);
 
   function beginContact(event: PointerEvent<HTMLDivElement>) {
     if (contact.current && !contact.current.ended && contact.current.id !== event.pointerId) {
