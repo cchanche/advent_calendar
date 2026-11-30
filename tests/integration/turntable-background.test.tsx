@@ -74,6 +74,60 @@ test("a missing photographic layer keeps the entire decoration hidden", async ()
   );
 });
 
+test("native momentum owns rotation between JS frames and freezes its sampled pose on pickup", async () => {
+  environment();
+  Object.defineProperty(document, "scrollingElement", {
+    configurable: true,
+    value: document.documentElement,
+  });
+  let progress = 0;
+  const setKeyframes = vi.fn();
+  class Effect {
+    setKeyframes = setKeyframes;
+    getComputedTiming() {
+      return { progress };
+    }
+  }
+  vi.stubGlobal("KeyframeEffect", Effect);
+  vi.stubGlobal("ScrollTimeline", class {});
+  const cancel = vi.fn();
+  const animate = vi.fn(() => ({ effect: new Effect(), cancel }));
+  const originalAnimate = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "animate");
+  Object.defineProperty(HTMLElement.prototype, "animate", { configurable: true, value: animate });
+  try {
+    const view = render(<TurntableBackground paused={false} />);
+    await act(async () => {});
+    const moving = view.container.querySelector<HTMLElement>(".turntable-background__moving")!;
+    expect(animate).toHaveBeenCalled();
+    const frames = animate.mock.calls.length;
+    setKeyframes.mockClear();
+    const inline = moving.style.transform;
+    // A native fling advances even before the next JS scroll callback.
+    progress = 0.25;
+    vi.stubGlobal("scrollY", (5000 - innerHeight) / 4);
+    fireEvent.scroll(window);
+    await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+    expect(animate).toHaveBeenCalledTimes(frames);
+    expect(setKeyframes).not.toHaveBeenCalled();
+    expect(moving.style.transform).toBe(inline);
+    view.rerender(<TurntableBackground paused />);
+    expect(moving.style.transform).toBe(`rotate(${(((5000 - innerHeight) / 4) * 0.18) % 360}deg)`);
+    expect(cancel).toHaveBeenCalled();
+    const held = moving.style.transform;
+    vi.stubGlobal("scrollY", 2000);
+    fireEvent.scroll(window);
+    await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+    expect(moving.style.transform).toBe(held);
+    view.rerender(<TurntableBackground paused={false} />);
+    expect(animate).toHaveBeenCalledTimes(frames + 1);
+    view.unmount();
+  } finally {
+    if (originalAnimate) Object.defineProperty(HTMLElement.prototype, "animate", originalAnimate);
+    else Reflect.deleteProperty(HTMLElement.prototype, "animate");
+    Reflect.deleteProperty(document, "scrollingElement");
+  }
+});
+
 test("scroll keeps turning through Safari toolbar resizes but rebases on orientation changes", async () => {
   const { viewport } = environment();
   vi.stubGlobal("innerHeight", 600);

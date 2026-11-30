@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { readPagePosition, subscribePageMotion } from "../browser/page-motion";
+import { createScrollRotation } from "../browser/scroll-rotation";
 import player from "../../tools/record-pickup-study/assets/turntable/player-source.webp";
 import hardware from "../../tools/record-pickup-study/assets/turntable/hardware-r2.png";
 import rim from "../../tools/record-pickup-study/assets/turntable/platter-neutral-r2.png";
@@ -60,10 +61,22 @@ export function TurntableBackground({
     let fittedScale = 1;
     let pageHidden = false;
     let focused = document.hasFocus();
+    const rotation = moving.current ? createScrollRotation(moving.current) : undefined;
+    const canRotate = () =>
+      ready &&
+      !suspended.current &&
+      !preference?.matches &&
+      !document.hidden &&
+      !pageHidden &&
+      focused &&
+      !!viewport &&
+      Math.abs(viewport.scale - 1) < 0.01;
     const reset = () => {
       const { max, y, height } = readPagePosition();
+      if (rotation?.active) angle = rotation.freeze(angle);
       lastY = y;
       lastExtent = max + height;
+      if (canRotate()) rotation?.follow(angle, y, max);
     };
     rebase.current = reset;
     const fit = () => {
@@ -86,22 +99,19 @@ export function TurntableBackground({
         assembly.current.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
       reset();
     };
+    let nativeMax = readPagePosition().max;
     const unsubscribe = subscribePageMotion(({ max, y, height }, layoutChanged) => {
-      if (
-        ready &&
-        !layoutChanged &&
-        !suspended.current &&
-        !preference?.matches &&
-        !document.hidden &&
-        !pageHidden &&
-        focused &&
-        viewport &&
-        Math.abs(viewport.scale - 1) < 0.01 &&
-        max + height === lastExtent
-      ) {
+      if (canRotate() && !layoutChanged && max + height === lastExtent) {
         angle = (angle + (y - lastY) * 0.18) % 360;
-        if (moving.current) moving.current.style.transform = `rotate(${angle}deg)`;
+        // Native timelines own ordinary fling frames. Only a changed scroll
+        // range (e.g. Safari toolbar resize) needs new endpoints at the same gain.
+        if (!rotation?.active || max !== nativeMax) rotation?.follow(angle, y, max);
+        if (!rotation?.active && moving.current)
+          moving.current.style.transform = `rotate(${angle}deg)`;
+      } else if (layoutChanged || rotation?.active) {
+        reset();
       }
+      nativeMax = max;
       lastY = y;
       lastExtent = max + height;
     });
@@ -129,6 +139,7 @@ export function TurntableBackground({
     preference?.addEventListener("change", reset);
     return () => {
       rebase.current = () => {};
+      rotation?.freeze(angle);
       unsubscribe();
       window.removeEventListener("resize", fit);
       window.removeEventListener("pagehide", hide);
