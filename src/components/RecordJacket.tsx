@@ -100,8 +100,10 @@ export function RecordJacket({
           <div className="record-jacket__paper-fold record-jacket__paper-fold--bottom" />
           <div className="record-jacket__gift-band" />
           <div className="record-jacket__gift-tag">
-            {date.slice(8)}
-            <small>DECEMBER</small>
+            <div className="record-jacket__gift-tag-print">
+              <span>{date.slice(8)}</span>
+              <small>DECEMBER</small>
+            </div>
           </div>
         </div>
       </div>

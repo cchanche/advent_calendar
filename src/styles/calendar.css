@@ -575,6 +575,13 @@ html {
   color: var(--calendar-surface);
   background: linear-gradient(90deg, #171717eb, #171717a8 80%, #17171766);
 }
+@media (orientation: portrait) {
+  .record-scene {
+    /* Browsing is a scrolling stack: portrait width need not fit two full
+       jackets vertically. Keep side gutters for the divider and rotated paper. */
+    --record-browse-factor: min(1, calc((min(512px, 100vw) - 108px) / var(--record-browse-base)));
+  }
+}
 .record-scene__header h1 {
   margin: 8px 0 16px;
   font:
@@ -881,7 +888,9 @@ html {
 .turntable-background {
   position: fixed;
   inset: 0;
-  height: 100svh;
+  /* Cover Safari's expanded viewport too, without rescaling the photograph
+     on every toolbar animation. The browser clips the extra canvas. */
+  height: 100lvh;
   z-index: -1;
   overflow: hidden;
   background: var(--calendar-room);
@@ -1337,7 +1346,7 @@ html {
   height: 28%;
   left: 55%;
   top: 19%;
-  padding-top: 13px;
+  container-type: inline-size;
   transform: translateZ(5px) rotateZ(-7deg);
   background: url("../../tools/record-material-study/paper-grain.svg"), #eee2c6;
   border: 1px solid #ccba93;
@@ -1347,28 +1356,38 @@ html {
     2px 4px 4px #624a2b33,
     4px 8px 8px #624a2b1a;
   text-align: center;
-  font:
-    36px Georgia,
-    serif;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 .record-jacket__gift-tag::before {
   content: "";
   position: absolute;
-  width: 4px;
-  height: 4px;
+  width: 5cqw;
+  height: 5cqw;
   border-radius: 50%;
-  left: calc(50% - 2px);
-  top: 6px;
+  left: 47.5%;
+  top: 8cqw;
   background: #786744;
   box-shadow: 0 1px 0 #fff8db;
 }
+.record-jacket__gift-tag-print {
+  position: absolute;
+  inset: 20% 6% 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
+  font:
+    52cqw/1 Georgia,
+    serif;
+}
 .record-jacket__gift-tag small {
   display: block;
-  margin-top: 5px;
   font:
-    7px Arial,
+    9cqw/1 Arial,
     sans-serif;
-  letter-spacing: 1px;
+  letter-spacing: 0.05em;
 }
 .record-jacket[data-unwrapping] .record-jacket__wrapping,
 .record-jacket[data-unwrapping] .record-jacket__paper-flap {
@@ -1505,10 +1524,6 @@ html {
 @media (max-width: 420px) {
   .record-inside__scroll {
     padding: 22px 20px;
-  }
-  .record-jacket__gift-tag {
-    padding-top: 12px;
-    font-size: 30px;
   }
 }
 @media (max-height: 420px) and (min-width: 421px) {
