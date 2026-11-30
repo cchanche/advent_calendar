@@ -529,7 +529,7 @@ html {
 .record-scene {
   --record-scene-size: min(340px, calc(100vw - 64px));
   --record-browse-base: calc(min(512px, 100vw) - 72px);
-  --record-browse-center: calc(50% - 42px);
+  --record-browse-center: 50%;
   --record-browse-top-inset: 52px;
   --record-browse-available: calc(
     var(--record-browse-height, 100dvh) - var(--record-browse-top-inset) - 84px
@@ -550,7 +550,7 @@ html {
     calc(96px + 24px * var(--record-browse-factor)),
     calc(184px * var(--record-browse-factor))
   );
-  --record-browse-before: max(62px, calc(var(--record-browse-size) + 84px));
+  --record-browse-before: 62px;
   --record-browse-after: max(
     0px,
     calc(
@@ -571,7 +571,7 @@ html {
 .record-scene__header {
   max-width: 512px;
   margin: 0 auto;
-  padding: 24px 20px 52px;
+  padding: 24px 20px 16px;
   color: var(--calendar-surface);
   background: linear-gradient(90deg, #171717eb, #171717a8 80%, #17171766);
 }
