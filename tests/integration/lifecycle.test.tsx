@@ -315,7 +315,7 @@ test("polling and focus preserve an eligible pending reveal rather than cancelli
     vi.advanceTimersByTime(30_000);
     resume("focus");
   });
-  expect(screen.getByText("Preparing record…")).toBeTruthy();
+  expect(screen.queryByText("Preparing record…")).toBeNull();
   expect(document.querySelector(".record-scene")?.getAttribute("data-stage")).toBe(
     "preparing-open",
   );

@@ -127,7 +127,7 @@ test.each(["focus", "document-retry"])(
       preparePresentation: prepareOpen(pending.promise),
     });
     await open();
-    expect(screen.getByText("Preparing record…")).toBeTruthy();
+    expect(screen.queryByText("Preparing record…")).toBeNull();
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
     await act(async () => pending.reject(new Error("Synthetic preparation failure")));
@@ -221,7 +221,7 @@ test("pending reveal disables repeats and only the complete committed view ackno
   if (!reading) throw new Error("Missing synthetic reading surface");
   const preparationCount = preparePresentation.mock.calls.length;
   fireEvent.click(reading);
-  expect(screen.getByText("Preparing record…")).toBeTruthy();
+  expect(screen.queryByText("Preparing record…")).toBeNull();
   expect(
     preparePresentation.mock.calls.filter(
       ([candidate, signal]) => candidate.operation === "open" && !signal.aborted,

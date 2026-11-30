@@ -369,7 +369,7 @@ test.each(["left", "right"] as const)(
       opening[ready].resolve({ state: "complete" });
     });
     expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
-    expect(screen.getByRole("status").textContent).toMatch(/Preparing/);
+    expect(screen.queryByText("Preparing record…")).toBeNull();
     expect(screen.getByRole("button", { name: "Put back" })).toBeTruthy();
     await act(async () => {
       opening[pending].resolve({ state: "complete" });

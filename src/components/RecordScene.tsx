@@ -162,7 +162,7 @@ function ScenePresentation({
         if (candidate) onFailure(candidate);
       }}
     >
-      <Suspense fallback={<p role="status">Preparing record…</p>}>{children}</Suspense>
+      <Suspense fallback={null}>{children}</Suspense>
     </PresentationBoundary>
   );
 }
@@ -1088,7 +1088,6 @@ export function RecordScene(props: RecordSceneProps) {
             {listenFailureGeneration === handling.generation ? (
               <p role="status">The listening link could not open. Please try Listen again.</p>
             ) : null}
-            {candidate ? <p role="status">Preparing record…</p> : null}
             {current.feedback === "locked" ? (
               <p role="status">Opens {dateLabel(activeDate)} at midnight.</p>
             ) : null}
