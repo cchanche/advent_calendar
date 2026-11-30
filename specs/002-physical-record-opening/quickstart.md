@@ -2,7 +2,48 @@
 
 ## Status and prerequisites
 
-**Current checkpoint — 2026-11-29:** US1–US3 and T046–T048 are complete; the latter
+**Current continuation — 2026-11-30:** T050 remains incomplete; T051 is unopened.
+The second bounded artifact batch adds **380 checks / five cases / five successful
+commands**, all root/portrait/reduced motion, with independent review passing and one
+failed artwork probe retained. Earlier **1808 / 18 / eight** results remain separate.
+Runtime is unchanged from the owner-accepted uncommitted study alignment on `973de182`.
+
+Owner Chrome **158.0.8127.37** review now passes both reduced-motion orientations,
+mid-motion preference change, listed holder/return/rotation paths, selection, reported
+pinch and right-panel actual synthetic-tab return; console inspection found no warnings
+or errors. Pinch mechanism and new numeric viewport/zoom measurements remain unknown.
+The owner explicitly [waives only T050's production recording requirement](../acceptance-scope.md#feature-002-t050-production-recording-waiver--2026-11-30)
+and accepts documented live visual review; latest actual recording status is **none**.
+Phone visible-controls/measurements and physical behavior remain required and unavailable.
+Continue only bounded T050 evidence; no later task, commit, push or deployment is
+authorized. [Current results and scoped gaps](implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30).
+
+**Historical first-batch checkpoint — 2026-11-30:** T050 alone is authorized and in progress from
+coordinator-reported clean `main` at `973de182`; uncommitted study-aligned runtime is
+now frozen. The revised synthetic preview has owner acceptance for opening pace and
+closing from both panels in both target orientations, plus owner-reported passes for
+the listed reading/type, gesture/rotation, interrupted-return and synthetic Listen
+checks. The owner used VS Code integrated-browser device emulation with touch gestures,
+reported target sizes/DPR 2 and 100% zoom. Exact portrait measurements and the local
+recording report belong to the rejected initial artifact; revised landscape size is
+reported only, with no fresh measured viewports or revised-recording status. Targeted
+attempt 2 passes 135 tests / 2 files; the earlier failed attempt remains recorded.
+Later explicit confirmation accepts production material/lighting, paper removal and
+closed cover on revised 4176; initial “everything else fine” referred only to the
+study. Supplementary artifact verification passes **1808 checks / 18 cases across
+eight successful focused commands**, retaining ten failed attempts; independent
+artifact review passes with no scope blockers. Latest static checks/build pass;
+705-test/25-file passing coverage combines 688 reused tests with 17 fresh affected
+tests, not one full passing rerun. [Focused harness usage](../../tools/record-scene-preview/README.md#focused-t050-harness-usage)
+and the evidence record retain exact scope and limitations. The owner reports reduced-motion emulation
+as unavailable or unsure, leaving live reduced-motion and mid-journey preference-change
+review unavailable; automated results remain separate. Browser/VS Code versions are
+unknown. Actual phone visible-controls coverage is unavailable: **T050 stays
+incomplete and T051 is unopened**. No commit, push,
+deployment or later task is authorized. See the
+[T050 reuse/gap record](implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30).
+
+**Historical checkpoint — 2026-11-29:** US1–US3 and T046–T048 are complete; the latter
 batch is committed at `0ea53d7590ae369c73c31f6318d813f46754eeb4`. The active selector
 is `specs/002-physical-record-opening`. T049's complete synthetic production-artifact
 campaign passes **558 checks / eight case entries** with unchanged runtime plus
@@ -246,6 +287,13 @@ maintenance and build-content regression checks. Update old pickup-immediately-r
 and opened-only-artwork assertions to the explicitly superseding 002 contract.
 
 ## 3. Limited live owner design review
+
+**T050-only amendment, 2026-11-30:** the owner explicitly waives the production
+normal-speed recording requirement below and accepts documented live visual review
+instead. Record this as an evidence waiver, not a captured/reviewed recording pass.
+The [dated scope decision](../acceptance-scope.md#feature-002-t050-production-recording-waiver--2026-11-30)
+preserves continuity outcomes, earlier gates, physical-phone requirements and T051.
+Other facts below (revision, actual viewport, owner decision and outcomes) remain required.
 
 **T021 disposition:** the scoped decision above completes this pre-integration gate.
 The route below remains the desired choreography and later verification reference;

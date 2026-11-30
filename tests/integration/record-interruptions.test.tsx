@@ -189,7 +189,7 @@ test.each(["controlled", "native"] as const)(
     expect(right.dataset.active).toBe("true");
     const travel = [...motion.animations]
       .reverse()
-      .find(({ element, cancelled }) => !cancelled && element.matches(".record-jacket__body"));
+      .find(({ element, cancelled }) => !cancelled && element.matches(".record-jacket"));
     expect(travel).toBeDefined();
     // Preference first cancels the same-pose travel. The already-started contact
     // settled that cue, so its later pointerup must not become a left swipe.
@@ -214,7 +214,7 @@ test.each(["controlled", "native"] as const)(
     const right = panel("right");
     const travel = [...motion.animations]
       .reverse()
-      .find(({ element, cancelled }) => !cancelled && element.matches(".record-jacket__body"));
+      .find(({ element, cancelled }) => !cancelled && element.matches(".record-jacket"));
     expect(travel).toBeDefined();
     await act(async () => switchPreference(scene, source));
     expect(travel?.cancelled).toBe(true);

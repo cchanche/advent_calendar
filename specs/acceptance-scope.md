@@ -1,6 +1,6 @@
 # Current acceptance scope
 
-**Owner decision: 2026-11-27; feature 002/003 amendments: 2026-11-29.** Applies to the
+**Owner decision: 2026-11-27; feature 002/003 amendments: 2026-11-29–30.** Applies to the
 calendar foundation and physical-record redesign under [constitution 3.1.0](../.specify/memory/constitution.md).
 This is current guidance; older device matrices and performance protocols remain
 historical evidence.
@@ -46,6 +46,23 @@ commit or push. Completion remains subject to actual verification.
 This changes pre-integration acceptance timing only: the production/pre-release phone
 requirements above and separate S02 obligations remain, and feature 003's permanent
 closure below is untouched.
+
+### Feature 002 T050 production recording waiver — 2026-11-30
+
+After clarifying that the production review was visual only, with **no recording**,
+the owner explicitly selected **“Yes, waive recording requirement”** for T050 and
+accepted the documented live visual review instead. This narrowly supersedes the
+production recording evidence required by feature 002 US1's independent test,
+SC-001 and quickstart §3 **for T050 only**. Physical-continuity outcomes remain
+required; this is acceptance of an alternative evidence form, not a captured or
+reviewed recording pass. The earlier revised-preview capture claim is superseded
+by the owner's no-recording correction.
+
+This dated exception changes no earlier gate, T051 requirement, intended-phone
+visible-controls/viewport requirement, separate S02 obligation, global constitution
+or production/release requirement. T050 remains incomplete while required phone-
+dependent evidence is unavailable. See the
+[attributed continuation evidence](002-physical-record-opening/implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30).
 
 ### Feature 003 standalone-study acceptance waiver — 2026-11-29
 

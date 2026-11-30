@@ -26,6 +26,12 @@ import {
 } from "../app/record-handling";
 import { useRecordSceneMotion } from "../browser/useRecordSceneMotion";
 import {
+  recordFoldParts,
+  recordFoldTracks,
+  sampleRecordFold,
+  type RecordFoldPose,
+} from "../browser/record-fold";
+import {
   dateLabel,
   deriveRecordDoor,
   deriveSchedule,
@@ -195,7 +201,7 @@ export function RecordScene(props: RecordSceneProps) {
     inside: boolean;
     panel: InsidePanel;
     generation: number;
-    fromInside?: { body: string; hinge: string };
+    fromInside?: RecordFoldPose;
   } | null>(null);
   const returningRef = useRef(returning);
   const [help, setHelp] = useState(false);
@@ -410,7 +416,7 @@ export function RecordScene(props: RecordSceneProps) {
   useLayoutEffect(() => {
     const jacket = tilt.current?.querySelector<HTMLElement>(".record-jacket");
     hinge.current = jacket?.querySelector<HTMLElement>(".record-jacket__front-leaf") ?? null;
-    body.current = jacket?.querySelector<HTMLElement>(".record-jacket__body") ?? null;
+    body.current = jacket ?? null;
   });
   const priorDate = useRef<string | undefined>(undefined);
   const priorHandling = useRef(handling);
@@ -512,15 +518,27 @@ export function RecordScene(props: RecordSceneProps) {
     }
     if (pose === previous) return;
     if (returning) return;
-    cancelDecoration();
     const jacket = tilt.current?.querySelector<HTMLElement>(".record-jacket");
+    const wasFolding = jacket?.hasAttribute("data-folding");
+    const travellingFrom =
+      jacket && decoration.current.length && !wasFolding
+        ? getComputedStyle(jacket).transform
+        : undefined;
+    cancelDecoration();
     if (!jacket || typeof jacket.animate !== "function") return;
-    const animate = (element: HTMLElement | null, frames: Keyframe[], duration: number) => {
+    const animate = (
+      element: HTMLElement | null,
+      frames: Keyframe[],
+      duration: number,
+      easing = "cubic-bezier(.22,.7,.2,1)",
+      fill: FillMode = "none",
+    ) => {
       if (!element) return;
       try {
         const animation = element.animate(frames, {
           duration,
-          easing: "cubic-bezier(.22,.7,.2,1)",
+          easing,
+          fill,
         });
         decoration.current.push(animation);
         // Some adapters eagerly expose finished. Own only this decorative
@@ -556,38 +574,35 @@ export function RecordScene(props: RecordSceneProps) {
         1600,
       );
     } else if (inside && (previous.startsWith("held-closed") || previous.startsWith("inside"))) {
-      const body = jacket.querySelector<HTMLElement>(".record-jacket__body");
+      const body = jacket;
       const destination = panel === "left" ? "translateX(100%)" : "translateX(0%)";
-      // Fold the actual front leaf before the connected spread cue. It is always interruptible.
+      // Use the study's five concurrent tracks, inside the pickup orientation.
+      // A fresh reading contact still restores the full-size endpoint immediately.
       if (!previous.startsWith("inside")) {
+        const { tracks, duration } = recordFoldTracks(
+          recordFoldParts(jacket),
+          true,
+          undefined,
+          panel,
+        );
         jacket.setAttribute("data-folding", "");
+        for (const track of tracks)
+          animate(track.element, track.frames, duration, "linear", "both");
+      } else if (!wasFolding) {
         animate(
-          jacket.querySelector(".record-jacket__front-leaf"),
+          body,
           [
-            { transform: "rotateY(0deg)" },
-            { transform: "rotateY(-180deg)", offset: 0.7 },
-            { transform: "rotateY(-180deg)" },
+            {
+              transform:
+                travellingFrom ?? (panel === "left" ? "translateX(0%)" : "translateX(100%)"),
+            },
+            { transform: destination },
           ],
-          900,
+          520,
+          "cubic-bezier(.4, 0, .2, 1)",
+          "both",
         );
       }
-      // Both real content-bearing leaves share this body. A fresh reading contact
-      // restores its full-size endpoint immediately; readiness observes geometry.
-      animate(
-        body,
-        previous.startsWith("inside")
-          ? [
-              { transform: panel === "left" ? "translateX(0%)" : "translateX(100%)" },
-              { transform: destination },
-            ]
-          : [
-              { transform: "translateX(0%) scale(1)" },
-              { transform: "translateX(25%) scale(.5)", offset: 0.5 },
-              { transform: "translateX(25%) scale(.5)", offset: 0.7 },
-              { transform: destination },
-            ],
-        previous.startsWith("inside") ? 520 : 900,
-      );
     }
   }, [current.pose.kind, panel, inside, returning, props.reducedMotion, cancelDecoration]);
   useEffect(() => {
@@ -744,15 +759,9 @@ export function RecordScene(props: RecordSceneProps) {
     const date = state.current.pose.date;
     if (!date) return;
     const wasInside = state.current.pose.kind === "inside";
-    const jacket = tilt.current?.querySelector<HTMLElement>(".record-jacket");
     const fromInside =
       wasInside && body.current && hinge.current
-        ? {
-            body: getComputedStyle(body.current).transform || "none",
-            hinge: jacket?.hasAttribute("data-folding")
-              ? getComputedStyle(hinge.current).transform || "rotateY(-180deg)"
-              : "rotateY(-180deg)",
-          }
+        ? sampleRecordFold(body.current, hinge.current)
         : undefined;
     contact.current = null;
     swipe.current = null;

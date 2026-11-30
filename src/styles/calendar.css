@@ -779,6 +779,12 @@ html {
   touch-action: pan-y pinch-zoom;
   overflow: hidden;
 }
+/* During the physical fold, clip only at the held viewport outside perspective.
+   The settled reading viewport keeps its native-scroll containment. */
+.record-scene__reading:has(.record-jacket[data-folding]) {
+  overflow: visible;
+  transform-style: preserve-3d;
+}
 /* One content pair stays attached through fold, spread, travel and gather. */
 .record-jacket [data-record-panel][data-active="true"] {
   pointer-events: auto;
@@ -1002,7 +1008,7 @@ html {
 .record-jacket[data-open="true"] .record-jacket__back-outer {
   display: none;
 }
-.record-jacket[data-open="true"][data-panel="left"] .record-jacket__body {
+.record-jacket[data-open="true"][data-panel="left"] {
   transform: translateX(100%);
 }
 .record-jacket[data-open="true"][data-panel="left"] .record-jacket__front-inner {
@@ -1021,7 +1027,7 @@ html {
   transform: rotateY(-180deg);
 }
 .record-jacket[data-folding] .record-jacket__front-inner {
-  transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(180deg);
 }
 .record-jacket[data-folding] .record-jacket__front-outer,
 .record-jacket[data-folding] .record-jacket__back-outer {

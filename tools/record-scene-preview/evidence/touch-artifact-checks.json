@@ -1,0 +1,2220 @@
+{
+  "kind": "t050-synthetic-production-touch-chromium-proxies",
+  "id": "attempt-1796011970379",
+  "startedAt": "2026-11-30T04:12:50.379Z",
+  "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+  "source": {
+    "commit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+    "dirty": true,
+    "runtimeInputCount": 39
+  },
+  "pass": true,
+  "runtimeStable": true,
+  "ownerNormalSpeed": "not-run",
+  "physicalSafari": "not-run",
+  "realBackgroundResume": "not-run",
+  "nativeSelectionPinchSafariEdge": "not-run",
+  "additionalSectionFourCoverage": "Scope is per focused command; priorAttempts retain separately attributed results. Supplementary rollback, artwork, schedule/catchup, edition separation and right-panel Listen are opt-in. Listen uses an actual intercepted child document for synthetic service unavailability. Callback-throw launch failure is a historical deterministic seam, unreachable in unchanged production. Actual destination/device/background acceptance remains separate.",
+  "scope": {
+    "only": "edition-separation",
+    "orientation": "portrait",
+    "motion": "reduced",
+    "mount": "root"
+  },
+  "cases": [
+    {
+      "id": "edition-separation-portrait-reduced-root",
+      "group": "edition-separation",
+      "size": [375, 667],
+      "reduced": true,
+      "orientation": "portrait",
+      "mount": "root",
+      "checks": [
+        { "category": "calendar-ready", "pass": true },
+        { "category": "real-built-html-js-css-json", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "exact-build-entry-and-styles", "pass": true },
+        { "category": "built-inline-background-decodes", "pass": true },
+        { "category": "dpr-two-scale-one-proxy", "pass": true },
+        { "category": "selected-holder", "pass": true },
+        { "category": "pickup-clear-forty-four-square", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "one-held-jacket-without-duplicate-panels", "pass": true },
+        { "category": "held-object-clear-forty-four-square", "pass": true },
+        { "category": "held-return-clear-forty-four-square", "pass": true },
+        { "category": "fresh-wrapped-start", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "unwrap-closed", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "open-left", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "return-collection", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "real-built-html-js-css-json", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "exact-build-entry-and-styles", "pass": true },
+        { "category": "built-inline-background-decodes", "pass": true },
+        { "category": "new-edition-no-inherited-milestones", "pass": true },
+        { "category": "new-edition-matching-date-wrapped", "pass": true },
+        { "category": "selected-holder", "pass": true },
+        { "category": "pickup-clear-forty-four-square", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "one-held-jacket-without-duplicate-panels", "pass": true },
+        { "category": "held-object-clear-forty-four-square", "pass": true },
+        { "category": "held-return-clear-forty-four-square", "pass": true },
+        { "category": "fresh-wrapped-start", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "unwrap-closed", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "open-left", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "return-collection", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "new-edition-own-exact-history", "pass": true },
+        { "category": "old-edition-storage-preserved", "pass": true },
+        { "category": "calendar-ready", "pass": true },
+        { "category": "real-built-html-js-css-json", "pass": true },
+        { "category": "no-dev-runtime", "pass": true },
+        { "category": "exact-build-entry-and-styles", "pass": true },
+        { "category": "built-inline-background-decodes", "pass": true },
+        { "category": "original-edition-restores-own-left", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "full-size-contained-reading-left", "pass": true },
+        { "category": "reading-clipping-hit-proxy-left", "pass": true },
+        { "category": "listen-clear-forty-four-square", "pass": true },
+        { "category": "outside-return-clear-forty-four-square", "pass": true },
+        { "category": "original-edition-history-unchanged", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "return-collection", "pass": true },
+        { "category": "decoration-settles", "pass": true },
+        { "category": "safe-network-and-console", "pass": true },
+        { "category": "safe-network-and-console", "pass": true },
+        { "category": "actual-tab-closed", "pass": true }
+      ],
+      "holds": [],
+      "network": [
+        {
+          "documents": 3,
+          "scripts": 3,
+          "stylesheets": 3,
+          "editions": 3,
+          "artwork": 3,
+          "externalAttempts": 0,
+          "unexpectedRequests": 0,
+          "interceptionErrors": 0,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "exceptions": 0,
+          "expectedLoadErrors": 0,
+          "injectedFailures": 0,
+          "popupTargets": 0,
+          "interceptedListens": 0,
+          "verifiedListenDocuments": 0,
+          "wrappedArtworkAttempts": 0
+        }
+      ],
+      "viewports": [
+        {
+          "label": "initial",
+          "layout": [375, 667],
+          "visual": [375, 667],
+          "offset": [0, 0],
+          "scale": 1,
+          "dpr": 2,
+          "reduced": true
+        }
+      ],
+      "pass": true,
+      "inlineBackground": { "panels": 24, "inline": true, "parsed": true, "decoded": true },
+      "targetTypes": { "page": 2, "service_worker": 2 },
+      "passedChecks": 63,
+      "failures": []
+    }
+  ],
+  "cleanup": [
+    { "category": "browser-cleaned", "pass": true },
+    { "category": "server-cleaned", "pass": true },
+    { "category": "fixtures-cleaned", "pass": true },
+    { "category": "temporary-cleaned", "pass": true }
+  ],
+  "fixtureProvenance": { "synthetic": true, "unchangedRuntimeInputs": true },
+  "browser": "Chrome/159.0.8154.6",
+  "completedAt": "2026-11-30T04:13:04.921Z",
+  "priorAttempts": [
+    {
+      "id": "preflight-missing-optional-tsconfig",
+      "pass": false,
+      "sourceCommit": null,
+      "startedAt": null,
+      "runtimeStable": false,
+      "failure": null,
+      "cases": [
+        {
+          "id": "preflight",
+          "pass": false,
+          "passedChecks": 0,
+          "failures": ["source-inventory-missing-optional-tsconfig"],
+          "size": [],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [],
+          "network": []
+        }
+      ]
+    },
+    {
+      "id": "preflight-missing-optional-tsconfig-confirmed",
+      "pass": false,
+      "sourceCommit": null,
+      "startedAt": null,
+      "runtimeStable": false,
+      "failure": null,
+      "cases": [
+        {
+          "id": "preflight",
+          "pass": false,
+          "passedChecks": 0,
+          "failures": ["source-inventory-missing-optional-tsconfig"],
+          "size": [],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [],
+          "network": []
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009155258",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:25:55.258Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "motion-returns-portrait-normal-root",
+          "pass": false,
+          "passedChecks": 49,
+          "failures": [
+            "reading-contact-settles-selected-right",
+            "reading-contact-settles-selected-right"
+          ],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009211345",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:26:51.345Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "motion-returns-portrait-normal-root",
+          "pass": false,
+          "passedChecks": 38,
+          "failures": ["opening-reading-contact-point-missing"],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009253466",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:27:33.466Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "motion-returns-portrait-normal-root",
+          "pass": false,
+          "passedChecks": 56,
+          "failures": [
+            "preference-change-reduced-no-decoration-endpoint",
+            "preference-change-reduced-no-decoration-endpoint"
+          ],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009289716",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:28:09.716Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "motion-returns-portrait-normal-root",
+          "pass": true,
+          "passedChecks": 149,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009354237",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:29:14.237Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "motion-returns-landscape-normal-root",
+          "pass": true,
+          "passedChecks": 149,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009418953",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:30:18.953Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "motion-returns-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 76,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "motion-returns-landscape-reduced-root",
+          "pass": true,
+          "passedChecks": 76,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009460411",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:31:00.411Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "types-portrait-normal-root",
+          "pass": false,
+          "passedChecks": 20,
+          "failures": [
+            "exact-synthetic-type-and-complete-fields",
+            "exact-synthetic-type-and-complete-fields"
+          ],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "types-portrait-reduced-root",
+          "pass": false,
+          "passedChecks": 20,
+          "failures": [
+            "exact-synthetic-type-and-complete-fields",
+            "exact-synthetic-type-and-complete-fields"
+          ],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "types-landscape-normal-root",
+          "pass": false,
+          "passedChecks": 20,
+          "failures": [
+            "exact-synthetic-type-and-complete-fields",
+            "exact-synthetic-type-and-complete-fields"
+          ],
+          "size": [667, 375],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "types-landscape-reduced-root",
+          "pass": false,
+          "passedChecks": 20,
+          "failures": [
+            "exact-synthetic-type-and-complete-fields",
+            "exact-synthetic-type-and-complete-fields"
+          ],
+          "size": [667, 375],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009589362",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:33:09.362Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "types-portrait-reduced-root",
+          "pass": false,
+          "passedChecks": 20,
+          "failures": [
+            "exact-synthetic-type-and-complete-fields",
+            "exact-synthetic-type-and-complete-fields"
+          ],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796009640987",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:34:00.987Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "types-portrait-normal-root",
+          "pass": true,
+          "passedChecks": 154,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 4,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "types-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 154,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 4,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "types-landscape-normal-root",
+          "pass": true,
+          "passedChecks": 154,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 4,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "types-landscape-reduced-root",
+          "pass": true,
+          "passedChecks": 154,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 4,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796010101160",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:41:41.160Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "long-reading-portrait-normal-root",
+          "pass": false,
+          "passedChecks": 65,
+          "failures": ["native-end-unreachable-left"],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "rotated",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "long-reading-portrait-reduced-root",
+          "pass": false,
+          "passedChecks": 65,
+          "failures": ["native-end-unreachable-left"],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "rotated",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "long-reading-landscape-normal-root",
+          "pass": false,
+          "passedChecks": 65,
+          "failures": ["native-end-unreachable-left"],
+          "size": [667, 375],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "rotated",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "long-reading-landscape-reduced-root",
+          "pass": false,
+          "passedChecks": 65,
+          "failures": ["native-end-unreachable-left"],
+          "size": [667, 375],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "rotated",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796010295704",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:44:55.704Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "long-reading-portrait-reduced-root",
+          "pass": false,
+          "passedChecks": 65,
+          "failures": ["native-end-unreachable-left"],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "rotated",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796010377088",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:46:17.088Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "long-reading-portrait-normal-root",
+          "pass": true,
+          "passedChecks": 92,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "rotated",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "long-reading-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 92,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "rotated",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "long-reading-landscape-normal-root",
+          "pass": true,
+          "passedChecks": 92,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "rotated",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "long-reading-landscape-reduced-root",
+          "pass": true,
+          "passedChecks": 92,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "rotated",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            },
+            {
+              "label": "short-visible-controls-proxy",
+              "layout": [667, 300],
+              "visual": [667, 300],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796010608614",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:50:08.614Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "gestures-portrait-normal-root",
+          "pass": true,
+          "passedChecks": 60,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 1,
+              "interceptedListens": 1,
+              "verifiedListenDocuments": 1,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "gestures-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 60,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 1,
+              "interceptedListens": 1,
+              "verifiedListenDocuments": 1,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "gestures-landscape-normal-root",
+          "pass": true,
+          "passedChecks": 60,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 1,
+              "interceptedListens": 1,
+              "verifiedListenDocuments": 1,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        },
+        {
+          "id": "gestures-landscape-reduced-root",
+          "pass": true,
+          "passedChecks": 60,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 1,
+              "interceptedListens": 1,
+              "verifiedListenDocuments": 1,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796010668236",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:51:08.236Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "gestures-landscape-reduced-subdirectory",
+          "pass": true,
+          "passedChecks": 60,
+          "failures": [],
+          "size": [667, 375],
+          "reduced": true,
+          "mount": "subdirectory",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [667, 375],
+              "visual": [667, 375],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 1,
+              "interceptedListens": 1,
+              "verifiedListenDocuments": 1,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796010690252",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:51:30.252Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "history-motion-portrait-normal-root",
+          "pass": false,
+          "passedChecks": 61,
+          "failures": [
+            "back-gathering-calendar-without-held-actor",
+            "back-gathering-calendar-without-held-actor"
+          ],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796010793307",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T03:53:13.307Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "history-motion-portrait-normal-root",
+          "pass": true,
+          "passedChecks": 74,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": false,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": false
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796011806003",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T04:10:06.003Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "rollback-access-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 59,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "Date-only-synthetic-UTC-with-explicit-focus-events",
+          "storageFixture": "initial-synthetic-v2-and-legacy-history",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 3,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796011826711",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T04:10:26.711Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "schedule-catchup-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 69,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "Date-only-synthetic-UTC-with-explicit-focus-events",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 3,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796011855934",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T04:10:55.934Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "listen-right-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 48,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 1,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 1,
+              "interceptedListens": 1,
+              "verifiedListenDocuments": 1,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796011878309",
+      "pass": false,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T04:11:18.309Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "artwork-variants-portrait-reduced-root",
+          "pass": false,
+          "passedChecks": 20,
+          "failures": ["absent-art-square-cover-fallback", "absent-art-square-cover-fallback"],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": null,
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 0,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attempt-1796011930569",
+      "pass": true,
+      "sourceCommit": "973de182e7273a1f4ebd60d94eac767e8a4a895f",
+      "startedAt": "2026-11-30T04:12:10.569Z",
+      "runtimeStable": true,
+      "failure": null,
+      "cases": [
+        {
+          "id": "artwork-variants-portrait-reduced-root",
+          "pass": true,
+          "passedChecks": 141,
+          "failures": [],
+          "size": [375, 667],
+          "reduced": true,
+          "mount": "root",
+          "clockFixture": "none",
+          "storageFixture": "empty",
+          "artworkTransport": { "delayed": 1, "failedDecode": 3, "released": 1 },
+          "viewports": [
+            {
+              "label": "initial",
+              "layout": [375, 667],
+              "visual": [375, 667],
+              "offset": [0, 0],
+              "scale": 1,
+              "dpr": 2,
+              "reduced": true
+            }
+          ],
+          "network": [
+            {
+              "documents": 1,
+              "scripts": 1,
+              "stylesheets": 1,
+              "editions": 1,
+              "artwork": 5,
+              "externalAttempts": 0,
+              "unexpectedRequests": 0,
+              "interceptionErrors": 0,
+              "consoleErrors": 0,
+              "consoleWarnings": 0,
+              "exceptions": 0,
+              "expectedLoadErrors": 0,
+              "injectedFailures": 0,
+              "popupTargets": 0,
+              "interceptedListens": 0,
+              "verifiedListenDocuments": 0,
+              "wrappedArtworkAttempts": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

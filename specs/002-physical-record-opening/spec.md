@@ -87,6 +87,17 @@ Scope is collection → inspection → held wrapped (if not yet unwrapped) → d
 
 ## Clarifications
 
+### Session 2026-11-30 — T050 production recording exception
+
+The owner explicitly waives **T050's normal-speed production recording requirement**
+and accepts the documented live visual review instead. This is a narrow exception
+to US1's independent-test recording and SC-001's recording evidence form, not to
+their continuity outcomes. The latest owner correction is visual validation only,
+**no recording**; the prior capture claim is superseded, not counted as a pass.
+The [dated acceptance-scope amendment](../acceptance-scope.md#feature-002-t050-production-recording-waiver--2026-11-30)
+applies only to T050. Earlier gates, T051, phone measurements/visible controls and
+all other production/release requirements retain their scope.
+
 ### Session 2026-11-29 — approved content-bearing fold correction
 
 - **Owner decision:** yes to content moving with the brief fold/spread, with full-size reading immediately available through a fresh reading gesture and swipe/outside return interrupting immediately. This approves the bounded correction of T021-F2 within the authorized T026–T027/F1–F3 work; it is not acceptance of delivered visuals or a new verification result.
@@ -283,6 +294,10 @@ S02 and production/release obligations and feature 003's closure retain their sc
 
 ### User Story 1 - Hold, Open, and Return One Physical Record (Priority: P1)
 
+**T050 evidence amendment, 2026-11-30:** for production T050 only, the explicit
+recording exception above substitutes documented owner live visual review for the
+independent test's normal-speed recording. All stated behavior remains required.
+
 As the visitor, I want to lift a wrapped record from its slot, unwrap my gift, study its closed cover, and open its sleeve when I choose, so that the discovery feels like handling one physical gift.
 
 **Why this priority**: Deliberate unwrapping, the held-closed pause, and continuous physical identity are the purpose of the redesign.
@@ -442,6 +457,10 @@ D3 resolves FR-016, User Story 3 scenario 8, and SC-003/SC-006 type coverage. Th
 ## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
+
+**T050 evidence amendment, 2026-11-30:** SC-001's production recording evidence is
+replaced only for T050 by documented owner live visual review under the explicit
+exception above. Its continuity criteria and phone-dependent requirements remain.
 
 - **SC-001 — Physical continuity**: In every normal-motion recording of inspect → pickup → hold wrapped → unwrap → hold closed → open onto left inside → view right → view left → outside-tap gather/return at both target orientations, exactly one jacket visibly belongs to the chosen date. The outward-facing cover becomes invisible during opening, both inside panels briefly appear, and the view settles left before an explicit right-panel action. Previously unwrapped records skip wrapping/unwrapping without changing identity. There are zero visible duplicates, teleports, full-cover-height inspection expansions, wrong-slot returns, or spontaneous rewrapping on return. An impossible spatial return uses the specified fallback and restores the selected divider.
 - **SC-002 — Intent**: Every held-wrapped and held-closed check preserves its state for at least 10 seconds without input; actual holding has no time limit. Unwrapping and sleeve opening each require separate explicit actions, and left-first reading never automatically advances to the right. Wrapped browsing/inspection/pickup produce zero actual-artwork requests, discovery disclosures, or progress events. Successful unwrapping ends closed and earns only unwrapped progress. Opened progress begins only when the left inside panel is readable and all right-panel content is ready and reachable; closing without a right-panel visit retains that milestone, while incomplete/failed content on either panel cannot create it. All return, reload/tab/browser restoration, failure, rollback, and repeated-action checks preserve the applicable milestones and reveal permissions, with zero premature opened markings or duplicate events. Existing valid opened progress always restores unwrapped.

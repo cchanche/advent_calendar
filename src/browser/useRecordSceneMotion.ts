@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, type RefObject } from "react";
+import { recordFoldParts, recordFoldTracks, type RecordFoldPose } from "./record-fold";
 
 export interface RecordSceneHolder {
   /** Stable slot identity; a replacement holder must still represent this identity. */
@@ -41,7 +42,7 @@ export interface RecordSceneMotionOptions {
   travel: RefObject<HTMLElement | null>;
   tilt: RefObject<HTMLElement | null>;
   hinge: RefObject<HTMLElement | null>;
-  /** Connected spread: normalize panel translation before leaving the held position. */
+  /** Jacket root owns spread position; its inner body owns fold lean. */
   body?: RefObject<HTMLElement | null>;
   veil: RefObject<HTMLElement | null>;
   /** Optional viewport-sized clipping wrapper outside travel. Keep the next
@@ -220,6 +221,7 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     to: string,
     duration: number,
     own: number,
+    frames?: Keyframe[],
   ): Promise<boolean> {
     if (own !== revision) return Promise.resolve(false);
     if (!element) return Promise.resolve(true);
@@ -248,9 +250,9 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
       const cancel = () => finish(true);
       pending.add(cancel);
       try {
-        animation = element.animate([{ [property]: from }, { [property]: to }], {
+        animation = element.animate(frames ?? [{ [property]: from }, { [property]: to }], {
           duration,
-          easing: "cubic-bezier(.22,.7,.2,1)",
+          easing: frames ? "linear" : "cubic-bezier(.22,.7,.2,1)",
           fill: "both",
         });
         // Cancellation may reject an adapter's eagerly exposed finished promise.
@@ -438,8 +440,11 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     // disposal/next capture, so completion cannot flash the frontal held jacket.
     write(options.veil.current, "opacity", destination === "held" ? "1" : "0");
     if (returning) {
-      write(options.hinge.current, "transform", "rotateY(0deg)");
-      write(options.body?.current ?? null, "transform", "none");
+      const { tracks } = recordFoldTracks(
+        recordFoldParts(options.body?.current ?? null, options.hinge.current),
+        false,
+      );
+      for (const track of tracks) write(track.element, "transform", track.final);
     }
     phase = destination === "held" ? "held" : "idle";
     if (destination === "collection") {
@@ -502,7 +507,7 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
   }: {
     inside?: boolean;
     /** Sampled before opening/travel decoration is cancelled; same two real leaves. */
-    fromInside?: { body: string; hinge: string };
+    fromInside?: RecordFoldPose;
   } = {}) {
     if (!geometry || phase === "idle") return;
     if (returning) return finish("collection");
@@ -511,29 +516,21 @@ function createMotion(readOptions: () => RecordSceneMotionOptions) {
     const own = invalidate();
     const options = readOptions();
     if (inside) {
-      write(options.hinge.current, "transform", fromInside?.hinge ?? "rotateY(-180deg)");
-      if (fromInside) write(options.body?.current ?? null, "transform", fromInside.body);
       phase = "gathering";
       occlude(false);
-      // Both leaves first fit in the held viewport. Folding a full-size left
-      // reading pose in place sends its closed cover one whole panel offscreen.
-      if (
-        !(await animate(
-          options.body?.current ?? null,
-          "transform",
-          "translateX(25%) scale(.5)",
-          260,
-          own,
-        ))
-      )
-        return;
-      if (own !== revision) return;
-      const gathered = await Promise.all([
-        animate(options.hinge.current, "transform", "rotateY(0deg)", 520, own),
-        animate(options.body?.current ?? null, "transform", "none", 520, own),
-      ]);
-      if (!gathered.every(Boolean)) return;
-      if (own !== revision) return;
+      // Same concurrent choreography as the approved study. Interrupted folds
+      // reverse directly from all five transforms sampled before cancellation.
+      const { tracks, duration } = recordFoldTracks(
+        recordFoldParts(options.body?.current ?? null, options.hinge.current),
+        false,
+        fromInside,
+      );
+      const gathered = await Promise.all(
+        tracks.map((track) =>
+          animate(track.element, "transform", track.final, duration, own, track.frames),
+        ),
+      );
+      if (own !== revision || !gathered.every(Boolean)) return;
     }
     phase = "positioning-return";
     const measured = position();

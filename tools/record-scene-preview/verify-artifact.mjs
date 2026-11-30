@@ -362,7 +362,10 @@ function touchPoint(selector) {
   return null;
 }
 
-async function page(browser, { origin, mount, size, manifest: m, result, initialFailure = false }) {
+async function page(
+  browser,
+  { origin, mount, size, manifest: m, result, initialFailure = false, instrumentDocument = true },
+) {
   const { cdp } = browser;
   // Default persistent context is deliberately used: isolated profile survives process exit.
   const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank" });
@@ -742,9 +745,10 @@ async function page(browser, { origin, mount, size, manifest: m, result, initial
       mobile: true,
     });
     await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
-    await send("Page.addScriptToEvaluateOnNewDocument", {
-      source: `(()=>{const NativeDate=Date;const now=NativeDate.parse(${q(m.now)});window.Date=class extends NativeDate{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}};window.__artifactDocument=Number(sessionStorage.getItem('artifact-documents')||0)+1;sessionStorage.setItem('artifact-documents',String(__artifactDocument));window.__artifactWrites=0;const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(this===localStorage&&(k===${q(m.key)}||k===${q(m.legacyKey)}))__artifactWrites++;return set.call(this,k,v);};})()`,
-    });
+    if (instrumentDocument)
+      await send("Page.addScriptToEvaluateOnNewDocument", {
+        source: `(()=>{const NativeDate=Date;const now=NativeDate.parse(${q(m.now)});window.Date=class extends NativeDate{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}};window.__artifactDocument=Number(sessionStorage.getItem('artifact-documents')||0)+1;sessionStorage.setItem('artifact-documents',String(__artifactDocument));window.__artifactWrites=0;const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(this===localStorage&&(k===${q(m.key)}||k===${q(m.legacyKey)}))__artifactWrites++;return set.call(this,k,v);};})()`,
+      });
     await send("Fetch.enable", { patterns: [{ urlPattern: "*", requestStage: "Request" }] });
     await cdp.send("Target.setAutoAttach", {
       autoAttach: true,
@@ -1718,6 +1722,9 @@ export async function verifyArtifact({
   await writeFile(EVIDENCE, JSON.stringify(report, null, 2) + "\n");
   return report;
 }
+
+// Reuse the isolated production transport without invoking the T049 campaign.
+export { launch, fixtureContract, page, assertArtifact, touchPoint };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {

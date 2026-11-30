@@ -1,5 +1,6 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
+import { recordFoldParts, recordFoldTracks, sampleRecordFold } from "../../src/browser/record-fold";
 import {
   useRecordSceneMotion,
   type RecordSceneHolder,
@@ -9,6 +10,7 @@ import {
 interface ControlledAnimation {
   element: HTMLElement;
   frames: Keyframe[];
+  options: KeyframeAnimationOptions;
   finish: () => void;
   cancel: ReturnType<typeof vi.fn>;
   captureFinish: () => () => void;
@@ -68,7 +70,7 @@ function element(rect: () => DOMRect): HTMLDivElement {
     offsetWidth: { get: () => rect().width },
     offsetHeight: { get: () => rect().height },
   });
-  node.animate = (frames) => {
+  node.animate = (frames, options) => {
     const cancel = vi.fn();
     const animation = {
       onfinish: null,
@@ -78,6 +80,7 @@ function element(rect: () => DOMRect): HTMLDivElement {
     animations.push({
       element: node,
       frames: frames as Keyframe[],
+      options: options as KeyframeAnimationOptions,
       cancel,
       captureFinish: () => {
         const callback = animation.onfinish;
@@ -303,6 +306,15 @@ async function interruptiblePhase(phase: RecordSceneMotionPhase) {
   const tilt = element(() => new DOMRect(50, 200, 200, 200));
   const hinge = element(() => new DOMRect(50, 200, 200, 200));
   const body = element(() => new DOMRect(50, 200, 200, 200));
+  const lean = element(() => new DOMRect(50, 200, 200, 200));
+  const back = element(() => new DOMRect(50, 200, 200, 200));
+  const inner = element(() => new DOMRect(50, 200, 200, 200));
+  lean.className = "record-jacket__body";
+  back.className = "record-jacket__back-leaf";
+  inner.className = "record-jacket__back-inner";
+  body.append(lean);
+  lean.append(hinge, back);
+  back.append(inner);
   const veil = element(() => new DOMRect(0, 0, 375, 667));
   const onSettled = vi.fn();
   const hook = renderHook(
@@ -340,8 +352,144 @@ async function interruptiblePhase(phase: RecordSceneMotionPhase) {
     if (phase === "inserting") await finishAnimations();
   }
   expect(hook.result.current.getPhase()).toBe(phase);
-  return { ...hook, pending, onSettled, preference, travel, hinge, body };
+  return { ...hook, pending, onSettled, preference, travel, hinge, body, lean, back, inner };
 }
+
+function transformValues(transform: unknown, operation: string) {
+  const argumentsText = String(transform).match(new RegExp(`${operation}\\(([^)]+)\\)`))?.[1];
+  return argumentsText?.split(/,\s*/).map((value) => Number.parseFloat(value));
+}
+
+test("opening preserves the study pace and fitted overview inside an independent lean", async () => {
+  const scene = await interruptiblePhase("centering");
+  const { tracks, duration } = recordFoldTracks(recordFoldParts(scene.body, scene.hinge), true);
+  expect(duration).toBe(900);
+  expect(tracks.map(({ element }) => element)).toEqual([
+    scene.body,
+    scene.lean,
+    scene.hinge,
+    scene.back,
+    scene.inner,
+  ]);
+  const position = tracks.find(({ element }) => element === scene.body)!;
+  const hinge = tracks.find(({ element }) => element === scene.hinge)!;
+  expect(position.frames.map(({ offset }) => offset)).toEqual([0, 0.24, 0.6, 0.7, 1]);
+  expect(transformValues(position.frames[1].transform, "scale")).toEqual([0.94]);
+  expect(transformValues(position.frames[2].transform, "translateX")).toEqual([50]);
+  expect(transformValues(position.frames[2].transform, "scale")).toEqual([0.5]);
+  expect(position.frames[3].transform).toBe(position.frames[2].transform);
+  expect(transformValues(hinge.frames[2].transform, "rotateY")).toEqual([-168]);
+  expect(hinge.frames[3].transform).toBe(hinge.frames[2].transform);
+  expect(transformValues(position.final, "translateX")).toEqual([200]);
+  expect(transformValues(hinge.final, "rotateY")).toEqual([-180]);
+  const lean = tracks.find(({ element }) => element === scene.lean)!;
+  expect(transformValues(lean.frames[1].transform, "rotateY")).toEqual([-16]);
+  expect(transformValues(lean.frames[2].transform, "rotateY")).toEqual([-12]);
+});
+
+test.each(["left", "right"] as const)(
+  "return from %s gathers all fold tracks concurrently before collection travel",
+  async (panel) => {
+    const scene = await interruptiblePhase("centering");
+    await act(async () => {
+      scene.result.current.settle();
+      await scene.pending;
+    });
+    animations = [];
+    scene.onSettled.mockClear();
+    const readingBody = panel === "left" ? "translateX(200px)" : "none";
+    let returning: Promise<void> | undefined;
+    act(() => {
+      returning = scene.result.current.putBack({
+        inside: true,
+        fromInside: { body: readingBody, hinge: "rotateY(-180deg)" },
+      });
+    });
+    expect(animations.map(({ element }) => element)).toEqual([
+      scene.body,
+      scene.lean,
+      scene.hinge,
+      scene.back,
+      scene.inner,
+    ]);
+    expect(
+      animations.every(({ options }) => options.duration === 780 && options.easing === "linear"),
+    ).toBe(true);
+    const position = animations.find(({ element }) => element === scene.body)!;
+    const hinge = animations.find(({ element }) => element === scene.hinge)!;
+    expect(position.frames[0].transform).toBe(readingBody);
+    expect(position.frames.map(({ offset }) => offset)).toEqual([0, 0.3, 0.38, 0.76, 1]);
+    expect(transformValues(position.frames[1].transform, "scale")).toEqual([0.5]);
+    expect(position.frames[2].transform).toBe(position.frames[1].transform);
+    expect(transformValues(hinge.frames[1].transform, "rotateY")).toEqual([-168]);
+    expect(hinge.frames[2].transform).toBe(hinge.frames[1].transform);
+    expect(transformValues(hinge.frames[3].transform, "rotateY")).toEqual([-24]);
+    expect(scene.travel.style.transform).toBe("none");
+    expect(scene.result.current.getPhase()).toBe("gathering");
+    expect(scene.onSettled).not.toHaveBeenCalled();
+
+    // Position finishing alone must not start collection travel.
+    await act(async () => position.finish());
+    expect(scene.travel.style.transform).toBe("none");
+    expect(scene.result.current.getPhase()).toBe("gathering");
+    await finishAnimations();
+    expect(transformValues(scene.hinge.style.transform, "rotateY")).toEqual([0]);
+    expect(scene.body.style.transform).toBe("none");
+    expect(scene.result.current.getPhase()).toBe("approaching");
+    expect(animations.some((animation) => animation.element === scene.travel)).toBe(true);
+    expect(scene.onSettled).not.toHaveBeenCalled();
+    await finishAnimations();
+    expect(scene.result.current.getPhase()).toBe("inserting");
+    await finishAnimations();
+    await returning;
+    expect(scene.onSettled.mock.calls).toEqual([["collection"]]);
+  },
+);
+
+test("interrupted gathering starts from every sampled transform and rejects stale completion", async () => {
+  const scene = await interruptiblePhase("centering");
+  await act(async () => {
+    scene.result.current.settle();
+    await scene.pending;
+  });
+  animations = [];
+  scene.onSettled.mockClear();
+  const parts = [scene.body, scene.lean, scene.hinge, scene.back, scene.inner];
+  const samples = [
+    "translateX(37px) scale(.73)",
+    "rotateY(-9deg)",
+    "rotateY(-81deg)",
+    "translateZ(-1px)",
+    "translateZ(.5px)",
+  ];
+  parts.forEach((part, index) => {
+    part.style.transform = samples[index];
+  });
+  const sampled = parts.map((part) => getComputedStyle(part).transform);
+  scene.body.setAttribute("data-folding", "");
+  const fromInside = sampleRecordFold(scene.body, scene.hinge);
+  let returning: Promise<void> | undefined;
+  act(() => {
+    returning = scene.result.current.putBack({ inside: true, fromInside });
+  });
+  expect(animations).toHaveLength(parts.length);
+  for (const [index, part] of parts.entries()) {
+    const animation = animations.find(({ element }) => element === part)!;
+    expect(animation.options.duration).toBe(420);
+    expect(animation.frames).toHaveLength(2);
+    expect(animation.frames[0].transform).toBe(sampled[index]);
+  }
+  const stale = animations.map((animation) => animation.captureFinish());
+  await act(async () => {
+    scene.result.current.settle();
+    await returning;
+  });
+  expect(animations.every(({ cancel }) => cancel.mock.calls.length === 1)).toBe(true);
+  expect(scene.onSettled.mock.calls).toEqual([["collection"]]);
+  await act(async () => stale.forEach((finish) => finish()));
+  expect(scene.onSettled).toHaveBeenCalledTimes(1);
+  expect(scene.body.style.transform).toBe("none");
+});
 
 describe("record motion interruption ownership", () => {
   const phases = [
@@ -381,7 +529,7 @@ describe("record motion interruption ownership", () => {
       expect(scene.onSettled.mock.calls).toEqual([[held ? "held" : "collection"]]);
       expect(running.every(({ cancel }) => cancel.mock.calls.length === 1)).toBe(true);
       if (!held) {
-        expect(scene.hinge.style.transform).toBe("rotateY(0deg)");
+        expect(transformValues(scene.hinge.style.transform, "rotateY")).toEqual([0]);
         expect(scene.body.style.transform).toBe("none");
       }
       const endpoint = scene.travel.style.transform;

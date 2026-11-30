@@ -19,7 +19,7 @@ import { validateEdition } from "../../src/domain/edition";
 import { createRecordOpeningFixture, createRecordProgress } from "../fixtures/record-opening";
 import {
   createRecordOpeningBrowser,
-  createRecordAnimationDouble,
+  createRecordWaapiDouble,
   createRecordReadinessDouble,
   type RecordPanelPresentation,
 } from "../fixtures/record-opening-browser";
@@ -504,131 +504,178 @@ test.each(["pending", "failed"] as const)(
   },
 );
 
-test("§§5, 7: opening decoration survives preparation; fresh reading contact settles before acknowledgement", async () => {
-  vi.useFakeTimers();
-  // Use the actual jacket fold rules: a nonzero bounding box alone does not
-  // establish readability when an inner face points away from the visitor.
-  const stylesheet = document.createElement("style");
-  stylesheet.textContent = calendarStyles;
-  document.head.append(stylesheet);
-  class SyntheticMatrix {
-    m11 = 1;
-    m12 = 0;
-    m21 = 0;
-    m22 = 1;
-    m33 = 1;
-    m41 = 0;
-    m42 = 0;
-    m43 = 0;
-    constructor(transform = "") {
-      const angle = [...transform.matchAll(/rotateY\((-?[\d.]+)deg\)/g)].reduce(
-        (sum, match) => sum + Number(match[1]),
-        0,
-      );
-      this.m11 = this.m33 = Math.cos((angle * Math.PI) / 180);
+test.each(["left", "right"] as const)(
+  "§§5, 7: opening and return from %s preserve readiness and the real leaves",
+  async (returnPanel) => {
+    vi.useFakeTimers();
+    // Use the actual jacket fold rules: a nonzero bounding box alone does not
+    // establish readability when an inner face points away from the visitor.
+    const stylesheet = document.createElement("style");
+    stylesheet.textContent = calendarStyles;
+    document.head.append(stylesheet);
+    class SyntheticMatrix {
+      m11 = 1;
+      m12 = 0;
+      m21 = 0;
+      m22 = 1;
+      m33 = 1;
+      m41 = 0;
+      m42 = 0;
+      m43 = 0;
+      constructor(transform = "") {
+        const angle = [...transform.matchAll(/rotateY\((-?[\d.]+)deg\)/g)].reduce(
+          (sum, match) => sum + Number(match[1]),
+          0,
+        );
+        this.m11 = this.m33 = Math.cos((angle * Math.PI) / 180);
+      }
+      multiply(other: SyntheticMatrix) {
+        this.m11 *= other.m11;
+        this.m22 *= other.m22;
+        this.m33 *= other.m33;
+        return this;
+      }
+      toString() {
+        return "matrix(1, 0, 0, 1, 0, 0)";
+      }
     }
-    multiply(other: SyntheticMatrix) {
-      this.m11 *= other.m11;
-      this.m22 *= other.m22;
-      this.m33 *= other.m33;
-      return this;
-    }
-    toString() {
-      return "matrix(1, 0, 0, 1, 0, 0)";
-    }
-  }
-  vi.stubGlobal("DOMMatrix", SyntheticMatrix);
-  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(305);
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(305);
-  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(305);
-  vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(305);
-  vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    return this === document.documentElement ? 3000 : 305;
-  });
-  const motion = createRecordAnimationDouble<Element>();
-  const original = Object.getOwnPropertyDescriptor(Element.prototype, "animate");
-  Object.defineProperty(Element.prototype, "animate", {
-    configurable: true,
-    value: function (this: Element) {
-      const animation = motion.animate(this);
-      return {
-        finished: animation.finished,
-        cancel: () => animation.cancel(),
-        onfinish: null,
-        oncancel: null,
-      };
-    },
-  });
-  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
-    const scaled =
-      this.matches('[data-record-panel="left"]') && !!this.closest(".record-jacket[data-folding]");
-    const width = scaled ? 152.5 : 305;
-    return {
-      x: 35,
-      y: 170,
-      width,
-      height: width,
-      top: 170,
-      right: 35 + width,
-      bottom: 170 + width,
-      left: 35,
-      toJSON: () => ({}),
-    };
-  });
-  try {
-    const scene = setup({ reducedMotion: false });
-    await scene.pickup();
-    expect(motion.animations.length).toBeGreaterThan(0);
-    expect(scene.onMilestone).not.toHaveBeenCalled();
-    await scene.unwrap();
-    expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
-    const jacket = requiredElement(".record-scene__held .record-jacket");
-    await completeInside(scene.open());
-    expect(requiredElement(".record-scene__held .record-jacket")).toBe(jacket);
-    expect(jacket.hasAttribute("data-folding")).toBe(true);
-    expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
-    // First fresh reading contact is consumed by settlement, not a panel change.
-    await act(async () => swipeLeft());
-    expect(activePanel().dataset.recordPanel).toBe("left");
-    expect(jacket.hasAttribute("data-folding")).toBe(false);
-    expect(milestones(scene.onMilestone)).toEqual(["unwrap", "open"]);
-    await act(async () => swipeLeft());
-    expect(activePanel().dataset.recordPanel).toBe("right");
-    const leaf = requiredElement(".record-scene__held .record-jacket__front-leaf");
-    const inner = requiredElement(".record-scene__held .record-jacket__front-inner");
-    const rotations = [leaf, inner].flatMap((element) =>
-      Array.from(
-        getComputedStyle(element).transform.matchAll(/rotateY\((-?[\d.]+)deg\)/g),
-        (match) => Number(match[1]),
-      ),
-    );
-    const facing = Math.cos(
-      (rotations.reduce((sum, rotation) => sum + rotation, 0) * Math.PI) / 180,
-    );
-    expect(facing).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
-    const outside = screen.getByRole("button", { name: "Put back" });
-    fireEvent.pointerDown(outside, { pointerId: 2, clientX: 10, clientY: 100 });
-    fireEvent.pointerUp(outside, { pointerId: 2, clientX: 10, clientY: 100 });
-    fireEvent.click(outside);
-    expect(requiredElement("[data-pose]").dataset.pose).toBe("returning");
-    expect(requiredElement(".record-scene__held .record-jacket")).toBe(jacket);
-    await putBack();
-    expect(requiredElement("[data-pose]").dataset.pose).toBe("collection");
-    await act(async () => {
-      for (const animation of motion.animations) animation.finish();
+    vi.stubGlobal("DOMMatrix", SyntheticMatrix);
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(305);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(305);
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(305);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(305);
+    vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this === document.documentElement ? 3000 : 305;
     });
-    expect(requiredElement("[data-pose]").dataset.pose).toBe("collection");
-    expect(milestones(scene.onMilestone)).toEqual(["unwrap", "open"]);
-  } finally {
-    cleanup();
-    stylesheet.remove();
-    if (original) Object.defineProperty(Element.prototype, "animate", original);
-    else Reflect.deleteProperty(Element.prototype, "animate");
-  }
-});
+    const motion = createRecordWaapiDouble();
+    const captured: {
+      element: Element;
+      frames: Keyframe[];
+      options: KeyframeAnimationOptions;
+    }[] = [];
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, "animate");
+    Object.defineProperty(Element.prototype, "animate", {
+      configurable: true,
+      value: function (this: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
+        captured.push({ element: this, frames, options });
+        return motion.animate(this);
+      },
+    });
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      const scaled =
+        this.matches('[data-record-panel="left"]') &&
+        !!this.closest(".record-jacket[data-folding]");
+      const width = scaled ? 152.5 : 305;
+      return {
+        x: 35,
+        y: 170,
+        width,
+        height: width,
+        top: 170,
+        right: 35 + width,
+        bottom: 170 + width,
+        left: 35,
+        toJSON: () => ({}),
+      };
+    });
+    try {
+      const scene = setup({ reducedMotion: false });
+      await scene.pickup();
+      expect(motion.animations.length).toBeGreaterThan(0);
+      expect(scene.onMilestone).not.toHaveBeenCalled();
+      await scene.unwrap();
+      expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
+      expect(
+        captured.find(({ element }) => element.matches(".record-jacket__wrapping"))?.options
+          .duration,
+      ).toBe(1600);
+      const jacket = requiredElement(".record-scene__held .record-jacket");
+      await completeInside(scene.open());
+      expect(requiredElement(".record-scene__held .record-jacket")).toBe(jacket);
+      expect(jacket.hasAttribute("data-folding")).toBe(true);
+      expect(milestones(scene.onMilestone)).toEqual(["unwrap"]);
+      const body = requiredElement(".record-scene__held .record-jacket__body");
+      const leaf = requiredElement(".record-scene__held .record-jacket__front-leaf");
+      expect(body.contains(leaf)).toBe(true);
+      expect(leaf.contains(requiredElement('[data-record-panel="left"]'))).toBe(true);
+      expect(body.contains(requiredElement('[data-record-panel="right"]'))).toBe(true);
+      const foldParts = [
+        jacket,
+        body,
+        leaf,
+        requiredElement(".record-scene__held .record-jacket__back-leaf"),
+        requiredElement(".record-scene__held .record-jacket__back-inner"),
+      ];
+      expect(
+        motion.animations.filter(({ cancelled }) => !cancelled).map(({ element }) => element),
+      ).toEqual(expect.arrayContaining(foldParts));
+      // First fresh reading contact is consumed by settlement, not a panel change.
+      await act(async () => swipeLeft());
+      expect(activePanel().dataset.recordPanel).toBe("left");
+      expect(jacket.hasAttribute("data-folding")).toBe(false);
+      expect(milestones(scene.onMilestone)).toEqual(["unwrap", "open"]);
+      if (returnPanel === "right") {
+        await act(async () => swipeLeft());
+        expect(activePanel().dataset.recordPanel).toBe("right");
+        expect(captured.filter(({ element }) => element === jacket).at(-1)?.options.duration).toBe(
+          520,
+        );
+      }
+      expect(activePanel().dataset.recordPanel).toBe(returnPanel);
+      const inner = requiredElement(".record-scene__held .record-jacket__front-inner");
+      const rotations = [leaf, inner].flatMap((element) =>
+        Array.from(
+          getComputedStyle(element).transform.matchAll(/rotateY\((-?[\d.]+)deg\)/g),
+          (match) => Number(match[1]),
+        ),
+      );
+      const facing = Math.cos(
+        (rotations.reduce((sum, rotation) => sum + rotation, 0) * Math.PI) / 180,
+      );
+      expect(facing).toBeGreaterThan(0);
+      expect(screen.getByRole("link", { name: "Listen" })).toBeTruthy();
+      const switching = [...motion.animations]
+        .reverse()
+        .find(({ element, cancelled }) => element === jacket && !cancelled);
+      if (returnPanel === "right") expect(switching).toBeDefined();
+      const outside = screen.getByRole("button", { name: "Put back" });
+      fireEvent.pointerDown(outside, { pointerId: 2, clientX: 10, clientY: 100 });
+      fireEvent.pointerUp(outside, { pointerId: 2, clientX: 10, clientY: 100 });
+      fireEvent.click(outside);
+      expect(requiredElement("[data-pose]").dataset.pose).toBe("returning");
+      expect(requiredElement(".record-scene__held .record-jacket")).toBe(jacket);
+      if (switching) expect(switching.cancelled).toBe(true);
+      const closing = motion.animations.filter(
+        ({ element, cancelled }) => !cancelled && foldParts.includes(element as HTMLElement),
+      );
+      expect(closing.map(({ element }) => element)).toEqual(expect.arrayContaining(foldParts));
+      if (returnPanel === "right") {
+        await act(async () => closing.forEach((animation) => animation.finish()));
+        expect(jacket.style.transform).toBe("none");
+        expect(Number(leaf.style.transform.match(/rotateY\((-?[\d.]+)deg\)/)?.[1])).toBe(0);
+      }
+      expect(milestones(scene.onMilestone)).toEqual(["unwrap", "open"]);
+      // Left repeats the outside action while every gathering track is still running.
+      await putBack();
+      expect(closing.every(({ cancelled }) => cancelled)).toBe(true);
+      expect(requiredElement("[data-pose]").dataset.pose).toBe("collection");
+      await act(async () => {
+        for (const animation of motion.animations) animation.finish();
+      });
+      expect(requiredElement("[data-pose]").dataset.pose).toBe("collection");
+      expect(milestones(scene.onMilestone)).toEqual(["unwrap", "open"]);
+    } finally {
+      cleanup();
+      stylesheet.remove();
+      if (original) Object.defineProperty(Element.prototype, "animate", original);
+      else Reflect.deleteProperty(Element.prototype, "animate");
+    }
+  },
+);
 
 test.each(["left", "right"] as const)(
   "§4: a permanently hidden %s ancestor cannot masquerade as inactive-panel concealment",

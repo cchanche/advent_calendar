@@ -1,4 +1,4 @@
-/** Synthetic complete-production artifacts and an isolated T049 static host.
+/** Synthetic complete-production artifacts and an isolated loopback static host.
  * Importing this module does not build anything or start a server.
  */
 import { spawn } from "node:child_process";
@@ -19,6 +19,7 @@ import {
 import { dirname, extname, isAbsolute, join, relative, sep } from "node:path";
 
 const variantNames = ["baseline", "changed", "restored"];
+const extendedVariantNames = ["artworkCases", "separateEdition"];
 const editionId = "t049-artifact-check";
 const fixedInputs = [
   ".nvmrc",
@@ -144,6 +145,85 @@ function syntheticExpectations() {
   };
 }
 
+/** Opt-in stress content. Past dates permit owner review without runtime hooks. */
+function touchReviewExpectations(listeningOrigin) {
+  const expectations = syntheticExpectations();
+  expectations.editionId = "t050-touch-review";
+  expectations.year = 2025;
+  for (const key of Object.keys(expectations.dates))
+    expectations.dates[key] = expectations.dates[key].replace("2026", "2025");
+  expectations.fragments.unknown = "#day/2025-12-25";
+  const cases = [
+    { key: "song", type: "song", date: expectations.dates.edited },
+    { key: "album", type: "album", date: expectations.dates.deleted },
+    { key: "live", type: "live-performance", date: expectations.dates.live },
+    {
+      key: "other",
+      type: "other",
+      typeLabel: "Synthetic extended selection",
+      date: expectations.dates.other,
+    },
+  ].map((item) => ({
+    ...item,
+    markers: { left: `T050_LEFT_END_${item.key}`, right: `T050_RIGHT_END_${item.key}` },
+    unbroken: {
+      left: `T050LEFT${"SyntheticWrapProbe".repeat(24)}`,
+      right: `T050RIGHT${"SyntheticWrapProbe".repeat(32)}`,
+    },
+  }));
+  for (const edition of Object.values(expectations.editions)) {
+    edition.id = expectations.editionId;
+    edition.name = "Synthetic touch review calendar";
+    edition.year = expectations.year;
+    for (const door of edition.doors) {
+      door.date = door.date.replace("2026", "2025");
+      if (!door.discovery) continue;
+      const item = cases.find((candidate) => candidate.type === door.discovery.type);
+      door.discovery.title = `${door.discovery.title}. ${"Synthetic long title for touch reading and line wrapping. ".repeat(16)}${item.unbroken.left}`;
+      door.discovery.creator = `${"Synthetic ensemble and imaginary collaborators for extended panel reading. ".repeat(18)}${item.markers.left}`;
+      if (item.typeLabel) door.discovery.typeLabel = item.typeLabel;
+      door.discovery.listeningUrl = `${listeningOrigin}/t050-listen/${item.key}`;
+      door.discovery.trivia = Array.from(
+        { length: 8 },
+        (_, index) =>
+          `Synthetic trivia section ${index + 1}. ${"This invented musical detail exercises long panel reading with ordinary touch scrolling. ".repeat(7)}`,
+      );
+      door.discovery.note = `${"Synthetic review note with imaginary listening observations and no personal content. ".repeat(16)}${item.unbroken.right} ${item.markers.right}`;
+    }
+  }
+  expectations.touchReview = {
+    profile: "t050",
+    baselineVariant: "baseline",
+    datePolicy: "past-edition-no-clock-override",
+    cases,
+  };
+  return expectations;
+}
+
+function addExtendedCoverage(expectations) {
+  const artworkCases = structuredClone(expectations.editions.baseline);
+  delete artworkCases.doors[0].discovery.artwork;
+  artworkCases.doors[1].discovery.artwork = {
+    file: "t050-nonsquare.svg",
+    width: 256,
+    height: 128,
+  };
+  const separateEdition = structuredClone(expectations.editions.baseline);
+  separateEdition.id = "t050-touch-review-separate";
+  expectations.editions.artworkCases = artworkCases;
+  expectations.editions.separateEdition = separateEdition;
+  expectations.extendedCoverage = {
+    artwork: {
+      variant: "artworkCases",
+      absentDate: expectations.dates.edited,
+      nonsquareDate: expectations.dates.deleted,
+      width: 256,
+      height: 128,
+    },
+    separateEdition: { variant: "separateEdition", editionId: separateEdition.id },
+  };
+}
+
 async function runBuild(command, cwd, outDir, scratch) {
   return new Promise((resolveBuild, reject) => {
     let outputBytes = 0;
@@ -193,12 +273,33 @@ async function runBuild(command, cwd, outDir, scratch) {
  * Requires the caller to select the repository's pinned Node before invocation.
  * Creates its own unique child directory under tempRoot; never alters the repo.
  * Returned variant directories are complete, independent, immutable snapshots.
+ * The t050 profile requires an explicit http://127.0.0.1:<port> listeningOrigin.
+ * extendedCoverage adds artworkCases and separateEdition only for t050.
+ * manifest.variants[name].artworkByDate maps discovery dates to emitted paths;
+ * absent artwork has no entry. Use these paths for runner-owned network faults.
  * Call cleanup() after stopping the server to remove all owned build inputs,
  * artifacts, temporary HOME and scratch files. scratchRoot is local-only metadata.
  */
-export async function buildArtifactFixtures({ workspaceRoot, tempRoot }) {
+export async function buildArtifactFixtures({
+  workspaceRoot,
+  tempRoot,
+  profile = "t049",
+  listeningOrigin,
+  extendedCoverage = false,
+}) {
   let scratch;
   try {
+    if (profile !== "t049" && profile !== "t050") throw failure("unknown-fixture-profile");
+    if (typeof extendedCoverage !== "boolean" || (extendedCoverage && profile !== "t050"))
+      throw failure("invalid-extended-coverage");
+    if (
+      profile === "t050"
+        ? typeof listeningOrigin !== "string" ||
+          !/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}$/.test(listeningOrigin) ||
+          Number(listeningOrigin.slice(listeningOrigin.lastIndexOf(":") + 1)) > 65535
+        : listeningOrigin !== undefined
+    )
+      throw failure("invalid-listening-origin");
     workspaceRoot = await realpath(workspaceRoot);
     await mkdir(tempRoot, { recursive: true });
     tempRoot = await realpath(tempRoot);
@@ -206,7 +307,7 @@ export async function buildArtifactFixtures({ workspaceRoot, tempRoot }) {
       throw failure("temporary-root-must-be-outside-workspace");
     const pin = (await readFile(join(workspaceRoot, ".nvmrc"), "utf8")).trim();
     if (pin !== "24.22.3" || process.version !== `v${pin}`) throw failure("node-pin-mismatch");
-    scratch = await mkdtemp(join(tempRoot, "t049-artifacts-"));
+    scratch = await mkdtemp(join(tempRoot, `${profile}-artifacts-`));
     const sourceRoot = join(scratch, "source");
     await mkdir(join(scratch, "home"));
     await mkdir(join(scratch, "tmp"));
@@ -221,23 +322,26 @@ export async function buildArtifactFixtures({ workspaceRoot, tempRoot }) {
     // Copying config beside src preserves import.meta.url's @ alias. Building
     // with this cwd also preserves Tailwind's relative content globs.
     await symlink(join(workspaceRoot, "node_modules"), join(sourceRoot, "node_modules"), "dir");
-    const expectations = syntheticExpectations();
-    const artwork = new Set();
+    const expectations =
+      profile === "t050" ? touchReviewExpectations(listeningOrigin) : syntheticExpectations();
+    if (extendedCoverage) addExtendedCoverage(expectations);
+    const artwork = new Map();
     for (const edition of Object.values(expectations.editions))
       for (const door of edition.doors)
-        if (door.discovery) artwork.add(door.discovery.artwork.file);
+        if (door.discovery?.artwork)
+          artwork.set(door.discovery.artwork.file, door.discovery.artwork);
     await mkdir(join(sourceRoot, "src/content/artwork"), { recursive: true });
-    for (const [index, file] of [...artwork].entries()) {
+    for (const [index, [file, dimensions]] of [...artwork].entries()) {
       // A real SVG, kept external by the unchanged production no-inline import.
       const hue = (index * 47) % 360;
       await writeFile(
         join(sourceRoot, "src/content/artwork", file),
-        `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="hsl(${hue} 45% 40%)"/><circle cx="64" cy="64" r="44" fill="#ece5d7"/><circle cx="64" cy="64" r="12" fill="#26353c"/></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${dimensions.width}" height="${dimensions.height}" viewBox="0 0 ${dimensions.width} ${dimensions.height}"><rect width="${dimensions.width}" height="${dimensions.height}" fill="hsl(${hue} 45% 40%)"/><circle cx="64" cy="64" r="44" fill="#ece5d7"/><circle cx="64" cy="64" r="12" fill="#26353c"/></svg>`,
       );
     }
     const variants = {};
     const summaries = {};
-    for (const name of variantNames) {
+    for (const name of Object.keys(expectations.editions)) {
       await writeFile(
         join(sourceRoot, "src/content/edition.json"),
         `${JSON.stringify(expectations.editions[name], null, 2)}\n`,
@@ -253,7 +357,7 @@ export async function buildArtifactFixtures({ workspaceRoot, tempRoot }) {
       const paths = files.map((file) => relative(outDir, file).split(sep).join("/"));
       const jsonFiles = paths.filter((file) => /^assets\/edition-[\w-]+\.json$/.test(file));
       const artworkFiles = paths.filter((file) =>
-        [...artwork].some(
+        [...artwork.keys()].some(
           (source) => file.startsWith(`assets/${source.slice(0, -4)}-`) && file.endsWith(".svg"),
         ),
       );
@@ -281,6 +385,19 @@ export async function buildArtifactFixtures({ workspaceRoot, tempRoot }) {
       const emitted = JSON.parse(await readFile(join(outDir, jsonFiles[0]), "utf8"));
       if (JSON.stringify(emitted) !== JSON.stringify(expectations.editions[name]))
         throw failure("emitted-edition-mismatch");
+      const artworkByDate = {};
+      if (extendedCoverage) {
+        for (const door of expectations.editions[name].doors) {
+          const image = door.discovery?.artwork;
+          if (!image) continue;
+          const matches = artworkFiles.filter(
+            (file) =>
+              file.startsWith(`assets/${image.file.slice(0, -4)}-`) && file.endsWith(".svg"),
+          );
+          if (matches.length !== 1) throw failure("discovery-artwork-path-mismatch");
+          artworkByDate[door.date] = matches[0];
+        }
+      }
       variants[name] = outDir;
       summaries[name] = {
         fileCount: files.length,
@@ -290,6 +407,7 @@ export async function buildArtifactFixtures({ workspaceRoot, tempRoot }) {
         artworkFiles,
         decorativeArtworkFiles,
         buildOutputBytes: build.outputBytes,
+        ...(extendedCoverage ? { artworkByDate } : {}),
       };
     }
     if ((await fingerprint(workspaceRoot, await runtimeInputs(workspaceRoot))) !== before)
@@ -339,14 +457,24 @@ const contentTypes = {
 };
 
 /**
- * Loopback-only, ephemeral-port static host; no SPA fallback or source routes.
+ * Loopback-only static host (ephemeral port by default); no SPA fallback or source routes.
  * Publication switches complete snapshots while retaining previously published
  * hashed assets, matching the documented open-document replacement contract.
  */
-export async function startArtifactServer({ variants }) {
+export async function startArtifactServer({
+  variants,
+  port = 0,
+  recordDiagnostics = true,
+  syntheticListening = false,
+}) {
   try {
+    if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw failure("invalid-port");
     const snapshots = {};
-    for (const name of variantNames) {
+    const names = [
+      ...variantNames,
+      ...extendedVariantNames.filter((name) => Object.hasOwn(variants, name)),
+    ];
+    for (const name of names) {
       if (typeof variants[name] !== "string") throw failure("missing-artifact-variant");
       const root = await realpath(variants[name]);
       const files = new Map();
@@ -369,13 +497,23 @@ export async function startArtifactServer({ variants }) {
       let kind = "other";
       let path = "(unmatched)";
       function finish(status, body = "", fault = false, headers = {}) {
-        requestDiagnostics.push({ mount, variant, kind, path, status, fault });
+        if (recordDiagnostics)
+          requestDiagnostics.push({ mount, variant, kind, path, status, fault });
         response.writeHead(status, { "Cache-Control": "no-store", ...headers });
         response.end(request.method === "HEAD" ? undefined : body);
       }
       try {
         if (request.method !== "GET" && request.method !== "HEAD") return finish(405);
         const pathname = new URL(request.url, "http://127.0.0.1").pathname;
+        if (syntheticListening && /^\/t050-listen\/(song|album|live|other)$/.test(pathname))
+          return finish(
+            200,
+            "Synthetic listening destination. No audio or external request.",
+            false,
+            {
+              "Content-Type": "text/plain; charset=utf-8",
+            },
+          );
         if (pathname === "/artifact-check") {
           mount = "/artifact-check/";
           if (activeMount && activeMount !== mount) return finish(404);
@@ -427,7 +565,7 @@ export async function startArtifactServer({ variants }) {
     });
     await new Promise((ready, reject) => {
       server.once("error", () => reject(failure("loopback-server-start-failed")));
-      server.listen(0, "127.0.0.1", ready);
+      server.listen(port, "127.0.0.1", ready);
     });
     const address = server.address();
     let stopped = false;
@@ -443,7 +581,7 @@ export async function startArtifactServer({ variants }) {
         activeMount = mount;
       },
       setVariant(name) {
-        if (!variantNames.includes(name)) throw failure("unknown-variant");
+        if (!names.includes(name)) throw failure("unknown-variant");
         active = name;
         published.add(name);
       },

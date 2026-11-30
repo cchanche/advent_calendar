@@ -4,7 +4,50 @@ description: "Executable, story-organized implementation tasks for Physical Reco
 
 # Tasks: Physical Record Opening
 
-**Current T049 checkpoint — 2026-11-29:** the authorized synthetic production-artifact
+**Current T050 continuation — 2026-11-30:** T050 alone remains authorized and
+**incomplete; T051 is unopened**. On unchanged uncommitted study-aligned runtime,
+the second bounded batch passes **380 checks / five cases / five successful commands**
+at root/portrait/reduced motion, with one corrected artwork probe failure retained.
+Independent fixture/code and artifact reviews pass. The prior **1808 / 18 / eight**
+campaign and five-quality production design acceptance retain their attribution.
+
+The owner reports Chrome **158.0.8127.37** passes for both reduced-motion orientations,
+mid-motion preference change, current-holder/return/rotation paths, selection, pinch
+(mechanism unspecified), and actual right-panel synthetic-tab return; console was
+explicitly inspected with no warnings/errors. New numeric viewport/zoom measurements
+remain unrecorded. The latest correction is **no recording**; the owner explicitly
+[waives T050's recording evidence only](../acceptance-scope.md#feature-002-t050-production-recording-waiver--2026-11-30)
+in favor of documented live visual review. Required actual phone visible-controls/
+viewport and physical behavior evidence remains unavailable, with no phone waiver.
+Next propose only bounded T050 phone-dependent evidence; no T051, commit, push or
+deployment is authorized. [Current evidence and remaining scope](implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30).
+
+**Historical first-batch T050 checkpoint — 2026-11-30:** only T050 is authorized and in progress,
+starting from coordinator-reported clean `main` at `973de182`. Uncommitted study-
+aligned runtime is now frozen. The owner accepts revised opening pace and closing
+from both panels in both target orientations, and reports all listed reading/type,
+gesture/rotation, interrupted-return and synthetic Listen checks passed. This is
+bounded desktop acceptance. Separate later confirmation accepts production material/
+lighting, paper removal and closed cover on revised 4176; the initial “everything
+else fine” refers only to the study. Supplementary artifact checks pass **1808 / 18
+cases across eight successful commands**, retaining ten failed attempts. Independent
+artifact review passes with no scope blockers.
+The owner authorized a temporary loopback-only synthetic artifact server and is
+available for serialized live review in VS Code integrated-browser device emulation.
+Both target sizes/DPR 2 controls, 100% zoom and console availability are owner-reported;
+the rejected initial portrait review, exact measurements and local-recording report
+retain their original-artifact attribution. Revised landscape size is owner-reported
+only; fresh measurements and revised-recording status remain unrecorded. Repository
+passing coverage is **705 tests / 25 files** from 688 reused plus 17 fresh affected
+tests, not one combined pass. Latest static checks/build pass; failed attempts remain.
+The owner reports reduced-motion emulation as unavailable or unsure; live reduced-
+motion and mid-journey preference-change review are unavailable. Browser/VS Code
+versions are unknown. Required actual phone visible-controls coverage is unavailable,
+so **T050 remains
+unchecked; T051 is unopened**. No commit, push, deployment or later task is authorized.
+[Agreed reuse, gaps and blockers](implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30).
+
+**Historical T049 checkpoint — 2026-11-29:** the authorized synthetic production-artifact
 campaign passes **558 checks / eight case entries across five successful focused
 commands**, at root and trailing-slash subdirectory URLs. Three failed probe attempts
 remain recorded. Runtime is unchanged at

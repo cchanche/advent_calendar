@@ -15,7 +15,73 @@ accepted [pickup journey](../record-pickup-study/README.md). The authoritative
 governs the real-component review. The accepted standalone study and feature 003
 closure do not supply T021 approval.
 
-## Current T049 synthetic artifact verification · 2026-11-29
+## Current T050 production review · 2026-11-30
+
+**Current continuation:** another **380 checks / five cases / five successful
+commands** pass on unchanged runtime, all root/portrait/reduced motion. One artwork
+probe failure is retained; independent fixture/code and evidence reviews pass. JSON
+now retains **24 attempts / 13 successful / 11 failed**, with **2188 passing checks /
+23 cases across 13 successful focused commands in two batches**. Its top-level pass
+is only the latest **edition** command. Preserve the prior 1808/18/eight attribution.
+
+Owner Chrome **158.0.8127.37** live review passes both reduced-motion orientations,
+mid-motion preference change, listed current-holder/interruption/rotation paths,
+selection, pinch (mechanism unspecified), and actual right-panel synthetic-tab return.
+Console was explicitly inspected with no warnings/errors. New numeric viewports/zoom
+remain unrecorded. Latest recording status is **none**; the explicit
+[T050-only recording waiver](../../specs/acceptance-scope.md#feature-002-t050-production-recording-waiver--2026-11-30)
+accepts documented live visual review instead. Phone visible-controls/physical
+requirements remain blocked: **T050 incomplete, T051 unopened**. The temporary owner
+preview is cleaned; the owner's development server remains untouched.
+
+**Historical first-batch checkpoint:** the following retains its original results
+and then-unknown/blocked facts, superseded where stated above.
+
+**T050 remains incomplete; T051 is unopened.** The synthetic production campaign on
+`973de182` plus frozen, uncommitted study-aligned runtime passes **1808 checks / 18
+cases across eight successful focused commands**. Ten failed attempts are retained;
+[touch-artifact-checks.json](evidence/touch-artifact-checks.json)'s top-level pass is
+only the latest history-motion run. Independent artifact review passes without scope
+blockers. Node **24.22.3**, Chrome **159.0.8154.6**; configured target layouts/DPR 2
+and 667 × 300 short-viewport coverage remain supplementary Chromium evidence.
+
+The owner explicitly accepts all five production design qualities on revised preview
+4176, including study-paced opening and both-panel closing in both orientations, plus
+the listed reading/type, gesture/rotation, interrupted-return and both-panel synthetic
+Listen checks. Initial “everything else fine” was study-only; later production
+baseline approval is separately recorded. Initial portrait measurements/local recording
+belong to the rejected original artifact; revised landscape size is reported only
+and revised-recording status is unknown. All temporary review servers were cleaned.
+
+[T050 outcomes, provenance and remaining requirements](../../specs/002-physical-record-opening/implementation-evidence.md#t050-production-touchreadability--in-progress-2026-11-30)
+retain failed attempts, historical reuse and exact owner attribution. Actual phone
+visible-controls, live reduced-motion and native pinch/selection/Safari-edge coverage
+are unavailable; remaining recording/scenario evidence is not waived. No commit,
+push, deployment or later task is authorized.
+
+### Focused T050 harness usage
+
+[verify-touch-artifact.mjs](verify-touch-artifact.mjs) builds isolated synthetic
+artifacts through [artifact-fixtures.mjs](artifact-fixtures.mjs). Use only with an
+authorized temporary loopback server, the exclusive serial browser/application-test
+slot, and frozen runtime. Select the pinned Node in each shell. Example affected case:
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+. "$NVM_DIR/nvm.sh"
+nvm use "$(cat .nvmrc)" || exit 1
+test "$(node --version)" = "v$(cat .nvmrc)" || exit 1
+node tools/record-scene-preview/verify-touch-artifact.mjs --serial-slot --runtime-frozen --only=history-motion --orientation=portrait --motion=normal --mount=root
+```
+
+This command is usage guidance, not an additional execution. The dedicated
+[serve-touch-review.mjs](serve-touch-review.mjs) supports authorized live synthetic
+artifact review; the former review ports are closed. Reuse historical checks only
+within their original runtime/scope, and schedule any continuation as bounded T050
+work. Five automated Listen checks cover the left panel with intercepted unavailable
+documents; owner both-panel outcomes are separate from real service verification.
+
+## Historical T049 synthetic artifact verification · 2026-11-29
 
 Runtime remains at `0ea53d7590ae369c73c31f6318d813f46754eeb4`, tested with uncommitted
 T049 harness/docs. [verify-artifact.mjs](verify-artifact.mjs) and

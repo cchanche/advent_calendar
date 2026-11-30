@@ -1,5 +1,398 @@
 # Physical Record Opening — Implementation Evidence
 
+## T050 production touch/readability — in progress, 2026-11-30
+
+### Second bounded batch — current disposition
+
+**T050 remains incomplete; T051 is unopened.** The owner authorized continued T050
+gap closure and temporary loopback-only servers. The coordinator reconfirmed `main`
+at **`973de182` plus the same frozen, uncommitted study-aligned runtime**; this batch
+changed harness/fixtures/evidence, not runtime. No commit, push, deployment or later
+task is authorized. Preserve the earlier **1808 checks / 18 cases / eight successful
+commands** and five-quality production acceptance as separately attributed evidence.
+
+### Additional desktop owner observations and recording exception
+
+The owner reports **Chrome 158.0.8127.37**, with the ordinary synthetic production
+preview on port 4176 using unchanged runtime. The owner selected passing results for
+both 375 × 667 and 667 × 375 reduced-motion journeys and changing from normal to
+reduced motion mid-motion while retaining usable selection and return. **Desktop
+live reduced-motion review is now complete**; this is not physical Safari evidence.
+
+Further owner-reported passes cover pickup/unwrap/return interruptions, mid-return
+resize/rotation with coherent current holder/neighbors/browsing position, text
+selection, pinch zoom, and right-panel Listen opening an actual synthetic new tab
+and returning. Pinch mechanism was not specified, so native pinch is not established.
+The owner explicitly reports **console inspected; no warnings or errors**. An earlier
+“all is good” reply supplied no numbers: new actual layout/visual viewports, DPR and
+zoom remain unrecorded. Previous original-artifact portrait measurements remain
+historical; reported target sizes are not replacement measurements.
+
+The owner first said the accepted revised production review was recorded locally,
+then corrected this to **visual validation only, no recording**. That latest statement
+supersedes the revised-preview capture claim itself. After an explicit clarification,
+the owner selected **“Yes, waive recording requirement”**, accepting documented live
+visual review instead. The [T050-only recording waiver](../acceptance-scope.md#feature-002-t050-production-recording-waiver--2026-11-30)
+supersedes US1/SC-001/quickstart §3's production recording form for this task only;
+it is not a recording pass. Earlier gates, phone evidence, T051, S02 and the global
+constitution retain their scope. No phone waiver was supplied.
+
+### Additional artifact outcomes — five focused commands
+
+The executor reports **380 passing checks / five cases / five successful commands**
+under **Node 24.22.3 / Chrome 159.0.8154.6**. All five use **root, 375 × 667, DPR 2,
+reduced motion**; they do not add landscape or normal-motion matrix coverage.
+
+| Group        | Passing checks | Bounded evidence                                                                                                    |
+| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Rollback     | 59             | Retained-access scenarios with exact legacy/new seed strings checked after initialization and journey.              |
+| Schedule     | 69             | Controlled-date schedule/Help/catch-up scenarios.                                                                   |
+| Right Listen | 48             | Actual synthetic child-tab destination verification, departure/return and unavailable-service recovery.             |
+| Artwork      | 141            | Missing metadata/mapping, delayed, failed and non-square artwork; held-closed square cover then both-panel reading. |
+| Edition      | 63             | Synthetic edition separation.                                                                                       |
+
+One artwork attempt failed after **20 checks** because the probe measured the cover
+after opening, when its backface was hidden. The corrected probe measures the held
+closed square cover and reopens both panels. This failed attempt is retained; no
+runtime change or assertion waiver. Missing artwork means absent metadata/mapping,
+not necessarily an absent shared inventory asset. Artwork coverage records **one
+delay, one release and three intentionally undecodable image responses**.
+
+Date overrides and synthetic focus apply only to rollback/schedule; no accelerated
+timers, application callback patch or storage patch. Independent fixture/code review
+passes with no blockers, including exact two-key seed validation after initialization
+and the journey. Independent artifact review passes: all 380 checks/counters and
+edition coverage are verified; the artwork correction is legitimate. Duplicate
+failure categories describe one failed attempt, not multiple attempts. Controlled
+Date/focus checks do not verify an actual midnight crossing or background/resume.
+
+The [durable JSON](../../tools/record-scene-preview/evidence/touch-artifact-checks.json)
+now retains **24 attempts: 13 successful / 11 failed**. Across the two batches there
+are **2188 passing checks / 23 cases / 13 successful focused commands**, not one
+combined campaign. Its top-level pass describes **only the latest edition command**.
+The earlier 1808/18/8 remains separate; this batch is 380/5/5 with six attempts.
+
+All six new attempts report stable **39-input** runtime inventory within each attempt;
+the fixture executor reports **42 unchanged inputs** under a different inventory.
+Cross-attempt unchanged runtime remains executor-attributed. Latest cleanup is directly
+JSON-verified; previous summary details are omitted, so earlier cleanup is executor-
+confirmed and aggregate-pass-supported, not independently reconstructed. Successful
+new cases report **zero external/unexpected requests, interception errors, console
+warnings/errors/exceptions or wrapped-artwork attempts**. One new right-panel Listen
+child joins the earlier five left-panel interceptions: six total, separately scoped.
+These are synthetic unavailable-service documents, not approved real music services.
+
+The owner-review server was ownership-checked and cleaned, including its temporary
+directory and port 4176; the owner's 5173 server was untouched. Latest tooling checks
+before this consolidation pass **389 formatted / 85 linted files / zero errors /
+one inherited marker-font warning** under Node 24.22.3. Fixture/runner syntax, scoped
+formatting of those two scripts plus JSON (three files), and `git diff --check` pass.
+No new application suite or
+build was run; unchanged runtime retains earlier test/build attribution.
+
+### Remaining T050 requirements and scoped reuse
+
+- **Still blocked:** intended-phone visible Safari controls, actual phone layout/
+  visual viewports, density/zoom and physical gesture/orientation behavior. Desktop
+  passes do not supply these facts. T051 remains unopened; its installed-version and
+  actual background/resume requirements are not waived or completed here.
+- **Desktop resolved:** live reduced motion/preference change, listed current-holder/
+  interruption checks, selection, reported pinch and right synthetic-tab return;
+  console inspection is explicitly clean. Pinch mechanism and new numeric viewport
+  measurements remain unrecorded; Safari edge gestures are not verified.
+- **Recording:** accepted by the explicit T050-only evidence waiver above, not capture.
+- **Section 4:** new bounded rollback, schedule, artwork, edition and right-tab results
+  supplement the earlier campaign. Actual service destinations remain unverified;
+  approved real destinations are T054 scope, not an invented additional T050 gate.
+  Callback-throw recovery is a historical deterministic seam regression, not a
+  production-reachable injected-callback requirement.
+- **Reuse limits:** no new holder/history campaign; use the earlier affected motion/
+  history automation and the new owner-listed paths with their exact attribution.
+  Exhaustive history/current-holder behavior at every motion stage is not established.
+  The prior T049 loader/restoration/retry/replacement results remain historical on
+  their original runtime; existing failed attempts and precommit statements remain.
+
+The next proposal is bounded **T050 phone-dependent evidence**, not automatic T051
+execution. This writer ran no application/browser checks. Final evidence/static
+review of this documentation update is separate from the checks above.
+
+Final seven-document claims review passes with **no blockers**, confirming the narrow
+waiver and result attribution without claiming all scenarios verified. Post-consolidation
+`vp check` passes under **Node 24.22.3**: **389 formatted / 85 linted files / zero
+errors / one inherited warning** at `tools/record-pickup-study/marker-fonts.js:91`;
+`git diff --check` passes. Seven-document link validation passes **246 local targets /
+117 fragments / zero broken targets**, skipping nine external/absolute and one
+outside-repository target. The earlier 201/90 result covered five documents and is
+not the same scope. These results precede this small results-only addition; only
+scoped formatting and `git diff --check` follow, with no application/build/browser
+rerun. T050 remains unchecked and no other task is authorized.
+
+## First-batch T050 checkpoint — historical, 2026-11-30
+
+The following first-batch status, unknowns and blockers describe that checkpoint.
+The continuation above supersedes its recording and desktop-review dispositions;
+historical results and attribution are preserved.
+
+**T050 is authorized and remains incomplete. T051 is unopened.** The coordinator
+reports initially clean `main` at `973de182`; study-aligned runtime corrections are
+now uncommitted and frozen after bounded owner acceptance. Supplementary artifact
+verification passes **1808 checks / 18 cases across eight successful focused commands**;
+independent artifact review passes with no scope blockers. Actual phone, live reduced-motion and
+revised-recording requirements remain unresolved. This is not release acceptance.
+Authorization covers only T050, including a temporary loopback-only synthetic
+production-artifact server and bounded supplementary browser verification. No
+commit, push, deployment or later task is authorized. The review artifact uses an
+already-unlocked synthetic December 2025 edition; it is not curated release content.
+
+### Owner review environment and outstanding observations
+
+The owner is available for live review through the **VS Code integrated browser
+with device emulation and localhost access**. The owner reports controls for both
+target sizes (**375 × 667 and 667 × 375**) and **DPR 2**, **100% zoom**, and console
+availability. These are owner-reported environment/capability facts, not measured
+layout/visual viewports or verified scenario outcomes. Browser engine/version and
+VS Code version remain unknown. The owner reports reduced-motion emulation as
+**“Unavailable or unsure”**: live reduced-motion visual review and mid-journey
+preference-change review are unavailable in this review environment. Any automated
+coverage must be recorded separately. The first portrait measurements and owner
+observations are recorded below; console findings and remaining review outcomes are
+unrecorded except for the bounded revised review below. The owner explicitly confirms
+touch-gesture capability in VS Code emulation. Owner review and automated execution are serialized;
+availability alone establishes no acceptance result.
+
+### First portrait owner observations — changes requested
+
+The owner reports the animation is **a bit fast, especially opening the sleeve and
+presenting the left panel**. Closing **feels broken: the left side does not flap
+correctly and looks weird, unrealistic or buggy**. The owner's initial “everything
+else fine” was later explicitly clarified to refer to the **pickup study**, not
+production. It supplies no production baseline approval. Preserve these initial
+motion complaints without expanding their mixed-context attribution.
+Opening pacing and closing were change requests. On follow-up, the owner confirmed
+broken closing from **both panels** and requests opening that is **“Clearly more
+deliberate”**: a noticeably slower, studyable fold preserving the approved brief
+two-panel presentation. The later **“Use study pace”** decision below supersedes
+that provisional timing direction. This remains a bounded T050 motion adjustment.
+The rejected first pass is preserved; no agent visual reproduction is claimed.
+
+Owner-supplied measurements from VS Code device emulation at reported **100% zoom**:
+
+| Measurement           | Reported value                                    |
+| --------------------- | ------------------------------------------------- |
+| Layout viewport       | 375 × 667 CSS pixels                              |
+| Window                | 375 × 667 CSS pixels                              |
+| Device pixel ratio    | 2.0000000298023224                                |
+| Visual viewport       | 375.20001220703125 × 667.2000122070312 CSS pixels |
+| Visual viewport scale | 1                                                 |
+
+These are desktop-emulation measurements, not physical-phone viewport facts. The
+owner reports **“Recording captured locally”** for this initial portrait review;
+no recording file was supplied or independently reviewed. Engine/version remains
+unrecorded. No landscape, reduced-motion, all-type or complete long-text result has
+been supplied at that initial checkpoint. The subsequent revised review is recorded
+separately below.
+The initial reviewed runtime source was `973de182` on port **4175**, built before
+the loopback API correction but already used loopback listening links; later tooling
+changes must retain their own provenance rather than being attributed to this review.
+
+### Owner-selected study alignment and superseded intermediate
+
+The owner identified the already-reviewed animation at
+`/tools/record-pickup-study/` as the authoritative visual reference, then explicitly
+selected **“Use study pace”**. Production must follow that reviewed choreography and
+pace, using the shared material-study tracks (`tools/record-material-study/study.js`,
+lines 199–294 at comparison): **900 ms opening, 780 ms closing, 420 ms interrupted
+fold**, coordinated position/lean/leaves and corrected outer clipping. The runtime
+writer subsequently implemented study-aligned fold, scene, motion and CSS changes.
+Independent runtime and source-fidelity reviews report no blockers; the revised
+owner outcomes below are limited to their listed scope. The frozen source was used
+for the successful artifact campaign below. Durations are not performance gates.
+
+A provisional patch had used 1800 ms opening (1080 fold / 180 hold / 540 presentation)
+and sequential closing (260 gather / 520 fixed-half-size hinge / 520 expansion).
+Its port **4176** artifact was built but **never viewed or accepted by the owner**;
+the coordinator reports that intermediate server stopped cleanly. It is superseded
+by study alignment. The initial source-supported clipping hypothesis was not an
+agent visual reproduction; neither intermediate establishes a corrected visual pass.
+
+### Repository checks and retained failures
+
+The executor reports the first targeted provisional-patch attempt under **Node
+24.22.3**, running `vp test run` for `unit/record-scene-motion` and
+`integration/record-readiness`: **129 passed / 4 failed / 133 total, two failed
+files, exit 1**. All four failures compared exact transform strings containing
+`scale(.5)` versus `scale(0.5)`, which are mathematically equivalent. These assertion
+failures are retained as an actual failed run, not demonstrated runtime failures.
+
+After assertion normalization and study alignment, the executor reports **attempt 2
+passed: 135 tests / 2 files, exit 0**, under **Node 24.22.3**, using
+`vp test run tests/unit/record-scene-motion.test.ts tests/integration/record-readiness.test.tsx`.
+This tests uncommitted study-aligned runtime, not untouched `973de182`. Independent
+review identified weakened regression coverage; immediate right selection, return
+during switching and repeated return during gathering were preserved. A subsequent
+affected readiness run passes **98 tests / 1 file**.
+
+The full-suite attempt reported **701 passed / 4 failed / 705 total; 24 files passed,
+one failed**. Independent review confirmed stale inner-body selectors in interruption
+tests targeted an undefined animation after position moved to the root jacket. The
+test-only correction preserves live-animation existence, actual cancellation,
+selection retention and unchanged progress; no assertion waiver or runtime change.
+The affected rerun passes **17 tests / 1 file**. Final passing coverage is **688 reused
+tests / 24 files + 17 fresh / 1 = 705 / 25**, not one combined passing full-suite run.
+
+Initial `vp fmt --check` and `vp check` failed at this document's formatting gate.
+After correction, global formatting passes **389 files**. A later `vp check` passed
+with three warnings; two new harness template warnings were fixed. Latest `vp check`
+passes **389 formatted / 85 linted files, zero errors / one inherited warning** at
+`tools/record-pickup-study/marker-fonts.js:91`. Build passes **46 modules**; syntax and
+scoped formatting pass. All four harness/server scripts (`artifact-fixtures.mjs`,
+`verify-artifact.mjs`, `verify-touch-artifact.mjs`, `serve-touch-review.mjs`) pass
+`node --check`; `git diff --check` passes. These are executor-reported results under
+Node **24.22.3**.
+Independent local link review before final consolidation passed **194/194 local
+occurrences / 89 fragments / zero broken targets**, skipping four external/absolute
+and one outside-repository target. These checks precede this results-only update.
+
+### Revised live owner review — bounded desktop acceptance
+
+The revised port **4176** preview contains the frozen, uncommitted study-aligned
+runtime, distinct from both the rejected original port 4175 artifact and the earlier
+unreviewed provisional port 4176 build. The owner selected **“Both orientations
+accepted”** in response to opening pace and closing from **both panels** matching
+the reviewed study sufficiently for acceptance at **375 × 667 and 667 × 375, DPR 2**.
+
+In a separate grouped review, the owner selected **“All listed checks passed”** for:
+
+- All four types, both panels and final text markers; no overflow or difficult targets.
+- Swipe travel both ways, retained offsets, vertical/diagonal/short gestures and
+  right-panel rotation.
+- Return during opening and panel travel, and a second outside tap during return;
+  no duplicates, wrong-slot returns or stale state.
+- Listen from both panels and return from the synthetic destination.
+
+The owner explicitly confirmed those revised outcomes were on **production preview
+4176**, then separately selected **“Also accepted on 4176”**, defined as having
+inspected and accepted production material/lighting, paper removal and closed-cover
+qualities. Together these decisions explicitly cover all five production qualities
+on that preview. This later confirmation is separate from the initial study-only
+“everything else fine”; no recording or device-evidence waiver was supplied.
+
+These are **owner-reported live outcomes**, not agent-observed measurements or an
+independent recording review. The Listen result covers a synthetic destination,
+not actual music-service return or unavailability. Perceived target usability does
+not measure ≥44 × 44 CSS pixels. Pinch, text selection and cancelled gestures were
+not included in those listed groups and have no owner-reported outcome.
+
+The owner's later size reply was interpreted by the coordinator as **667 × 375**.
+It is an owner-reported size only: no fresh landscape layout/visual-viewport, DPR
+or scale measurements were supplied. Revised-review recording status is unknown;
+the locally captured first-review recording and exact portrait measurements remain
+attributed solely to the original artifact. Browser/VS Code versions and console
+findings remain unrecorded. This bounded desktop acceptance does **not** complete T050.
+
+### Synthetic production-artifact campaign
+
+[verify-touch-artifact.mjs](../../tools/record-scene-preview/verify-touch-artifact.mjs)
+and [touch-artifact-checks.json](../../tools/record-scene-preview/evidence/touch-artifact-checks.json)
+record **1808 passing checks / 18 cases across eight successful focused commands**.
+The JSON top-level pass describes **only the latest history-motion command**, not
+the combined campaign. Its 17 prior summaries plus current result retain **18
+attempts: eight successful and ten failed (two preflight, eight browser)**. Results
+are executor-reported; this writer confirmed successful per-case counts from
+allowlisted JSON fields. Independent artifact review confirms the counts and passes
+with no scope blockers, retaining the provenance limitations below.
+
+| Focus                  | Cases | Passing checks               | Scope                                     |
+| ---------------------- | ----- | ---------------------------- | ----------------------------------------- |
+| Motion, normal         | 2     | 149 portrait + 149 landscape | Root; separate successful commands        |
+| Motion, reduced        | 2     | 152                          | Both orientations, root                   |
+| Types/custom label     | 4     | 616                          | Both orientations × motion settings, root |
+| Long reading           | 4     | 368                          | Both orientations × motion settings, root |
+| Gestures               | 4     | 240                          | Both orientations × motion settings, root |
+| Gestures, subdirectory | 1     | 60                           | Landscape, reduced motion                 |
+| History during motion  | 1     | 74                           | Portrait, normal motion, root             |
+
+Executor-observed **Node 24.22.3 / Chrome 159.0.8154.6**; source is **`973de182` plus
+the final uncommitted study-aligned runtime**, not untouched HEAD. Configured
+375 × 667 and 667 × 375, DPR 2, scale 1 are Chromium measurements; the long-reading
+667 × 300 rotation case is a short-viewport proxy, not actual Safari controls.
+The latest JSON fingerprints **39 allowlisted inputs**; the fixture executor reports
+**42 inputs** under its different scope, not reconstructed from that JSON. All **16
+browser attempts** report runtime stability within each attempt. Identical dirty
+contents across attempts rely on the executor's freeze attestation; retained summaries
+do not independently prove cross-attempt identity. Focused harness corrections changed
+no owner-accepted runtime according to that attestation.
+
+Retained failed attempts prompted bounded harness corrections for moving-contact
+placement, media-update observation, validator-trimmed trivia, native-scroll iterations
+and gathering-history routing. Affected reruns passed; unaffected successful commands
+were reused. Across successful cases there were **zero external or unexpected requests,
+interception errors, console warnings/errors/exceptions or wrapped-artwork attempts**.
+**Five explicit left-panel Listen actions** used intercepted unavailable-service
+documents; this does not verify real music-service behavior, right-panel automated
+Listen or injected launch failure. The owner's both-panel result is separate.
+
+Latest-command cleanup is directly JSON-verified; prior detailed cleanup/provenance
+is omitted from attempt summaries. Prior cleanup success is executor-confirmed and
+supported indirectly by aggregate passes, not independently reconstructed from JSON.
+The coordinator also confirms ownership-checked
+shutdown of the original and revised live-review servers, removal of their temporary
+directories and closed ports; the unreviewed provisional server was previously
+cleaned. No owner development server was stopped.
+
+### Acceptance blockers
+
+**Required actual phone visible-controls viewport coverage is unavailable in this
+desktop-only environment.** Emulated sizes do not establish physical Safari controls,
+measured phone viewports or orientation behavior. T050 therefore stays unchecked
+even if its supplementary automated and desktop-owner checks pass. T051's installed
+device/version and real background/resume verification is not opened by this batch.
+Feature 003's owner-reported V7 pass and waiver stay closed; separate S02 and
+production/release requirements retain their scope.
+
+### Evidence reuse and remaining requirements
+
+Execute the applicable [quickstart sections 3–4](quickstart.md#3-limited-live-owner-design-review)
+against the synthetic production artifact. Prior results retain their original
+runtime attribution; current affected checks do not establish a fresh full T049
+campaign. Neither reuse nor a later commit reruns prior checks.
+
+| Area                                                                                       | T050 disposition at this checkpoint                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Built loading, restoration, future/unavailable/invalid states and retry/replacement        | Reuse T049 on its original runtime. Current history-motion adds affected Back/Forward during opening/gathering and five-track cleanup; not every stage is freshly covered.                                                                                                                                                                                 |
+| Types/custom label, long/unbroken text, passage reachability, offsets and ≥44 × 44 targets | Production artifact coverage passes in both orientations/motion settings; owner separately passes listed reading/type checks. Chromium geometry is not physical touch measurement.                                                                                                                                                                         |
+| Gestures and selected-panel retention                                                      | Owner-listed gestures pass. Cancelled and outward/boundary gesture rejection, control taps, rotation and preference-change endpoints have supplementary automation. Native pinch, text selection and Safari edge behavior remain unavailable/unverified.                                                                                                   |
+| Motion, fresh contacts and return stages                                                   | Automation covers pickup/centering/unwrap/fold/travel interruption, gathering/approach/insertion DOM-stage proxies, repeated return, rotation, stable-panel returns and first-contact consumption. Owner covers listed opening/travel/repeated-return paths. Proxies do not establish continuous visual coherence or all current-holder/history scenarios. |
+| Reduced motion                                                                             | Automated settings and live preference-update endpoints pass, including a two-frame observation under 100 ms; this is not a performance budget. Owner live reduced-motion and mid-journey preference review remain blocked.                                                                                                                                |
+| Milestones, rollback and retained access                                                   | Current automation checks unwrapped-only and opened progress through motion/returns; T049 supplies historical restoration. Clock rollback and legacy/new opened retained access are not freshly verified; US2/US3 development evidence retains its original scope.                                                                                         |
+| Missing/delayed/failed/non-square artwork                                                  | No fresh T050 artifact-variant verification; historical US3 development evidence only.                                                                                                                                                                                                                                                                     |
+| Listen                                                                                     | Five automated left-panel actions reach intercepted unavailable-service documents; owner reports both-panel synthetic return. Automated right-panel and injected launch failure, actual service return/unavailability remain unverified.                                                                                                                   |
+| Catch-up, Help/midnight, post-December-24 use and edition separation                       | Not freshly verified by T050. Historical tests/development evidence remain supplementary where identified; do not infer approval from the unlocked synthetic date.                                                                                                                                                                                         |
+| Five production design qualities                                                           | Explicit owner acceptance on revised 4176 combines motion/handling review with later material/lighting, paper and closed-cover confirmation. Initial “everything else fine” remains study-only.                                                                                                                                                            |
+| Normal-speed recording and measured environment                                            | Revised recording unknown, not waived; initial recording only owner-reported locally captured, unseen. Revised landscape is a reported size, not measured viewport/DPR/scale. Owner browser/VS Code versions and console findings remain unrecorded.                                                                                                       |
+| Actual phone visible-controls viewports                                                    | Blocked: desktop emulation only. No physical result or T050 waiver; T051 remains unopened.                                                                                                                                                                                                                                                                 |
+
+**Disposition:** T050 remains incomplete despite passing supplementary artifact checks
+and scoped production design acceptance. Continue only with bounded T050 evidence
+work that resolves the remaining requirements below; no later task is opened. The
+writer runs only scoped documentation formatting for this final consolidation, not
+application/browser checks. Final post-update static/claims checks are separate.
+
+Final independent claims review passes with **no blocking claims across all five
+documents**. After consolidation, `vp check` passes under **Node 24.22.3**:
+**389 formatted files / 85 linted files / zero errors / one inherited warning** at
+`tools/record-pickup-study/marker-fonts.js:91`; `git diff --check` exits 0. The final
+five-document local-link recheck passes **201 local targets / 90 fragments / zero
+broken targets**, skipping four external/absolute and one outside-repository target.
+This is seven more local targets and one more fragment than the earlier check;
+because no baseline inventory was stored, the validator rechecked all five documents.
+These results precede this small results-only addition; only scoped formatting and
+`git diff --check` follow it, with no application/browser or global-check rerun.
+
+The following T049 and earlier entries retain their **historical authorization,
+precommit provenance and verification attribution**. Their then-current stopping
+instructions are superseded only by the bounded T050 authorization above.
+
 ## T049 production-artifact verification — 2026-11-29
 
 ### Synthetic artifacts: runtime `0ea53d7` plus uncommitted harness/docs
