@@ -23,7 +23,24 @@
         "artwork": { "file": "01_twinkle.jpg", "width": 689, "height": 689 }
       }
     },
-    { "date": "2026-12-02", "discovery": null },
+    {
+      "date": "2026-12-02",
+      "discovery": {
+        "title": "Tokyo Reggae (トーキョー レギー)",
+        "creator": "Masayoshi Takanaka",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/CnKd3V-VpDs?si=S7xB1pfcKbU-ypFw",
+          "spotify": "https://open.spotify.com/track/5floNyItopWZyB4IzKrJtW?si=88c8d0178b3240df"
+        },
+        "trivia": [
+          "Masayoshi Takanaka sort Seychelles en 1976, son premier album solo, et aide à populariser et définir son genre : le jazz fusion japonais.",
+          "Le légendaire guitariste japonais est reconnu pour son style distinctif de guitare. Son jeu mélodique et expressif est souvent accompagné en live par des guitares très flashy et louphoques."
+        ],
+        "note": "Un peu de Takanaka aide toujours à se réchauffer le coeur. Qui sait, peut-être ira-t-on un jour aux Seychelles ?",
+        "artwork": { "file": "02_tokyo_reggae.jpg", "width": 781, "height": 781 }
+      }
+    },
     {
       "date": "2026-12-03",
       "discovery": {
