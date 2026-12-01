@@ -44,14 +44,18 @@
     {
       "date": "2026-12-03",
       "discovery": {
-        "title": "Example Album",
-        "creator": "Example Ensemble",
-        "type": "album",
+        "title": "Reste en Vie",
+        "creator": "Luidji",
+        "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
-          "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
+          "youtube": "https://youtu.be/MX_IdXiFazM?si=ldXkx8hlzY_Jazg1",
+          "spotify": "https://open.spotify.com/track/1qkwBaQUYh3HeUlUlGu8YM?si=9d0c753f616e4e45"
         },
-        "note": "A synthetic album note for development."
+        "trivia": [
+          "“Saison 00” ou “Tristesse Business : Saison 00” est le second album de l'artiste."
+        ],
+        "note": "Avec toi, le paradis l'enfer sont le même endroit.",
+        "artwork": { "file": "03_reste_en_vie.jpg", "width": 1200, "height": 1200 }
       }
     },
     {
