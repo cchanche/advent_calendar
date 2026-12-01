@@ -64,6 +64,8 @@ record. One eligible sleeve tap picks it up; a fresh held-record tap unwraps it,
 and a separate fresh cover tap opens it. Pickup alone reveals no new artwork or
 details and earns no progress. Wrapped and closed holds last until further input.
 Previously unwrapped records show their current supplied cover or fallback.
+When artwork is loading, unwrap and previously unwrapped pickup animations wait for
+the image; opening and return remain usable, and a failed image uses the fallback.
 
 Opening presents the left inside (title, creator and type); swipe left to the right
 inside (all trivia/notes), and right to return left. Both panels support vertical

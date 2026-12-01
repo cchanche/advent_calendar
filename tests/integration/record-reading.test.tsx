@@ -207,7 +207,7 @@ test.each([
     expect(scene.artworkUrl).not.toHaveBeenCalled();
   } else {
     if (!image || !scene.discovery.artwork) throw new Error("Missing synthetic artwork");
-    expect(image.getAttribute("loading")).toBe("lazy");
+    expect(image.getAttribute("loading")).toBe("eager");
     expect(image.getAttribute("width")).toBe(String(scene.discovery.artwork.width));
     expect(image.getAttribute("height")).toBe(String(scene.discovery.artwork.height));
     if (outcome === "failed") fireEvent.error(image);

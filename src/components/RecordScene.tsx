@@ -39,7 +39,7 @@ import {
   doorLabel,
   type LocalDate,
 } from "../domain/calendar";
-import type { CalendarEdition } from "../domain/edition";
+import type { CalendarEdition, DailyEntry } from "../domain/edition";
 import { mergeProgress, type RecordProgress } from "../domain/progress";
 import { panelReady, PresentationCheck } from "../app/ReadableDiscovery";
 import {
@@ -208,6 +208,10 @@ export function RecordScene(props: RecordSceneProps) {
   const returningRef = useRef(returning);
   const [help, setHelp] = useState(false);
   const [listenFailureGeneration, setListenFailureGeneration] = useState<number | null>(null);
+  const [loadingArtwork, setLoadingArtwork] = useState<{
+    date: string;
+    phase: "pickup" | "unwrap";
+  } | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const travel = useRef<HTMLDivElement>(null);
@@ -229,6 +233,13 @@ export function RecordScene(props: RecordSceneProps) {
   const decoration = useRef<Animation[]>([]);
   const decorationDeadlines = useRef(new Map<Animation, ReturnType<typeof setTimeout>>());
   const priorPose = useRef<string>("collection");
+  const finishArtwork = useCallback((loading: typeof loadingArtwork) => {
+    setLoadingArtwork((current) => (current === loading ? null : current));
+  }, []);
+  const onArtworkSettled = useCallback(
+    () => finishArtwork(loadingArtwork),
+    [finishArtwork, loadingArtwork],
+  );
   const cancelDecoration = useCallback(() => {
     for (const animation of decoration.current) {
       animation.onfinish = null;
@@ -274,6 +285,20 @@ export function RecordScene(props: RecordSceneProps) {
   const panel = returning?.panel ?? (current.pose.kind === "inside" ? current.pose.panel : "left");
   const coverAllowed =
     !!activeDoor?.capabilities.coverAvailable || candidate?.operation === "unwrap";
+  const awaitingArtwork =
+    !!loadingArtwork &&
+    loadingArtwork.date === activeDate &&
+    current.pose.kind === "held-closed" &&
+    current.stage !== "failed" &&
+    !returning &&
+    pageVisible &&
+    props.visible !== false;
+  const awaitingPickup = awaitingArtwork && loadingArtwork?.phase === "pickup";
+
+  useEffect(() => {
+    // eslint-disable-next-line react/set-state-in-effect -- Discard artwork work invalidated by navigation or visibility changes.
+    if (loadingArtwork && !awaitingArtwork) finishArtwork(loadingArtwork);
+  }, [awaitingArtwork, finishArtwork, loadingArtwork]);
 
   useLayoutEffect(() => {
     latest.current = props;
@@ -480,8 +505,8 @@ export function RecordScene(props: RecordSceneProps) {
           ?.setAttribute("data-folding", "");
       }
       void motion.putBack({ inside: returning.inside, fromInside: returning.fromInside });
-    } else if (activeDate) void motion.pickUp();
-  }, [activeDate, returning, motion, getHolder]);
+    } else if (activeDate && !awaitingPickup) void motion.pickUp();
+  }, [activeDate, returning, motion, getHolder, awaitingPickup]);
   useLayoutEffect(() => {
     if (!activeDate && !help) return;
     const html = document.documentElement;
@@ -511,7 +536,12 @@ export function RecordScene(props: RecordSceneProps) {
   useLayoutEffect(() => {
     const pose = returning ? "returning" : `${current.pose.kind}:${panel}`;
     const previous = priorPose.current;
+    if (awaitingArtwork) return;
     priorPose.current = pose;
+    if (!pageVisible || props.visible === false) {
+      cancelDecoration();
+      return;
+    }
     // A controlled preference change can keep the same semantic pose. It must
     // still release the fold/panel handles before the unchanged-pose shortcut.
     if (props.reducedMotion || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -606,7 +636,17 @@ export function RecordScene(props: RecordSceneProps) {
         );
       }
     }
-  }, [current.pose.kind, panel, inside, returning, props.reducedMotion, cancelDecoration]);
+  }, [
+    current.pose.kind,
+    panel,
+    inside,
+    returning,
+    props.reducedMotion,
+    cancelDecoration,
+    awaitingArtwork,
+    pageVisible,
+    props.visible,
+  ]);
   useEffect(() => {
     const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const view = window.visualViewport;
@@ -709,6 +749,14 @@ export function RecordScene(props: RecordSceneProps) {
     }
     return !!allowed;
   }
+  function hasArtwork(entry: DailyEntry): boolean {
+    if (!entry.discovery?.artwork) return false;
+    try {
+      return !!latest.current.artworkUrl(entry.discovery.artwork.file);
+    } catch {
+      return false;
+    }
+  }
   function pickup(date: string, event: MouseEvent<HTMLElement>) {
     if (!allowClick(event) || returningRef.current) return;
     const entry = latest.current.edition.doors.find((item) => item.date === date);
@@ -722,6 +770,12 @@ export function RecordScene(props: RecordSceneProps) {
     }
     const holder = getHolder(date);
     if (holder) motion.captureSource(holder);
+    if (
+      deriveRecordDoor(entry, latest.current.today, freshSnapshot().progress).capabilities
+        .coverAvailable &&
+      hasArtwork(entry)
+    )
+      setLoadingArtwork({ date, phase: "pickup" });
     dispatch({ type: "pickup", date });
   }
   function activate(event: MouseEvent<HTMLElement>) {
@@ -729,11 +783,29 @@ export function RecordScene(props: RecordSceneProps) {
     motion.settle();
     cancelDecoration();
     const pose = state.current.pose;
-    if (pose.kind === "held-wrapped") dispatch({ type: "unwrap" });
-    else if (pose.kind === "held-closed") dispatch({ type: "open" });
+    if (pose.kind === "held-wrapped") {
+      const entry = latest.current.edition.doors.find((item) => item.date === pose.date);
+      if (
+        entry &&
+        deriveRecordDoor(entry, latest.current.today, freshSnapshot().progress).capabilities
+          .unwrapAvailable &&
+        hasArtwork(entry)
+      ) {
+        setLoadingArtwork({ date: pose.date, phase: "unwrap" });
+      }
+      dispatch({ type: "unwrap" });
+    } else if (pose.kind === "held-closed") {
+      if (loadingArtwork) {
+        priorPose.current = "collection";
+        if (loadingArtwork.phase === "pickup") motion.dispose();
+      }
+      setLoadingArtwork(null);
+      dispatch({ type: "open" });
+    }
   }
   function putBack(event: MouseEvent<HTMLElement>) {
     if (!allowClick(event)) return;
+    setLoadingArtwork(null);
     if (returningRef.current) {
       motion.settle();
       return;
@@ -836,6 +908,8 @@ export function RecordScene(props: RecordSceneProps) {
         artwork: coverAllowed ? activeEntry.discovery?.artwork : undefined,
         artworkAuthorized: coverAllowed,
         artworkUrl: props.artworkUrl,
+        eagerArtwork: true,
+        onArtworkSettled,
       }
     : null;
 
@@ -845,6 +919,8 @@ export function RecordScene(props: RecordSceneProps) {
       ref={root}
       data-pose={returning ? "returning" : current.pose.kind}
       data-stage={current.stage}
+      data-awaiting-artwork={awaitingArtwork ? "" : undefined}
+      data-awaiting-pickup={awaitingPickup ? "" : undefined}
       onPointerDownCapture={beginContact}
       onPointerMoveCapture={moveContact}
       onPointerUpCapture={(event) => {
@@ -979,7 +1055,12 @@ export function RecordScene(props: RecordSceneProps) {
             ref={clip}
             style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
           >
-            <div className="record-scene__travel" ref={travel}>
+            <div
+              className="record-scene__travel"
+              ref={travel}
+              aria-hidden={awaitingPickup || undefined}
+              inert={awaitingPickup}
+            >
               <div className="record-scene__tilt" ref={tilt}>
                 <ScenePresentation
                   key={activeDate}
@@ -1052,6 +1133,22 @@ export function RecordScene(props: RecordSceneProps) {
             </div>
           </div>
           <div className="record-scene__controls">
+            {awaitingArtwork ? (
+              <div className="record-scene__loading">
+                <p role="status">Loading artwork…</p>
+                {awaitingPickup ? (
+                  <button
+                    type="button"
+                    aria-disabled={objectDisabled}
+                    onClick={(event) => {
+                      if (!objectDisabled) activate(event);
+                    }}
+                  >
+                    Open sleeve
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
             {inside && activeEntry?.discovery ? (
               <RecordInsideActions
                 discovery={activeEntry.discovery}

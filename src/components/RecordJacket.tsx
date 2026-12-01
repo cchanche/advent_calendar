@@ -42,6 +42,8 @@ export function RecordJacket({
   artwork,
   artworkAuthorized = false,
   artworkUrl,
+  eagerArtwork,
+  onArtworkSettled,
   left,
   right,
   className = "",
@@ -73,6 +75,8 @@ export function RecordJacket({
               artwork={artwork}
               artworkAuthorized={!wrapped && artworkAuthorized}
               artworkUrl={artworkUrl}
+              eagerArtwork={eagerArtwork}
+              onArtworkSettled={onArtworkSettled}
             />
           </div>
           <div className="record-jacket__front-inner">{showInside ? left : null}</div>

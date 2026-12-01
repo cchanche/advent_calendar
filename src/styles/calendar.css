@@ -363,6 +363,17 @@ html {
   object-fit: contain;
   background: var(--sleeve);
 }
+.record-cover__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: #292a23;
+  color: #faf6e9;
+  font-size: clamp(0.65rem, 3cqw, 0.875rem);
+  text-align: center;
+}
 .calendar-door--today .record-tab,
 .calendar-door--today .record-folder {
   background: #f1d7c1;
@@ -798,6 +809,10 @@ html {
   transform-style: preserve-3d;
   transform-origin: center;
 }
+.record-scene[data-awaiting-pickup] .record-scene__travel,
+.record-scene[data-awaiting-pickup] .record-scene__veil {
+  opacity: 0;
+}
 .record-scene__reading,
 .record-scene__object {
   pointer-events: auto;
@@ -858,6 +873,16 @@ html {
 }
 .record-scene__controls p {
   margin: 0 0 8px;
+}
+.record-scene__loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.record-scene__controls .record-scene__loading p {
+  margin: 0;
 }
 .record-scene__controls .record-scene__come-back {
   max-width: 20rem;
@@ -1164,6 +1189,11 @@ html {
 }
 .record-jacket[data-wrapped="false"] .record-jacket__wrapping {
   display: none;
+}
+.record-scene[data-awaiting-artwork]:not([data-awaiting-pickup])
+  .record-scene__held
+  .record-jacket__wrapping {
+  display: block;
 }
 .record-jacket[data-wrapped="true"] .record-jacket__front-outer > .record-cover {
   visibility: hidden;

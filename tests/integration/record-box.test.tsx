@@ -137,7 +137,9 @@ test("restored U-only rollback permits its cover and pickup but locks the first 
   expect(screen.getByRole("button", { name: "Open sleeve" }).getAttribute("aria-disabled")).toBe(
     "true",
   );
-  expect(screen.getByRole("status").textContent).toBe("Opens December 10, 2026 at midnight.");
+  expect(screen.getByText("Opens December 10, 2026 at midnight.").getAttribute("role")).toBe(
+    "status",
+  );
   await tap("Open sleeve");
   expect(document.querySelector("[data-readable]")).toBeNull();
   expect(screen.queryByRole("link", { name: "Listen on YouTube" })).toBeNull();
