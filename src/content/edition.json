@@ -12,8 +12,8 @@
         "type": "other",
         "typeLabel": "Acoustic cover",
         "sources": {
-          "youtube": "https://youtu.be/5qTJ8tm8tu8?si=mMOeT26Tnl0xnqIJ",
-          "spotify": "https://open.spotify.com/track/69zMr48WSsDbrhxcHafyTw?si=dc30bf30fed74891"
+          "youtube": "https://youtu.be/5qTJ8tm8tu8",
+          "spotify": "https://open.spotify.com/track/69zMr48WSsDbrhxcHafyTw"
         },
         "trivia": [
           "En septembre 2023, soit 1 an et 6 mois après leur 3 ième album \"Skinty Fia\", le groupe annonçeait une réedition avec la bio suivante : “We’ve got a new version of ‘Skinty Fia’ coming out called ‘Skinty Fia Go Deo’, which translates to ‘Skinty Fia Forever’. The name memorialises a moment in time for us and brings together live sessions, covers and reworks from the ‘Skinty Fia’ era.”",
@@ -30,8 +30,8 @@
         "creator": "Masayoshi Takanaka",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/CnKd3V-VpDs?si=S7xB1pfcKbU-ypFw",
-          "spotify": "https://open.spotify.com/track/5floNyItopWZyB4IzKrJtW?si=88c8d0178b3240df"
+          "youtube": "https://youtu.be/CnKd3V-VpDs",
+          "spotify": "https://open.spotify.com/track/5floNyItopWZyB4IzKrJtW"
         },
         "trivia": [
           "Masayoshi Takanaka sort Seychelles en 1976, son premier album solo, et aide à populariser et définir son genre : le jazz fusion japonais.",
@@ -48,8 +48,8 @@
         "creator": "Luidji",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/MX_IdXiFazM?si=ldXkx8hlzY_Jazg1",
-          "spotify": "https://open.spotify.com/track/1qkwBaQUYh3HeUlUlGu8YM?si=9d0c753f616e4e45"
+          "youtube": "https://youtu.be/MX_IdXiFazM",
+          "spotify": "https://open.spotify.com/track/1qkwBaQUYh3HeUlUlGu8YM"
         },
         "trivia": [
           "“Saison 00” ou “Tristesse Business : Saison 00” est le second album de l'artiste.",
@@ -63,14 +63,20 @@
     {
       "date": "2026-12-04",
       "discovery": {
-        "title": "Example Live Performance",
-        "creator": "Example Performers",
-        "type": "live-performance",
+        "title": "Be Quiet and Drive (Far Away)",
+        "creator": "Deftones",
+        "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
+          "youtube": "https://youtu.be/KvknOXGPzCQ",
           "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
         },
-        "trivia": ["A synthetic performance fact for development."]
+        "artwork": { "file": "04_be_quiet_and_drive.png", "width": 1000, "height": 1000 },
+        "trivia": [
+          "Les Deftones forment un groupe de rock alternatif depuis environ 1994.",
+          "“Around the Fur”, leur second album, est certifié platine aux U.S. en 1997 - leur carrière décolle.",
+          "Le titre “Be Quiet and Drive (Far Away)” est l'un des deux singles sortis en avance de phase, et est reconnu comme l'un de leur classique."
+        ],
+        "note": "Le mélange si caractéristique du lourd-léger mélancolique des Deftones est ici poussé à l'extrème, pour nous livrer le titre que j'ai le plus écouté, tout court. Mon titre préféré ?"
       }
     },
     {
