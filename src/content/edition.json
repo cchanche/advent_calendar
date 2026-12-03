@@ -82,15 +82,20 @@
     {
       "date": "2026-12-05",
       "discovery": {
-        "title": "Example Listening Session",
-        "creator": "Example Curator",
-        "type": "other",
-        "typeLabel": "Listening session",
+        "title": "Yes I’m Changing",
+        "creator": "Tame Impala",
+        "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/6IutkqyUU5o?si=8_w_7YscRC8H3H3C",
-          "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
+          "youtube": "https://youtu.be/6XKQy9HM23c",
+          "spotify": "https://open.spotify.com/track/0xtIp0lgccN85GfGOekS5L?si=2375003a5eb745a5"
         },
-        "note": "A synthetic session note for development."
+        "artwork": { "file": "05_yes_i_am_changing.jpg", "width": 1200, "height": 1200 },
+        "trivia": [
+          "The album marks Tame Impala’s venture deeper into the ever-growing world of electronic music, but doesn’t stray too far from their rock roots.",
+          "According to Parker, \"the only rule was to make an attempt to abandon the rules that I've set up in the past.\"",
+          "On “Yes I’m Changing” Kevin Parker sings straight from the heart about his very public break-up with Melody Prochet."
+        ],
+        "note": ""
       }
     },
     { "date": "2026-12-06", "discovery": null },
