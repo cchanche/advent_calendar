@@ -57,15 +57,21 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function start(artwork = true) {
-  const edition = createEdition({ artworkDays: artwork ? [10] : [] });
+function start(artwork: boolean | "automatic" = true) {
+  const edition = createEdition({ artworkDays: artwork === true ? [10] : [] });
   const storage = createStorageDouble();
   const artworkUrl = vi.fn(() => "/synthetic-cover.svg");
   const onUnwrapped = vi.fn();
   const onOpened = vi.fn();
   render(
     <CalendarApp
-      loader={createEditionLoader({ fetch: async () => createJsonResponse(edition) })}
+      loader={createEditionLoader({
+        fetch: async () => createJsonResponse(edition),
+        artworkForDate:
+          artwork === "automatic"
+            ? (date) => (date.endsWith("-10") ? { file: "10_cover.svg" } : undefined)
+            : undefined,
+      })}
       now={createLocalClock().now}
       navigation={createNavigation()}
       getProgressStorage={() => storage.storage}
@@ -130,6 +136,21 @@ test("unwrap earns progress immediately but waits for the held artwork to load a
   expect(document.querySelector(".record-scene__held [data-unwrapping]")).toBeTruthy();
   expect(wrappingAnimations()).toHaveLength(1);
   expect(app.onUnwrapped).toHaveBeenCalledOnce();
+});
+
+test("automatically selected artwork is hidden until unwrap and loads without authored dimensions", async () => {
+  const app = start("automatic");
+  await pickup();
+  expect(app.artworkUrl).not.toHaveBeenCalled();
+  await tap("Unwrap gift");
+  const image = heldImage();
+  expect(app.artworkUrl).toHaveBeenCalledWith("10_cover.svg");
+  expect(image.getAttribute("width")).toBeNull();
+  expect(image.getAttribute("height")).toBeNull();
+  pending();
+  await act(async () => fireEvent.load(image));
+  await act(async () => decode.resolve());
+  expect(image.style.visibility).toBe("visible");
 });
 
 test("an artwork error reveals the fallback and starts decoration without changing progress", async () => {

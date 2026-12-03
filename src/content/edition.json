@@ -19,8 +19,7 @@
           "En septembre 2023, soit 1 an et 6 mois après leur 3 ième album \"Skinty Fia\", le groupe annonçeait une réedition avec la bio suivante : “We’ve got a new version of ‘Skinty Fia’ coming out called ‘Skinty Fia Go Deo’, which translates to ‘Skinty Fia Forever’. The name memorialises a moment in time for us and brings together live sessions, covers and reworks from the ‘Skinty Fia’ era.”",
           "Twinkle est une cover acoustique de la chanson éponyme du groupe Whipping Boy (1995)."
         ],
-        "note": "Quelle autre chanson choisir pour ouvrir le bal ? La douceur de Grian Chatten nous rends tous à la fois plus vulnérables, mais aussi plus proches les uns des autres. Une vraie chason de Noël !",
-        "artwork": { "file": "01_twinkle.jpg", "width": 689, "height": 689 }
+        "note": "Quelle autre chanson choisir pour ouvrir le bal ? La douceur de Grian Chatten nous rends tous à la fois plus vulnérables, mais aussi plus proches les uns des autres. Une vraie chason de Noël !"
       }
     },
     {
@@ -37,8 +36,7 @@
           "Masayoshi Takanaka sort Seychelles en 1976, son premier album solo, et aide à populariser et définir son genre : le jazz fusion japonais.",
           "Le légendaire guitariste japonais est reconnu pour son style distinctif de guitare. Son jeu mélodique et expressif est souvent accompagné en live par des guitares très flashy et louphoques."
         ],
-        "note": "Un peu de Takanaka aide toujours à se réchauffer le coeur. Qui sait, peut-être ira-t-on un jour aux Seychelles ?",
-        "artwork": { "file": "02_tokyo_reggae.jpg", "width": 781, "height": 781 }
+        "note": "Un peu de Takanaka aide toujours à se réchauffer le coeur. Qui sait, peut-être ira-t-on un jour aux Seychelles ?"
       }
     },
     {
@@ -56,8 +54,7 @@
           "Luidji a fait ses marques dans le rap, et s'affirme depuis dans le RnB et la bossa nova.",
           "C'est avec liberté et justesse que “Saison 00” revient sur sa jeunesse et les années qui on fait du jeune garçon un artiste."
         ],
-        "note": "Un album parfait pour penser à l'enfant qu'on était, mais aussi celui qu'on est toujours.",
-        "artwork": { "file": "03_reste_en_vie.jpg", "width": 1200, "height": 1200 }
+        "note": "Un album parfait pour penser à l'enfant qu'on était, mais aussi celui qu'on est toujours."
       }
     },
     {
@@ -70,7 +67,6 @@
           "youtube": "https://youtu.be/KvknOXGPzCQ",
           "spotify": "https://open.spotify.com/track/5hQIXBqfnxJav8LUzirjZW?si=5c924b833e364a3c"
         },
-        "artwork": { "file": "04_be_quiet_and_drive.png", "width": 1000, "height": 1000 },
         "trivia": [
           "Les Deftones forment un groupe de rock alternatif depuis environ 1994.",
           "“Around the Fur”, leur second album, est certifié platine aux U.S. en 1997 - leur carrière décolle.",
@@ -89,34 +85,292 @@
           "youtube": "https://youtu.be/6XKQy9HM23c",
           "spotify": "https://open.spotify.com/track/0xtIp0lgccN85GfGOekS5L?si=2375003a5eb745a5"
         },
-        "artwork": { "file": "05_yes_i_am_changing.jpg", "width": 1200, "height": 1200 },
         "trivia": [
           "The album marks Tame Impala’s venture deeper into the ever-growing world of electronic music, but doesn’t stray too far from their rock roots.",
           "According to Parker, \"the only rule was to make an attempt to abandon the rules that I've set up in the past.\"",
           "On “Yes I’m Changing” Kevin Parker sings straight from the heart about his very public break-up with Melody Prochet."
-        ],
-        "note": ""
+        ]
       }
     },
-    { "date": "2026-12-06", "discovery": null },
-    { "date": "2026-12-07", "discovery": null },
-    { "date": "2026-12-08", "discovery": null },
-    { "date": "2026-12-09", "discovery": null },
-    { "date": "2026-12-10", "discovery": null },
-    { "date": "2026-12-11", "discovery": null },
-    { "date": "2026-12-12", "discovery": null },
-    { "date": "2026-12-13", "discovery": null },
-    { "date": "2026-12-14", "discovery": null },
-    { "date": "2026-12-15", "discovery": null },
-    { "date": "2026-12-16", "discovery": null },
-    { "date": "2026-12-17", "discovery": null },
-    { "date": "2026-12-18", "discovery": null },
-    { "date": "2026-12-19", "discovery": null },
-    { "date": "2026-12-20", "discovery": null },
-    { "date": "2026-12-21", "discovery": null },
-    { "date": "2026-12-22", "discovery": null },
-    { "date": "2026-12-23", "discovery": null },
-    { "date": "2026-12-24", "discovery": null },
-    { "date": "2026-12-25", "discovery": null }
+    {
+      "date": "2026-12-06",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "discovery": {
+        "title": "AAAA",
+        "creator": "AAAA",
+        "type": "song",
+        "sources": {
+          "youtube": "https://youtu.be/AAAA",
+          "spotify": "https://open.spotify.com/track/AAAA"
+        },
+        "trivia": ["AAAA", "AAAA", "AAAA"],
+        "note": "AAAA"
+      }
+    }
   ]
 }

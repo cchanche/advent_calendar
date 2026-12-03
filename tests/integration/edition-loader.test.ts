@@ -4,6 +4,23 @@ import { createDeferredFetch, createJsonResponse } from "../fixtures/browser";
 import { createEdition, createEmptyEdition } from "../fixtures/editions";
 
 describe("static edition loading", () => {
+  test("attaches artwork by date and ignores older authored filenames", async () => {
+    const input = createEdition({ artworkDays: [1, 2, 3], emptyDays: [3] });
+    const artworkForDate = (date: string) =>
+      date.endsWith("-01") ? { file: "01_renamed.png" } : undefined;
+    const loader = createEditionLoader({
+      fetch: async () => createJsonResponse(input),
+      artworkForDate,
+    });
+    const result = await loader.load();
+    expect(result.status).toBe("ready");
+    if (result.status !== "ready") throw new Error("Expected synthetic edition");
+    expect(result.edition.doors[0].discovery?.artwork).toEqual({ file: "01_renamed.png" });
+    expect(result.edition.doors[1].discovery?.artwork).toBeUndefined();
+    expect(result.edition.doors[2].discovery).toBeNull();
+    expect(Object.isFrozen(result.edition.doors[0].discovery?.artwork)).toBe(true);
+  });
+
   test("loads a supplied base-aware URL once, pins and deeply freezes a normalized snapshot", async () => {
     const network = createDeferredFetch();
     const url = "/synthetic/subdirectory/assets/edition-abc123.json";

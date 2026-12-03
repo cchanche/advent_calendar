@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { createEditionLoader, type EditionLoader } from "../browser/edition-loader";
+import { createActiveEditionLoader, type EditionLoader } from "../browser/edition-loader";
 import { createNavigation, type CalendarNavigation } from "../browser/navigation";
 import type { GetProgressStorage } from "../browser/progress-store";
 import { getArtworkUrl } from "../content/artwork";
@@ -34,7 +34,7 @@ const noMilestone = () => {
 
 export function CalendarApp(props: CalendarAppProps) {
   const [defaults] = useState(() => ({
-    loader: createEditionLoader(),
+    loader: createActiveEditionLoader(),
     navigation: createNavigation(),
   }));
   const navigation = props.navigation ?? defaults.navigation;

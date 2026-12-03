@@ -1,4 +1,4 @@
-import { readFile, realpath, stat } from "node:fs/promises";
+import { readdir, readFile, realpath, stat } from "node:fs/promises";
 import { extname, isAbsolute, relative, resolve, sep } from "node:path";
 import type { Plugin } from "vite-plus";
 import { validateEdition } from "../src/domain/edition";
@@ -105,32 +105,64 @@ export function validateEditionPlugin(): Plugin {
         }
       }
       const failures: string[] = [];
+      let candidates: string[];
+      try {
+        candidates = (await readdir(resolve(root, artworkPath))).filter(
+          (name) =>
+            /^(?:0[1-9]|1\d|2[0-5])_/.test(name) &&
+            [".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".svg"].includes(
+              extname(name).toLowerCase(),
+            ),
+        );
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+          return this.error(`${editionPath}: invalid-artwork: Cannot read src/content/artwork.`);
+        }
+        candidates = [];
+      }
       for (const door of result.edition.doors) {
-        const artwork = door.discovery?.artwork;
-        if (!artwork) continue;
-        const path = `doors[${dateOrder.indexOf(door.date)}].discovery.artwork.file`;
-        try {
-          const realRoot = await realpath(root);
-          const directory = await realpath(resolve(root, artworkPath));
-          const file = await realpath(resolve(root, artworkPath, artwork.file));
-          if (!contained(realRoot, directory) || !contained(directory, file)) {
-            failures.push(
-              `${door.date} ${path}: invalid-artwork: Keep artwork inside src/content/artwork (including symbolic link targets).`,
-            );
+        if (!door.discovery) continue;
+        const path = `doors[${dateOrder.indexOf(door.date)}].discovery.artwork`;
+        const matches = candidates.filter((name) => name.startsWith(`${door.date.slice(-2)}_`));
+        if (matches.length > 1) {
+          failures.push(
+            `${door.date} ${path}: duplicate-artwork: Supply at most one image for this date.`,
+          );
+        }
+        const files = new Set([
+          ...(door.discovery.artwork ? [door.discovery.artwork.file] : []),
+          ...(matches.length === 1 ? matches : []),
+        ]);
+        for (const artwork of files) {
+          const field = artwork === door.discovery.artwork?.file ? `${path}.file` : path;
+          // eslint-disable-next-line no-control-regex -- Apply the authored local-path rules to discovered names too.
+          if (/[\u0000-\u001f\u007f\\:%?#]/.test(artwork)) {
+            failures.push(`${door.date} ${field}: invalid-artwork: Use a safe local image path.`);
             continue;
           }
-          if (
-            !(await stat(file)).isFile() ||
-            !isWebImage(await readFile(file), extname(artwork.file))
-          ) {
+          try {
+            const realRoot = await realpath(root);
+            const directory = await realpath(resolve(root, artworkPath));
+            const file = await realpath(resolve(root, artworkPath, artwork));
+            if (!contained(realRoot, directory) || !contained(directory, file)) {
+              failures.push(
+                `${door.date} ${field}: invalid-artwork: Keep artwork inside src/content/artwork (including symbolic link targets).`,
+              );
+              continue;
+            }
+            if (
+              !(await stat(file)).isFile() ||
+              !isWebImage(await readFile(file), extname(artwork))
+            ) {
+              failures.push(
+                `${door.date} ${field}: invalid-artwork: Supply a local web image matching its file extension.`,
+              );
+            }
+          } catch {
             failures.push(
-              `${door.date} ${path}: invalid-artwork: Supply a local web image matching its file extension.`,
+              `${door.date} ${field}: invalid-artwork: Supply a readable local web image under src/content/artwork.`,
             );
           }
-        } catch {
-          failures.push(
-            `${door.date} ${path}: invalid-artwork: Supply a readable local web image under src/content/artwork.`,
-          );
         }
       }
       if (failures.length)

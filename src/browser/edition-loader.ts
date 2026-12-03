@@ -1,5 +1,6 @@
 import editionUrl from "../content/edition.json?url&no-inline";
-import { validateEdition, type CalendarEdition } from "../domain/edition";
+import { getArtworkForDate } from "../content/artwork";
+import { validateEdition, type Artwork, type CalendarEdition } from "../domain/edition";
 
 export type EditionLoadResult =
   | { readonly status: "ready"; readonly edition: CalendarEdition }
@@ -16,7 +17,11 @@ function freezeSnapshot<T>(value: T): T {
 
 /** Create once per document/session. A ready snapshot is pinned; failures may retry. */
 export function createEditionLoader(
-  options: { url?: string; fetch?: typeof globalThis.fetch } = {},
+  options: {
+    url?: string;
+    fetch?: typeof globalThis.fetch;
+    artworkForDate?: (date: string) => Artwork | undefined;
+  } = {},
 ) {
   let state: EditionLoadState = Object.freeze({ status: "idle" });
   let pending: Promise<EditionLoadResult> | undefined;
@@ -31,7 +36,21 @@ export function createEditionLoader(
       if (!response.ok) return Object.freeze({ status: "unavailable" });
       const value: unknown = await response.json();
       const result = validateEdition(value);
-      if (result.ok) return freezeSnapshot({ status: "ready" as const, edition: result.edition });
+      if (result.ok) {
+        const artworkForDate = options.artworkForDate;
+        const edition = artworkForDate
+          ? {
+              ...result.edition,
+              doors: result.edition.doors.map((door) => ({
+                ...door,
+                discovery: door.discovery
+                  ? { ...door.discovery, artwork: artworkForDate(door.date) }
+                  : null,
+              })),
+            }
+          : result.edition;
+        return freezeSnapshot({ status: "ready" as const, edition });
+      }
     } catch {
       // Network, decoding and schema details belong outside visitor-facing state.
     }
@@ -55,3 +74,7 @@ export function createEditionLoader(
 }
 
 export type EditionLoader = ReturnType<typeof createEditionLoader>;
+
+export function createActiveEditionLoader(): EditionLoader {
+  return createEditionLoader({ artworkForDate: getArtworkForDate });
+}

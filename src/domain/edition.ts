@@ -1,7 +1,7 @@
 export interface Artwork {
   readonly file: string;
-  readonly width: number;
-  readonly height: number;
+  readonly width?: number;
+  readonly height?: number;
 }
 
 export interface ListeningSources {

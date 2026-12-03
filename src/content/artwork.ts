@@ -8,3 +8,11 @@ const artworkUrls = import.meta.glob<string>(
 export function getArtworkUrl(file: string): string | undefined {
   return artworkUrls[`./artwork/${file}`];
 }
+
+export function getArtworkForDate(date: string): { file: string } | undefined {
+  const prefix = `./artwork/${date.slice(8)}_`;
+  const matches = Object.keys(artworkUrls).filter(
+    (path) => path.startsWith(prefix) && !path.slice("./artwork/".length).includes("/"),
+  );
+  return matches.length === 1 ? { file: matches[0].slice("./artwork/".length) } : undefined;
+}

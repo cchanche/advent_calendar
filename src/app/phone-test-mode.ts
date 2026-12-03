@@ -1,4 +1,4 @@
-import { createEditionLoader, type EditionLoader } from "../browser/edition-loader";
+import { createActiveEditionLoader, type EditionLoader } from "../browser/edition-loader";
 import type { GetProgressStorage } from "../browser/progress-store";
 
 export function isPhoneTestMode(search: string): boolean {
@@ -10,7 +10,7 @@ export function isPhoneTestMode(search: string): boolean {
 const getProgressStorage: GetProgressStorage = () => undefined;
 
 /** Real content and handling, with all loaded dates eligible for a fresh phone run. */
-export function createPhoneTestMode(source: EditionLoader = createEditionLoader()) {
+export function createPhoneTestMode(source: EditionLoader = createActiveEditionLoader()) {
   let latestDate: string | undefined;
   const loader: EditionLoader = {
     getState: () => source.getState(),

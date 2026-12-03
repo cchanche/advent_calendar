@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { createJsonResponse } from "../tests/fixtures/browser";
 import { createEdition } from "../tests/fixtures/editions";
 import App from "./App";
+import * as artwork from "./content/artwork";
 
 let scrollIntoViewDescriptor: PropertyDescriptor | undefined;
 
@@ -103,6 +104,44 @@ test("the exact test query uses the production loader with all future supplied d
   expect(read).not.toHaveBeenCalled();
   expect(write).not.toHaveBeenCalled();
   expect(remove).not.toHaveBeenCalled();
+});
+
+test("test mode displays automatic artwork after unwrapping and returning a record", async () => {
+  window.history.replaceState(null, "", "/?mode=test#calendar");
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  vi.spyOn(artwork, "getArtworkForDate").mockImplementation((date) =>
+    date.endsWith("-03") ? { file: "03_cover.png" } : undefined,
+  );
+  vi.spyOn(artwork, "getArtworkUrl").mockReturnValue("/synthetic-cover.png");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => createJsonResponse(createEdition())),
+  );
+  vi.stubGlobal("matchMedia", (media: string) => ({
+    media,
+    matches: true,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+  render(<App />);
+  await screen.findByRole("heading", { name: "Synthetic Music Calendar" });
+  const slot = document.querySelector('[data-record-slot="2026-12-03"]');
+  if (!slot) throw new Error("Missing synthetic dated holder");
+  expect(slot.querySelector("img")).toBeNull();
+  await act(async () =>
+    fireEvent.click(screen.getByRole("button", { name: "Pick up record — December 3, 2026" })),
+  );
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Unwrap gift" })));
+  const heldImage = document.querySelector<HTMLImageElement>(".record-scene__held img");
+  expect(heldImage?.getAttribute("src")).toBe("/synthetic-cover.png");
+  if (!heldImage) throw new Error("Missing held artwork");
+  await act(async () => fireEvent.load(heldImage));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Put back" })));
+  const image = slot.querySelector("img");
+  expect(image?.getAttribute("src")).toBe("/synthetic-cover.png");
+  if (!image) throw new Error("Missing returned artwork");
+  await act(async () => fireEvent.load(image));
+  expect(image.style.visibility).toBe("visible");
 });
 
 test.each([1, 2])("ordinary App still restores existing v%s progress", async (version) => {
