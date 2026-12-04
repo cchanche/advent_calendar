@@ -83,27 +83,29 @@
         "type": "song",
         "sources": {
           "youtube": "https://youtu.be/6XKQy9HM23c",
-          "spotify": "https://open.spotify.com/track/0xtIp0lgccN85GfGOekS5L?si=2375003a5eb745a5"
+          "spotify": "https://open.spotify.com/track/0xtIp0lgccN85GfGOekS5L"
         },
         "trivia": [
-          "The album marks Tame Impala’s venture deeper into the ever-growing world of electronic music, but doesn’t stray too far from their rock roots.",
-          "According to Parker, \"the only rule was to make an attempt to abandon the rules that I've set up in the past.\"",
-          "On “Yes I’m Changing” Kevin Parker sings straight from the heart about his very public break-up with Melody Prochet."
-        ]
+          "Cet album marque l'entrée de Tame Impala dans le monde de la musique électronique, sans pour autant rester bien loin de ses racines rock.",
+          "Selon Parker, \"the only rule was to make an attempt to abandon the rules that I've set up in the past.\"",
+          "Sur “Yes I’m Changing”, Kevin Parker chante sa séparation avec Melody Prochet."
+        ],
+        "note": "Sur l'un des titres les plus touchants de l'album, Kevin nous livre un vrai cri du coeur. Titre parfait pour regarder le plafond !"
       }
     },
     {
       "date": "2026-12-06",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Prickly Pear",
+        "creator": "Portico Quartet",
         "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "sources": { "spotify": "https://open.spotify.com/track/6e65fH1wClamA2QPI5HUi3" },
+        "trivia": [
+          "\"Knee-Deep in the North Sea\", sorti en 2007, est le premier album du Portico Quartet.",
+          "A sa sortie, il marque durablement le monde du Jazz et remporte de nombreux prix.",
+          "Sa musique est reconnue pour son sens de la mélodie, sa diversité et son utilisation du hang (instrument)."
+        ],
+        "note": "Avec sa petite mélodie toute douce, Pricly Pear peut chasser n'importe quel chagrin."
       }
     },
     {
