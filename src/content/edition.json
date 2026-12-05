@@ -210,15 +210,18 @@
     {
       "date": "2026-12-13",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Comme Nous",
+        "creator": "Biga*Ranx & L'Entourloop",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/cAhw7P4gZ2M",
+          "spotify": "https://open.spotify.com/track/0Ue7o2bv9D0Ox4zrnixZDw"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "En juin 2025, 3 ans après le précédent, Biga*Ranx nous délecte de son 8ième et dernier album en date : RAINSHINE",
+          "Composé de 16 titre avec de nombreuses collaborations, Biga réaffirme son style unique sur une fresque sonore urbaine, douce et introspective."
+        ],
+        "note": "Beaucoup de sound dans ma ville mais aucun ne sonne comme nous"
       }
     },
     {
