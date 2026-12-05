@@ -181,15 +181,15 @@
     {
       "date": "2026-12-11",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
-        "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "title": "I Wanna Be Adored (Turnstile cover)",
+        "creator": "The Stone Roses",
+        "type": "live-performance",
+        "sources": { "youtube": "https://youtu.be/sZgZotipa-0" },
+        "trivia": [
+          "\"Simple\" et \"inconventionnel\" pourraient décrire le groupe lui-même, mais ce sont bien les mots utilisés par son chanteur Brendan Yates pour décrire 'I Wanna Be Adored' des The Stone Roses.",
+          "Sur cette reprise, Turnstile nous éclabousse de sa puissance et de sa simplicité."
+        ],
+        "note": "Le clip est à regarder. Je ne me remet pas de l'aura de la guitariste (Meg Mills) ..."
       }
     },
     {
