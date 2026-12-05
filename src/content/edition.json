@@ -164,15 +164,18 @@
     {
       "date": "2026-12-10",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Caroline",
+        "creator": "BADBADNOTGOOD & Baby Rose",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/9OVGhIt-UCg",
+          "spotify": "https://open.spotify.com/track/5SqHQPdRnsypIJEJNTspWE"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Dans le magazine Prefix, la critique écrite que BadBadNotGood est « un trio de jazz sur le papier - mais souvent étrange, toujours plein d'imagination, et, au bout du compte, des beatmakers révolutionnaires du hip-hop et de la musique électronique »",
+          "Sorti en 2024, \"Slow Burn\" est écrit entre les canadiens et Baby Rose, chanteuse et compositrice de neo-soul américaine, qui prendra la pose pour la cover de l'album."
+        ],
+        "note": "You gave me peace of mind"
       }
     },
     {
