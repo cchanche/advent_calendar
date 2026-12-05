@@ -195,15 +195,16 @@
     {
       "date": "2026-12-12",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "How to Disappear Completely",
+        "creator": "Radiohead",
         "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "sources": { "spotify": "https://open.spotify.com/track/2rtGaCAeYtmcIvuZsvgTf6" },
+        "trivia": [
+          "Sorti fin 2000, Kid A est le quatrième album de Radiohead. Le groupe se sépare de ses influences rock, pour se tourner vers la musique électronique et le jazz.",
+          "\"How to Disappear Completely\" est écrit par Thom Yorke pendant la tournée de leur album précédent, et relate du stress enduré pendant les concerts.",
+          "Le chorus \"I'm not here, this isn't happening\" fait référence directe à un conseil donné à Yorke par son ami Michael Stipe (R.E.M.) pour faire abstraction du trac et du stress de la scène."
+        ],
+        "note": "Il fallait bien que je mette du Radiohead à un moment"
       }
     },
     {
