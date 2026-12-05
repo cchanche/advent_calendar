@@ -146,15 +146,19 @@
     {
       "date": "2026-12-09",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "The Great Gig in the Sky",
+        "creator": "Pink Floyd",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/2PMnJ_Luk_o",
+          "spotify": "https://open.spotify.com/track/2TjdnqlpwOjhijHCwHCP2d"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "8ième album du groupe, The Dark Side of the Moon sort en 1973 et est rapidement reçu bien par la critique. Il est encore aujourdh'ui considéré comme l'un des plus grands albums de tous les temps.",
+          "L'album explore les thématiques du conflit, de l'avidité, du temps, de la mort, et de la démance.",
+          "Le \"Great Gig in the Sky\" fait référence au paradis et à ce qui nous attend après la mort."
+        ],
+        "note": "A peu près le cri que je pousse quand je cogne le doigt de pieds dans le cadre du lit."
       }
     },
     {
