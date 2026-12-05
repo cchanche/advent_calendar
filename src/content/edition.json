@@ -129,15 +129,18 @@
     {
       "date": "2026-12-08",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Digital Love",
+        "creator": "Daft Punk",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/FxzBvqY5PP0",
+          "spotify": "https://open.spotify.com/track/2VEZx7NWsZ1D0eJ4uv5Fym"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Discovery marque en 2001 un changement de style des Daft Punk, passant de la house de Homework à du disco & R&B.",
+          "Digital Love signe la BO du film \"Interstella 5555: The 5tory of the 5ecret 5tar 5ystem\" dont est issu son clip."
+        ],
+        "note": "Last night, I had a dream about you."
       }
     },
     {
