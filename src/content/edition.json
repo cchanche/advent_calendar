@@ -331,15 +331,16 @@
     {
       "date": "2026-12-20",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Wildfires",
+        "creator": "SAULT",
         "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "sources": { "spotify": "https://open.spotify.com/track/4Tzw9IdZbVyzmpWrvsGaNX" },
+        "trivia": [
+          "\"Untitled (Black Is)\" est le troisième album du du groupe de Soul / R&B anglais, sorti en juin 2020",
+          "Il sort sur un label indépendant, en téléchargement gratuit, puis en vente physique dont les bénéfices sont reversés à la charité.",
+          "Le groupe accompagne sa sortie de la déclaration suivante : \"We present our first 'Untitled' album to mark a moment in time where we as Black People, and of Black Origin are fighting for our lives. RIP George Floyd and all those who have suffered from police brutality and systemic racism. Change is happening…We are focused.\""
+        ],
+        "note": "Aux apparences soul tranquille, Wildfires porte un message très fort, témoin du traumatisme des populaitons noires victimes du suprémacisme blanc aux états unis."
       }
     },
     {
