@@ -229,7 +229,8 @@
       "discovery": {
         "title": "Abysses (Vald)",
         "creator": "Zinée",
-        "type": "song",
+        "type": "other",
+        "typeLabel": "Cover",
         "sources": { "spotify": "https://open.spotify.com/track/2UGhYsW7MPJ52OK819ddOk" },
         "trivia": [
           "3ième album de l'année 2025, Magnificat est un album \"surprise\" de 12 titres hypnotiques à la musique un chaotique.",
@@ -242,15 +243,19 @@
     {
       "date": "2026-12-15",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
-        "type": "song",
+        "title": "Ils me rient tous au nez",
+        "creator": "Theodora & Chilly Gonzales",
+        "type": "live-performance",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/K6oeUMzMC3Y",
+          "spotify": "https://open.spotify.com/track/6jGAepsIzWZMDTtTAnrhYA"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Paru sur la reedition de \"Bad Boy Lovestory\" fin 2024 - album qui vient concrétiser l'ovni musical qu'était entrain de devenir Theodora.",
+          "Ingéniosité, parti-pris instrumentaux et inspirations musicales de tous bords, on se croirait déjà dans une compilation des meilleurs titres de sa carrière.",
+          "Le génie musical de Chilly Gonzales (à la carrière vertigineuse) vient appuyer sur les blessures émotionnelles profondes exprimées par Théodora dans les textes de \"Ils me rient tous au nez\""
+        ],
+        "note": "La sincérité et la vulnérabilité désarmante des textes continue de faire raisonner nos propres insécurités. Promis, après j'arrête avec les sons déprimants !"
       }
     },
     {
