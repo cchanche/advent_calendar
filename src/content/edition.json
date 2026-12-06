@@ -313,15 +313,19 @@
     {
       "date": "2026-12-19",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Hardcore",
+        "creator": "Odezenne",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/sqIgr_xmGVI",
+          "spotify": "https://open.spotify.com/track/6T4CBolqHcjwkW9fYBAxrx"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "\"1200 mètres en tout\" est le 5ième album du trio, sorti en 2022.",
+          "Avec cette sortie, le groupe continue de gagner en maturité sur les thèmes et les textes. Avec le passage du COVID-19, on retrouve des thématiques autour de la natalité, la maladie et le deuil.",
+          "\"Hardcore\" vient signer cette maturité montante du groupe d'un texte sensible et poétique, vraisemblablement inspiré des émotions vécues dans l'isolement du COVID-19."
+        ],
+        "note": "Un incontournable de la dicographie du groupe - à connaître !"
       }
     },
     {
