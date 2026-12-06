@@ -278,15 +278,18 @@
     {
       "date": "2026-12-17",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
-        "type": "song",
+        "title": "Jungle",
+        "creator": "Tash Sultana",
+        "type": "live-performance",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/Vn8phH0k5HI",
+          "spotify": "https://open.spotify.com/track/1KTObLMW9mwk2iPjP3daHb"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Extrait de son premier EP \"Notion\", Jungle est issue d'une video d'une performance live de l'artiste.",
+          "En mai 2016, Tash Sultana se filme dans sa chambre à la guitarre & pédale, et rencontre un succès immédiat sur Youtube. Elle produit et publie depuis sa propre musique, mais la performance de \"Jungle\" est à vivre en vidéo."
+        ],
+        "note": "8 minutes captivantes de musique intense où l'on sent l'artiste presque autant transportée que nous par sa propre musique."
       }
     },
     {
