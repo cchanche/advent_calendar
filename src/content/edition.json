@@ -227,15 +227,16 @@
     {
       "date": "2026-12-14",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Abysses (Vald)",
+        "creator": "Zinée",
         "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "sources": { "spotify": "https://open.spotify.com/track/2UGhYsW7MPJ52OK819ddOk" },
+        "trivia": [
+          "3ième album de l'année 2025, Magnificat est un album \"surprise\" de 12 titres hypnotiques à la musique un chaotique.",
+          "C'est sur cet album que Vald sort Abysses, un titre très sombre sur lequel il nous embarque dans ses nécroses.",
+          "Zinée, artiste & rappeuse Marseillaise, sublime les textes sombres de Vald sur un piano-voix très touchant."
+        ],
+        "note": "Je ne sais pas ce que je préfère ici : les textes de Vald, ou la musique de Zinée. Il faut bien un petit son triste de temps en temps !"
       }
     },
     {
