@@ -261,15 +261,18 @@
     {
       "date": "2026-12-16",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Make Love",
+        "creator": "Daft Punk",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/UeZG0viNAjM",
+          "spotify": "https://open.spotify.com/track/4ABWPP59ItFKykdaDF09K5"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Troisième album du duo, paru en 2005, \"Human After All\" fait suite à Discovery dans un style bien plus minimaliste, répétitive et improviste avec des guitarres et de la musique électronique.",
+          "Là où Discovery était construit comme de la pop conventionnelle, on retrouve ici des boucles répétitives spontanées et directes."
+        ],
+        "note": "La boucle de \"Make Love\", dans sa simplicité et sa nostalgie, continue de nous faire rêver de voyage et de partage. Un son parfait pour profiter du paysage entre copains."
       }
     },
     {
