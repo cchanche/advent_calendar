@@ -295,15 +295,19 @@
     {
       "date": "2026-12-18",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Abusey Junction",
+        "creator": "KOKOROKO",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/tSv04ylc6To",
+          "spotify": "https://open.spotify.com/track/3W4IoNW4011i8qfCwN75Va"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Le septuor Londonien \"KOKOROKO\" situe sa musique dans la funk et le highlife - musique du Ghana aux influences Jazz et fanfare à base de percussions et de chant.",
+          "En 2019, à l'initiative du guitariste Oscar Jerome, \"Abusey Junction\" est produit et sort dans la compilation multi-artistes \"We Out Here\".",
+          "Le titre rencontre un succès immédiat, et lance la carrière du collectif qui sortira le titre à nouveau un an plus tard dans l'EP éponyme \"KOKOROKO\" accompagné d'autres hits comme \"Ti-de\"."
+        ],
+        "note": "Les sonorités Jazz riches et exotiques de cette balade en font la musique parfaite pour accompagner n'importe quelle tâche du quotidien, ou regarder le plafond en bonne compagnie !"
       }
     },
     {
