@@ -363,15 +363,15 @@
     {
       "date": "2026-12-22",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Time Limit (タイム・リミット)",
+        "creator": "Casiopea",
         "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "sources": { "spotify": "https://open.spotify.com/track/56nwdu6sBwFriJvHMXlpQM" },
+        "trivia": [
+          "Piliers du Jazz Fusion, Casiopea s'impose en 1979 avec leur album eponyme, après lequel le moto \"thrills, speed, super technique\" leur sera attribué et ne les quittera plus.",
+          "Ils ont depuis sorti un total de 38 albums, dont le dernier en 2026, mais aucun n'égale la popularité de leur premier."
+        ],
+        "note": "Sous-genre de la \"city-pop\" asiatique - le jazz fusion et Casiopea ne quittent pas mes playlists. Un classique à revisiter en toutes circonstances."
       }
     },
     {
