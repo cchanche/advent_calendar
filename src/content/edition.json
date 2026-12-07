@@ -393,29 +393,34 @@
     {
       "date": "2026-12-24",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Weird Fishes / Arpeggi",
+        "creator": "Radiohead",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/pcEJyvv6_kc",
+          "spotify": "https://open.spotify.com/track/4wajJ1o7jWIg62YqpkHC7S"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Nommé comme l'un des meilleurs albums de l'année et de la décénie, \"In Rainbows\" est probablement mon album favori du groupe.",
+          "Sorti en 2008, l'album est le fruit de 3 ans de production où le groupe s'est libéré créativement, mais aussi libéré de leur producteur contractuel - ce qui a ralenti le processus.",
+          "Les thèmes abordés se veulent non politisés et universels, à propos de la mortalité et de l'\"humanité\"."
+        ],
+        "note": "La batterie et les couches de guitarre rendent cette musique à la fois épique et hypnotique. Définitivement l'une de mes chansons préférée, tout court."
       }
     },
     {
       "date": "2026-12-25",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Contact",
+        "creator": "Daft Punk",
         "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "sources": { "spotify": "https://open.spotify.com/track/2KHRENHQzTIQ001nlP9Gdc" },
+        "trivia": [
+          "On ne présente plus \"Random Access Memories\", quatrième et dernier album du duo sorti en 2013.",
+          "Quel autre musique choisir pour une outro de calendrier ? L'intro du nous propose de réécouter un extrait radio du commandant de la dernière mission Apollo (17).",
+          "La montée en puissance de \"Contact\" suggère un décollage spatial dans une explosion sonore, qui aura eu raison du système son du studio au moment de la réécoute finale."
+        ],
+        "note": "Impossible de ne pas s'imaginer décoller à bord de la fusée, et rêver de découvrir le \"bright object\" dont parle le commandant. \"There's something out there\"."
       }
     }
   ]
