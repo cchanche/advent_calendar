@@ -377,15 +377,17 @@
     {
       "date": "2026-12-23",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Naarm's Sunset",
+        "creator": "Folamour",
         "type": "song",
-        "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
-        },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "sources": { "spotify": "https://open.spotify.com/track/5vuLwD1iO1QrPrg0Bp8QeH" },
+        "trivia": [
+          "Originaire de Lyon, Folamour se construit d'abord sur scène comme DJ avec plus de 140 dates dans le monde entier rien qu'en 2019.",
+          "À côté de ses tournées folles, il produit aussi quelques albums, toujours dans sa veine disco, house et jazz.",
+          "Le dernier en date, Movement Therapy a été l'occasion pour le DJ de se re-concentrer sur la production.",
+          "\"Naarm's Sunset\" fait référence à la scène nocturne de Melbourne, chanson dans laquelle il y capture l'énergie, l'amour de la danse, l'émotion et l'unité des clubbers australiens."
+        ],
+        "note": "Un incontournable good vibe pour démarrer n'importe quelle soirée sur le bon pied."
       }
     },
     {
