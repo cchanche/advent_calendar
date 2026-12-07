@@ -346,15 +346,18 @@
     {
       "date": "2026-12-21",
       "discovery": {
-        "title": "AAAA",
-        "creator": "AAAA",
+        "title": "Roads",
+        "creator": "Portishead",
         "type": "song",
         "sources": {
-          "youtube": "https://youtu.be/AAAA",
-          "spotify": "https://open.spotify.com/track/AAAA"
+          "youtube": "https://youtu.be/qj3QPx089g4",
+          "spotify": "https://open.spotify.com/track/2sW8fmnISifQTRgnRrQTYW"
         },
-        "trivia": ["AAAA", "AAAA", "AAAA"],
-        "note": "AAAA"
+        "trivia": [
+          "Leur premier album, \"Dummy\" est acceuilli en 1994 par la critique comme l'un des meilleurs albums des années 90, en particuliers aux Royaumes Unis.",
+          "Portishead mélange des techniques de production hip-hop et de musique électronique pour un style très aéré, parfois psychadélique."
+        ],
+        "note": "Entre \"Roads\" et \"Glory Box\", on se croirait dans un film d'espionage. B.O. parfaite pour aller braquer la banque."
       }
     },
     {
